@@ -1,0 +1,72 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { forwardRef, useEffect, useState } from "react";
+import { TangiPair } from "./mascot/TangiPair.js";
+export const cx = (...c) => c.filter(Boolean).join(" ");
+/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `recording` for Stop. */
+export const Button = forwardRef(function Button({ variant = "secondary", size = "lg", className, type = "button", ...rest }, ref) {
+    return _jsx("button", { ref: ref, type: type, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest });
+});
+/** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
+export const Tile = forwardRef(function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
+    return (_jsxs("button", { ref: ref, type: type, "data-active": active || undefined, className: cx("tg-tile", className), ...rest, children: [_jsx("span", { className: "tg-tile__icon", children: _jsx(I, { size: 20 }) }), _jsxs("span", { className: "tg-tile__text", children: [_jsx("span", { children: label }), description && _jsx("span", { className: "tg-tile__description", children: description })] })] }));
+});
+export function Panel({ className, ...rest }) {
+    return _jsx("section", { className: cx("tg-panel", className), ...rest });
+}
+/** The big rounded brown feature card. */
+export function Card({ className, ...rest }) {
+    return _jsx("div", { className: cx("tg-card", className), ...rest });
+}
+/** One title + subtitle style for every screen. */
+export function PageHeader({ title, description, actions, className }) {
+    return (_jsxs("div", { className: className, style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
+}
+/** Friendly placeholder with the tangerines hanging out. */
+export function EmptyState({ title, children, action, mascot = true }) {
+    return (_jsxs("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", padding: "56px 24px", textAlign: "center" }, children: [mascot && _jsx(TangiPair, { height: 110, followPointer: false }), _jsx("h2", { className: "tg-page-title", style: { marginTop: 20 }, children: title }), children && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8, maxWidth: "24rem" }, children: children }), action && _jsx("div", { style: { marginTop: 20 }, children: action })] }));
+}
+/** Mascot speech bubble, in the thin handwriting font. */
+export function SpeechBubble({ className, ...rest }) {
+    return _jsx("div", { className: cx("tg-bubble", className), ...rest });
+}
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const KEY_LABELS = {
+    mod: isMac ? "⌘" : "Ctrl",
+    cmd: "⌘",
+    ctrl: isMac ? "⌃" : "Ctrl",
+    shift: "⇧",
+    alt: isMac ? "⌥" : "Alt",
+    enter: "↵",
+    escape: "Esc",
+    esc: "Esc",
+    backspace: "⌫",
+    space: "Space",
+    up: "↑",
+    down: "↓",
+    left: "←",
+    right: "→",
+};
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
+export function keyLabel(combo) {
+    const parts = combo.toLowerCase().split("+").map((k) => KEY_LABELS[k] ?? k.toUpperCase());
+    return parts.join(isMac ? "" : "+");
+}
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
+export function Keys({ combo, className }) {
+    return _jsx("kbd", { className: cx("tg-keys", className), children: keyLabel(combo) });
+}
+const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));
+export function Waveform({ playing = false, className }) {
+    return (_jsx("div", { className: cx("tg-waveform", playing && "tg-waveform--playing", className), "aria-hidden": true, children: heights.map((h, i) => (_jsx("span", { style: { height: `${h * 100}%`, animationDelay: `${(i % 11) * 60}ms` } }, i))) }));
+}
+/** Asks "Sure?" on the first click and only acts on the second (no native confirm dialogs). */
+export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, title }) {
+    const [armed, setArmed] = useState(false);
+    useEffect(() => {
+        if (!armed)
+            return;
+        const t = setTimeout(() => setArmed(false), 3000);
+        return () => clearTimeout(t);
+    }, [armed]);
+    return (_jsx(Button, { size: "sm", variant: armed ? "danger" : "ghost", title: title, "aria-label": title, onClick: () => (armed ? (setArmed(false), onConfirm()) : setArmed(true)), className: className, children: armed ? sure : children }));
+}

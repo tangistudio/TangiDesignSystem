@@ -1,0 +1,132 @@
+import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
+import type { Icon } from "./icons.js";
+import { TangiPair } from "./mascot/TangiPair.js";
+
+export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+
+export type ButtonVariant = "primary" | "secondary" | "recording" | "ghost" | "danger";
+export type ButtonSize = "sm" | "md" | "lg" | "icon";
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: ButtonSize };
+
+/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `recording` for Stop. */
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "lg", className, type = "button", ...rest }, ref) {
+  return <button ref={ref} type={type} className={cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className)} {...rest} />;
+});
+
+/** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
+export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: Icon; label: ReactNode; description?: ReactNode; active?: boolean }>(
+  function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
+    return (
+      <button ref={ref} type={type} data-active={active || undefined} className={cx("tg-tile", className)} {...rest}>
+        <span className="tg-tile__icon">
+          <I size={20} />
+        </span>
+        <span className="tg-tile__text">
+          <span>{label}</span>
+          {description && <span className="tg-tile__description">{description}</span>}
+        </span>
+      </button>
+    );
+  },
+);
+
+export function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>) {
+  return <section className={cx("tg-panel", className)} {...rest} />;
+}
+
+/** The big rounded brown feature card. */
+export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx("tg-card", className)} {...rest} />;
+}
+
+/** One title + subtitle style for every screen. */
+export function PageHeader({ title, description, actions, className }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; className?: string }) {
+  return (
+    <div className={className} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }}>
+      <div>
+        <h1 className="tg-page-title">{title}</h1>
+        {description && <p className="tg-page-subtitle" style={{ marginTop: 8 }}>{description}</p>}
+      </div>
+      {actions}
+    </div>
+  );
+}
+
+/** Friendly placeholder with the tangerines hanging out. */
+export function EmptyState({ title, children, action, mascot = true }: { title: ReactNode; children?: ReactNode; action?: ReactNode; mascot?: boolean }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "56px 24px", textAlign: "center" }}>
+      {mascot && <TangiPair height={110} followPointer={false} />}
+      <h2 className="tg-page-title" style={{ marginTop: 20 }}>{title}</h2>
+      {children && <p className="tg-page-subtitle" style={{ marginTop: 8, maxWidth: "24rem" }}>{children}</p>}
+      {action && <div style={{ marginTop: 20 }}>{action}</div>}
+    </div>
+  );
+}
+
+/** Mascot speech bubble, in the thin handwriting font. */
+export function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx("tg-bubble", className)} {...rest} />;
+}
+
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const KEY_LABELS: Record<string, string> = {
+  mod: isMac ? "⌘" : "Ctrl",
+  cmd: "⌘",
+  ctrl: isMac ? "⌃" : "Ctrl",
+  shift: "⇧",
+  alt: isMac ? "⌥" : "Alt",
+  enter: "↵",
+  escape: "Esc",
+  esc: "Esc",
+  backspace: "⌫",
+  space: "Space",
+  up: "↑",
+  down: "↓",
+  left: "←",
+  right: "→",
+};
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
+export function keyLabel(combo: string) {
+  const parts = combo.toLowerCase().split("+").map((k) => KEY_LABELS[k] ?? k.toUpperCase());
+  return parts.join(isMac ? "" : "+");
+}
+
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
+export function Keys({ combo, className }: { combo: string; className?: string }) {
+  return <kbd className={cx("tg-keys", className)}>{keyLabel(combo)}</kbd>;
+}
+
+const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));
+
+export function Waveform({ playing = false, className }: { playing?: boolean; className?: string }) {
+  return (
+    <div className={cx("tg-waveform", playing && "tg-waveform--playing", className)} aria-hidden>
+      {heights.map((h, i) => (
+        <span key={i} style={{ height: `${h * 100}%`, animationDelay: `${(i % 11) * 60}ms` }} />
+      ))}
+    </div>
+  );
+}
+
+/** Asks "Sure?" on the first click and only acts on the second (no native confirm dialogs). */
+export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, title }: { onConfirm: () => void; children: ReactNode; sure?: ReactNode; className?: string; title?: string }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <Button
+      size="sm"
+      variant={armed ? "danger" : "ghost"}
+      title={title}
+      aria-label={title}
+      onClick={() => (armed ? (setArmed(false), onConfirm()) : setArmed(true))}
+      className={className}
+    >
+      {armed ? sure : children}
+    </Button>
+  );
+}

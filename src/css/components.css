@@ -1,0 +1,343 @@
+/* Tangi component classes (prefix tg-). Plain CSS, so they work with or without Tailwind; the React components use them. */
+@layer components {
+  /* ---------- Type ---------- */
+  .tg-page-title {
+    margin: 0;
+    font-size: var(--tangi-text-4xl);
+    line-height: 1.11;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .tg-page-subtitle {
+    margin: 0;
+    font-size: var(--tangi-text-lg);
+    line-height: 1.5;
+    color: var(--tangi-ink-dull);
+  }
+  .tg-section-title {
+    margin: 0;
+    font-size: var(--tangi-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .tg-label {
+    font-size: var(--tangi-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tangi-ink-faint);
+  }
+  .tg-display {
+    margin: 0;
+    font-family: var(--tangi-font-display);
+    font-size: clamp(50px, 6.4vw, 82px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+  .tg-note {
+    font-family: var(--tangi-font-note);
+    letter-spacing: 0;
+  }
+  .tg-hand {
+    font-family: var(--tangi-font-hand);
+    letter-spacing: 0;
+  }
+
+  /* ---------- Buttons: flat, pill-shaped, one primary per screen ---------- */
+  .tg-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--tangi-radius-xl);
+    font: inherit;
+    font-size: var(--tangi-text-base);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: none;
+    transition:
+      background-color var(--tangi-motion-fast) ease,
+      border-color var(--tangi-motion-fast) ease,
+      color var(--tangi-motion-fast) ease;
+  }
+  .tg-button:disabled,
+  .tg-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  .tg-button:disabled {
+    pointer-events: none;
+  }
+  .tg-button--sm {
+    min-height: 30px;
+    padding: 2px 10px;
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-button--md {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-button--icon {
+    min-height: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: var(--tangi-radius-pill);
+  }
+
+  .tg-button--primary {
+    background-color: var(--tangi-accent);
+    border-color: var(--tangi-accent);
+    color: var(--tangi-on-accent);
+  }
+  .tg-button--primary:hover:not(:disabled) {
+    background-color: var(--tangi-accent-faint);
+    border-color: var(--tangi-accent-faint);
+  }
+  .tg-button--primary:active:not(:disabled) {
+    background-color: var(--tangi-accent-deep);
+    border-color: var(--tangi-accent-deep);
+  }
+
+  .tg-button--secondary {
+    background-color: var(--tangi-app-button);
+    border-color: color-mix(in srgb, var(--tangi-app-line) 50%, transparent);
+    color: var(--tangi-ink);
+  }
+  .tg-button--secondary:hover:not(:disabled) {
+    background-color: var(--tangi-app-hover);
+    border-color: color-mix(in srgb, var(--tangi-app-line) 70%, transparent);
+  }
+  .tg-button--secondary:active:not(:disabled) {
+    background-color: var(--tangi-app-selected);
+  }
+
+  .tg-button--recording {
+    background-color: var(--tangi-recording);
+    color: var(--tangi-on-accent);
+  }
+  .tg-button--recording:hover:not(:disabled) {
+    background-color: var(--tangi-recording-hover);
+  }
+
+  .tg-button--ghost {
+    background-color: transparent;
+    color: var(--tangi-ink-dull);
+  }
+  .tg-button--ghost:hover:not(:disabled) {
+    background-color: var(--tangi-app-hover);
+    color: var(--tangi-ink);
+  }
+
+  .tg-button--danger {
+    background-color: var(--tangi-status-error);
+    color: #fff;
+  }
+
+  /* ---------- Option tile (the opening's Record / System audio / Upload) ---------- */
+  .tg-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 20px 8px 8px;
+    border: 0;
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-app-button);
+    color: var(--tangi-ink);
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--tangi-motion-base) ease;
+  }
+  .tg-tile:hover,
+  .tg-tile:focus-visible,
+  .tg-tile[aria-pressed="true"],
+  .tg-tile[data-active="true"] {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-tile[aria-disabled="true"] {
+    cursor: default;
+  }
+  .tg-tile__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--tangi-radius-xl);
+    background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+    color: var(--tangi-accent);
+  }
+  .tg-tile__text {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+  }
+  .tg-tile__description {
+    font-size: var(--tangi-text-sm);
+    font-weight: 400;
+    color: var(--tangi-ink-dull);
+  }
+
+  /* ---------- Surfaces ---------- */
+  .tg-panel {
+    padding: 20px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app-box);
+  }
+  /* The big rounded "brown" feature card from the landing page. */
+  .tg-card {
+    padding: 32px;
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-brown);
+    color: var(--tangi-card-ink);
+    box-shadow: var(--tangi-shadow-card);
+  }
+  .tg-dialog {
+    width: 100%;
+    max-width: 28rem;
+    padding: 24px;
+    border: 0;
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+    box-shadow: var(--tangi-shadow-dialog);
+  }
+  .tg-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
+  }
+
+  /* ---------- Inputs ---------- */
+  .tg-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-md);
+    background-color: var(--tangi-app-input);
+    color: var(--tangi-ink);
+    font: inherit;
+    outline: none;
+    transition: border-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
+  }
+  .tg-input::placeholder {
+    color: var(--tangi-ink-faint);
+  }
+  .tg-input:focus {
+    border-color: var(--tangi-accent);
+    background-color: var(--tangi-app-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tangi-accent) 20%, transparent);
+  }
+
+  /* ---------- Navigation ---------- */
+  .tg-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--tangi-radius-md);
+    color: var(--tangi-sidebar-ink-dull);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--tangi-motion-base) ease, color var(--tangi-motion-base) ease;
+  }
+  .tg-nav-item:hover {
+    background-color: var(--tangi-sidebar-button);
+    color: var(--tangi-sidebar-ink);
+  }
+  .tg-nav-item[aria-current="page"],
+  .tg-nav-item[aria-current="true"] {
+    background-color: var(--tangi-sidebar-selected);
+    color: var(--tangi-sidebar-ink);
+  }
+
+  /* ---------- Little things ---------- */
+  .tg-bubble {
+    width: max-content;
+    max-width: 300px;
+    padding: 8px 20px;
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-bubble);
+    color: var(--tangi-bubble-ink);
+    font-family: var(--tangi-font-note);
+    font-size: 15px;
+    line-height: 1.375;
+    text-align: center;
+    white-space: pre-line;
+  }
+  .tg-keys {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.05);
+    font-family: var(--tangi-font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-keys {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .tg-waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 48px;
+  }
+  .tg-waveform > span {
+    flex: 1;
+    border-radius: var(--tangi-radius-pill);
+    background-color: color-mix(in srgb, var(--tangi-accent) 80%, transparent);
+  }
+  .tg-waveform--playing > span {
+    animation: tg-bar 0.8s ease-in-out infinite;
+  }
+
+  /* Fillable icons: outline at rest, solid when their button/link is hovered or focused. */
+  .tg-icon-fill {
+    fill: currentColor;
+    fill-opacity: 0;
+    transition: fill-opacity var(--tangi-motion-base) ease;
+  }
+  :is(button, a, [role="button"], label):is(:hover, :focus-visible):not(:disabled) .tg-icon-fill {
+    fill-opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-waveform--playing > span {
+      animation: none;
+    }
+  }
+}
+
+@keyframes tg-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

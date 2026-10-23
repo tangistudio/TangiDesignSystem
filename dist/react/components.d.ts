@@ -1,0 +1,59 @@
+import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
+import type { Icon } from "./icons.js";
+export declare const cx: (...c: (string | false | null | undefined)[]) => string;
+export type ButtonVariant = "primary" | "secondary" | "recording" | "ghost" | "danger";
+export type ButtonSize = "sm" | "md" | "lg" | "icon";
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+};
+/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `recording` for Stop. */
+export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+} & import("react").RefAttributes<HTMLButtonElement>>;
+/** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
+export declare const Tile: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
+    icon: Icon;
+    label: ReactNode;
+    description?: ReactNode;
+    active?: boolean;
+} & import("react").RefAttributes<HTMLButtonElement>>;
+export declare function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>): import("react").JSX.Element;
+/** The big rounded brown feature card. */
+export declare function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
+/** One title + subtitle style for every screen. */
+export declare function PageHeader({ title, description, actions, className }: {
+    title: ReactNode;
+    description?: ReactNode;
+    actions?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+/** Friendly placeholder with the tangerines hanging out. */
+export declare function EmptyState({ title, children, action, mascot }: {
+    title: ReactNode;
+    children?: ReactNode;
+    action?: ReactNode;
+    mascot?: boolean;
+}): import("react").JSX.Element;
+/** Mascot speech bubble, in the thin handwriting font. */
+export declare function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
+export declare function keyLabel(combo: string): string;
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
+export declare function Keys({ combo, className }: {
+    combo: string;
+    className?: string;
+}): import("react").JSX.Element;
+export declare function Waveform({ playing, className }: {
+    playing?: boolean;
+    className?: string;
+}): import("react").JSX.Element;
+/** Asks "Sure?" on the first click and only acts on the second (no native confirm dialogs). */
+export declare function ConfirmButton({ onConfirm, children, sure, className, title }: {
+    onConfirm: () => void;
+    children: ReactNode;
+    sure?: ReactNode;
+    className?: string;
+    title?: string;
+}): import("react").JSX.Element;

@@ -1,0 +1,6 @@
+/* @tangi/design 0.1.0. Generated from tokens/tokens.json. Do not edit by hand. */
+
+/* Plain CSS entry: tokens + base + components. No Tailwind needed. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";

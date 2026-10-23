@@ -1,0 +1,54 @@
+/* Tangi base styles: page, text, headings, focus. In @layer base so app styles and Tailwind utilities always win. */
+@layer base {
+  html,
+  body {
+    background-color: var(--tangi-app);
+  }
+  body {
+    margin: 0;
+    color: var(--tangi-ink);
+    font-family: var(--tangi-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Dark "Mocha" gets a soft tangerine glow at the top of the page. */
+  html.tangi-dark body,
+  html[data-theme="dark"] body {
+    background-image: radial-gradient(900px 620px at 50% -160px, rgba(247, 99, 12, 0.12), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
+  }
+
+  /* Checkboxes, radios, ranges and focus rings are tangerine, never browser blue (also covers @tailwindcss/forms). */
+  input,
+  textarea,
+  select,
+  progress {
+    accent-color: var(--tangi-accent);
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    --tw-ring-color: var(--tangi-accent);
+  }
+
+  button,
+  [role="button"] {
+    box-shadow: none;
+  }
+}

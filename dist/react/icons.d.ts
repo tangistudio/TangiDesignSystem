@@ -1,0 +1,275 @@
+import { type SVGProps } from "react";
+import { type IconSvgElement } from "@hugeicons/react";
+/** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
+export declare const ICON_SIZE = 16;
+export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+};
+export type Icon = ReturnType<typeof icon>;
+export declare function icon(svg: IconSvgElement, name: string, fillable?: boolean): import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const AppleLogo: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowBendUpLeft: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowClockwise: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowCounterClockwise: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowDown: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowLeft: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowRight: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowUp: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const BookOpen: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const CaretDown: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Check: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const CheckCircle: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const CircleNotch: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ClockCounterClockwise: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Copy: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const DownloadSimple: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Ear: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Export: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FileAudio: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FilmScript: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FilmSlate: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const GearSix: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const GithubLogo: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Image: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Keyboard: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Laptop: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Lock: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Microphone: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Moon: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Pause: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const PencilSimple: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Play: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Plus: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Presentation: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Shuffle: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Sparkle: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Stop: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Sun: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Trash: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const UploadSimple: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const UsersThree: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const X: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const ArrowCircleDown: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const CaretRight: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Eye: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const EyeSlash: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Info: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const MagnifyingGlass: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Minus: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Warning: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const WarningCircle: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const XCircle: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;

@@ -1,0 +1,24 @@
+/* Tailwind-only extras, appended to dist/tailwind.css. Same names Tangi Voice uses. */
+@utility brown-card {
+  background-color: var(--tangi-brown);
+  color: var(--tangi-card-ink);
+  border-radius: var(--tangi-radius-2xl);
+  box-shadow: var(--tangi-shadow-card);
+}
+
+@utility page-title {
+  font-size: var(--tangi-text-4xl);
+  line-height: 1.11;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+@utility page-subtitle {
+  font-size: var(--tangi-text-lg);
+  line-height: 1.5;
+  color: var(--tangi-ink-dull);
+}
+
+@utility animate-bar {
+  animation: tg-bar 0.8s ease-in-out infinite;
+}

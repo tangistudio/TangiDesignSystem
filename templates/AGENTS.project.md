@@ -1,0 +1,18 @@
+<!-- tangi-design:start · managed by `npx tangi-design sync`, edit templates/AGENTS.project.md in the Tangi Design System instead -->
+## Tangi design system
+
+This project uses the shared **Tangi design system** (`@tangi/design` v{{version}}, {{source}}): the single source of truth for colour, type, shape, icons, components, the tangerine mascot and how Tangi writes. This project only consumes it.
+
+**Before any UI or copy work, read `node_modules/@tangi/design/GUIDELINES.md`.**
+
+Rules:
+- Style with Tangi tokens only: Tailwind classes such as `bg-app`, `bg-app-box`, `text-ink`, `text-ink-dull`, `border-app-line`, `bg-accent`, `rounded-card`, or CSS `var(--tangi-*)`. No raw hex colours, other palettes, web fonts, or shadows on buttons.
+- Reach for `@tangi/design/react` first: `Button`, `Tile`, `Panel`, `PageHeader`, `Card`, `EmptyState`, `SpeechBubble`, `Keys`, `Waveform`, `ConfirmButton`, `TangiPair`, `useTheme`, and its icons (Hugeicons Stroke Rounded). Don't add another icon library.
+- Never edit `node_modules/@tangi/design` or override `--tangi-*` values here. If the project needs something the system lacks, build it locally from tokens and tell the user it's a candidate for the design system. A deliberate project-only deviation needs the user's OK and a `tangi-exception:` comment explaining it.
+- Light ("Apricot") is the default theme; dark ("Mocha") is `class="tangi-dark"` on `<html>`. Check both.
+
+When the user asks to **pull / update the Tangi design system**:
+1. Run `npx tangi-design update`. It installs the newest released version, refreshes this block, and prints the changelog since the old version.
+2. Apply every **Migration** note it printed, then run the project's typecheck/build/tests and look at the main screens in both themes.
+3. Summarise for the user what changed in this project.
+<!-- tangi-design:end -->

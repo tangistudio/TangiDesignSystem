@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "types": [],
+    "resolveJsonModule": true,
+    "paths": {
+      "@tangi/design/react": ["./src/react/index.ts"],
+      "@tangi/design/tokens": ["./dist/tokens"]
+    }
+  },
+  "include": ["src", "showcase/src"]
+}

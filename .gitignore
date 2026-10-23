@@ -1,0 +1,4 @@
+node_modules
+.showcase-build
+.DS_Store
+*.tgz

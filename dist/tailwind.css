@@ -1,0 +1,125 @@
+/* @tangi/design 0.1.0. Generated from tokens/tokens.json. Do not edit by hand. */
+
+/* Use after `@import "tailwindcss";`. Gives bg-app, text-ink, bg-accent, rounded-card, font-note, ... plus the Tangi base and component styles. */
+@import "./styles.css";
+
+@custom-variant dark (&:where(.tangi-dark, .tangi-dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-accent: var(--tangi-accent);
+  --color-accent-faint: var(--tangi-accent-faint);
+  --color-accent-deep: var(--tangi-accent-deep);
+  --color-on-accent: var(--tangi-on-accent);
+  --color-recording: var(--tangi-recording);
+  --color-recording-hover: var(--tangi-recording-hover);
+  --color-ink: var(--tangi-ink);
+  --color-ink-dull: var(--tangi-ink-dull);
+  --color-ink-faint: var(--tangi-ink-faint);
+  --color-app: var(--tangi-app);
+  --color-app-box: var(--tangi-app-box);
+  --color-app-dark-box: var(--tangi-app-dark-box);
+  --color-app-darker-box: var(--tangi-app-darker-box);
+  --color-app-light-box: var(--tangi-app-light-box);
+  --color-app-overlay: var(--tangi-app-overlay);
+  --color-app-overlay-shade: var(--tangi-app-overlay-shade);
+  --color-app-input: var(--tangi-app-input);
+  --color-app-focus: var(--tangi-app-focus);
+  --color-app-line: var(--tangi-app-line);
+  --color-app-button: var(--tangi-app-button);
+  --color-app-divider: var(--tangi-app-divider);
+  --color-app-selected: var(--tangi-app-selected);
+  --color-app-selected-item: var(--tangi-app-selected-item);
+  --color-app-hover: var(--tangi-app-hover);
+  --color-app-active: var(--tangi-app-active);
+  --color-app-shade: var(--tangi-app-shade);
+  --color-app-frame: var(--tangi-app-frame);
+  --color-app-slider: var(--tangi-app-slider);
+  --color-app-explorer-scrollbar: var(--tangi-app-explorer-scrollbar);
+  --color-sidebar: var(--tangi-sidebar);
+  --color-sidebar-box: var(--tangi-sidebar-box);
+  --color-sidebar-line: var(--tangi-sidebar-line);
+  --color-sidebar-ink: var(--tangi-sidebar-ink);
+  --color-sidebar-ink-dull: var(--tangi-sidebar-ink-dull);
+  --color-sidebar-ink-faint: var(--tangi-sidebar-ink-faint);
+  --color-sidebar-divider: var(--tangi-sidebar-divider);
+  --color-sidebar-button: var(--tangi-sidebar-button);
+  --color-sidebar-selected: var(--tangi-sidebar-selected);
+  --color-sidebar-shade: var(--tangi-sidebar-shade);
+  --color-menu: var(--tangi-menu);
+  --color-menu-line: var(--tangi-menu-line);
+  --color-menu-ink: var(--tangi-menu-ink);
+  --color-menu-faint: var(--tangi-menu-faint);
+  --color-menu-hover: var(--tangi-menu-hover);
+  --color-menu-selected: var(--tangi-menu-selected);
+  --color-menu-shade: var(--tangi-menu-shade);
+  --color-status-success: var(--tangi-status-success);
+  --color-status-warning: var(--tangi-status-warning);
+  --color-status-error: var(--tangi-status-error);
+  --color-status-info: var(--tangi-status-info);
+  --color-brown: var(--tangi-brown);
+  --color-brown-soft: var(--tangi-brown-soft);
+  --color-card-ink: var(--tangi-card-ink);
+  --color-sky: var(--tangi-sky);
+  --color-bubble: var(--tangi-bubble);
+  --color-bubble-ink: var(--tangi-bubble-ink);
+  --color-tangerine: var(--tangi-tangerine);
+  --color-tangerine-light: var(--tangi-tangerine-light);
+  --color-leaf: var(--tangi-leaf);
+  --color-leaf-dark: var(--tangi-leaf-dark);
+  --color-mascot-ink: var(--tangi-mascot-ink);
+  --color-paper: var(--tangi-paper);
+  --color-espresso: var(--tangi-espresso);
+  --color-burnt: var(--tangi-burnt);
+  --font-sans: var(--tangi-font-sans);
+  --font-mono: var(--tangi-font-mono);
+  --font-note: var(--tangi-font-note);
+  --font-hand: var(--tangi-font-hand);
+  --font-display: var(--tangi-font-display);
+  --text-tiny: var(--tangi-text-tiny);
+  --text-xs: var(--tangi-text-xs);
+  --text-sm: var(--tangi-text-sm);
+  --text-base: var(--tangi-text-base);
+  --text-lg: var(--tangi-text-lg);
+  --text-xl: var(--tangi-text-xl);
+  --text-2xl: var(--tangi-text-2xl);
+  --text-3xl: var(--tangi-text-3xl);
+  --text-4xl: var(--tangi-text-4xl);
+  --text-5xl: var(--tangi-text-5xl);
+  --text-6xl: var(--tangi-text-6xl);
+  --text-7xl: var(--tangi-text-7xl);
+  --radius-sm: var(--tangi-radius-sm);
+  --radius-md: var(--tangi-radius-md);
+  --radius-lg: var(--tangi-radius-lg);
+  --radius-xl: var(--tangi-radius-xl);
+  --radius-2xl: var(--tangi-radius-2xl);
+  --radius-card: var(--tangi-radius-card);
+  --radius-pill: var(--tangi-radius-pill);
+  --shadow-card: var(--tangi-shadow-card);
+  --shadow-dialog: var(--tangi-shadow-dialog);
+  --ease-tangi: var(--tangi-motion-ease);
+}
+
+/* Tailwind-only extras, appended to dist/tailwind.css. Same names Tangi Voice uses. */
+@utility brown-card {
+  background-color: var(--tangi-brown);
+  color: var(--tangi-card-ink);
+  border-radius: var(--tangi-radius-2xl);
+  box-shadow: var(--tangi-shadow-card);
+}
+
+@utility page-title {
+  font-size: var(--tangi-text-4xl);
+  line-height: 1.11;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+@utility page-subtitle {
+  font-size: var(--tangi-text-lg);
+  line-height: 1.5;
+  color: var(--tangi-ink-dull);
+}
+
+@utility animate-bar {
+  animation: tg-bar 0.8s ease-in-out infinite;
+}
