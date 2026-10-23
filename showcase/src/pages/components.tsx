@@ -42,13 +42,13 @@ import {
   UploadSimple,
 } from "@tangi/design/react";
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
-import { Example, Page, Section } from "../ui";
+import { Example, Page, Section, Tokens } from "../ui";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
 export function Buttons() {
   return (
-    <Page title="Buttons" intro="Flat pills, never shadows. One primary per screen for the next step; secondary for the rest; recording brown only for Stop.">
+    <Page title="Buttons" intro="Flat pills. One primary per screen.">
       <Example
         title="Variants"
         code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button>Go back</Button>  // secondary is the default\n<Button variant="recording"><Stop /> Stop recording</Button>\n<Button variant="ghost">…</Button>  <ConfirmButton onConfirm={…}>Delete</ConfirmButton>`}
@@ -72,6 +72,24 @@ export function Buttons() {
           </ConfirmButton>
         </div>
       </Example>
+      <Section title="Colours">
+        <div className="divide-app-line border-app-line divide-y rounded-2xl border">
+          {(
+            [
+              ["Primary", [["", "accent"], ["hover", "accent-faint"], ["pressed", "accent-deep"], ["text", "on-accent"]]],
+              ["Secondary", [["", "app-box"], ["border", "app-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
+              ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-accent"]]],
+              ["Ghost", [["hover", "app-hover"], ["text", "ink-dull"]]],
+              ["Danger", [["", "status-error"], ["text", "on-accent"]]],
+            ] as [string, [string, string][]][]
+          ).map(([v, items]) => (
+            <div key={v} className="flex flex-wrap items-center gap-4 px-4 py-2.5">
+              <span className="w-24 text-sm font-medium">{v}</span>
+              <Tokens items={items} />
+            </div>
+          ))}
+        </div>
+      </Section>
       <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  <Button size="sm" />  <Button size="icon" aria-label="…" />`}>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">

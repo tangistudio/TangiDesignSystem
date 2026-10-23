@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { Button, CaretDown, CaretRight, Moon, Sun, useTheme } from "@tangi/design/react";
 import { tokens } from "@tangi/design/tokens";
-import { BrandColours, Motion, Palette, Shape, Signature, Status, Surfaces, TextColours, Type } from "./pages/foundations";
+import { Motion, Shape, Type } from "./pages/foundations";
+import { Brand, Interface, Overview, Palette } from "./pages/colour";
 import { BoardPage, Buttons, Cards, Chips, Dialogs, Inputs, Little, Lists, Navigation, Pickers, ProgressPage, Tiles } from "./pages/components";
 import { Avatars, Mascot } from "./pages/mascot";
 import { Words } from "./pages/words";
@@ -12,7 +13,7 @@ type Leaf = { id: string; label: string; page: ComponentType };
 type Branch = { id: string; label: string; children: Leaf[] };
 type Item = Leaf | Branch;
 const NAV: { label: string; items: Item[] }[] = [
-  { label: "Overview", items: [{ id: "signature", label: "Signature screen", page: Signature }] },
+  { label: "Overview", items: [{ id: "tangi", label: "Tangi", page: Overview }] },
   {
     label: "Foundations",
     items: [
@@ -20,11 +21,9 @@ const NAV: { label: string; items: Item[] }[] = [
         id: "colour",
         label: "Colour",
         children: [
-          { id: "brand", label: "Brand & actions", page: BrandColours },
-          { id: "text", label: "Text", page: TextColours },
-          { id: "surfaces", label: "Surfaces & lines", page: Surfaces },
+          { id: "brand", label: "Brand", page: Brand },
+          { id: "interface", label: "Interface", page: Interface },
           { id: "palette", label: "Palette", page: Palette },
-          { id: "status", label: "Status", page: Status },
         ],
       },
       { id: "type", label: "Type", page: Type },
@@ -87,8 +86,8 @@ const NAV: { label: string; items: Item[] }[] = [
 type Flat = Leaf & { parent?: string };
 const leaves: Flat[] = NAV.flatMap((g) => g.items.flatMap((i): Flat[] => ("children" in i ? i.children.map((c) => ({ ...c, parent: i.id })) : [i])));
 const readRoute = () => {
-  const id = location.hash.replace(/^#\/?/, "").split("/").pop() || "signature";
-  return leaves.some((l) => l.id === id) ? id : "signature";
+  const id = location.hash.replace(/^#\/?/, "").split("/").pop() || "tangi";
+  return leaves.some((l) => l.id === id) ? id : "tangi";
 };
 
 export function Showcase() {
@@ -113,7 +112,7 @@ export function Showcase() {
   return (
     <div className="flex h-screen">
       <aside className="bg-sidebar border-sidebar-line flex w-64 shrink-0 flex-col border-r">
-        <a href="#/signature" className="flex items-center gap-2.5 px-5 pt-5 pb-4">
+        <a href="#/tangi" className="flex items-center gap-2.5 px-5 pt-5 pb-4">
           <img src="/tangi-small.svg" alt="" className="size-8" />
           <span className="leading-tight">
             <span className="block text-[15px] font-bold tracking-tight">Tangi design</span>

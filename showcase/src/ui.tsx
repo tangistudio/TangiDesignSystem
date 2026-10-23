@@ -96,26 +96,41 @@ export const usedBy: Record<string, string[]> = (() => {
   return Object.fromEntries(Object.entries(map).map(([k, s]) => [k, [...s].sort()]));
 })();
 
-export function Swatch({ name, showUse = true }: { name: ColorName | string; showUse?: boolean }) {
+/** A colour: name and value. What it's for and which components use it show on hover. */
+export function Swatch({ name }: { name: ColorName | string }) {
   const m = meta(name);
   const light = hex(name, "light");
   const dark = hex(name, "dark");
   const users = [...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])];
+  const tip = [m?.use, users.length ? `Used by ${[...new Set(users)].join(", ")}` : ""].filter(Boolean).join("\n");
   return (
-    <div className="border-app-line bg-app-box flex items-start gap-3 rounded-2xl border p-3">
-      <span className="border-app-line flex size-12 shrink-0 overflow-hidden rounded-xl border">
+    <div className="border-app-line bg-app-box flex items-center gap-3 rounded-2xl border p-2.5" title={tip}>
+      <span className="border-app-line flex size-10 shrink-0 overflow-hidden rounded-xl border">
         <span className="tangi-light flex-1" style={{ background: `var(--tangi-${name})` }} />
         <span className="tangi-dark flex-1" style={{ background: `var(--tangi-${name})` }} />
       </span>
       <div className="min-w-0 text-sm">
-        <div className="font-medium">{name}</div>
-        <div className="text-ink-dull font-mono text-[11px]">
+        <div className="truncate font-medium">{name}</div>
+        <div className="text-ink-faint font-mono text-[11px]">
           {light?.toUpperCase()}
           {dark && dark !== light && <> · {dark.toUpperCase()}</>}
         </div>
-        {showUse && m?.use && <p className="text-ink-dull mt-1 text-xs leading-snug">{m.use}</p>}
-        {users.length > 0 && <p className="text-ink-faint mt-1 text-[11px] leading-snug">Used by {[...new Set(users)].join(", ")}</p>}
       </div>
+    </div>
+  );
+}
+
+/** The tokens a component uses, as small swatches. */
+export function Tokens({ items }: { items: [string, string][] }) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+      {items.map(([label, t]) => (
+        <span key={label + t} className="inline-flex items-center gap-1.5 text-xs" title={meta(t)?.use}>
+          <span className="border-app-line size-3.5 rounded border" style={{ background: `var(--tangi-${t})` }} />
+          <span className="text-ink-faint">{label}</span>
+          <code className="text-ink-dull">{t}</code>
+        </span>
+      ))}
     </div>
   );
 }

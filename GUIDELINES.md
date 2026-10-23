@@ -1,21 +1,25 @@
 # Tangi design guidelines
 
-The rules every Tangi project follows, for people and for AI agents. The values themselves live in [`tokens/tokens.json`](./tokens/tokens.json); this file explains how to use them. The reference for the whole look is Tangi Voice's opening screen ("Opening plain notes"): see the **Signature screen** in the showcase (`pnpm dev`).
+The rules every Tangi project follows, for people and for AI agents. The values themselves live in [`tokens/tokens.json`](./tokens/tokens.json); this file explains how to use them. The showcase (`pnpm dev`) shows all of it.
 
-## 1. The feel
+## 1. Character
 
-Warm, calm, a little playful. Like a sunny kitchen, not a cockpit.
+Warm, a little cheeky, always calm. Tangi is the brand; the two tangerines are its face.
 
-- **One accent.** Tangerine (`accent`) is the only brand colour in the UI. Everything else is warm cream (light "Apricot") or coffee brown (dark "Mocha").
-- **Soft and flat.** Generous radii, pill buttons, tinted icon wells, no drop shadows on controls, no gradients on components.
-- **Quiet screens, one clear next step.** Big bold title, one short subtitle, one primary action. Explain with the mascot and the copy, not with chrome.
-- **Local and friendly.** System fonts, nothing loaded from the internet, nothing that feels corporate.
+- **Warm.** Cream and coffee, one tangerine accent. Nothing cold, grey or corporate.
+- **Playful.** The tangerines and a wink in the words. Never at the user's expense, never in errors.
+- **Simple.** Short words, quiet screens, one clear next step. Big bold title, one short subtitle, one primary action.
+- **Honest.** Say what happened and what to do next. No dark patterns.
+
+How it looks: soft and flat (generous radii, pill buttons, tinted icon wells, no shadows on controls), system fonts, nothing loaded from the internet.
 
 ## 2. Colour
 
 Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-dull`, `border-app-line`, `bg-accent/15`. CSS: `var(--tangi-app)`. The showcase lists every token, what it's for and which components use it.
 
-**Core tokens** (use these in new code):
+**Brand colours.** Tangerine (`accent`, #FB7806) is the one brand colour in the interface; its states are `accent-faint` (hover), `accent-deep` (pressed) and `on-accent` (text on it). The backgrounds are Apricot (`app` in light) and Mocha (`app` in dark). The mascot's own colours (`tangerine`, `tangerine-light`, `leaf`, `leaf-dark`, `mascot-ink`) and the marketing colours (`paper`, `espresso`, `burnt`) are for illustration and landing pages, not UI chrome.
+
+**Core interface tokens** (use these in new code):
 
 | Job | Token |
 | --- | --- |
@@ -28,18 +32,34 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
 | Warning text | `ink-warning` |
 | Primary action, focus ring, selection | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent` |
-| Stop / live recording | `recording` |
+| Stop / live recording (the recording button only) | `recording`, hover `recording-hover` |
 | Icon wells and soft highlights | `accent` at 15% (`bg-accent/15 text-accent`) |
 | Big feature card | `brown` (`<Card>` / `brown-card`) |
 | Success / warning / error / info | `status-*` (the palette's green / amber / red / blue), only to signal meaning |
 
-**Aliases.** Older names (`app-input`, `app-button`, `app-overlay`, `app-darker-box`, `sidebar-*`, `menu-*`, `bubble`, `card-ink`, …) still work but point to a core token. Don't use them in new code; the showcase's Surfaces page lists what each one points to.
+**Aliases.** Older names still work but point to a core token. Don't use them in new code:
 
-**Palette** for tags, projects, charts and categories: `red`, `orange`, `amber`, `green`, `teal`, `blue`, `purple`, `pink`, `cocoa`, `stone`, each in three steps: `{hue}-faint` (tinted background), `{hue}` (fill: dots, bars, chips) and `{hue}-ink` (text and icons, AA on the page, cards and its own faint). Tailwind `bg-green-faint text-green-ink`, CSS `var(--tangi-green)`, React `tone="green"`. They're computed to sit with the brand; never pick a hex instead.
+| Core token | Older names that point to it |
+| --- | --- |
+| `app-box` | `app-light-box`, `app-overlay`, `app-input`, `app-button`, `app-focus`, `sidebar-box`, `sidebar-shade`, `menu`, `bubble` |
+| `app-dark-box` | `app-darker-box`, `app-overlay-shade`, `app-slider` |
+| `app-selected` | `app-selected-item`, `sidebar-selected`, `menu-selected` |
+| `app-divider` | `app-frame`, `app-explorer-scrollbar` |
+| `ink` | `sidebar-ink`, `menu-ink`, `card-ink` |
+| `ink-dull` | `sidebar-ink-dull`, `bubble-ink` |
+| `ink-faint` | `sidebar-ink-faint`, `menu-faint` |
+| `sidebar-line` | `sidebar-divider` |
+| `app-hover` | `sidebar-button`, `menu-hover` |
+| `app-line` | `menu-line` |
+| `app-shade` | `menu-shade` |
+| `brown` | `brown-soft` |
+
+**Palette ramps** for illustration, marketing and charts: each hue below from `100` to `900`, the same in both themes (`bg-blue-300`, `var(--tangi-blue-300)`). Tailwind's default palette is switched off, so these and the tokens above are the only colours.
+
+**Interface tones** for tags, projects and categories: `red`, `orange`, `amber`, `green`, `teal`, `blue`, `purple`, `pink`, `cocoa`, `stone`, each in three steps: `{hue}-faint` (tinted background), `{hue}` (fill: dots, bars, chips) and `{hue}-ink` (text and icons, AA on the page, cards and its own faint). Tailwind `bg-green-faint text-green-ink`, CSS `var(--tangi-green)`, React `tone="green"`. They're computed to sit with the brand; never pick a hex instead.
 
 - Tangerine stays the only action colour. Don't make a button blue or green to make it stand out.
 - `ink-faint` is never used for instructions someone has to read.
-- Brand colours (`tangerine`, `leaf`, `paper`, `espresso`, `burnt`, …) are for illustration and marketing pages, not UI chrome.
 - Both themes must work. Test every screen in light and dark (`class="tangi-dark"` on `<html>`).
 
 ## 3. Type

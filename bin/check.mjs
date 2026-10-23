@@ -15,7 +15,7 @@ const RULES = {
   "icon-library": "Another icon library. Use the Tangi set: named icons from @tangi/design/react, or <Icon icon={…Icon} /> from @tangi/design/icons.",
   "direct-hugeicons": "Hugeicons imported directly. Import the icon data from @tangi/design/icons and render it with its <Icon>, so size, stroke and the filled variant match.",
   "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)), or the Tangi palette for tags and charts (bg-green-faint, var(--tangi-blue)).",
-  "tailwind-palette": "Default Tailwind palette class. Use the Tangi colour classes (bg-app-box, text-ink-dull, bg-accent) or the Tangi palette (bg-blue, bg-green-faint, text-red-ink).",
+  "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
 };
 
@@ -68,6 +68,9 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
   for (const f of ["index.html"]) if (existsSync(join(cwd, f)) && !files.includes(f)) files.push(f);
 
   const byToken = tokens ? tokenIndex(tokens) : new Map();
+  // Tangi has its own 100–900 ramps for these hues, so e.g. bg-blue-300 is on-system.
+  const tangiHues = new Set(Object.keys(tokens?.palette?.hues ?? {}));
+  const rampSteps = new Set(tokens?.palette?.rampSteps ?? []);
   const findings = [];
   const twPalette = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:${TW_PREFIX})-(?:${TW_PALETTE})-(?:50|[1-9]00|950)(?:\\/\\d+)?(?![\\w-])`, "g");
   const iconImport = new RegExp(`(?:from\\s+|import\\s+|require\\()\\s*["'](${OTHER_ICON_LIBS.map((l) => l.replace(/[/@-]/g, (m) => `\\${m}`)).join("|")})(?:/[^"']*)?["']`);
@@ -101,7 +104,11 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
           }
         }
         for (const m of line.matchAll(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+|hsla?\(\s*\d+/g)) findings.push({ rule: "hex-colour", ...at, detail: m[0] + "…)" });
-        for (const m of line.matchAll(twPalette)) findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
+        for (const m of line.matchAll(twPalette)) {
+          const [, hue, step] = m[0].match(new RegExp(`-(${TW_PALETTE})-(\\d+)`)) ?? [];
+          if (tangiHues.has(hue) && rampSteps.has(Number(step))) continue;
+          findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
+        }
         if (/fonts\.googleapis|fonts\.gstatic|use\.typekit|@font-face/.test(line)) findings.push({ rule: "web-font", ...at, detail: trimmed.slice(0, 60) });
         else {
           const ff = line.match(/font-family\s*:\s*([^;]+)/i) ?? line.match(/fontFamily\s*:\s*["'`]([^"'`]+)/);

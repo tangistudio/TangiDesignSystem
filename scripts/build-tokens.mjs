@@ -56,7 +56,11 @@ for (const [name, tok] of Object.entries(t.color)) {
     colors[name] = { ...tok, kind: "core" };
   }
 }
-const { steps, hues } = t.palette;
+const { steps, hues, ramp } = t.palette;
+// Ramps: 100–900 per hue for illustration, marketing and charts. The same in both themes.
+const ramps = {};
+for (const [hue, def] of Object.entries(hues))
+  ramp.steps.forEach((step, i) => (ramps[`${hue}-${step}`] = oklch(ramp.l[i], ramp.c[i] * (def.chroma ?? 1), def.h)));
 const paletteName = (hue, step) => (step === "solid" ? hue : `${hue}-${step}`);
 for (const [hue, def] of Object.entries(hues)) {
   const chromaScale = def.chroma ?? 1;
@@ -103,9 +107,10 @@ const themeBlock = (theme) =>
     ...Object.entries(colors).map(([n, tok]) => `  ${v("color", n)}: ${tok.kind === "alias" ? `var(${v("color", tok.alias)})` : tok[theme]};`),
     ...Object.entries(t.shadow).map(([n, tok]) => `  ${v("shadow", n)}: ${tok[theme]};`),
   ].join("\n");
-const staticBlock = Object.keys(STATIC)
-  .flatMap((g) => Object.entries(t[g]).map(([n, tok]) => `  ${v(g, n)}: ${tok.value};`))
-  .join("\n");
+const staticBlock = [
+  ...Object.keys(STATIC).flatMap((g) => Object.entries(t[g]).map(([n, tok]) => `  ${v(g, n)}: ${tok.value};`)),
+  ...Object.entries(ramps).map(([n, hex]) => `  --tangi-${n}: ${hex};`),
+].join("\n");
 
 const tokensCss = `${banner}
 /* Light ("Apricot") is the default. Dark ("Mocha"): add class="tangi-dark" (or data-theme="dark") on <html> or any subtree. */
@@ -133,8 +138,16 @@ const tailwindCss = `${banner}
 
 @custom-variant dark (&:where(.tangi-dark, .tangi-dark *, [data-theme="dark"], [data-theme="dark"] *));
 
+/* Only Tangi colours: Tailwind's default palette is switched off, so bg-blue-300 is the Tangi blue. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
 @theme inline {
 ${tw("color-", "color", Object.keys(colors))}
+${Object.keys(ramps).map((n) => `  --color-${n}: var(--tangi-${n});`).join("\n")}
 ${tw("color-", "brand")}
 ${tw("font-", "font")}
 ${tw("text-", "text")}
@@ -156,10 +169,16 @@ const data = {
   version: pkg.version,
   color: { light: pickColors("light"), dark: pickColors("dark") },
   colorMeta: meta,
-  palette: { hues: Object.fromEntries(Object.entries(hues).map(([h, d]) => [h, d.use ?? ""])), steps: Object.fromEntries(Object.entries(steps).map(([s, d]) => [s, d.use ?? ""])) },
+  palette: {
+    hues: Object.fromEntries(Object.entries(hues).map(([h, d]) => [h, d.use ?? ""])),
+    steps: Object.fromEntries(Object.entries(steps).map(([s, d]) => [s, d.use ?? ""])),
+    rampSteps: ramp.steps,
+    ramp: ramps,
+  },
   shadow: { light: pick("shadow", "light"), dark: pick("shadow", "dark") },
   brand: pick("brand", "value"),
   brandMeta: pick("brand", "use"),
+  brandGroup: pick("brand", "group"),
   font: pick("font", "value"),
   text: pick("text", "value"),
   radius: pick("radius", "value"),
@@ -176,7 +195,7 @@ export function cssVar(name) {
 }
 `;
 const typeOf = (v, pad = "") =>
-  v && typeof v === "object" ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  ${JSON.stringify(k)}: ${typeOf(x, pad + "  ")};`).join("\n")}\n${pad}}` : typeof v;
+  Array.isArray(v) ? `${typeof v[0]}[]` : v && typeof v === "object" ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  ${JSON.stringify(k)}: ${typeOf(x, pad + "  ")};`).join("\n")}\n${pad}}` : typeof v;
 const tokensDts = `export declare const tokens: ${typeOf(data)};
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
@@ -195,7 +214,7 @@ for (const f of ["base.css", "components.css"]) copyFileSync(join(root, "src/css
 writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./base.css";\n@import "./components.css";\n`);
 
 const n = (k) => Object.values(colors).filter((c) => c.kind === k).length;
-console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);
+console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(ramps).length} ramp, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);
 if (process.argv.includes("--palette")) {
   for (const hue of Object.keys(hues))
     console.log(
