@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.4.1 · 2026-10-23
+
 - Filled icons: inner shapes are cut out at their full size (shape plus stroke), so small details stay readable; lines that only touch a shape (an alarm clock's feet) are no longer cut out of it. Hand-made rules for icons that need them live in `src/react/fill-overrides.ts` (Cos: no fill; Cottage: the house filled, window and door cut out).
 - Showcase: the Icons page is one library with an "In our apps" filter (from `scripts/apps.json`, refreshed by `pnpm dev`); code snippets copy with an icon button.
 - **Migration:** none.

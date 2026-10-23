@@ -1,6 +1,6 @@
 {
   "name": "@tangi/design",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Tangi design system: the shared tokens, styles, components, icons, mascot and guidelines for every Tangi project.",
   "private": true,
   "type": "module",
