@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Filled icons: inner shapes are cut out at their full size (shape plus stroke), so small details stay readable; lines that only touch a shape (an alarm clock's feet) are no longer cut out of it. Hand-made rules for icons that need them live in `src/react/fill-overrides.ts` (Cos: no fill; Cottage: the house filled, window and door cut out).
+- Showcase: the Icons page is one library with an "In our apps" filter (from `scripts/apps.json`, refreshed by `pnpm dev`); code snippets copy with an icon button.
+- **Migration:** none.
+
 ## 0.4.0 · 2026-10-23
 
 - **Surfaces consolidated.** 23 core colours instead of 57 near-duplicates: `app`, `app-box` (raised), `app-dark-box` (sunken), `sidebar`, `app-hover`, `app-selected`, `app-active`, `app-line`, `app-divider`, `sidebar-line`, … Every other surface name still works as an alias of a core token, so nothing breaks, but a few look slightly different: `app-input`, `app-button`, `app-overlay`, `app-light-box`, `app-focus`, `menu`, `sidebar-box` and `bubble` are now exactly `app-box`; `app-darker-box`, `app-overlay-shade` and `app-slider` are `app-dark-box`; `menu-hover` and `sidebar-button` are `app-hover`; `app-frame` and the scrollbar are `app-divider`; `card-ink` is `ink` and `bubble-ink` is `ink-dull`. Dark `app-divider` is now a visible line (#5a4435) instead of near-black.

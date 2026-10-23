@@ -21,7 +21,7 @@ const draw = (node: IconNode, i: number, over: Record<string, unknown> = {}) => 
 export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
   const id = useId().replace(/:/g, "");
   const parts = variant === "filled" ? filledParts(icon) : null;
-  const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable ? 2.2 : 1.8);
+  const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable && !parts?.plain ? 2.2 : 1.8);
   const line = { stroke: "currentColor", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" };
   const svgProps = {
     ref,
@@ -51,7 +51,7 @@ export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon
             as === "fill"
               ? draw(node, i, { fill: "white", stroke: "white", strokeWidth: sw, strokeLinejoin: "round" })
               : as === "hole"
-                ? draw(node, i, { fill: "black", stroke: "none" })
+                ? draw(node, i, { fill: "black", stroke: "black", strokeWidth: sw, strokeLinejoin: "round" })
                 : as === "knockout"
                   ? draw(node, i, { fill: "none", stroke: "black", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" })
                   : draw(node, i, { fill: as === "dot-in" ? "black" : "white", stroke: "none" }),

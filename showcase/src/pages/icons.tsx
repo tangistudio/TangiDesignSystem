@@ -1,11 +1,12 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import * as All from "@tangi/design/icons";
-import * as DS from "@tangi/design/react";
 import { Icon, filledParts, type IconData } from "@tangi/design/icons";
-import { Button, Chip, Segmented, SearchField } from "@tangi/design/react";
-import { Callout, Code, Page, Section } from "../ui";
+import { Button, Chip, Segmented, SearchField, Switch, X } from "@tangi/design/react";
+import inUse from "../icons-in-use.json";
+import { Code, Page } from "../ui";
 
-type Entry = { name: string; data: IconData; fillable: boolean };
+type Entry = { name: string; data: IconData; fillable: boolean; apps?: string[] };
+const USED = inUse as Record<string, string[]>;
 
 // The library exports each icon under several names (Kanban, KanbanIcon, KanbanFreeIcons); keep one "…Icon" name per icon.
 const LIBRARY: Entry[] = (() => {
@@ -14,13 +15,10 @@ const LIBRARY: Entry[] = (() => {
   for (const [name, data] of Object.entries(All)) {
     if (!name.endsWith("Icon") || !Array.isArray(data) || seen.has(data)) continue;
     seen.add(data);
-    out.push({ name, data: data as IconData, fillable: filledParts(data as IconData).fillable });
+    out.push({ name, data: data as IconData, fillable: filledParts(data as IconData).fillable, apps: USED[name] });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 })();
-const FILLABLE = LIBRARY.filter((e) => e.fillable).length;
-
-const PICKS = Object.entries(DS).filter(([k, v]) => (v as { displayName?: string })?.displayName === k) as [string, DS.Icon][];
 
 const PAGE = 240;
 
@@ -28,46 +26,26 @@ export default function Icons() {
   const [q, setQ] = useState("");
   const [variant, setVariant] = useState<"stroke" | "filled" | "both">("both");
   const [only, setOnly] = useState<"all" | "fillable" | "nofill">("all");
+  const [ours, setOurs] = useState(false);
   const [shown, setShown] = useState(PAGE);
   const [picked, setPicked] = useState<Entry | null>(null);
   const query = useDeferredValue(q.trim().toLowerCase().replace(/\s+/g, ""));
   const matches = useMemo(
     () =>
       LIBRARY.filter(
-        (e) => (!query || e.name.toLowerCase().includes(query)) && (only === "all" || (only === "fillable" ? e.fillable : !e.fillable)),
+        (e) => (!ours || e.apps) && (!query || e.name.toLowerCase().includes(query)) && (only === "all" || (only === "fillable" ? e.fillable : !e.fillable)),
       ),
-    [query, only],
+    [query, only, ours],
   );
+  const reset = () => setShown(PAGE);
 
   return (
-    <Page
-      title="Icons"
-      intro={`All ${LIBRARY.length.toLocaleString()} Hugeicons Stroke Rounded icons are part of the Tangi set. ${FILLABLE.toLocaleString()} of them get an automatic filled version; the rest have nothing closed to fill, so their filled version is a bolder line.`}
-    >
-      <Section title="How to use them">
-        <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n\n<Icon icon={Calendar03Icon} />                       // 16 px, 1.8 stroke\n<Icon icon={Calendar03Icon} size={20} variant="filled" />\n\n// The named everyday icons from @tangi/design/react work too:\n<Microphone />  <Microphone variant="filled" />   // mic, play, pause, stop, sparkle and laptop also fill on hover`}</Code>
-        <div className="mt-3">
-          <Callout>Filled versions are generated: closed shapes are filled and the details inside are cut out. Most look right; if one doesn't, tell the design system so it can get a hand-drawn override.</Callout>
-        </div>
-      </Section>
+    <Page title="Icons" intro={`${LIBRARY.length.toLocaleString()} icons, all part of the Tangi set.`}>
+      <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n<Icon icon={Calendar03Icon} variant="filled" />`}</Code>
 
-      <Section title="Everyday picks" intro="The named icons Tangi apps already use (import by name from @tangi/design/react).">
-        <div className="grid grid-cols-4 gap-1 sm:grid-cols-6 lg:grid-cols-9">
-          {PICKS.map(([name, I]) => (
-            <div key={name} className="hover:bg-app-hover text-ink flex flex-col items-center gap-1.5 rounded-xl p-2 text-[10px]">
-              <span className="flex gap-2">
-                <I size={20} />
-                <I size={20} variant="filled" />
-              </span>
-              <span className="text-ink-dull w-full truncate text-center">{name}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Library">
+      <section>
         <div className="bg-app/90 sticky top-0 z-10 -mx-2 mb-3 flex flex-wrap items-center gap-3 px-2 py-2 backdrop-blur">
-          <SearchField className="w-64" placeholder="Search 6,000+ icons…" value={q} onChange={(e) => (setQ(e.target.value), setShown(PAGE))} />
+          <SearchField className="w-56" placeholder="Search icons…" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
           <Segmented
             label="Variant"
             value={variant}
@@ -81,14 +59,17 @@ export default function Icons() {
           <Segmented
             label="Filter"
             value={only}
-            onChange={(v) => (setOnly(v), setShown(PAGE))}
+            onChange={(v) => (setOnly(v), reset())}
             options={[
               { value: "all", label: "All" },
               { value: "fillable", label: "Fills" },
               { value: "nofill", label: "Line only" },
             ]}
           />
-          <span className="text-ink-faint text-sm">{matches.length.toLocaleString()} icons</span>
+          <label className="text-ink-dull flex items-center gap-2 text-sm">
+            <Switch checked={ours} onChange={(e) => (setOurs(e.target.checked), reset())} /> In our apps
+          </label>
+          <span className="text-ink-faint ml-auto text-sm">{matches.length.toLocaleString()}</span>
         </div>
         <div className="grid grid-cols-4 gap-1 sm:grid-cols-6 lg:grid-cols-8">
           {matches.slice(0, shown).map((e) => (
@@ -108,35 +89,36 @@ export default function Icons() {
         </div>
         {matches.length > shown && (
           <div className="mt-4 flex justify-center">
-            <Button onClick={() => setShown((s) => s + PAGE * 2)}>Show more ({(matches.length - shown).toLocaleString()} left)</Button>
+            <Button onClick={() => setShown((s) => s + PAGE * 2)}>Show more</Button>
           </div>
         )}
-      </Section>
+      </section>
 
       {picked && (
         <aside className="bg-app-box border-app-line fixed right-6 bottom-6 z-30 w-80 rounded-3xl border p-5" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
           <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="font-semibold">{picked.name}</div>
-              <Chip tone={picked.fillable ? "green" : "stone"} className="mt-1">
-                {picked.fillable ? "Filled version" : "Line only"}
-              </Chip>
-            </div>
+            <div className="font-semibold">{picked.name}</div>
             <Button size="icon" variant="ghost" aria-label="Close" onClick={() => setPicked(null)}>
-              <DS.X />
+              <X />
             </Button>
           </div>
+          {picked.apps && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {picked.apps.map((a) => (
+                <Chip key={a}>{a}</Chip>
+              ))}
+            </div>
+          )}
           <div className="text-ink mt-4 grid grid-cols-4 items-end gap-3">
             {[16, 20, 24, 32].map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
                 <Icon icon={picked.data} size={s} />
                 <Icon icon={picked.data} size={s} variant="filled" />
-                <span className="text-ink-faint text-[10px]">{s}</span>
               </div>
             ))}
           </div>
           <div className="mt-4">
-            <Code>{`import { Icon, ${picked.name} } from "@tangi/design/icons";\n<Icon icon={${picked.name}} />`}</Code>
+            <Code>{`<Icon icon={${picked.name}} />`}</Code>
           </div>
         </aside>
       )}

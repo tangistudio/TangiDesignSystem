@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { tokens } from "@tangi/design/tokens";
+import { Check, Copy } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
 
 export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
@@ -26,12 +27,14 @@ export function Code({ children }: { children: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="bg-app-dark-box group relative rounded-xl">
-      <pre className="text-ink-dull overflow-x-auto px-4 py-3 font-mono text-xs leading-relaxed">{children}</pre>
+      <pre className="text-ink-dull overflow-x-auto py-3 pr-12 pl-4 font-mono text-xs leading-relaxed">{children}</pre>
       <button
-        className="text-ink-faint hover:text-ink absolute top-2 right-2 cursor-pointer rounded-md px-2 py-0.5 text-[11px] opacity-0 transition-opacity group-hover:opacity-100"
+        aria-label={copied ? "Copied" : "Copy"}
+        title={copied ? "Copied" : "Copy"}
+        className="text-ink-faint hover:text-ink hover:bg-app-hover absolute top-1.5 right-1.5 flex size-8 cursor-pointer items-center justify-center rounded-lg"
         onClick={() => navigator.clipboard?.writeText(children).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
       >
-        {copied ? "Copied" : "Copy"}
+        {copied ? <Check /> : <Copy />}
       </button>
     </div>
   );

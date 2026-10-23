@@ -10,7 +10,7 @@ const draw = (node, i, over = {}) => {
 export const Icon = forwardRef(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
     const id = useId().replace(/:/g, "");
     const parts = variant === "filled" ? filledParts(icon) : null;
-    const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable ? 2.2 : 1.8);
+    const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable && !parts?.plain ? 2.2 : 1.8);
     const line = { stroke: "currentColor", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" };
     const svgProps = {
         ref,
@@ -29,7 +29,7 @@ export const Icon = forwardRef(function Icon({ icon, size = 16, variant = "strok
     return (_jsxs("svg", { ...svgProps, children: [_jsx("defs", { children: _jsxs("mask", { id: maskId, maskUnits: "userSpaceOnUse", x: -4, y: -4, width: 32, height: 32, children: [_jsx("rect", { x: -4, y: -4, width: 32, height: 32, fill: "black" }), parts.mask.map(({ node, as }, i) => as === "fill"
                             ? draw(node, i, { fill: "white", stroke: "white", strokeWidth: sw, strokeLinejoin: "round" })
                             : as === "hole"
-                                ? draw(node, i, { fill: "black", stroke: "none" })
+                                ? draw(node, i, { fill: "black", stroke: "black", strokeWidth: sw, strokeLinejoin: "round" })
                                 : as === "knockout"
                                     ? draw(node, i, { fill: "none", stroke: "black", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" })
                                     : draw(node, i, { fill: as === "dot-in" ? "black" : "white", stroke: "none" }))] }) }), _jsx("rect", { x: -4, y: -4, width: 32, height: 32, fill: "currentColor", mask: `url(#${maskId})` }), parts.strokes.map((n, i) => draw(n, i, n[1].fill === "currentColor" ? {} : { ...line, fill: "none" }))] }));
