@@ -1,4 +1,5 @@
 export * from "./components.js";
+export * from "./controls.js";
 export * from "./icons.js";
 export * from "./theme.js";
 export { TangiPair, type Scene } from "./mascot/TangiPair.js";

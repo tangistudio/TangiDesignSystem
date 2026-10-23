@@ -1,0 +1,258 @@
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  type CSSProperties,
+  type HTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
+import { cx, Button, type IconLike } from "./components.js";
+import { MagnifyingGlass, X } from "./icons.js";
+
+/** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
+export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
+const toneVars = (tone?: Tone): CSSProperties | undefined =>
+  tone ? ({ "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } as CSSProperties) : undefined;
+
+export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type">>(function Checkbox({ className, ...rest }, ref) {
+  return <input ref={ref} type="checkbox" className={cx("tg-checkbox", className)} {...rest} />;
+});
+
+export const Switch = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">>(function Switch({ className, ...rest }, ref) {
+  return <input ref={ref} type="checkbox" role="switch" className={cx("tg-switch", className)} {...rest} />;
+});
+
+/** Small label for dates, tags and statuses. `variant="accent"` for "Today"-style highlights, `tone` for a palette colour. */
+export function Chip({
+  icon: I,
+  tone,
+  variant = "neutral",
+  className,
+  style,
+  children,
+  ...rest
+}: HTMLAttributes<HTMLSpanElement> & { icon?: IconLike; tone?: Tone; variant?: "neutral" | "accent" | "outline" }) {
+  return (
+    <span className={cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className)} style={{ ...toneVars(tone), ...style }} {...rest}>
+      {I && <I size={12} />}
+      {children}
+    </span>
+  );
+}
+
+export function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
+  return <span className={cx("tg-count", className)} {...rest} />;
+}
+
+export function Dot({ tone, color, className, style }: { tone?: Tone; color?: string; className?: string; style?: CSSProperties }) {
+  return <span aria-hidden className={cx("tg-dot", className)} style={{ "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } as CSSProperties} />;
+}
+
+export type SegmentedOption<T extends string> = { value: T; label: ReactNode; icon?: IconLike };
+/** A few views of the same content (By project / By day / Board). */
+export function Segmented<T extends string>({ options, value, onChange, label, className }: { options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; label: string; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={cx("tg-segmented", className)}>
+      {options.map(({ value: v, label: l, icon: I }) => (
+        <button key={v} type="button" className="tg-segmented__option" aria-pressed={v === value} onClick={() => onChange(v)}>
+          {I && <I />}
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement> & { inline?: boolean }>(function Select({ inline, className, ...rest }, ref) {
+  return <select ref={ref} className={cx("tg-select", inline && "tg-select--inline", className)} {...rest} />;
+});
+
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
+  return <input ref={ref} className={cx("tg-input", className)} {...rest} />;
+});
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
+  return <textarea ref={ref} className={cx("tg-input", className)} {...rest} />;
+});
+
+/** Label + control + hint or error. The control gets the label's id automatically when it's the only child. */
+export function Field({ label, optional, hint, error, children, className }: { label: ReactNode; optional?: boolean; hint?: ReactNode; error?: ReactNode; children: ReactNode; className?: string }) {
+  const id = useId();
+  return (
+    <div className={cx("tg-field", className)} data-invalid={error ? true : undefined}>
+      <label className="tg-field__label" htmlFor={id}>
+        {label}
+        {optional && <span className="tg-field__optional">(optional)</span>}
+      </label>
+      <FieldControl id={id}>{children}</FieldControl>
+      {error ? <span className="tg-field__error">{error}</span> : hint && <span className="tg-field__hint">{hint}</span>}
+    </div>
+  );
+}
+function FieldControl({ id, children }: { id: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const control = ref.current?.querySelector("input, select, textarea");
+    if (control && !control.id) control.id = id;
+  }, [id]);
+  return (
+    <div ref={ref} style={{ display: "contents" }}>
+      {children}
+    </div>
+  );
+}
+
+export const SearchField = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type">>(function SearchField({ className, placeholder = "Find…", ...rest }, ref) {
+  return (
+    <span className={cx("tg-search", className)}>
+      <MagnifyingGlass />
+      <input ref={ref} type="search" placeholder={placeholder} aria-label={rest["aria-label"] ?? placeholder} {...rest} />
+    </span>
+  );
+});
+
+export function Progress({ value, max = 1, tone, label, className }: { value: number; max?: number; tone?: Tone; label?: string; className?: string }) {
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  return (
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className={cx("tg-progress", className)}>
+      <span style={{ width: `${pct}%`, ...(tone && ({ "--tg-progress": `var(--tangi-${tone})` } as CSSProperties)) }} />
+    </div>
+  );
+}
+
+export type Day = { date: Date; dots?: number; caption?: ReactNode };
+/** A week (or any run) of days to pick from, e.g. the planner's week strip. */
+export function DayPicker({
+  days,
+  value,
+  onChange,
+  today = new Date(),
+  locale,
+  className,
+}: {
+  days: Day[];
+  value?: Date | null;
+  onChange?: (d: Date) => void;
+  today?: Date;
+  locale?: string;
+  className?: string;
+}) {
+  const same = (a?: Date | null, b?: Date | null) => !!a && !!b && a.toDateString() === b.toDateString();
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  return (
+    <div role="group" aria-label="Days" className={cx("tg-days", className)}>
+      {days.map(({ date, dots = 0, caption }) => (
+        <button
+          key={date.toDateString()}
+          type="button"
+          className="tg-day"
+          aria-pressed={same(date, value)}
+          aria-current={same(date, today) ? "date" : undefined}
+          onClick={() => onChange?.(date)}
+        >
+          <span className="tg-day__weekday">{weekday.format(date)}</span>
+          <span className="tg-day__date">{date.getDate()}</span>
+          <span className="tg-day__dots" aria-hidden>
+            {Array.from({ length: Math.min(dots, 4) }, (_, i) => (
+              <span key={i} />
+            ))}
+          </span>
+          {caption && <span className="tg-day__caption">{caption}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div role="list" className={cx("tg-list", className)} {...rest} />;
+}
+
+/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+export function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & { leading?: ReactNode; meta?: ReactNode; done?: boolean }) {
+  return (
+    <div role="listitem" className={cx("tg-row", className)} data-done={done || undefined} {...rest}>
+      {leading}
+      <span className="tg-row__label">{children}</span>
+      {meta && <span className="tg-row__meta">{meta}</span>}
+    </div>
+  );
+}
+
+export function Board({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={cx("tg-board", className)} {...rest} />;
+}
+
+export function BoardColumn({ title, count, children, empty = "Nothing here yet.", className }: { title: ReactNode; count?: ReactNode; children?: ReactNode; empty?: ReactNode; className?: string }) {
+  const has = Array.isArray(children) ? children.some(Boolean) : !!children;
+  return (
+    <section className={cx("tg-board__column", className)}>
+      <header className="tg-board__header">
+        <span>{title}</span>
+        {count !== undefined && <Count>{count}</Count>}
+      </header>
+      {has ? children : <div className="tg-board__empty">{empty}</div>}
+    </section>
+  );
+}
+
+export function BoardCard({ dragging, className, ...rest }: HTMLAttributes<HTMLDivElement> & { dragging?: boolean }) {
+  return <div className={cx("tg-board__card", className)} data-dragging={dragging || undefined} {...rest} />;
+}
+
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+export function Dialog({
+  open,
+  onClose,
+  eyebrow,
+  title,
+  children,
+  footer,
+  width = 520,
+}: {
+  open: boolean;
+  onClose: () => void;
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  children?: ReactNode;
+  footer?: ReactNode;
+  width?: number;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    panel.current?.querySelector<HTMLElement>("input, select, textarea, button:not([data-close])")?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      before?.focus?.();
+    };
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="tg-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} className="tg-dialog tg-dialog--animate" style={{ maxWidth: width }}>
+        <div className="tg-dialog__header">
+          <div>
+            {eyebrow && <div className="tg-label">{eyebrow}</div>}
+            <h2 id={titleId} className="tg-section-title" style={{ fontSize: "var(--tangi-text-2xl)" }}>
+              {title}
+            </h2>
+          </div>
+          <Button size="icon" variant="ghost" aria-label="Close" data-close onClick={onClose}>
+            <X />
+          </Button>
+        </div>
+        {children}
+        {footer && <div className="tg-dialog__footer">{footer}</div>}
+      </div>
+    </div>
+  );
+}

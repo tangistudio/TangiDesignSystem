@@ -1,6 +1,6 @@
 // Builds everything in dist/ that comes from tokens/tokens.json, and copies the hand-written CSS next to it.
 // Run with `pnpm build` (which also compiles the React components).
-import { mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,24 +9,100 @@ const dist = join(root, "dist");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const t = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
 
-const THEMED = ["color", "shadow"];
 const STATIC = { brand: "", font: "font-", text: "text-", radius: "radius-", motion: "motion-" };
 const THEMES = ["light", "dark"];
+const fail = (m) => {
+  throw new Error(`tokens.json: ${m}`);
+};
 
-for (const group of THEMED) {
-  for (const [name, tok] of Object.entries(t[group])) {
-    for (const theme of THEMES) if (typeof tok[theme] !== "string") throw new Error(`${group}.${name} is missing a "${theme}" value`);
+// ---------- colour maths (OKLCH → sRGB, WCAG contrast) ----------
+const toHex = (rgb) => "#" + rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, "0")).join("");
+const fromHex = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+function oklchToRgb(L, C, h) {
+  const a = C * Math.cos((h * Math.PI) / 180);
+  const b = C * Math.sin((h * Math.PI) / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  return lin.map((x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.sign(x) * Math.abs(x) ** (1 / 2.4) - 0.055));
+}
+/** Same lightness and hue, chroma reduced until the colour fits in sRGB. */
+function oklch(L, C, h) {
+  for (let c = C; c >= 0; c -= 0.002) {
+    const rgb = oklchToRgb(L, c, h);
+    if (rgb.every((x) => x >= -0.0005 && x <= 1.0005)) return toHex(rgb);
+  }
+  return toHex(oklchToRgb(L, 0, h));
+}
+const toLinear = (x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+/** Mix `amount` of hex b into hex a (sRGB, like CSS color-mix in srgb). */
+const mix = (a, b, amount) => toHex(fromHex(a).map((x, i) => x * (1 - amount) + fromHex(b)[i] * amount));
+const luminance = (hex) => {
+  const [r, g, b] = fromHex(hex).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+// ---------- resolve colours: core, aliases, palette ----------
+const colors = {};
+for (const [name, tok] of Object.entries(t.color)) {
+  if (tok.alias) colors[name] = { ...tok, kind: "alias" };
+  else {
+    for (const theme of THEMES) if (typeof tok[theme] !== "string") fail(`color.${name} needs "light" and "dark" (or "alias")`);
+    colors[name] = { ...tok, kind: "core" };
   }
 }
-for (const group of Object.keys(STATIC)) {
-  for (const [name, tok] of Object.entries(t[group])) if (typeof tok.value !== "string") throw new Error(`${group}.${name} is missing "value"`);
+const { steps, hues } = t.palette;
+const paletteName = (hue, step) => (step === "solid" ? hue : `${hue}-${step}`);
+for (const [hue, def] of Object.entries(hues)) {
+  const chromaScale = def.chroma ?? 1;
+  // Solid and ink first; faint is the solid mixed into the page colour.
+  for (const step of ["solid", "ink", "faint"]) {
+    const recipe = steps[step];
+    const tok = { group: "Palette", kind: "palette", hue, step, use: recipe.use };
+    for (const theme of THEMES) {
+      const r = recipe[theme];
+      tok[theme] = r.mix !== undefined ? mix(t.color[r.into ?? "app"][theme], colors[paletteName(hue, "solid")][theme], r.mix) : oklch(r.l, r.c * chromaScale, def.h);
+    }
+    colors[paletteName(hue, step)] = tok;
+  }
+  // Ink is pushed (darker in light, lighter in dark) until it is readable on the page, cards and its own faint.
+  for (const theme of THEMES) {
+    const ink = colors[paletteName(hue, "ink")];
+    const min = steps.ink.minContrast ?? 4.5;
+    const bgs = () => [t.color.app[theme], t.color["app-box"][theme], colors[paletteName(hue, "faint")][theme]];
+    let l = steps.ink[theme].l;
+    while (Math.min(...bgs().map((bg) => contrast(ink[theme], bg))) < min) {
+      l += theme === "light" ? -0.01 : 0.01;
+      if (l < 0.2 || l > 0.97) fail(`palette ${hue}-ink can't reach ${min}:1 in ${theme}`);
+      ink[theme] = oklch(l, steps.ink[theme].c * chromaScale, def.h);
+    }
+  }
 }
+const resolve = (name, theme, seen = []) => {
+  const tok = colors[name];
+  if (!tok) fail(`alias target "${name}" doesn't exist (${seen.join(" → ")})`);
+  if (seen.includes(name)) fail(`alias loop: ${[...seen, name].join(" → ")}`);
+  return tok.kind === "alias" ? resolve(tok.alias, theme, [...seen, name]) : tok[theme];
+};
+for (const [name, tok] of Object.entries(colors)) if (tok.kind === "alias") for (const theme of THEMES) tok[theme] = resolve(name, theme);
 
+for (const [name, tok] of Object.entries(t.shadow)) for (const theme of THEMES) if (typeof tok[theme] !== "string") fail(`shadow.${name} is missing "${theme}"`);
+for (const group of Object.keys(STATIC)) for (const [name, tok] of Object.entries(t[group])) if (typeof tok.value !== "string") fail(`${group}.${name} is missing "value"`);
+
+// ---------- CSS ----------
 const v = (group, name) => `--tangi-${group === "color" || group === "brand" ? "" : group === "shadow" ? "shadow-" : STATIC[group]}${name}`;
 const banner = `/* @tangi/design ${pkg.version}. Generated from tokens/tokens.json. Do not edit by hand. */\n`;
-
+// Aliases are repeated in each theme block so a .tangi-dark subtree re-resolves them.
 const themeBlock = (theme) =>
-  THEMED.flatMap((g) => Object.entries(t[g]).map(([n, tok]) => `  ${v(g, n)}: ${tok[theme]};`)).join("\n");
+  [
+    ...Object.entries(colors).map(([n, tok]) => `  ${v("color", n)}: ${tok.kind === "alias" ? `var(${v("color", tok.alias)})` : tok[theme]};`),
+    ...Object.entries(t.shadow).map(([n, tok]) => `  ${v("shadow", n)}: ${tok[theme]};`),
+  ].join("\n");
 const staticBlock = Object.keys(STATIC)
   .flatMap((g) => Object.entries(t[g]).map(([n, tok]) => `  ${v(g, n)}: ${tok.value};`))
   .join("\n");
@@ -50,15 +126,15 @@ ${themeBlock("dark")}
 `;
 
 // Tailwind v4: `inline` makes utilities read --tangi-* directly, so switching the theme class on any subtree works.
-const tw = (prefix, group) => Object.keys(t[group]).map((n) => `  --${prefix}${n}: var(${v(group, n)});`).join("\n");
+const tw = (prefix, group, names = Object.keys(t[group])) => names.map((n) => `  --${prefix}${n}: var(${v(group, n)});`).join("\n");
 const tailwindCss = `${banner}
-/* Use after \`@import "tailwindcss";\`. Gives bg-app, text-ink, bg-accent, rounded-card, font-note, ... plus the Tangi base and component styles. */
+/* Use after \`@import "tailwindcss";\`. Gives bg-app, text-ink, bg-accent, bg-green-faint, text-blue-ink, rounded-card, font-note, ... plus the Tangi base and component styles. */
 @import "./styles.css";
 
 @custom-variant dark (&:where(.tangi-dark, .tangi-dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-${tw("color-", "color")}
+${tw("color-", "color", Object.keys(colors))}
 ${tw("color-", "brand")}
 ${tw("font-", "font")}
 ${tw("text-", "text")}
@@ -70,16 +146,26 @@ ${tw("radius-", "radius")}
 
 ${readFileSync(join(root, "src/css/tailwind-extras.css"), "utf8")}`;
 
-const pick = (group, key) => Object.fromEntries(Object.entries(t[group]).map(([n, tok]) => [n, tok[key]]));
+// ---------- JS / JSON ----------
+const pick = (group, key) => Object.fromEntries(Object.entries(t[group]).filter(([, tok]) => tok[key] !== undefined).map(([n, tok]) => [n, tok[key]]));
+const pickColors = (theme) => Object.fromEntries(Object.entries(colors).map(([n, tok]) => [n, tok[theme]]));
+const meta = Object.fromEntries(
+  Object.entries(colors).map(([n, tok]) => [n, { group: tok.group, kind: tok.kind, ...(tok.alias && { alias: tok.alias }), ...(tok.hue && { hue: tok.hue, step: tok.step }), use: tok.use ?? "" }]),
+);
 const data = {
   version: pkg.version,
-  color: { light: pick("color", "light"), dark: pick("color", "dark") },
+  color: { light: pickColors("light"), dark: pickColors("dark") },
+  colorMeta: meta,
+  palette: { hues: Object.fromEntries(Object.entries(hues).map(([h, d]) => [h, d.use ?? ""])), steps: Object.fromEntries(Object.entries(steps).map(([s, d]) => [s, d.use ?? ""])) },
   shadow: { light: pick("shadow", "light"), dark: pick("shadow", "dark") },
   brand: pick("brand", "value"),
+  brandMeta: pick("brand", "use"),
   font: pick("font", "value"),
   text: pick("text", "value"),
   radius: pick("radius", "value"),
+  radiusMeta: pick("radius", "use"),
   motion: pick("motion", "value"),
+  motionMeta: pick("motion", "use"),
 };
 const json = JSON.stringify(data, null, 2);
 const tokensJs = `${banner.replace("/*", "//").replace(" */", "")}export const tokens = ${json};
@@ -89,13 +175,16 @@ export function cssVar(name) {
   return \`var(--tangi-\${name})\`;
 }
 `;
-const tokensDts = `export declare const tokens: ${json};
+const typeOf = (v, pad = "") =>
+  v && typeof v === "object" ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  ${JSON.stringify(k)}: ${typeOf(x, pad + "  ")};`).join("\n")}\n${pad}}` : typeof v;
+const tokensDts = `export declare const tokens: ${typeOf(data)};
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
+export type PaletteHue = keyof typeof tokens.palette.hues;
 export declare function cssVar(name: ColorToken | BrandToken | \`\${"font" | "text" | "radius" | "motion" | "shadow"}-\${string}\`): string;
 `;
 
-rmSync(dist, { recursive: true, force: true });
+// Overwrite in place rather than deleting dist/: linked projects' dev servers read these files while we build.
 mkdirSync(dist, { recursive: true });
 writeFileSync(join(dist, "tokens.css"), tokensCss);
 writeFileSync(join(dist, "tailwind.css"), tailwindCss);
@@ -105,5 +194,12 @@ writeFileSync(join(dist, "tokens.json"), json + "\n");
 for (const f of ["base.css", "components.css"]) copyFileSync(join(root, "src/css", f), join(dist, f));
 writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./base.css";\n@import "./components.css";\n`);
 
-const counts = [...THEMED, ...Object.keys(STATIC)].map((g) => `${Object.keys(t[g]).length} ${g}`).join(", ");
-console.log(`tokens → dist/ (${counts})`);
+const n = (k) => Object.values(colors).filter((c) => c.kind === k).length;
+console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);
+if (process.argv.includes("--palette")) {
+  for (const hue of Object.keys(hues))
+    console.log(
+      hue.padEnd(7),
+      THEMES.map((th) => ["faint", "solid", "ink"].map((s) => colors[paletteName(hue, s)][th]).join(" ") + ` ink ${contrast(colors[paletteName(hue, "ink")][th], t.color.app[th]).toFixed(1)}:1`).join("  |  "),
+    );
+}

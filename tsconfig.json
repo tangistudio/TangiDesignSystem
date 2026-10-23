@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
@@ -12,9 +16,19 @@
     "types": [],
     "resolveJsonModule": true,
     "paths": {
-      "@tangi/design/react": ["./src/react/index.ts"],
-      "@tangi/design/tokens": ["./dist/tokens"]
+      "@tangi/design/react": [
+        "./src/react/index.ts"
+      ],
+      "@tangi/design/tokens": [
+        "./dist/tokens"
+      ],
+      "@tangi/design/icons": [
+        "./src/react/icons-all.ts"
+      ]
     }
   },
-  "include": ["src", "showcase/src"]
+  "include": [
+    "src",
+    "showcase/src"
+  ]
 }

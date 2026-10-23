@@ -1,5 +1,8 @@
-import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
-import type { Icon } from "./icons.js";
+import { type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
+/** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
+export type IconLike = ComponentType<{
+    size?: number;
+}>;
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
 export type ButtonVariant = "primary" | "secondary" | "recording" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
@@ -14,7 +17,7 @@ export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTM
 } & import("react").RefAttributes<HTMLButtonElement>>;
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
 export declare const Tile: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
-    icon: Icon;
+    icon: IconLike;
     label: ReactNode;
     description?: ReactNode;
     active?: boolean;

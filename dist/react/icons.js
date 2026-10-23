@@ -5,6 +5,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 // below with `icon(...)`; for a one-off in an app, wrap it with the exported `icon()` so it still matches.
 import { forwardRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { Icon as AnyIcon } from "./Icon.js";
 import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, Share08Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, } from "@hugeicons/core-free-icons";
 /** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
 export const ICON_SIZE = 16;
@@ -18,7 +19,9 @@ function hoverFill(svg) {
 }
 export function icon(svg, name, fillable = false) {
     const data = fillable ? hoverFill(svg) : svg;
-    const C = forwardRef(function I({ size = ICON_SIZE, weight = "regular", className, style, ...rest }, ref) {
+    const C = forwardRef(function I({ size = ICON_SIZE, weight = "regular", variant = "stroke", className, style, ...rest }, ref) {
+        if (variant === "filled")
+            return _jsx(AnyIcon, { ref: ref, icon: svg, variant: "filled", size: size, className: className, style: style, ...rest });
         return (_jsx(HugeiconsIcon, { ref: ref, icon: data, size: size, strokeWidth: weight === "bold" || (weight === "fill" && !fillable) ? 2.2 : 1.8, className: className, "aria-hidden": rest["aria-label"] ? undefined : true, ...rest, style: { flexShrink: 0, ...style } }));
     });
     C.displayName = name;

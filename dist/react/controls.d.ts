@@ -1,0 +1,96 @@
+import { type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { type IconLike } from "./components.js";
+/** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
+export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
+export declare const Checkbox: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & import("react").RefAttributes<HTMLInputElement>>;
+export declare const Switch: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role"> & import("react").RefAttributes<HTMLInputElement>>;
+/** Small label for dates, tags and statuses. `variant="accent"` for "Today"-style highlights, `tone` for a palette colour. */
+export declare function Chip({ icon: I, tone, variant, className, style, children, ...rest }: HTMLAttributes<HTMLSpanElement> & {
+    icon?: IconLike;
+    tone?: Tone;
+    variant?: "neutral" | "accent" | "outline";
+}): import("react").JSX.Element;
+export declare function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
+export declare function Dot({ tone, color, className, style }: {
+    tone?: Tone;
+    color?: string;
+    className?: string;
+    style?: CSSProperties;
+}): import("react").JSX.Element;
+export type SegmentedOption<T extends string> = {
+    value: T;
+    label: ReactNode;
+    icon?: IconLike;
+};
+/** A few views of the same content (By project / By day / Board). */
+export declare function Segmented<T extends string>({ options, value, onChange, label, className }: {
+    options: SegmentedOption<T>[];
+    value: T;
+    onChange: (v: T) => void;
+    label: string;
+    className?: string;
+}): import("react").JSX.Element;
+export declare const Select: import("react").ForwardRefExoticComponent<SelectHTMLAttributes<HTMLSelectElement> & {
+    inline?: boolean;
+} & import("react").RefAttributes<HTMLSelectElement>>;
+export declare const Input: import("react").ForwardRefExoticComponent<InputHTMLAttributes<HTMLInputElement> & import("react").RefAttributes<HTMLInputElement>>;
+export declare const Textarea: import("react").ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & import("react").RefAttributes<HTMLTextAreaElement>>;
+/** Label + control + hint or error. The control gets the label's id automatically when it's the only child. */
+export declare function Field({ label, optional, hint, error, children, className }: {
+    label: ReactNode;
+    optional?: boolean;
+    hint?: ReactNode;
+    error?: ReactNode;
+    children: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+export declare const SearchField: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & import("react").RefAttributes<HTMLInputElement>>;
+export declare function Progress({ value, max, tone, label, className }: {
+    value: number;
+    max?: number;
+    tone?: Tone;
+    label?: string;
+    className?: string;
+}): import("react").JSX.Element;
+export type Day = {
+    date: Date;
+    dots?: number;
+    caption?: ReactNode;
+};
+/** A week (or any run) of days to pick from, e.g. the planner's week strip. */
+export declare function DayPicker({ days, value, onChange, today, locale, className, }: {
+    days: Day[];
+    value?: Date | null;
+    onChange?: (d: Date) => void;
+    today?: Date;
+    locale?: string;
+    className?: string;
+}): import("react").JSX.Element;
+export declare function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
+/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+export declare function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+    leading?: ReactNode;
+    meta?: ReactNode;
+    done?: boolean;
+}): import("react").JSX.Element;
+export declare function Board({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
+export declare function BoardColumn({ title, count, children, empty, className }: {
+    title: ReactNode;
+    count?: ReactNode;
+    children?: ReactNode;
+    empty?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+export declare function BoardCard({ dragging, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+    dragging?: boolean;
+}): import("react").JSX.Element;
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+export declare function Dialog({ open, onClose, eyebrow, title, children, footer, width, }: {
+    open: boolean;
+    onClose: () => void;
+    eyebrow?: ReactNode;
+    title: ReactNode;
+    children?: ReactNode;
+    footer?: ReactNode;
+    width?: number;
+}): import("react").JSX.Element | null;

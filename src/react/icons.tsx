@@ -4,6 +4,7 @@
 // below with `icon(...)`; for a one-off in an app, wrap it with the exported `icon()` so it still matches.
 import { forwardRef, type SVGProps } from "react";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { Icon as AnyIcon } from "./Icon.js";
 import {
   Add01Icon,
   Alert02Icon,
@@ -67,6 +68,8 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWi
   size?: number;
   /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
   weight?: "regular" | "bold" | "fill";
+  /** "filled" draws the solid version (closed shapes filled, details cut out). */
+  variant?: "stroke" | "filled";
 };
 export type Icon = ReturnType<typeof icon>;
 
@@ -81,7 +84,8 @@ function hoverFill(svg: IconSvgElement): IconSvgElement {
 
 export function icon(svg: IconSvgElement, name: string, fillable = false) {
   const data = fillable ? hoverFill(svg) : svg;
-  const C = forwardRef<SVGSVGElement, IconProps>(function I({ size = ICON_SIZE, weight = "regular", className, style, ...rest }, ref) {
+  const C = forwardRef<SVGSVGElement, IconProps>(function I({ size = ICON_SIZE, weight = "regular", variant = "stroke", className, style, ...rest }, ref) {
+    if (variant === "filled") return <AnyIcon ref={ref} icon={svg as never} variant="filled" size={size} className={className} style={style} {...rest} />;
     return (
       <HugeiconsIcon
         ref={ref}

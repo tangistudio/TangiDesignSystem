@@ -19,6 +19,10 @@
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
     },
+    "./icons": {
+      "types": "./dist/react/icons-all.d.ts",
+      "default": "./dist/react/icons-all.js"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"

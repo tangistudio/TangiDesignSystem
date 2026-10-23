@@ -12,10 +12,10 @@ const TW_PALETTE = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|g
 const TW_PREFIX = "bg|text|border|border-[trblxyse]|ring|ring-offset|fill|stroke|from|via|to|outline|divide|placeholder|accent|caret|decoration|shadow";
 
 const RULES = {
-  "icon-library": "Another icon library. Use the icons from @tangi/design/react (Hugeicons Stroke Rounded); wrap new ones with icon().",
-  "direct-hugeicons": "Hugeicons imported directly. Import from @tangi/design/react, or wrap with its icon() so size and stroke match.",
-  "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)).",
-  "tailwind-palette": "Default Tailwind palette class. Use the Tangi colour classes (bg-app-box, text-ink-dull, bg-accent, …).",
+  "icon-library": "Another icon library. Use the Tangi set: named icons from @tangi/design/react, or <Icon icon={…Icon} /> from @tangi/design/icons.",
+  "direct-hugeicons": "Hugeicons imported directly. Import the icon data from @tangi/design/icons and render it with its <Icon>, so size, stroke and the filled variant match.",
+  "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)), or the Tangi palette for tags and charts (bg-green-faint, var(--tangi-blue)).",
+  "tailwind-palette": "Default Tailwind palette class. Use the Tangi colour classes (bg-app-box, text-ink-dull, bg-accent) or the Tangi palette (bg-blue, bg-green-faint, text-red-ink).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
 };
 

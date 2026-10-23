@@ -1,5 +1,7 @@
-import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
-import type { Icon } from "./icons.js";
+import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
+
+/** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
+export type IconLike = ComponentType<{ size?: number }>;
 import { TangiPair } from "./mascot/TangiPair.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -14,7 +16,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 });
 
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
-export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: Icon; label: ReactNode; description?: ReactNode; active?: boolean }>(
+export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: IconLike; label: ReactNode; description?: ReactNode; active?: boolean }>(
   function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
     return (
       <button ref={ref} type={type} data-active={active || undefined} className={cx("tg-tile", className)} {...rest}>

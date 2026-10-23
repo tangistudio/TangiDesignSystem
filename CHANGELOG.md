@@ -4,6 +4,14 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Surfaces consolidated.** 23 core colours instead of 57 near-duplicates: `app`, `app-box` (raised), `app-dark-box` (sunken), `sidebar`, `app-hover`, `app-selected`, `app-active`, `app-line`, `app-divider`, `sidebar-line`, … Every other surface name still works as an alias of a core token, so nothing breaks, but a few look slightly different: `app-input`, `app-button`, `app-overlay`, `app-light-box`, `app-focus`, `menu`, `sidebar-box` and `bubble` are now exactly `app-box`; `app-darker-box`, `app-overlay-shade` and `app-slider` are `app-dark-box`; `menu-hover` and `sidebar-button` are `app-hover`; `app-frame` and the scrollbar are `app-divider`; `card-ink` is `ink` and `bubble-ink` is `ink-dull`. Dark `app-divider` is now a visible line (#5a4435) instead of near-black.
+- **Palette:** `red`, `orange`, `amber`, `green`, `teal`, `blue`, `purple`, `pink`, `cocoa`, `stone`, each as `{hue}-faint`, `{hue}` and `{hue}-ink`, in both themes (Tailwind `bg-green-faint`, `text-blue-ink`; CSS `var(--tangi-purple)`). Computed in OKLCH to sit with the brand; ink steps are checked for 4.5:1.
+- `status-success/warning/error/info` now point to the palette's green, amber, red and blue (slightly warmer than before). The danger button uses `on-accent` text.
+- **Components:** `Checkbox`, `Switch`, `Chip`, `Count`, `Dot`, `Segmented`, `Select`, `Input`, `Textarea`, `Field`, `SearchField`, `Progress`, `DayPicker`, `List`/`ListRow`, `Board`/`BoardColumn`/`BoardCard`, `Dialog`, with matching `tg-*` classes. Built from the Moosh planner's week strip, view switcher, task rows, board and task dialog.
+- **Icons:** the whole Hugeicons Stroke Rounded set (about 6,000) via `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Every icon, and the named ones, take `variant="filled"`; about two thirds get a generated solid version, the rest a bolder line.
+- Showcase rebuilt with a side navigation: one page per foundation, component group, icons, mascot, avatars and words. Each colour lists the components that use it.
+- **Migration:** nothing is required. Then, where it fits: replace homemade checkboxes, chips, segmented controls, selects, dialogs, week pickers and board columns with the new components; move project and tag colours onto palette tones; switch alias names to their core token (see the showcase's Surfaces page); import extra Hugeicons from `@tangi/design/icons` instead of `@hugeicons/*`.
+
 ## 0.3.0 · 2026-10-23
 
 - `tangi-design check`: reports whether a project is connected, behind, or has changes it hasn't applied yet, plus drift (hard-coded colours with the token they probably are, default Tailwind palette classes, other icon libraries, web fonts) with file:line. Exits 1 when anything is off; `--json` for scripts. Works in projects that aren't connected yet: `node "<design system>/bin/tangi-design.mjs" check`.

@@ -1,0 +1,65 @@
+import { createElement, forwardRef, useId, type SVGProps } from "react";
+import { filledParts, type IconData, type IconNode } from "./fill.js";
+
+export type IconVariant = "stroke" | "filled";
+export type AnyIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill"> & {
+  /** Any icon from the Hugeicons set, e.g. `Mic02Icon` from "@tangi/design/icons". */
+  icon: IconData;
+  size?: number;
+  /** "filled" fills closed shapes and cuts details out of them; icons with nothing to fill get a bolder line instead. */
+  variant?: IconVariant;
+  strokeWidth?: number;
+};
+
+const draw = (node: IconNode, i: number, over: Record<string, unknown> = {}) => {
+  const [tag, attrs] = node;
+  const { key: _key, ...rest } = attrs as Record<string, unknown>;
+  return createElement(tag, { ...rest, key: i, ...over });
+};
+
+/** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
+export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
+  const id = useId().replace(/:/g, "");
+  const parts = variant === "filled" ? filledParts(icon) : null;
+  const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable ? 2.2 : 1.8);
+  const line = { stroke: "currentColor", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" };
+  const svgProps = {
+    ref,
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    "aria-hidden": rest["aria-label"] ? undefined : true,
+    ...rest,
+    style: { flexShrink: 0, ...style },
+  };
+
+  if (!parts?.fillable) {
+    return (
+      <svg {...svgProps}>
+        {icon.map((n, i) => draw(n, i, n[1].stroke ? { strokeWidth: sw } : {}))}
+      </svg>
+    );
+  }
+  const maskId = `tg-fill-${id}`;
+  return (
+    <svg {...svgProps}>
+      <defs>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x={-4} y={-4} width={32} height={32}>
+          <rect x={-4} y={-4} width={32} height={32} fill="black" />
+          {parts.mask.map(({ node, as }, i) =>
+            as === "fill"
+              ? draw(node, i, { fill: "white", stroke: "white", strokeWidth: sw, strokeLinejoin: "round" })
+              : as === "hole"
+                ? draw(node, i, { fill: "black", stroke: "none" })
+                : as === "knockout"
+                  ? draw(node, i, { fill: "none", stroke: "black", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" })
+                  : draw(node, i, { fill: as === "dot-in" ? "black" : "white", stroke: "none" }),
+          )}
+        </mask>
+      </defs>
+      <rect x={-4} y={-4} width={32} height={32} fill="currentColor" mask={`url(#${maskId})`} />
+      {parts.strokes.map((n, i) => draw(n, i, n[1].fill === "currentColor" ? {} : { ...line, fill: "none" }))}
+    </svg>
+  );
+});

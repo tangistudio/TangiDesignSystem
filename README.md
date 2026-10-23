@@ -6,10 +6,10 @@ The single source of truth for how every Tangi app looks, moves and talks: colou
 tokens/tokens.json      ← the source of truth: every colour, font, size, radius, shadow, motion value
 GUIDELINES.md           ← how to use them (people and AI agents read this)
 src/css/                ← base + component styles (tg-* classes)
-src/react/              ← React components, icons, theme hook, the tangerine mascot
+src/react/              ← React components, icons (+ the full Hugeicons set with filled variants), theme hook, the tangerine mascot
 assets/                 ← logo, small tangerine, fruit & vegetable avatars
 dist/                   ← built output that projects install (committed, so Git installs need no build step)
-showcase/               ← live page of everything: `pnpm dev`
+showcase/               ← live docs with a side navigation: `pnpm dev`
 bin/tangi-design.mjs    ← the CLI projects use to stay in sync
 templates/              ← the instructions block the CLI writes into each project's AGENTS.md
 ```
@@ -18,7 +18,7 @@ templates/              ← the instructions block the CLI writes into each proj
 
 ```sh
 pnpm install
-pnpm dev        # http://localhost:5199 (tokens, type, buttons, tiles, icons, mascot, avatars, light + dark)
+pnpm dev        # http://localhost:5199: foundations, every component, all icons, mascot, avatars, words; light + dark
 ```
 
 ## How syncing works
@@ -78,7 +78,7 @@ Tailwind v4 (Tangi Voice's setup):
 @import "@tangi/design/tailwind.css";
 ```
 
-You get the Tangi theme classes (`bg-app`, `bg-app-box`, `text-ink`, `text-ink-dull`, `border-app-line`, `bg-accent/15`, `rounded-card`, `font-note`, `shadow-dialog`, `brown-card`, `page-title`, …), a `dark:` variant that follows the Tangi theme, and the base and `tg-*` component styles.
+You get the Tangi theme classes (`bg-app`, `bg-app-box`, `text-ink`, `text-ink-dull`, `border-app-line`, `bg-accent/15`, the palette's `bg-green-faint` / `text-blue-ink`, `rounded-card`, `font-note`, `shadow-dialog`, `brown-card`, `page-title`, …), a `dark:` variant that follows the Tangi theme, and the base and `tg-*` component styles.
 
 No Tailwind? Import the plain CSS instead: `import "@tangi/design/styles.css";` and use `var(--tangi-accent)` and the `tg-*` classes.
 
@@ -92,6 +92,8 @@ import { Button, Tile, PageHeader, EmptyState, TangiPair, Microphone, UploadSimp
 <Tile icon={Microphone} label="Record" />
 <Button variant="primary">Make it</Button>
 ```
+
+Any of the ~6,000 Hugeicons, with a filled variant: `import { Icon, Calendar03Icon } from "@tangi/design/icons"` then `<Icon icon={Calendar03Icon} variant="filled" />`.
 
 Tokens in JS (canvas, charts, native shells): `import { tokens, cssVar } from "@tangi/design/tokens"`. Assets: `@tangi/design/assets/logo.svg`, `@tangi/design/assets/avatars/pear.svg`.
 

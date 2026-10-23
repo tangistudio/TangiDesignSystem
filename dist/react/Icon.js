@@ -1,0 +1,36 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { createElement, forwardRef, useId } from "react";
+import { filledParts } from "./fill.js";
+const draw = (node, i, over = {}) => {
+    const [tag, attrs] = node;
+    const { key: _key, ...rest } = attrs;
+    return createElement(tag, { ...rest, key: i, ...over });
+};
+/** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
+export const Icon = forwardRef(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
+    const id = useId().replace(/:/g, "");
+    const parts = variant === "filled" ? filledParts(icon) : null;
+    const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable ? 2.2 : 1.8);
+    const line = { stroke: "currentColor", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" };
+    const svgProps = {
+        ref,
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        "aria-hidden": rest["aria-label"] ? undefined : true,
+        ...rest,
+        style: { flexShrink: 0, ...style },
+    };
+    if (!parts?.fillable) {
+        return (_jsx("svg", { ...svgProps, children: icon.map((n, i) => draw(n, i, n[1].stroke ? { strokeWidth: sw } : {})) }));
+    }
+    const maskId = `tg-fill-${id}`;
+    return (_jsxs("svg", { ...svgProps, children: [_jsx("defs", { children: _jsxs("mask", { id: maskId, maskUnits: "userSpaceOnUse", x: -4, y: -4, width: 32, height: 32, children: [_jsx("rect", { x: -4, y: -4, width: 32, height: 32, fill: "black" }), parts.mask.map(({ node, as }, i) => as === "fill"
+                            ? draw(node, i, { fill: "white", stroke: "white", strokeWidth: sw, strokeLinejoin: "round" })
+                            : as === "hole"
+                                ? draw(node, i, { fill: "black", stroke: "none" })
+                                : as === "knockout"
+                                    ? draw(node, i, { fill: "none", stroke: "black", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" })
+                                    : draw(node, i, { fill: as === "dot-in" ? "black" : "white", stroke: "none" }))] }) }), _jsx("rect", { x: -4, y: -4, width: 32, height: 32, fill: "currentColor", mask: `url(#${maskId})` }), parts.strokes.map((n, i) => draw(n, i, n[1].fill === "currentColor" ? {} : { ...line, fill: "none" }))] }));
+});

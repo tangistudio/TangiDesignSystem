@@ -1,183 +1,822 @@
 export declare const tokens: {
-  "version": "0.3.0",
+  "version": string;
   "color": {
     "light": {
-      "accent": "#fb7806",
-      "accent-faint": "#e26c06",
-      "accent-deep": "#d06206",
-      "on-accent": "#fff7eb",
-      "recording": "#722f00",
-      "recording-hover": "#8a3b08",
-      "ink": "#2a160b",
-      "ink-dull": "#6b4a35",
-      "ink-faint": "#a08670",
-      "ink-warning": "#a84a00",
-      "app": "#faecd9",
-      "app-box": "#fff7eb",
-      "app-dark-box": "#f0e4d1",
-      "app-darker-box": "#e9dac3",
-      "app-light-box": "#fff7eb",
-      "app-overlay": "#fff7eb",
-      "app-overlay-shade": "#f0e4d1",
-      "app-input": "#fff7eb",
-      "app-focus": "#fdf8ef",
-      "app-line": "#f2d8b6",
-      "app-button": "#fff7eb",
-      "app-divider": "#d9c5a6",
-      "app-selected": "#f6d9bd",
-      "app-selected-item": "#f8e4cf",
-      "app-hover": "#f8e3c6",
-      "app-active": "#f2cca8",
-      "app-shade": "#8a5a38",
-      "app-frame": "#e5d4ba",
-      "app-slider": "#e6d5bb",
-      "app-explorer-scrollbar": "#d4bb98",
-      "sidebar": "#ede0cb",
-      "sidebar-box": "#fff7eb",
-      "sidebar-line": "#e0cdb0",
-      "sidebar-ink": "#2a160b",
-      "sidebar-ink-dull": "#6b4a35",
-      "sidebar-ink-faint": "#a08670",
-      "sidebar-divider": "#e0cdb0",
-      "sidebar-button": "#f6ecdb",
-      "sidebar-selected": "#f6d9bd",
-      "sidebar-shade": "#fbf4e8",
-      "menu": "#fff7eb",
-      "menu-line": "#f2d8b6",
-      "menu-ink": "#2a160b",
-      "menu-faint": "#a08670",
-      "menu-hover": "#f6d9bd",
-      "menu-selected": "#f2cca8",
-      "menu-shade": "#2a160b",
-      "status-success": "#16a34a",
-      "status-warning": "#f59e0b",
-      "status-error": "#ef4444",
-      "status-info": "#2499ff",
-      "brown": "#ecdcc4",
-      "brown-soft": "#e3d0b5",
-      "card-ink": "#3a2314",
-      "sky": "#e4f5f7",
-      "bubble": "#fdf4e7",
-      "bubble-ink": "#5d4637"
-    },
+      "accent": string;
+      "accent-faint": string;
+      "accent-deep": string;
+      "on-accent": string;
+      "recording": string;
+      "recording-hover": string;
+      "ink": string;
+      "ink-dull": string;
+      "ink-faint": string;
+      "ink-warning": string;
+      "app": string;
+      "app-box": string;
+      "app-dark-box": string;
+      "sidebar": string;
+      "brown": string;
+      "sky": string;
+      "app-hover": string;
+      "app-selected": string;
+      "app-active": string;
+      "app-line": string;
+      "app-divider": string;
+      "sidebar-line": string;
+      "app-shade": string;
+      "app-light-box": string;
+      "app-overlay": string;
+      "app-input": string;
+      "app-button": string;
+      "app-focus": string;
+      "app-darker-box": string;
+      "app-overlay-shade": string;
+      "app-slider": string;
+      "app-selected-item": string;
+      "app-frame": string;
+      "app-explorer-scrollbar": string;
+      "sidebar-box": string;
+      "sidebar-ink": string;
+      "sidebar-ink-dull": string;
+      "sidebar-ink-faint": string;
+      "sidebar-divider": string;
+      "sidebar-button": string;
+      "sidebar-selected": string;
+      "sidebar-shade": string;
+      "menu": string;
+      "menu-line": string;
+      "menu-ink": string;
+      "menu-faint": string;
+      "menu-hover": string;
+      "menu-selected": string;
+      "menu-shade": string;
+      "brown-soft": string;
+      "card-ink": string;
+      "bubble": string;
+      "bubble-ink": string;
+      "status-success": string;
+      "status-warning": string;
+      "status-error": string;
+      "status-info": string;
+      "red": string;
+      "red-ink": string;
+      "red-faint": string;
+      "orange": string;
+      "orange-ink": string;
+      "orange-faint": string;
+      "amber": string;
+      "amber-ink": string;
+      "amber-faint": string;
+      "green": string;
+      "green-ink": string;
+      "green-faint": string;
+      "teal": string;
+      "teal-ink": string;
+      "teal-faint": string;
+      "blue": string;
+      "blue-ink": string;
+      "blue-faint": string;
+      "purple": string;
+      "purple-ink": string;
+      "purple-faint": string;
+      "pink": string;
+      "pink-ink": string;
+      "pink-faint": string;
+      "cocoa": string;
+      "cocoa-ink": string;
+      "cocoa-faint": string;
+      "stone": string;
+      "stone-ink": string;
+      "stone-faint": string;
+    };
     "dark": {
-      "accent": "#fb7806",
-      "accent-faint": "#e26c06",
-      "accent-deep": "#d06206",
-      "on-accent": "#fff7eb",
-      "recording": "#722f00",
-      "recording-hover": "#8a3b08",
-      "ink": "#f6eadf",
-      "ink-dull": "#d2bba9",
-      "ink-faint": "#9a8272",
-      "ink-warning": "#ffa45c",
-      "app": "#1d1511",
-      "app-box": "#2a1e18",
-      "app-dark-box": "#251a15",
-      "app-darker-box": "#19110d",
-      "app-light-box": "#33251d",
-      "app-overlay": "#2e211a",
-      "app-overlay-shade": "#251a15",
-      "app-input": "#261b15",
-      "app-focus": "#170f0c",
-      "app-line": "#3f2e24",
-      "app-button": "#2e211a",
-      "app-divider": "#120b08",
-      "app-selected": "#4a2d1d",
-      "app-selected-item": "#3a251a",
-      "app-hover": "#33241b",
-      "app-active": "#5a3622",
-      "app-shade": "#000000",
-      "app-frame": "#4a362a",
-      "app-slider": "#3f2e24",
-      "app-explorer-scrollbar": "#5a4435",
-      "sidebar": "#150e0b",
-      "sidebar-box": "#2a1e18",
-      "sidebar-line": "#33241b",
-      "sidebar-ink": "#f6eadf",
-      "sidebar-ink-dull": "#d2bba9",
-      "sidebar-ink-faint": "#9a8272",
-      "sidebar-divider": "#261a14",
-      "sidebar-button": "#261a14",
-      "sidebar-selected": "#4a2d1d",
-      "sidebar-shade": "#33241b",
-      "menu": "#261b15",
-      "menu-line": "#3a281e",
-      "menu-ink": "#f6eadf",
-      "menu-faint": "#b9a190",
-      "menu-hover": "#6b3414",
-      "menu-selected": "#5a3622",
-      "menu-shade": "#000000",
-      "status-success": "#16a34a",
-      "status-warning": "#f59e0b",
-      "status-error": "#ef4444",
-      "status-info": "#2499ff",
-      "brown": "#38231a",
-      "brown-soft": "#2b1b14",
-      "card-ink": "#f6eadf",
-      "sky": "#e4f5f7",
-      "bubble": "#3a2a21",
-      "bubble-ink": "#e8d5bf"
-    }
-  },
+      "accent": string;
+      "accent-faint": string;
+      "accent-deep": string;
+      "on-accent": string;
+      "recording": string;
+      "recording-hover": string;
+      "ink": string;
+      "ink-dull": string;
+      "ink-faint": string;
+      "ink-warning": string;
+      "app": string;
+      "app-box": string;
+      "app-dark-box": string;
+      "sidebar": string;
+      "brown": string;
+      "sky": string;
+      "app-hover": string;
+      "app-selected": string;
+      "app-active": string;
+      "app-line": string;
+      "app-divider": string;
+      "sidebar-line": string;
+      "app-shade": string;
+      "app-light-box": string;
+      "app-overlay": string;
+      "app-input": string;
+      "app-button": string;
+      "app-focus": string;
+      "app-darker-box": string;
+      "app-overlay-shade": string;
+      "app-slider": string;
+      "app-selected-item": string;
+      "app-frame": string;
+      "app-explorer-scrollbar": string;
+      "sidebar-box": string;
+      "sidebar-ink": string;
+      "sidebar-ink-dull": string;
+      "sidebar-ink-faint": string;
+      "sidebar-divider": string;
+      "sidebar-button": string;
+      "sidebar-selected": string;
+      "sidebar-shade": string;
+      "menu": string;
+      "menu-line": string;
+      "menu-ink": string;
+      "menu-faint": string;
+      "menu-hover": string;
+      "menu-selected": string;
+      "menu-shade": string;
+      "brown-soft": string;
+      "card-ink": string;
+      "bubble": string;
+      "bubble-ink": string;
+      "status-success": string;
+      "status-warning": string;
+      "status-error": string;
+      "status-info": string;
+      "red": string;
+      "red-ink": string;
+      "red-faint": string;
+      "orange": string;
+      "orange-ink": string;
+      "orange-faint": string;
+      "amber": string;
+      "amber-ink": string;
+      "amber-faint": string;
+      "green": string;
+      "green-ink": string;
+      "green-faint": string;
+      "teal": string;
+      "teal-ink": string;
+      "teal-faint": string;
+      "blue": string;
+      "blue-ink": string;
+      "blue-faint": string;
+      "purple": string;
+      "purple-ink": string;
+      "purple-faint": string;
+      "pink": string;
+      "pink-ink": string;
+      "pink-faint": string;
+      "cocoa": string;
+      "cocoa-ink": string;
+      "cocoa-faint": string;
+      "stone": string;
+      "stone-ink": string;
+      "stone-faint": string;
+    };
+  };
+  "colorMeta": {
+    "accent": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "accent-faint": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "accent-deep": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "on-accent": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "recording": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "recording-hover": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "ink": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "ink-dull": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "ink-faint": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "ink-warning": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-box": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-dark-box": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "sidebar": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "brown": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "sky": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-hover": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-selected": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-active": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-line": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-divider": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "sidebar-line": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-shade": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "app-light-box": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-overlay": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-input": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-button": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-focus": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-darker-box": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-overlay-shade": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-slider": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-selected-item": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-frame": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "app-explorer-scrollbar": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-box": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-ink": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-ink-dull": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-ink-faint": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-divider": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-button": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-selected": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "sidebar-shade": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-line": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-ink": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-faint": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-hover": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-selected": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "menu-shade": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "brown-soft": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "card-ink": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "bubble": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "bubble-ink": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "status-success": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "status-warning": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "status-error": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "status-info": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "red": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "red-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "red-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "orange": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "orange-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "orange-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "amber": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "amber-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "amber-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "green": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "green-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "green-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "teal": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "teal-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "teal-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "blue": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "blue-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "blue-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "purple": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "purple-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "purple-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "pink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "pink-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "pink-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "cocoa": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "cocoa-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "cocoa-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "stone": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "stone-ink": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+    "stone-faint": {
+      "group": string;
+      "kind": string;
+      "hue": string;
+      "step": string;
+      "use": string;
+    };
+  };
+  "palette": {
+    "hues": {
+      "red": string;
+      "orange": string;
+      "amber": string;
+      "green": string;
+      "teal": string;
+      "blue": string;
+      "purple": string;
+      "pink": string;
+      "cocoa": string;
+      "stone": string;
+    };
+    "steps": {
+      "faint": string;
+      "solid": string;
+      "ink": string;
+    };
+  };
   "shadow": {
     "light": {
-      "card": "0 0 0 1px rgba(90, 50, 20, 0.08)",
-      "dialog": "0 25px 50px -12px rgba(90, 50, 20, 0.25)"
-    },
+      "card": string;
+      "dialog": string;
+    };
     "dark": {
-      "card": "0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7)",
-      "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.6)"
-    }
-  },
+      "card": string;
+      "dialog": string;
+    };
+  };
   "brand": {
-    "tangerine": "#ff7c21",
-    "tangerine-light": "#fe9d41",
-    "leaf": "#a5d07d",
-    "leaf-dark": "#719450",
-    "mascot-ink": "#722f00",
-    "paper": "#fffbf5",
-    "espresso": "#1b0a01",
-    "burnt": "#8a3707"
-  },
+    "tangerine": string;
+    "tangerine-light": string;
+    "leaf": string;
+    "leaf-dark": string;
+    "mascot-ink": string;
+    "paper": string;
+    "espresso": string;
+    "burnt": string;
+  };
+  "brandMeta": {
+    "tangerine": string;
+    "tangerine-light": string;
+    "leaf": string;
+    "leaf-dark": string;
+    "mascot-ink": string;
+    "paper": string;
+    "espresso": string;
+    "burnt": string;
+  };
   "font": {
-    "sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-    "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
-    "note": "\"Bradley Hand\", \"Segoe Print\", \"Ink Free\", \"Chalkboard SE\", cursive",
-    "hand": "\"Marker Felt\", \"Ink Free\", \"Segoe Print\", \"Bradley Hand\", \"Chalkboard SE\", cursive",
-    "display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
-  },
+    "sans": string;
+    "mono": string;
+    "note": string;
+    "hand": string;
+    "display": string;
+  };
   "text": {
-    "tiny": "0.7rem",
-    "xs": "0.75rem",
-    "sm": "0.8rem",
-    "base": "1rem",
-    "lg": "1.125rem",
-    "xl": "1.25rem",
-    "2xl": "1.5rem",
-    "3xl": "1.875rem",
-    "4xl": "2.25rem",
-    "5xl": "3rem",
-    "6xl": "4rem",
-    "7xl": "5rem"
-  },
+    "tiny": string;
+    "xs": string;
+    "sm": string;
+    "base": string;
+    "lg": string;
+    "xl": string;
+    "2xl": string;
+    "3xl": string;
+    "4xl": string;
+    "5xl": string;
+    "6xl": string;
+    "7xl": string;
+  };
   "radius": {
-    "sm": "4px",
-    "md": "12px",
-    "lg": "16px",
-    "xl": "22px",
-    "2xl": "28px",
-    "card": "24px",
-    "pill": "9999px"
-  },
+    "sm": string;
+    "md": string;
+    "lg": string;
+    "xl": string;
+    "2xl": string;
+    "card": string;
+    "pill": string;
+  };
+  "radiusMeta": {
+    "sm": string;
+    "md": string;
+    "lg": string;
+    "xl": string;
+    "2xl": string;
+    "card": string;
+    "pill": string;
+  };
   "motion": {
-    "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
-    "fast": "100ms",
-    "base": "150ms",
-    "slow": "350ms",
-    "stagger": "70ms"
-  }
+    "ease": string;
+    "fast": string;
+    "base": string;
+    "slow": string;
+    "stagger": string;
+    "spring": string;
+  };
+  "motionMeta": {
+    "ease": string;
+    "fast": string;
+    "base": string;
+    "slow": string;
+    "stagger": string;
+    "spring": string;
+  };
 };
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
+export type PaletteHue = keyof typeof tokens.palette.hues;
 export declare function cssVar(name: ColorToken | BrandToken | `${"font" | "text" | "radius" | "motion" | "shadow"}-${string}`): string;

@@ -1,0 +1,98 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { forwardRef, useEffect, useId, useRef, } from "react";
+import { cx, Button } from "./components.js";
+import { MagnifyingGlass, X } from "./icons.js";
+const toneVars = (tone) => tone ? { "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } : undefined;
+export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref) {
+    return _jsx("input", { ref: ref, type: "checkbox", className: cx("tg-checkbox", className), ...rest });
+});
+export const Switch = forwardRef(function Switch({ className, ...rest }, ref) {
+    return _jsx("input", { ref: ref, type: "checkbox", role: "switch", className: cx("tg-switch", className), ...rest });
+});
+/** Small label for dates, tags and statuses. `variant="accent"` for "Today"-style highlights, `tone` for a palette colour. */
+export function Chip({ icon: I, tone, variant = "neutral", className, style, children, ...rest }) {
+    return (_jsxs("span", { className: cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className), style: { ...toneVars(tone), ...style }, ...rest, children: [I && _jsx(I, { size: 12 }), children] }));
+}
+export function Count({ className, ...rest }) {
+    return _jsx("span", { className: cx("tg-count", className), ...rest });
+}
+export function Dot({ tone, color, className, style }) {
+    return _jsx("span", { "aria-hidden": true, className: cx("tg-dot", className), style: { "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } });
+}
+/** A few views of the same content (By project / By day / Board). */
+export function Segmented({ options, value, onChange, label, className }) {
+    return (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", className), children: options.map(({ value: v, label: l, icon: I }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, onClick: () => onChange(v), children: [I && _jsx(I, {}), l] }, v))) }));
+}
+export const Select = forwardRef(function Select({ inline, className, ...rest }, ref) {
+    return _jsx("select", { ref: ref, className: cx("tg-select", inline && "tg-select--inline", className), ...rest });
+});
+export const Input = forwardRef(function Input({ className, ...rest }, ref) {
+    return _jsx("input", { ref: ref, className: cx("tg-input", className), ...rest });
+});
+export const Textarea = forwardRef(function Textarea({ className, ...rest }, ref) {
+    return _jsx("textarea", { ref: ref, className: cx("tg-input", className), ...rest });
+});
+/** Label + control + hint or error. The control gets the label's id automatically when it's the only child. */
+export function Field({ label, optional, hint, error, children, className }) {
+    const id = useId();
+    return (_jsxs("div", { className: cx("tg-field", className), "data-invalid": error ? true : undefined, children: [_jsxs("label", { className: "tg-field__label", htmlFor: id, children: [label, optional && _jsx("span", { className: "tg-field__optional", children: "(optional)" })] }), _jsx(FieldControl, { id: id, children: children }), error ? _jsx("span", { className: "tg-field__error", children: error }) : hint && _jsx("span", { className: "tg-field__hint", children: hint })] }));
+}
+function FieldControl({ id, children }) {
+    const ref = useRef(null);
+    useEffect(() => {
+        const control = ref.current?.querySelector("input, select, textarea");
+        if (control && !control.id)
+            control.id = id;
+    }, [id]);
+    return (_jsx("div", { ref: ref, style: { display: "contents" }, children: children }));
+}
+export const SearchField = forwardRef(function SearchField({ className, placeholder = "Find…", ...rest }, ref) {
+    return (_jsxs("span", { className: cx("tg-search", className), children: [_jsx(MagnifyingGlass, {}), _jsx("input", { ref: ref, type: "search", placeholder: placeholder, "aria-label": rest["aria-label"] ?? placeholder, ...rest })] }));
+});
+export function Progress({ value, max = 1, tone, label, className }) {
+    const pct = Math.max(0, Math.min(100, (value / max) * 100));
+    return (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, className: cx("tg-progress", className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
+}
+/** A week (or any run) of days to pick from, e.g. the planner's week strip. */
+export function DayPicker({ days, value, onChange, today = new Date(), locale, className, }) {
+    const same = (a, b) => !!a && !!b && a.toDateString() === b.toDateString();
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    return (_jsx("div", { role: "group", "aria-label": "Days", className: cx("tg-days", className), children: days.map(({ date, dots = 0, caption }) => (_jsxs("button", { type: "button", className: "tg-day", "aria-pressed": same(date, value), "aria-current": same(date, today) ? "date" : undefined, onClick: () => onChange?.(date), children: [_jsx("span", { className: "tg-day__weekday", children: weekday.format(date) }), _jsx("span", { className: "tg-day__date", children: date.getDate() }), _jsx("span", { className: "tg-day__dots", "aria-hidden": true, children: Array.from({ length: Math.min(dots, 4) }, (_, i) => (_jsx("span", {}, i))) }), caption && _jsx("span", { className: "tg-day__caption", children: caption })] }, date.toDateString()))) }));
+}
+export function List({ className, ...rest }) {
+    return _jsx("div", { role: "list", className: cx("tg-list", className), ...rest });
+}
+/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+export function ListRow({ leading, children, meta, done, className, ...rest }) {
+    return (_jsxs("div", { role: "listitem", className: cx("tg-row", className), "data-done": done || undefined, ...rest, children: [leading, _jsx("span", { className: "tg-row__label", children: children }), meta && _jsx("span", { className: "tg-row__meta", children: meta })] }));
+}
+export function Board({ className, ...rest }) {
+    return _jsx("div", { className: cx("tg-board", className), ...rest });
+}
+export function BoardColumn({ title, count, children, empty = "Nothing here yet.", className }) {
+    const has = Array.isArray(children) ? children.some(Boolean) : !!children;
+    return (_jsxs("section", { className: cx("tg-board__column", className), children: [_jsxs("header", { className: "tg-board__header", children: [_jsx("span", { children: title }), count !== undefined && _jsx(Count, { children: count })] }), has ? children : _jsx("div", { className: "tg-board__empty", children: empty })] }));
+}
+export function BoardCard({ dragging, className, ...rest }) {
+    return _jsx("div", { className: cx("tg-board__card", className), "data-dragging": dragging || undefined, ...rest });
+}
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+export function Dialog({ open, onClose, eyebrow, title, children, footer, width = 520, }) {
+    const panel = useRef(null);
+    const titleId = useId();
+    useEffect(() => {
+        if (!open)
+            return;
+        const before = document.activeElement;
+        panel.current?.querySelector("input, select, textarea, button:not([data-close])")?.focus();
+        const onKey = (e) => e.key === "Escape" && onClose();
+        window.addEventListener("keydown", onKey);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            before?.focus?.();
+        };
+    }, [open, onClose]);
+    if (!open)
+        return null;
+    return (_jsx("div", { className: "tg-backdrop", onMouseDown: (e) => e.target === e.currentTarget && onClose(), children: _jsxs("div", { ref: panel, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "tg-dialog tg-dialog--animate", style: { maxWidth: width }, children: [_jsxs("div", { className: "tg-dialog__header", children: [_jsxs("div", { children: [eyebrow && _jsx("div", { className: "tg-label", children: eyebrow }), _jsx("h2", { id: titleId, className: "tg-section-title", style: { fontSize: "var(--tangi-text-2xl)" }, children: title })] }), _jsx(Button, { size: "icon", variant: "ghost", "aria-label": "Close", "data-close": true, onClick: onClose, children: _jsx(X, {}) })] }), children, footer && _jsx("div", { className: "tg-dialog__footer", children: footer })] }) }));
+}

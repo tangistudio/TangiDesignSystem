@@ -1,0 +1,478 @@
+import { useState, type ReactNode } from "react";
+import {
+  Board,
+  BoardCard,
+  BoardColumn,
+  Button,
+  Card,
+  Checkbox,
+  Chip,
+  ConfirmButton,
+  Count,
+  DayPicker,
+  Dialog,
+  Dot,
+  EmptyState,
+  Field,
+  Input,
+  Keys,
+  List,
+  ListRow,
+  PageHeader,
+  Panel,
+  Progress,
+  SearchField,
+  Segmented,
+  Select,
+  SpeechBubble,
+  Switch,
+  TangiPair,
+  Textarea,
+  Tile,
+  Waveform,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Laptop,
+  Microphone,
+  Plus,
+  Sparkle,
+  Stop,
+  Trash,
+  UploadSimple,
+} from "@tangi/design/react";
+import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
+import { Example, Page, Section } from "../ui";
+
+const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
+
+export function Buttons() {
+  return (
+    <Page title="Buttons" intro="Flat pills, never shadows. One primary per screen for the next step; secondary for the rest; recording brown only for Stop.">
+      <Example
+        title="Variants"
+        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button>Go back</Button>  // secondary is the default\n<Button variant="recording"><Stop /> Stop recording</Button>\n<Button variant="ghost">…</Button>  <ConfirmButton onConfirm={…}>Delete</ConfirmButton>`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="primary">
+            <Microphone /> Start recording
+          </Button>
+          <Button>
+            <ArrowLeft /> Go back
+          </Button>
+          <Button variant="recording">
+            <Stop /> Stop recording
+          </Button>
+          <Button variant="primary" disabled>
+            Disabled
+          </Button>
+          <Button variant="ghost">Ghost</Button>
+          <ConfirmButton onConfirm={() => {}} title="Delete">
+            <Trash /> Delete
+          </ConfirmButton>
+        </div>
+      </Example>
+      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  <Button size="sm" />  <Button size="icon" aria-label="…" />`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="primary">
+            Make it <ArrowRight />
+          </Button>
+          <Button size="md">Medium</Button>
+          <Button size="sm">Small</Button>
+          <Button size="icon" aria-label="Sparkle">
+            <Sparkle />
+          </Button>
+          <Button size="icon" variant="ghost" aria-label="Add">
+            <Plus />
+          </Button>
+        </div>
+      </Example>
+      <Section title="Rules">
+        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-[15px]">
+          <li>Icon before the label; a forward arrow goes after it ("Make it →").</li>
+          <li>Sentence case, a verb first: "Save task", "Start recording".</li>
+          <li>Destructive actions confirm inline ("Sure?") instead of opening a modal.</li>
+        </ul>
+      </Section>
+    </Page>
+  );
+}
+
+export function Tiles() {
+  const [peek, setPeek] = useState("Record");
+  return (
+    <Page title="Tiles" intro="A big choice between a few ways to start. A 20 px icon in a tinted well, the label, and an optional one-liner.">
+      <Example code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
+        <div className="flex flex-wrap gap-3">
+          {(
+            [
+              [Microphone, "Record", "Read it out loud"],
+              [Laptop, "System audio", undefined],
+              [UploadSimple, "Upload", "Got a clip already?"],
+            ] as const
+          ).map(([I, l, d]) => (
+            <Tile key={l} icon={I} label={l} description={d} active={peek === l} onMouseEnter={() => setPeek(l)} />
+          ))}
+        </div>
+      </Example>
+    </Page>
+  );
+}
+
+export function Cards() {
+  return (
+    <Page title="Cards & panels" intro="Panels hold content on the page; the feature card is the big rounded card for about panels and callouts; empty states bring the tangerines.">
+      <div className="grid gap-4 md:grid-cols-2">
+        <Example title="Panel" code={`<Panel>…</Panel>`}>
+          <Panel>
+            <h3 className="tg-section-title">This week</h3>
+            <p className="text-ink-dull mt-1 text-sm">app-box, 1 px app-line border, 24 px radius, 20 px padding.</p>
+          </Panel>
+        </Example>
+        <Example title="Feature card" code={`<Card>…</Card>  // Tailwind: brown-card`}>
+          <Card>
+            <h3 className="tg-section-title">Made on your Mac</h3>
+            <p className="mt-1 text-sm opacity-80">No accounts, no cloud, no tracking.</p>
+          </Card>
+        </Example>
+      </div>
+      <Example title="Page header" code={`<PageHeader title="Voices" description="The ones you made, and a few friends." actions={<Button>…</Button>} />`}>
+        <PageHeader title="Voices" description="The ones you made, and a few friends." actions={<Button variant="primary"><Plus /> New voice</Button>} />
+      </Example>
+      <Example title="Empty state" code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>`}>
+        <EmptyState title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
+          Make your first voice and it shows up here.
+        </EmptyState>
+      </Example>
+    </Page>
+  );
+}
+
+export function Inputs() {
+  const [on, setOn] = useState(true);
+  return (
+    <Page title="Inputs & fields" intro="Fields have a label above, an optional hint or error below. Focus is a tangerine border and soft ring.">
+      <Example
+        title="Field"
+        code={`<Field label="Task"><Input /></Field>\n<Field label="A note" optional><Textarea /></Field>\n<Field label="Project"><Select>…</Select></Field>`}
+      >
+        <div className="grid max-w-xl gap-4">
+          <Field label="Task">
+            <Input defaultValue="Polish the end-to-end flow" />
+          </Field>
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Project">
+              <Select defaultValue="excel">
+                <option value="excel">Excel Canvas</option>
+                <option value="home">Home & family</option>
+              </Select>
+            </Field>
+            <Field label="When" hint="Leave it for when there's room.">
+              <Select defaultValue="mon">
+                <option value="mon">Monday, Oct 19</option>
+                <option value="room">When there's room</option>
+              </Select>
+            </Field>
+          </div>
+          <Field label="A note" optional>
+            <Textarea placeholder="Anything to remember?" />
+          </Field>
+        </div>
+      </Example>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Example title="Search" code={`<SearchField placeholder="Find a task…" />`}>
+          <SearchField placeholder="Find a task…" />
+        </Example>
+        <Example title="Checkbox & switch" code={`<Checkbox />  <Switch />`}>
+          <div className="flex flex-col gap-3 text-sm">
+            <label className="flex items-center gap-2">
+              <Checkbox defaultChecked /> Give Heidi a shower
+            </label>
+            <label className="flex items-center gap-2">
+              <Checkbox /> Do the laundry
+            </label>
+            <label className="flex items-center gap-2">
+              <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Start with the week view
+            </label>
+          </div>
+        </Example>
+      </div>
+    </Page>
+  );
+}
+
+export function Pickers() {
+  const [view, setView] = useState<"project" | "day" | "board">("project");
+  const start = new Date(2026, 9, 19);
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    return { date: d, dots: [3, 3, 3, 2, 2, 0, 0][i], caption: i === 0 ? "Today" : i > 4 ? "Breathe" : `${[3, 3, 3, 2, 2][i]} tasks` };
+  });
+  const [day, setDay] = useState<Date>(start);
+  return (
+    <Page title="Pickers" intro="Choosing a view, a day, or one thing from a list.">
+      <Example
+        title="Segmented control"
+        note="A few views of the same content."
+        code={`<Segmented label="View" value={view} onChange={setView} options={[\n  { value: "project", label: "By project", icon: Projects },\n  { value: "day", label: "By day", icon: List },\n  { value: "board", label: "Board", icon: Kanban },\n]} />`}
+      >
+        <Segmented
+          label="View"
+          value={view}
+          onChange={setView}
+          options={[
+            { value: "project", label: "By project", icon: (p) => <Icon icon={DashboardSquare01Icon} {...p} /> },
+            { value: "day", label: "By day", icon: (p) => <Icon icon={LeftToRightListBulletIcon} {...p} /> },
+            { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
+          ]}
+        />
+      </Example>
+      <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted." code={`<DayPicker days={week} value={day} onChange={setDay} today={new Date()} />`}>
+        <Panel>
+          <div className="tg-label mb-2">October 19 – 25</div>
+          <div className="mb-1 flex justify-between text-[15px]">
+            <span className="text-ink-dull">
+              <b className="text-accent">1</b> of 20 tasks complete
+            </span>
+            <span className="text-ink-dull">5%</span>
+          </div>
+          <Progress value={0.05} label="Week progress" />
+          <DayPicker className="mt-4" days={days} value={day} onChange={setDay} today={start} />
+        </Panel>
+      </Example>
+      <Example title="Select" code={`<Select inline>…</Select>`}>
+        <Select inline defaultValue="status" aria-label="Group board by">
+          <option value="status">By status</option>
+          <option value="project">By project</option>
+        </Select>
+      </Example>
+    </Page>
+  );
+}
+
+export function Chips() {
+  return (
+    <Page title="Chips, counts & dots" intro="Small labels: dates, tags and statuses; counts next to titles; dots for project colours.">
+      <Example code={`<Chip icon={Cal} variant="accent">Today</Chip>\n<Chip icon={Cal}>Wed</Chip>\n<Chip tone="purple">Design</Chip>\n<Count>0/7</Count>  <Dot tone="blue" />`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Chip icon={Cal} variant="accent">
+            Today
+          </Chip>
+          <Chip icon={Cal}>Wed</Chip>
+          <Chip variant="outline">When there's room</Chip>
+          <Chip tone="purple">Design</Chip>
+          <Chip tone="green" icon={Check}>
+            Done
+          </Chip>
+          <Count>0/7</Count>
+          <Count>19</Count>
+          <span className="inline-flex items-center gap-2 text-sm">
+            <Dot tone="blue" /> Visual refresh
+          </span>
+        </div>
+      </Example>
+    </Page>
+  );
+}
+
+export function ProgressPage() {
+  return (
+    <Page title="Progress" intro="A thin pill. Tangerine by default; a palette tone when it belongs to something coloured.">
+      <Example code={`<Progress value={0.35} label="Week progress" />\n<Progress value={3} max={6} tone="green" />`}>
+        <div className="max-w-md space-y-4">
+          <Progress value={0.35} label="Week" />
+          <Progress value={3} max={6} tone="green" label="Home" />
+          <Progress value={0.8} tone="purple" label="Design" />
+        </div>
+      </Example>
+    </Page>
+  );
+}
+
+export function Lists() {
+  const [done, setDone] = useState<Record<string, boolean>>({ shower: true });
+  const rows: [string, string, ReactNode][] = [
+    ["shower", "Give Heidi a shower", <span key="d" className="inline-flex items-center gap-1"><Check size={12} /> Done</span>],
+    ["laundry", "Do the laundry", <Chip key="c" icon={Cal} variant="accent">Today</Chip>],
+    ["chicken", "Marinate the chicken", <Chip key="c" icon={Cal}>Tue</Chip>],
+    ["rock", "Find a rock for Heidi's play area", <span key="r">When there's room</span>],
+  ];
+  return (
+    <Page title="Lists" intro="Rows with an optional leading control, a label, and trailing meta. Thin app-line dividers between them.">
+      <Example code={`<List>\n  <ListRow leading={<Checkbox />} meta={<Chip>Tue</Chip>} done={…}>Marinate the chicken</ListRow>\n</List>`}>
+        <Panel>
+          <div className="mb-2 flex items-center gap-3">
+            <Dot tone="green" />
+            <h3 className="tg-section-title">Home & family</h3>
+            <Count>1/4</Count>
+          </div>
+          <List>
+            {rows.map(([id, label, meta]) => (
+              <ListRow key={id} leading={<Checkbox checked={!!done[id]} onChange={(e) => setDone((d) => ({ ...d, [id]: e.target.checked }))} aria-label={label} />} meta={meta} done={!!done[id]}>
+                {label}
+              </ListRow>
+            ))}
+            <ListRow className="tg-row--add" leading={<Plus />}>
+              Add a little something
+            </ListRow>
+          </List>
+        </Panel>
+      </Example>
+    </Page>
+  );
+}
+
+export function BoardPage() {
+  return (
+    <Page title="Board" intro="Columns of cards for status or grouping. Cards lift and tilt a little while dragged.">
+      <Example
+        code={`<Board>\n  <BoardColumn title="Not started" count={19}>\n    <BoardCard>…</BoardCard>\n  </BoardColumn>\n</Board>`}
+      >
+        <Board>
+          <BoardColumn title="Not started" count={2}>
+            <BoardCard>
+              <div className="flex items-center justify-between">
+                <Checkbox aria-label="Done" />
+                <Dot tone="orange" />
+              </div>
+              Polish the end-to-end flow
+              <div className="flex gap-2">
+                <Chip icon={Cal} variant="accent">
+                  Today
+                </Chip>
+              </div>
+            </BoardCard>
+            <BoardCard dragging>
+              <div className="flex items-center justify-between">
+                <Checkbox aria-label="Done" />
+                <Dot tone="purple" />
+              </div>
+              Shape one ribbon suggestion
+              <div className="flex gap-2">
+                <Chip icon={Cal}>Thu</Chip>
+              </div>
+            </BoardCard>
+          </BoardColumn>
+          <BoardColumn title="In progress" count={0} empty="Drag something here when you start it." />
+          <BoardColumn title="Done" count={1}>
+            <BoardCard>
+              <div className="flex items-center justify-between">
+                <Checkbox defaultChecked aria-label="Done" />
+                <Dot tone="green" />
+              </div>
+              <span className="text-ink-faint line-through">Give Heidi a shower</span>
+            </BoardCard>
+          </BoardColumn>
+        </Board>
+      </Example>
+    </Page>
+  );
+}
+
+export function Dialogs() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Page title="Dialogs" intro="For a focused edit. An eyebrow label, a short title, fields, and the footer: a quiet destructive action on the left, Cancel and the primary on the right.">
+      <Example
+        code={`<Dialog open={open} onClose={close} eyebrow="Make a little space" title="A little detail."\n  footer={<>\n    <ConfirmButton className="tg-dialog__start" onConfirm={remove}><Trash /> Delete</ConfirmButton>\n    <Button variant="ghost" onClick={close}>Cancel</Button>\n    <Button variant="primary"><Check /> Save task</Button>\n  </>}>…fields…</Dialog>`}
+      >
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          Open the task dialog
+        </Button>
+        <Dialog
+          open={open}
+          onClose={() => setOpen(false)}
+          eyebrow="Make a little space"
+          title="A little detail."
+          footer={
+            <>
+              <ConfirmButton className="tg-dialog__start" onConfirm={() => setOpen(false)}>
+                <Trash /> Delete
+              </ConfirmButton>
+              <Button variant="ghost" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={() => setOpen(false)}>
+                <Check /> Save task
+              </Button>
+            </>
+          }
+        >
+          <div className="grid gap-4">
+            <Field label="Task">
+              <Input defaultValue="Polish the end-to-end flow" />
+            </Field>
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Project">
+                <Select defaultValue="excel">
+                  <option value="excel">Excel Canvas</option>
+                </Select>
+              </Field>
+              <Field label="When">
+                <Select defaultValue="mon">
+                  <option value="mon">Monday, Oct 19</option>
+                </Select>
+              </Field>
+            </div>
+            <Field label="A note" optional>
+              <Textarea defaultValue="Walk through Excel Canvas and smooth out anything that feels unclear." />
+            </Field>
+          </div>
+        </Dialog>
+      </Example>
+    </Page>
+  );
+}
+
+export function Navigation() {
+  return (
+    <Page title="Navigation" intro="Sidebar items: ink-dull at rest, hover and selected from the shared states.">
+      <Example code={`<a className="tg-nav-item" aria-current="page">Speak</a>`}>
+        <nav className="bg-sidebar border-sidebar-line w-60 rounded-3xl border p-3">
+          <p className="tg-label px-3 pb-2">Tangi Voice</p>
+          <a className="tg-nav-item" aria-current="page">
+            <Microphone /> Speak
+          </a>
+          <a className="tg-nav-item">
+            <Sparkle /> Voices
+          </a>
+          <a className="tg-nav-item">
+            <Laptop /> History
+          </a>
+        </nav>
+      </Example>
+    </Page>
+  );
+}
+
+export function Little() {
+  return (
+    <Page title="Little things" intro="Speech bubbles for the tangerines, key hints, and the voice waveform.">
+      <div className="grid gap-4 md:grid-cols-2">
+        <Example title="Speech bubble" code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
+          <div className="flex flex-col items-center gap-2">
+            <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
+            <TangiPair height={60} only="small" followPointer={false} />
+          </div>
+        </Example>
+        <Example title="Key hints" code={`<Keys combo="mod+enter" />`}>
+          <div className="space-y-2 text-sm">
+            {[
+              ["Generate", "mod+enter"],
+              ["Close", "escape"],
+              ["Shortcuts", "shift+/"],
+            ].map(([l, k]) => (
+              <div key={k} className="flex max-w-52 items-center justify-between">
+                {l} <Keys combo={k} />
+              </div>
+            ))}
+          </div>
+        </Example>
+      </div>
+      <Example title="Waveform" code={`<Waveform playing />`}>
+        <Waveform playing />
+      </Example>
+    </Page>
+  );
+}
