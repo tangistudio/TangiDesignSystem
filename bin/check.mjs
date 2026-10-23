@@ -1,0 +1,133 @@
+// `tangi-design check`: finds where a project has drifted from the Tangi design system.
+// Mechanical checks only (colours, palettes, icon libraries, fonts); wording and layout are left to the agent and GUIDELINES.md.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { extname, join, relative, sep } from "node:path";
+
+const SCAN_EXT = new Set([".css", ".scss", ".sass", ".less", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".vue", ".svelte", ".html", ".astro"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", ".git", ".next", ".nuxt", ".svelte-kit", ".turbo", ".vite", "coverage", "target", "src-tauri", "public", "vendor"]);
+const MAX_BYTES = 400_000;
+
+const OTHER_ICON_LIBS = ["lucide-react", "lucide", "@phosphor-icons/react", "phosphor-react", "react-icons", "@heroicons/react", "@fortawesome", "@mui/icons-material", "@tabler/icons-react", "@radix-ui/react-icons", "react-feather", "@iconify/react"];
+const TW_PALETTE = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+const TW_PREFIX = "bg|text|border|border-[trblxyse]|ring|ring-offset|fill|stroke|from|via|to|outline|divide|placeholder|accent|caret|decoration|shadow";
+
+const RULES = {
+  "icon-library": "Another icon library. Use the icons from @tangi/design/react (Hugeicons Stroke Rounded); wrap new ones with icon().",
+  "direct-hugeicons": "Hugeicons imported directly. Import from @tangi/design/react, or wrap with its icon() so size and stroke match.",
+  "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)).",
+  "tailwind-palette": "Default Tailwind palette class. Use the Tangi colour classes (bg-app-box, text-ink-dull, bg-accent, …).",
+  "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
+};
+
+function globToRegExp(glob) {
+  const g = glob.replace(/\\/g, "/").replace(/^\.\//, "");
+  let re = "";
+  for (let i = 0; i < g.length; i++) {
+    const c = g[i];
+    if (c === "*" && g[i + 1] === "*") (re += ".*", i++, g[i + 1] === "/" && i++);
+    else if (c === "*") re += "[^/]*";
+    else if (c === "?") re += "[^/]";
+    else re += /[.+^${}()|[\]\\]/.test(c) ? `\\${c}` : c;
+  }
+  return new RegExp(`^${re}(/.*)?$`);
+}
+
+function walk(dir, root, ignore, out) {
+  for (const name of readdirSync(dir)) {
+    if (name.startsWith(".") && name !== ".storybook") continue;
+    const full = join(dir, name);
+    const rel = relative(root, full).split(sep).join("/");
+    if (ignore.some((r) => r.test(rel))) continue;
+    const st = statSync(full);
+    if (st.isDirectory()) {
+      if (!SKIP_DIRS.has(name)) walk(full, root, ignore, out);
+    } else if (SCAN_EXT.has(extname(name)) && st.size <= MAX_BYTES && !/\.(test|spec|stories|d)\.[cm]?[jt]sx?$/.test(name)) out.push(rel);
+  }
+  return out;
+}
+
+/** hex value → token names, so findings can say which token a colour probably is. */
+function tokenIndex(tokens) {
+  const idx = new Map();
+  const add = (hex, name) => {
+    const k = hex.toLowerCase();
+    if (!idx.has(k)) idx.set(k, new Set());
+    idx.get(k).add(name);
+  };
+  for (const theme of ["light", "dark"]) for (const [n, v] of Object.entries(tokens.color?.[theme] ?? {})) add(v, n);
+  for (const [n, v] of Object.entries(tokens.brand ?? {})) add(v, n);
+  return idx;
+}
+
+const expandHex = (h) => (h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h.slice(0, 7)).toLowerCase();
+
+export function scan(cwd, { tokens, ignore = [] } = {}) {
+  const ignoreRe = ignore.map(globToRegExp);
+  const roots = ["src", "app", "pages", "components", "lib", "styles"].filter((d) => existsSync(join(cwd, d)));
+  const files = roots.length ? roots.flatMap((d) => walk(join(cwd, d), cwd, ignoreRe, [])) : walk(cwd, cwd, ignoreRe, []);
+  for (const f of ["index.html"]) if (existsSync(join(cwd, f)) && !files.includes(f)) files.push(f);
+
+  const byToken = tokens ? tokenIndex(tokens) : new Map();
+  const findings = [];
+  const twPalette = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:${TW_PREFIX})-(?:${TW_PALETTE})-(?:50|[1-9]00|950)(?:\\/\\d+)?(?![\\w-])`, "g");
+  const iconImport = new RegExp(`(?:from\\s+|import\\s+|require\\()\\s*["'](${OTHER_ICON_LIBS.map((l) => l.replace(/[/@-]/g, (m) => `\\${m}`)).join("|")})(?:/[^"']*)?["']`);
+  const hugeImport = /from\s+["']@hugeicons\/(?:react|core-free-icons)["']/;
+
+  for (const file of files) {
+    const text = readFileSync(join(cwd, file), "utf8");
+    const lines = text.split("\n");
+    const isStyle = /\.(css|scss|sass|less)$/.test(file);
+    let inTangiBlock = false;
+    lines.forEach((line, i) => {
+      if (/tangi-exception:/.test(line) || /tangi-exception:/.test(lines[i - 1] ?? "")) return;
+      if (/tangi-design-ignore-start/.test(line)) inTangiBlock = true;
+      if (/tangi-design-ignore-end/.test(line)) inTangiBlock = false;
+      if (inTangiBlock) return;
+      const at = { file, line: i + 1 };
+      const trimmed = line.trim();
+      const comment = trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*");
+
+      const icon = line.match(iconImport);
+      if (icon) findings.push({ rule: "icon-library", ...at, detail: icon[1] });
+      else if (hugeImport.test(line)) findings.push({ rule: "direct-hugeicons", ...at, detail: "@hugeicons" });
+
+      if (!comment) {
+        for (const m of line.matchAll(/#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![0-9a-zA-Z_-])/g)) {
+          const before = line.slice(0, m.index);
+          if (/(?:url\(|href=|id=|["']#[\w-]*$)/.test(before.slice(-6)) || /&$/.test(before)) continue;
+          if (isStyle || /(?:color|colour|fill|stroke|background|border|shadow|stop|#)/i.test(line) || /["'`]#[0-9a-fA-F]{3,8}["'`]/.test(line)) {
+            const tok = byToken.get(expandHex(m[0]));
+            findings.push({ rule: "hex-colour", ...at, detail: tok ? `${m[0]} → ${[...tok].join(" / ")}` : m[0] });
+          }
+        }
+        for (const m of line.matchAll(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+|hsla?\(\s*\d+/g)) findings.push({ rule: "hex-colour", ...at, detail: m[0] + "…)" });
+        for (const m of line.matchAll(twPalette)) findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
+        if (/fonts\.googleapis|fonts\.gstatic|use\.typekit|@font-face/.test(line)) findings.push({ rule: "web-font", ...at, detail: trimmed.slice(0, 60) });
+        else {
+          const ff = line.match(/font-family\s*:\s*([^;]+)/i) ?? line.match(/fontFamily\s*:\s*["'`]([^"'`]+)/);
+          if (ff && !/var\(--tangi-font|inherit|initial|unset|var\(--font-/.test(ff[1])) findings.push({ rule: "web-font", ...at, detail: ff[1].trim().slice(0, 50) });
+        }
+      }
+    });
+  }
+  return { files: files.length, findings };
+}
+
+export function formatFindings({ files, findings }, { limit = 8 } = {}) {
+  if (!findings.length) return `✓ Scanned ${files} files: no drift found.`;
+  const out = [`Scanned ${files} files: ${findings.length} place${findings.length === 1 ? "" : "s"} off the design system.`];
+  for (const rule of Object.keys(RULES)) {
+    const list = findings.filter((f) => f.rule === rule);
+    if (!list.length) continue;
+    const perFile = new Map();
+    for (const f of list) perFile.set(f.file, (perFile.get(f.file) ?? 0) + 1);
+    out.push(`\n✗ ${rule} (${list.length} in ${perFile.size} file${perFile.size === 1 ? "" : "s"}): ${RULES[rule]}`);
+    for (const f of list.slice(0, limit)) out.push(`    ${f.file}:${f.line}  ${f.detail}`);
+    if (list.length > limit) {
+      const top = [...perFile].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([file, n]) => `${file} (${n})`).join(", ");
+      out.push(`    … ${list.length - limit} more. Most in: ${top}`);
+    }
+  }
+  out.push(`\nSilence a deliberate exception with a \`tangi-exception: why\` comment on (or above) the line, or list paths under "tangiDesign": { "ignore": [...] } in package.json.`);
+  return out.join("\n");
+}

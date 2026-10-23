@@ -10,4 +10,5 @@ This repo is the source of truth for every Tangi project's look, components and 
 - Before finishing: `pnpm check` (build + typecheck + showcase build), and look at the showcase (`pnpm dev`) in light and dark.
 - Release with `pnpm release patch|minor|major` on a clean tree.
 - `GUIDELINES.md` is what agents in other projects read. Keep it in step with tokens and components.
-- `templates/AGENTS.project.md` is the block written into projects' `AGENTS.md`; keep the start/end markers intact.
+- `templates/AGENTS.project.md` is the block written into projects' `AGENTS.md`; keep the start/end markers intact. `update` and `check` read the synced version from its "`@tangi/design` v{{version}}" text, so keep that too.
+- `bin/check.mjs` is the drift scanner behind `tangi-design check`. When a guideline becomes mechanically checkable, add a rule there.

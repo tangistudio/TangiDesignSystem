@@ -4,6 +4,11 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- `tangi-design check`: reports whether a project is connected, behind, or has changes it hasn't applied yet, plus drift (hard-coded colours with the token they probably are, default Tailwind palette classes, other icon libraries, web fonts) with file:line. Exits 1 when anything is off; `--json` for scripts. Works in projects that aren't connected yet: `node "<design system>/bin/tangi-design.mjs" check`.
+- Exceptions: a `tangi-exception: why` comment on or above a line, or `"tangiDesign": { "ignore": ["src/illustrations/**"] }` in package.json.
+- `tangi-design update` now lists every change since the version recorded in the project's AGENTS.md block, so linked (`link:`) projects see what they still need to apply.
+- **Migration:** run `npx tangi-design update` to refresh the AGENTS.md block (it now mentions `check`), then `npx tangi-design check` and fix or mark what it finds.
+
 ## 0.2.0 · 2026-10-22
 
 - New colour `ink-warning` (`text-ink-warning`, `var(--tangi-ink-warning)`): darker orange for warning text, AA on Apricot; light #a84a00, dark #ffa45c. Same as Tangi Voice's `--tangi-text-warning`.

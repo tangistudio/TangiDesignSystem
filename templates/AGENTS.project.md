@@ -12,7 +12,9 @@ Rules:
 - Light ("Apricot") is the default theme; dark ("Mocha") is `class="tangi-dark"` on `<html>`. Check both.
 
 When the user asks to **pull / update the Tangi design system**:
-1. Run `npx tangi-design update`. It installs the newest released version, refreshes this block, and prints the changelog since the old version.
+1. Run `npx tangi-design update`. It installs the newest released version, refreshes this block, and prints every change since this project last synced.
 2. Apply every **Migration** note it printed, then run the project's typecheck/build/tests and look at the main screens in both themes.
 3. Summarise for the user what changed in this project.
+
+To see whether the project is consistent with the system, run `npx tangi-design check`: version status, unapplied changes, and drift (hard-coded colours, default Tailwind palette, other icon libraries, web fonts) with file:line. Fix drift with tokens and `@tangi/design/react`; mark a deliberate, user-approved exception with a `tangi-exception: why` comment, or list illustration/experiment folders under `"tangiDesign": { "ignore": [...] }` in package.json.
 <!-- tangi-design:end -->

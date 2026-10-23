@@ -40,6 +40,16 @@ pnpm dev        # http://localhost:5199 (tokens, type, buttons, tiles, icons, ma
 
 Projects pin an exact version, so a change here never surprises a project until you pull it there.
 
+### Staying consistent
+
+`npx tangi-design check`, run in a project, reports:
+- whether it's connected, behind the newest version, or has changes since it last synced that it hasn't applied (with the changelog);
+- drift, with file:line: hard-coded colours (and the token each probably is), default Tailwind palette classes, other icon libraries, web fonts.
+
+It exits 1 when anything is off, so it can run before commits or in CI (`--json` for scripts). It also works in a project that isn't connected yet: `node "/Users/sepidehsabour/Tangi Design System/bin/tangi-design.mjs" check`. Deliberate exceptions get a `tangi-exception: why` comment; illustration or experiment folders go under `"tangiDesign": { "ignore": [...] }` in the project's package.json.
+
+Each project can also have a scheduled agent check-up (an Automation in VS Code Agents) that runs the check every morning and reports back.
+
 Each project's `AGENTS.md` gets a managed block (from `templates/AGENTS.project.md`) telling any AI agent working there to follow `GUIDELINES.md`, use the tokens and components, never fork the system, and how to update. If `.github/copilot-instructions.md` or `CLAUDE.md` exist, they get the block too.
 
 ## Use it in a project
