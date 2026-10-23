@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.2.0 · 2026-10-22
+
 - New colour `ink-warning` (`text-ink-warning`, `var(--tangi-ink-warning)`): darker orange for warning text, AA on Apricot; light #a84a00, dark #ffa45c. Same as Tangi Voice's `--tangi-text-warning`.
 - New icon `House` (Hugeicons Home01).
 - **Migration:** none. Projects that hard-coded a warning-text orange can switch to `text-ink-warning`.
