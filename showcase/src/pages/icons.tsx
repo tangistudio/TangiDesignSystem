@@ -1,11 +1,11 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import * as All from "@tangi/design/icons";
-import { Icon, filledParts, type IconData } from "@tangi/design/icons";
+import { Icon, type IconData } from "@tangi/design/icons";
 import { Button, Chip, Segmented, SearchField, Switch, X } from "@tangi/design/react";
 import inUse from "../icons-in-use.json";
 import { Code, Page } from "../ui";
 
-type Entry = { name: string; data: IconData; fillable: boolean; apps?: string[] };
+type Entry = { name: string; data: IconData; apps?: string[] };
 const USED = inUse as Record<string, string[]>;
 
 // The library exports each icon under several names (Kanban, KanbanIcon, KanbanFreeIcons); keep one "…Icon" name per icon.
@@ -15,7 +15,7 @@ const LIBRARY: Entry[] = (() => {
   for (const [name, data] of Object.entries(All)) {
     if (!name.endsWith("Icon") || !Array.isArray(data) || seen.has(data)) continue;
     seen.add(data);
-    out.push({ name, data: data as IconData, fillable: filledParts(data as IconData).fillable, apps: USED[name] });
+    out.push({ name, data: data as IconData, apps: USED[name] });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 })();
@@ -25,7 +25,6 @@ const PAGE = 240;
 export default function Icons() {
   const [q, setQ] = useState("");
   const [variant, setVariant] = useState<"stroke" | "filled" | "both">("both");
-  const [only, setOnly] = useState<"all" | "fillable" | "nofill">("all");
   const [ours, setOurs] = useState(false);
   const [shown, setShown] = useState(PAGE);
   const [picked, setPicked] = useState<Entry | null>(null);
@@ -33,9 +32,9 @@ export default function Icons() {
   const matches = useMemo(
     () =>
       LIBRARY.filter(
-        (e) => (!ours || e.apps) && (!query || e.name.toLowerCase().includes(query)) && (only === "all" || (only === "fillable" ? e.fillable : !e.fillable)),
+        (e) => (!ours || e.apps) && (!query || e.name.toLowerCase().includes(query)),
       ),
-    [query, only, ours],
+    [query, ours],
   );
   const reset = () => setShown(PAGE);
 
@@ -65,16 +64,6 @@ export default function Icons() {
               { value: "stroke", label: "Stroke" },
               { value: "filled", label: "Filled" },
               { value: "both", label: "Both" },
-            ]}
-          />
-          <Segmented
-            label="Filter"
-            value={only}
-            onChange={(v) => (setOnly(v), reset())}
-            options={[
-              { value: "all", label: "All" },
-              { value: "fillable", label: "Fills" },
-              { value: "nofill", label: "Line only" },
             ]}
           />
           <label className="text-ink-dull flex items-center gap-2 text-sm">
