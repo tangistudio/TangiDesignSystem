@@ -128,6 +128,11 @@ export declare const GithubLogo: import("react").ForwardRefExoticComponent<Omit<
     /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
     weight?: "regular" | "bold" | "fill";
 } & import("react").RefAttributes<SVGSVGElement>>;
+export declare const House: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+} & import("react").RefAttributes<SVGSVGElement>>;
 export declare const Image: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
     size?: number;
     /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */

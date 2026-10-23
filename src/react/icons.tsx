@@ -36,6 +36,7 @@ import {
   FileMusicIcon,
   GithubIcon,
   HistoryIcon,
+  Home01Icon,
   Image01Icon,
   Loading03Icon,
   LaptopIcon,
@@ -121,6 +122,7 @@ export const FilmScript = icon(Film01Icon, "FilmScript");
 export const FilmSlate = icon(ClapperboardIcon, "FilmSlate");
 export const GearSix = icon(Settings02Icon, "GearSix");
 export const GithubLogo = icon(GithubIcon, "GithubLogo");
+export const House = icon(Home01Icon, "House");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
 // Only the laptop's screen fills on hover (like the mic); the base stays a line. The screen is an open line in the icon,

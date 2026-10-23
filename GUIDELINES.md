@@ -22,6 +22,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Secondary buttons, option tiles | `app-button` |
 | Hover / selected / pressed | `app-hover` / `app-selected` / `app-active` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
+| Warning text | `ink-warning` (for warning icons and fills, `status-warning`) |
 | Primary action, focus ring, selection | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent` |
 | Stop / live recording | `recording` |
 | Icon wells and soft highlights | `accent` at 15% (`bg-accent/15 text-accent`) |
