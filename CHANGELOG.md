@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.4.0 · 2026-10-23
+
 - **Surfaces consolidated.** 23 core colours instead of 57 near-duplicates: `app`, `app-box` (raised), `app-dark-box` (sunken), `sidebar`, `app-hover`, `app-selected`, `app-active`, `app-line`, `app-divider`, `sidebar-line`, … Every other surface name still works as an alias of a core token, so nothing breaks, but a few look slightly different: `app-input`, `app-button`, `app-overlay`, `app-light-box`, `app-focus`, `menu`, `sidebar-box` and `bubble` are now exactly `app-box`; `app-darker-box`, `app-overlay-shade` and `app-slider` are `app-dark-box`; `menu-hover` and `sidebar-button` are `app-hover`; `app-frame` and the scrollbar are `app-divider`; `card-ink` is `ink` and `bubble-ink` is `ink-dull`. Dark `app-divider` is now a visible line (#5a4435) instead of near-black.
 - **Palette:** `red`, `orange`, `amber`, `green`, `teal`, `blue`, `purple`, `pink`, `cocoa`, `stone`, each as `{hue}-faint`, `{hue}` and `{hue}-ink`, in both themes (Tailwind `bg-green-faint`, `text-blue-ink`; CSS `var(--tangi-purple)`). Computed in OKLCH to sit with the brand; ink steps are checked for 4.5:1.
 - `status-success/warning/error/info` now point to the palette's green, amber, red and blue (slightly warmer than before). The danger button uses `on-accent` text.
