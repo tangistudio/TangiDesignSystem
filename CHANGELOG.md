@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.4.2 · 2026-10-23
+
 - Credits: the Icons page, README and guidelines name the icon set (Hugeicons Stroke Rounded, free, MIT); `THIRD-PARTY-NOTICES.md` carries its license and ships with the package.
 - **Migration:** none.
 
