@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Credits: the Icons page, README and guidelines name the icon set (Hugeicons Stroke Rounded, free, MIT); `THIRD-PARTY-NOTICES.md` carries its license and ships with the package.
+- **Migration:** none.
+
 ## 0.4.1 · 2026-10-23
 
 - Filled icons: inner shapes are cut out at their full size (shape plus stroke), so small details stay readable; lines that only touch a shape (an alarm clock's feet) are no longer cut out of it. Hand-made rules for icons that need them live in `src/react/fill-overrides.ts` (Cos: no fill; Cottage: the house filled, window and door cut out).

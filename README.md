@@ -122,3 +122,7 @@ Tangi Voice currently keeps its own copy (`src/tangi.css`, `src/icons.tsx`, `src
 - `pnpm build`: tokens → `dist/` (CSS variables, Tailwind theme, JS), then compile the React components. Commit `dist/`.
 - `pnpm check`: build, typecheck and a production build of the showcase.
 - `pnpm release patch|minor|major`: see above.
+
+## Credits
+
+Icons are [Hugeicons](https://hugeicons.com) Stroke Rounded, the free MIT-licensed set; see [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md). Only the free icons may be used here: Hugeicons Pro can't be redistributed.

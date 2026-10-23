@@ -45,7 +45,8 @@
     "tokens",
     "GUIDELINES.md",
     "CHANGELOG.md",
-    "README.md"
+    "README.md",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
     "build": "node scripts/build-tokens.mjs && tsc -p tsconfig.build.json",

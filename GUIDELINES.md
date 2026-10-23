@@ -81,7 +81,7 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 
 ## 6. Icons
 
-One set: **Hugeicons Stroke Rounded**, all of it (about 6,000 icons). 16 px default with a 1.8 stroke; 20 px inside tiles and big buttons. Never mix in another icon library.
+One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-licensed set, all of it (about 6,000 icons). Never add Hugeicons Pro icons: they can't be redistributed. 16 px default with a 1.8 stroke; 20 px inside tiles and big buttons. Never mix in another icon library.
 
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.

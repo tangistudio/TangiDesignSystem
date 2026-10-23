@@ -40,7 +40,18 @@ export default function Icons() {
   const reset = () => setShown(PAGE);
 
   return (
-    <Page title="Icons" intro={`${LIBRARY.length.toLocaleString()} icons, all part of the Tangi set.`}>
+    <Page
+      title="Icons"
+      intro={
+        <>
+          {LIBRARY.length.toLocaleString()} icons from{" "}
+          <a className="text-accent underline-offset-4 hover:underline" href="https://hugeicons.com" target="_blank" rel="noreferrer">
+            Hugeicons
+          </a>{" "}
+          Stroke Rounded (free, MIT), all part of the Tangi set.
+        </>
+      }
+    >
       <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n<Icon icon={Calendar03Icon} variant="filled" />`}</Code>
 
       <section>
