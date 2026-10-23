@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.5.0 · 2026-10-23
+
 - **Palette ramps:** every hue (`red` … `stone`) now has `100`–`900` for illustration, marketing and charts, the same in both themes (`bg-blue-300`, `var(--tangi-blue-300)`). `tangi-design check` accepts them.
 - **Tailwind's default palette is switched off** in `@tangi/design/tailwind.css`: only Tangi colours (plus `white` and `black`) exist.
 - Tokens regrouped: accent, interface, buttons (`recording`), mascot and marketing colours. GUIDELINES opens with Tangi's character and lists every alias.
