@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.7.1 · 2026-10-23
+
 From Tangi Voice:
 - Zip folder (`FolderZipIcon`, `FolderZip`, e.g. "Save each line separately") has no filled version: filled, the zip broke into a blob. It stays a line, like New voice and New project.
 - Trash (`Delete02Icon`, `Trash`): only the bin fills. The lid and handle stay a line; the two inner lines stay see-through gaps.
