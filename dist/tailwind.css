@@ -32,6 +32,8 @@
   --color-app-hover: var(--tangi-app-hover);
   --color-app-selected: var(--tangi-app-selected);
   --color-app-active: var(--tangi-app-active);
+  --color-row-hover: var(--tangi-row-hover);
+  --color-row-selected: var(--tangi-row-selected);
   --color-app-line: var(--tangi-app-line);
   --color-app-divider: var(--tangi-app-divider);
   --color-sidebar-line: var(--tangi-sidebar-line);

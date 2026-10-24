@@ -5,6 +5,7 @@
 import { forwardRef, type SVGProps } from "react";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { Icon as AnyIcon } from "./Icon.js";
+import { pickedFill } from "./fill.js";
 import {
   Add01Icon,
   Alert02Icon,
@@ -66,32 +67,26 @@ export const ICON_SIZE = 16;
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
   size?: number;
-  /** "bold" (and "fill" on non-fillable icons) is a thicker line. Fillable icons always fill on hover instead. */
+  /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
   weight?: "regular" | "bold" | "fill";
   /** "filled" draws the solid version (closed shapes filled, details cut out). */
   variant?: "stroke" | "filled";
 };
 export type Icon = ReturnType<typeof icon>;
 
-// Fillable icons (play, pause, stop, mic, sparkle) are outlines that turn solid when their button or link is
-// hovered. Only closed shapes fill; open strokes like a mic stand stay lines. CSS: components.css (.tg-icon-fill).
-function hoverFill(svg: IconSvgElement): IconSvgElement {
-  return svg.map(([tag, attrs]) => {
-    const closed = tag !== "path" || /z\s*$/i.test(String(attrs.d ?? ""));
-    return [tag, closed ? { ...attrs, className: "tg-icon-fill" } : attrs];
-  }) as unknown as IconSvgElement;
-}
-
-export function icon(svg: IconSvgElement, name: string, fillable = false) {
-  const data = fillable ? hoverFill(svg) : svg;
+// Icons with a hand-picked fill (fill-overrides.ts) turn solid when their button, link, menu item or tile is hovered,
+// focused or highlighted (CSS: .tg-icon-fill / .tg-icon-knock). Icons without one stay lines (arrows, X, keys, …).
+export function icon(svg: IconSvgElement, name: string) {
+  const picked = !!pickedFill(svg as never) && !pickedFill(svg as never)?.none;
   const C = forwardRef<SVGSVGElement, IconProps>(function I({ size = ICON_SIZE, weight = "regular", variant = "stroke", className, style, ...rest }, ref) {
-    if (variant === "filled") return <AnyIcon ref={ref} icon={svg as never} variant="filled" size={size} className={className} style={style} {...rest} />;
+    if (variant === "filled" || (picked && weight !== "bold"))
+      return <AnyIcon ref={ref} icon={svg as never} variant={variant === "filled" ? "filled" : "hover"} size={size} className={className} style={style} {...rest} />;
     return (
       <HugeiconsIcon
         ref={ref}
-        icon={data}
+        icon={svg}
         size={size}
-        strokeWidth={weight === "bold" || (weight === "fill" && !fillable) ? 2.2 : 1.8}
+        strokeWidth={weight === "bold" || weight === "fill" ? 2.2 : 1.8}
         className={className}
         aria-hidden={rest["aria-label"] ? undefined : true}
         {...rest}
@@ -129,24 +124,18 @@ export const GithubLogo = icon(GithubIcon, "GithubLogo");
 export const House = icon(Home01Icon, "House");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
-// Only the laptop's screen fills on hover (like the mic); the base stays a line. The screen is an open line in the icon,
-// so it gets its own closed shape underneath.
-const LaptopFillable = [
-  ["path", { d: "M8.5 3.5H15.5C17.857 3.5 19.035 3.5 19.768 4.232C20.5 4.964 20.5 6.143 20.5 8.5V16.5H3.5V8.5C3.5 6.143 3.5 4.964 4.232 4.232C4.964 3.5 6.143 3.5 8.5 3.5Z", stroke: "none", className: "tg-icon-fill", key: "screen" }],
-  ...LaptopIcon,
-] as unknown as IconSvgElement;
-export const Laptop = icon(LaptopFillable, "Laptop");
+export const Laptop = icon(LaptopIcon, "Laptop");
 export const Lock = icon(SquareLock02Icon, "Lock");
-export const Microphone = icon(Mic02Icon, "Microphone", true);
+export const Microphone = icon(Mic02Icon, "Microphone");
 export const Moon = icon(Moon02Icon, "Moon");
-export const Pause = icon(PauseIcon, "Pause", true);
+export const Pause = icon(PauseIcon, "Pause");
 export const PencilSimple = icon(PencilEdit02Icon, "PencilSimple");
-export const Play = icon(PlayIcon, "Play", true);
+export const Play = icon(PlayIcon, "Play");
 export const Plus = icon(Add01Icon, "Plus");
 export const Presentation = icon(Presentation01Icon, "Presentation");
 export const Shuffle = icon(ShuffleIcon, "Shuffle");
-export const Sparkle = icon(SparklesIcon, "Sparkle", true);
-export const Stop = icon(StopIcon, "Stop", true);
+export const Sparkle = icon(SparklesIcon, "Sparkle");
+export const Stop = icon(StopIcon, "Stop");
 export const Sun = icon(Sun03Icon, "Sun");
 export const Trash = icon(Delete02Icon, "Trash");
 export const UploadSimple = icon(Upload01Icon, "UploadSimple");

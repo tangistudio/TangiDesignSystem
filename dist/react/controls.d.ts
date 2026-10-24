@@ -1,4 +1,4 @@
-import { type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { type IconLike } from "./components.js";
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
@@ -94,3 +94,12 @@ export declare function Dialog({ open, onClose, eyebrow, title, children, footer
     footer?: ReactNode;
     width?: number;
 }): import("react").JSX.Element | null;
+/** The picked row's mark: a little orange dot with a white tick. */
+export declare function Picked({ className }: {
+    className?: string;
+}): import("react").JSX.Element;
+/** A row you pick from (voice lists, menus, history). Hover is a light tint, selected a stronger one plus the Picked mark. */
+export declare const Option: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {
+    selected?: boolean;
+    leading?: ReactNode;
+} & import("react").RefAttributes<HTMLButtonElement>>;

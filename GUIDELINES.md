@@ -28,6 +28,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Sunken: wells, tracks, segmented and progress backgrounds | `app-dark-box` |
 | Sidebar | `sidebar`, with `sidebar-line` for its borders |
 | Hover / selected / pressed | `app-hover` / `app-selected` / `app-active` |
+| Rows you pick from (voice lists, menus, history, pickers): hover / selected | `row-hover` (accent 5%) / `row-selected` (accent 13%) plus the `Picked` mark. Pointing should never look like choosing. |
 | Borders / strong lines and dividers | `app-line` / `app-divider` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
 | Warning text | `ink-warning` |
@@ -96,6 +97,7 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Forms:** `Field` (label, optional, hint or error) around `Input`, `Textarea`, `Select`; `SearchField`; `Checkbox`; `Switch`. Focus is a tangerine border and soft ring, never browser blue.
 - **Pickers:** `Segmented` for a few views of the same content (By project / By day / Board); `DayPicker` for a week of days (today in tangerine, the picked day tinted); `Select` for one of many.
 - **Content:** `List` + `ListRow` (leading checkbox, label, trailing meta), `Board` + `BoardColumn` + `BoardCard`, `Chip` (dates, tags, statuses; `variant="accent"` for Today, `tone` for a palette colour), `Count` ("0/7"), `Dot` (project colour), `Progress`.
+- **Choosing one thing from a list:** `Option` (`tg-option`) rows: hover `row-hover`, selected `row-selected` plus `<Picked />` (an orange dot with a white tick). Use it for voice lists, right-click menus, engine tiles, history and picture pickers.
 - **Overlays:** `Dialog` (eyebrow, title, fields, footer with a quiet destructive action on the left, Cancel and the primary on the right). Escape and clicking outside close it.
 - Destructive actions confirm inline ("Sure?") rather than in a modal.
 
@@ -105,7 +107,7 @@ One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-lic
 
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.
-- Filled versions: `variant="filled"` on either. They're generated (closed shapes filled, details cut out), so about two thirds of the set have one; the rest become a bolder line. Use filled for the selected state of a nav item or toggle, not for decoration. If a filled icon looks wrong, report it so the system can add a hand-drawn override.
+- Filled versions: `variant="filled"` on any icon, and named icons with a hand-picked fill turn solid on hover. **Rule: an icon only gets a filled version if it reads cleanly at 16–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
 
 ## 7. The tangerines
 

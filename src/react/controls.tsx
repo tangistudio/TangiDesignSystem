@@ -3,6 +3,7 @@ import {
   useEffect,
   useId,
   useRef,
+  type ButtonHTMLAttributes,
   type CSSProperties,
   type HTMLAttributes,
   type InputHTMLAttributes,
@@ -11,7 +12,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import { cx, Button, type IconLike } from "./components.js";
-import { MagnifyingGlass, X } from "./icons.js";
+import { Check, MagnifyingGlass, X } from "./icons.js";
 
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
@@ -256,3 +257,25 @@ export function Dialog({
     </div>
   );
 }
+
+/** The picked row's mark: a little orange dot with a white tick. */
+export function Picked({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cx("tg-picked", className)}>
+      <Check size={12} weight="bold" />
+    </span>
+  );
+}
+
+/** A row you pick from (voice lists, menus, history). Hover is a light tint, selected a stronger one plus the Picked mark. */
+export const Option = forwardRef<HTMLButtonElement, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> & { selected?: boolean; leading?: ReactNode }>(
+  function Option({ selected, leading, children, className, ...rest }, ref) {
+    return (
+      <button ref={ref} type="button" aria-pressed={!!selected} className={cx("tg-option", className)} {...rest}>
+        {leading}
+        <span className="tg-option__label">{children}</span>
+        {selected && <Picked />}
+      </button>
+    );
+  },
+);

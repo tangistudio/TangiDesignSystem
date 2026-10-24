@@ -1,7 +1,9 @@
 import { createElement, forwardRef, useId, type SVGProps } from "react";
 import { filledParts, type IconData, type IconNode } from "./fill.js";
 
-export type IconVariant = "stroke" | "filled";
+/** "hover": a line icon that turns solid when its button, link, menu item or tile is hovered, focused or highlighted.
+ *  Only icons with a hand-picked fill (fill-overrides.ts) do this; others stay a line. */
+export type IconVariant = "stroke" | "filled" | "hover";
 export type AnyIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill"> & {
   /** Any icon from the Hugeicons set, e.g. `Mic02Icon` from "@tangi/design/icons". */
   icon: IconData;
@@ -20,7 +22,8 @@ const draw = (node: IconNode, i: number, over: Record<string, unknown> = {}) => 
 /** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
 export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
   const id = useId().replace(/:/g, "");
-  const parts = variant === "filled" ? filledParts(icon) : null;
+  const all = variant === "stroke" ? null : filledParts(icon);
+  const parts = variant === "hover" && !all?.picked ? null : all;
   const sw = strokeWidth ?? (variant === "filled" && !parts?.fillable && !parts?.plain ? 2.2 : 1.8);
   const line = { stroke: "currentColor", strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" };
   const svgProps = {
@@ -42,6 +45,7 @@ export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon
     );
   }
   const maskId = `tg-fill-${id}`;
+  const hover = variant === "hover" && parts.picked;
   return (
     <svg {...svgProps}>
       <defs>
@@ -58,8 +62,12 @@ export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon
           )}
         </mask>
       </defs>
-      <rect x={-4} y={-4} width={32} height={32} fill="currentColor" mask={`url(#${maskId})`} />
-      {parts.strokes.map((n, i) => draw(n, i, n[1].fill === "currentColor" ? {} : { ...line, fill: "none" }))}
+      <rect className={hover ? "tg-icon-fill" : undefined} x={-4} y={-4} width={32} height={32} fill="currentColor" mask={`url(#${maskId})`} />
+      {hover
+        ? hover.nodes.map((n, i) =>
+            n[1].stroke === "none" ? null : draw(n, i, { ...line, fill: "none", className: hover.hidden.includes(i) ? "tg-icon-knock" : undefined }),
+          )
+        : parts.strokes.map((n, i) => draw(n, i, n[1].fill === "currentColor" ? {} : { ...line, fill: "none" }))}
     </svg>
   );
 });

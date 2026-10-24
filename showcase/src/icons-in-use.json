@@ -23,14 +23,16 @@
     "Tangi Voice"
   ],
   "ArrowLeft02Icon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Planner"
   ],
   "ArrowRight01Icon": [
     "Tangi Voice"
   ],
   "ArrowRight02Icon": [
     "Tangi Voice",
-    "Tangi Downloader"
+    "Tangi Downloader",
+    "Tangi Planner"
   ],
   "ArrowTurnBackwardIcon": [
     "Tangi Voice"
@@ -40,6 +42,9 @@
   ],
   "AudioWave01Icon": [
     "Tangi Voice"
+  ],
+  "BlueskyIcon": [
+    "Tangi Downloader"
   ],
   "Book02Icon": [
     "Tangi Voice"
@@ -68,7 +73,8 @@
     "Tangi Voice"
   ],
   "Clock01Icon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Downloader"
   ],
   "CommandIcon": [
     "Tangi Voice"
@@ -92,6 +98,9 @@
   "EyeIcon": [
     "Tangi Voice"
   ],
+  "Facebook01Icon": [
+    "Tangi Downloader"
+  ],
   "FileExportIcon": [
     "Tangi Voice"
   ],
@@ -108,10 +117,17 @@
     "Tangi Voice"
   ],
   "FolderOpenIcon": [
+    "Tangi Voice",
     "Tangi Downloader"
+  ],
+  "FolderZipIcon": [
+    "Tangi Voice"
   ],
   "GithubIcon": [
     "Tangi Voice"
+  ],
+  "Globe02Icon": [
+    "Tangi Downloader"
   ],
   "GridViewIcon": [
     "Tangi Planner"
@@ -119,23 +135,26 @@
   "HeartIcon": [
     "Tangi Planner"
   ],
-  "HelpCircleIcon": [
-    "Tangi Downloader"
-  ],
   "HistoryIcon": [
     "Tangi Voice"
   ],
   "Home01Icon": [
     "Tangi Voice"
   ],
+  "HourglassIcon": [
+    "Tangi Downloader",
+    "Tangi Planner"
+  ],
   "HugeiconsIcon": [
     "Tangi Voice"
   ],
   "Image01Icon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Downloader"
   ],
   "InformationCircleIcon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Downloader"
   ],
   "InstagramIcon": [
     "Tangi Downloader"
@@ -150,6 +169,9 @@
     "Tangi Voice"
   ],
   "Link01Icon": [
+    "Tangi Downloader"
+  ],
+  "Linkedin01Icon": [
     "Tangi Downloader"
   ],
   "ListIcon": [
@@ -168,6 +190,9 @@
     "Tangi Voice",
     "Tangi Planner"
   ],
+  "NewTwitterIcon": [
+    "Tangi Downloader"
+  ],
   "OptionIcon": [
     "Tangi Voice"
   ],
@@ -175,13 +200,20 @@
     "Tangi Voice"
   ],
   "PencilEdit02Icon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Planner"
+  ],
+  "PinterestIcon": [
+    "Tangi Downloader"
   ],
   "PlayIcon": [
     "Tangi Voice"
   ],
   "Presentation01Icon": [
     "Tangi Voice"
+  ],
+  "RedditIcon": [
+    "Tangi Downloader"
   ],
   "Refresh01Icon": [
     "Tangi Voice"
@@ -197,7 +229,8 @@
     "Tangi Voice"
   ],
   "Settings02Icon": [
-    "Tangi Voice"
+    "Tangi Voice",
+    "Tangi Downloader"
   ],
   "Share08Icon": [
     "Tangi Voice",
@@ -205,6 +238,9 @@
   ],
   "ShuffleIcon": [
     "Tangi Voice"
+  ],
+  "SnapchatIcon": [
+    "Tangi Downloader"
   ],
   "SparklesIcon": [
     "Tangi Voice",
@@ -228,6 +264,12 @@
     "Tangi Downloader",
     "Tangi Planner"
   ],
+  "TiktokIcon": [
+    "Tangi Downloader"
+  ],
+  "TumblrIcon": [
+    "Tangi Downloader"
+  ],
   "Undo02Icon": [
     "Tangi Voice"
   ],
@@ -239,5 +281,14 @@
   ],
   "ViewOffSlashIcon": [
     "Tangi Voice"
+  ],
+  "VimeoIcon": [
+    "Tangi Downloader"
+  ],
+  "WifiDisconnected02Icon": [
+    "Tangi Downloader"
+  ],
+  "YoutubeIcon": [
+    "Tangi Downloader"
   ]
 }

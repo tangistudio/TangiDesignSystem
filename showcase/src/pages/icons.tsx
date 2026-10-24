@@ -48,6 +48,8 @@ export default function Icons() {
             Hugeicons
           </a>{" "}
           Stroke Rounded (free, MIT), all part of the Tangi set.
+          <br />
+          An icon only gets a filled version if it reads cleanly at 16–20 px; otherwise it stays a line, even on hover.
         </>
       }
     >

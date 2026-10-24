@@ -21,6 +21,8 @@ export declare const tokens: {
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
+      "row-hover": string;
+      "row-selected": string;
       "app-line": string;
       "app-divider": string;
       "sidebar-line": string;
@@ -110,6 +112,8 @@ export declare const tokens: {
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
+      "row-hover": string;
+      "row-selected": string;
       "app-line": string;
       "app-divider": string;
       "sidebar-line": string;
@@ -272,6 +276,16 @@ export declare const tokens: {
       "use": string;
     };
     "app-active": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "row-hover": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "row-selected": {
       "group": string;
       "kind": string;
       "use": string;

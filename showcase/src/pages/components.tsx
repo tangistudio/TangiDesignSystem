@@ -30,6 +30,8 @@ import {
   Textarea,
   Tile,
   Waveform,
+  Option,
+  Picked,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -219,6 +221,43 @@ export function Inputs() {
   );
 }
 
+function OptionList() {
+  const voices = ["Me, chatty", "Me, slow and dramatic", "Pear (AI)", "Lemon (AI)"];
+  const [voice, setVoice] = useState(voices[0]);
+  return (
+    <Example
+      title="Hover vs selected"
+      note="Pointing should never look like choosing."
+      code={`<Option selected={v === voice} onClick={() => setVoice(v)}>{v}</Option>\n// CSS: .tg-option, bg-row-hover / bg-row-selected, <Picked />`}
+    >
+      <div className="grid gap-6 md:grid-cols-[280px_1fr]">
+        <div className="bg-app-box border-app-line rounded-2xl border p-1.5">
+          {voices.map((v) => (
+            <Option key={v} selected={v === voice} onClick={() => setVoice(v)} leading={<Microphone />}>
+              {v}
+            </Option>
+          ))}
+        </div>
+        <div className="space-y-2 text-sm">
+          {(
+            [
+              ["Hover", "row-hover", "accent 5%"],
+              ["Selected", "row-selected", "accent 13% + Picked"],
+            ] as const
+          ).map(([label, t, note]) => (
+            <div key={t} className="flex items-center gap-3 rounded-xl px-3 py-2" style={{ background: `var(--tangi-${t})` }}>
+              <span className="w-20 font-medium">{label}</span>
+              <code className="text-ink-dull text-xs">bg-{t}</code>
+              <span className="text-ink-faint ml-auto text-xs">{note}</span>
+              {t === "row-selected" && <Picked />}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Example>
+  );
+}
+
 export function Pickers() {
   const [view, setView] = useState<"project" | "day" | "board">("project");
   const start = new Date(2026, 9, 19);
@@ -230,6 +269,7 @@ export function Pickers() {
   const [day, setDay] = useState<Date>(start);
   return (
     <Page title="Pickers" intro="Choosing a view, a day, or one thing from a list.">
+      <OptionList />
       <Example
         title="Segmented control"
         note="A few views of the same content."

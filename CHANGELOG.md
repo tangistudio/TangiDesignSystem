@@ -4,6 +4,12 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- **Filled icons are hand-picked.** Rule: an icon only gets a filled version if it reads cleanly at 16–20 px; otherwise it stays a line, even on hover. `src/react/fill-overrides.ts` now holds Tangi Voice's per-icon table (`fill`, `knock`, `hole`, plus `add` for fill-only shapes like the pencil's body). It drives both `variant="filled"` and the hover fill. New voice (`AiVoiceIcon`), Export (`FileExportIcon`) and the music file (`FileMusicIcon`) have no filled version.
+- **Hover fill on more named icons.** Every named icon with a hand-picked fill (Copy, Trash, Gear, Clock, Folder, Eye, Info, Warning, …) now turns solid when its button, link, menu item, option or tile is hovered, focused or highlighted, not just mic, play, pause, stop, sparkle and laptop. `weight="bold"` keeps a plain thicker line. New `variant="hover"` on `<Icon>`.
+- **Hover vs selected for rows you pick from:** tokens `row-hover` (accent 5%) and `row-selected` (accent 13%) (`bg-row-hover`, `bg-row-selected`, `var(--tangi-row-hover)`); `Option` (`tg-option`) rows and the `Picked` mark (`tg-picked`). Pointing should never look like choosing.
+- **Migration:** use `Option` + `Picked` (or `bg-row-hover` / `bg-row-selected`) for voice lists, menus, engine tiles, history and picture pickers instead of `app-hover` / `app-selected`. Tangi Voice can drop its own `--row-hover`, `--row-selected` and `Picked` in favour of these once it moves onto the package.
+
 ## 0.5.0 · 2026-10-23
 
 - **Palette ramps:** every hue (`red` … `stone`) now has `100`–`900` for illustration, marketing and charts, the same in both themes (`bg-blue-300`, `var(--tangi-blue-300)`). `tangi-design check` accepts them.

@@ -318,14 +318,62 @@
     animation: tg-bar 0.8s ease-in-out infinite;
   }
 
-  /* Fillable icons: outline at rest, solid when their button/link is hovered or focused. */
+  /* Hand-picked icons (fill-overrides.ts): the fill fades in and inner details turn to see-through gaps when the
+     button, link, menu item, option or tile holding the icon is hovered, focused or highlighted. */
   .tg-icon-fill {
-    fill: currentColor;
-    fill-opacity: 0;
-    transition: fill-opacity var(--tangi-motion-base) ease;
+    opacity: 0;
+    transition: opacity var(--tangi-motion-base) ease;
   }
-  :is(button, a, [role="button"], label):is(:hover, :focus-visible):not(:disabled) .tg-icon-fill {
-    fill-opacity: 1;
+  .tg-icon-knock {
+    transition: opacity var(--tangi-motion-base) ease;
+  }
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-fill {
+    opacity: 1;
+  }
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-knock {
+    opacity: 0;
+  }
+
+  /* Rows you pick from (voice lists, menus, engine tiles, history, picture pickers). Hover is a light accent tint,
+     selected a clearly stronger one plus the Picked mark, so pointing never looks like choosing. */
+  .tg-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--tangi-radius-lg);
+    background: transparent;
+    color: var(--tangi-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--tangi-motion-base) ease;
+  }
+  .tg-option:is(:hover, :focus-visible, [data-highlighted]) {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-option:is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [data-selected]) {
+    background-color: var(--tangi-row-selected);
+  }
+  .tg-option__label {
+    flex: 1;
+    min-width: 0;
+  }
+  /* The picked mark: a little orange dot with a white tick. */
+  .tg-picked {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--tangi-accent);
+    color: var(--tangi-on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {

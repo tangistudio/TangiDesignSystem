@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useEffect, useId, useRef, } from "react";
 import { cx, Button } from "./components.js";
-import { MagnifyingGlass, X } from "./icons.js";
+import { Check, MagnifyingGlass, X } from "./icons.js";
 const toneVars = (tone) => tone ? { "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } : undefined;
 export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, type: "checkbox", className: cx("tg-checkbox", className), ...rest });
@@ -96,3 +96,11 @@ export function Dialog({ open, onClose, eyebrow, title, children, footer, width 
         return null;
     return (_jsx("div", { className: "tg-backdrop", onMouseDown: (e) => e.target === e.currentTarget && onClose(), children: _jsxs("div", { ref: panel, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "tg-dialog tg-dialog--animate", style: { maxWidth: width }, children: [_jsxs("div", { className: "tg-dialog__header", children: [_jsxs("div", { children: [eyebrow && _jsx("div", { className: "tg-label", children: eyebrow }), _jsx("h2", { id: titleId, className: "tg-section-title", style: { fontSize: "var(--tangi-text-2xl)" }, children: title })] }), _jsx(Button, { size: "icon", variant: "ghost", "aria-label": "Close", "data-close": true, onClick: onClose, children: _jsx(X, {}) })] }), children, footer && _jsx("div", { className: "tg-dialog__footer", children: footer })] }) }));
 }
+/** The picked row's mark: a little orange dot with a white tick. */
+export function Picked({ className }) {
+    return (_jsx("span", { "aria-hidden": true, className: cx("tg-picked", className), children: _jsx(Check, { size: 12, weight: "bold" }) }));
+}
+/** A row you pick from (voice lists, menus, history). Hover is a light tint, selected a stronger one plus the Picked mark. */
+export const Option = forwardRef(function Option({ selected, leading, children, className, ...rest }, ref) {
+    return (_jsxs("button", { ref: ref, type: "button", "aria-pressed": !!selected, className: cx("tg-option", className), ...rest, children: [leading, _jsx("span", { className: "tg-option__label", children: children }), selected && _jsx(Picked, {})] }));
+});

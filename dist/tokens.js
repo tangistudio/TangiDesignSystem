@@ -22,6 +22,8 @@ export const tokens = {
       "app-hover": "#f8e3c6",
       "app-selected": "#f6d9bd",
       "app-active": "#f2cca8",
+      "row-hover": "#fb78060d",
+      "row-selected": "#fb780621",
       "app-line": "#f2d8b6",
       "app-divider": "#d9c5a6",
       "sidebar-line": "#e0cdb0",
@@ -111,6 +113,8 @@ export const tokens = {
       "app-hover": "#33241b",
       "app-selected": "#4a2d1d",
       "app-active": "#5a3622",
+      "row-hover": "#fb78060d",
+      "row-selected": "#fb780621",
       "app-line": "#3f2e24",
       "app-divider": "#5a4435",
       "sidebar-line": "#33241b",
@@ -276,6 +280,16 @@ export const tokens = {
       "group": "States",
       "kind": "core",
       "use": "Pressed."
+    },
+    "row-hover": {
+      "group": "States",
+      "kind": "core",
+      "use": "Hover on a row you pick from (voice lists, menus, history): accent at 5%. Pointing should never look like choosing."
+    },
+    "row-selected": {
+      "group": "States",
+      "kind": "core",
+      "use": "The picked row: accent at 13%, with the Picked mark."
     },
     "app-line": {
       "group": "Lines",

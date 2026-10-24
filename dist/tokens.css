@@ -153,6 +153,8 @@
   --tangi-app-hover: #f8e3c6;
   --tangi-app-selected: #f6d9bd;
   --tangi-app-active: #f2cca8;
+  --tangi-row-hover: #fb78060d;
+  --tangi-row-selected: #fb780621;
   --tangi-app-line: #f2d8b6;
   --tangi-app-divider: #d9c5a6;
   --tangi-sidebar-line: #e0cdb0;
@@ -247,6 +249,8 @@
   --tangi-app-hover: #33241b;
   --tangi-app-selected: #4a2d1d;
   --tangi-app-active: #5a3622;
+  --tangi-row-hover: #fb78060d;
+  --tangi-row-selected: #fb780621;
   --tangi-app-line: #3f2e24;
   --tangi-app-divider: #5a4435;
   --tangi-sidebar-line: #33241b;

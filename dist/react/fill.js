@@ -4,6 +4,23 @@
 // Lines outside every filled shape (an alarm clock's feet, a mic stand) stay as they are.
 // Icons that don't work this way get a hand-made rule in fill-overrides.ts.
 import { overrideFor } from "./fill-overrides.js";
+/** Builds the filled version exactly as a hand-picked rule says. */
+function fromOverride(data, o) {
+    const nodes = [...data, ...(o.add ?? [])];
+    const used = new Set([...o.fill, ...(o.knock ?? []), ...(o.hole ?? [])]);
+    return {
+        mask: [
+            ...o.fill.map((i) => ({ node: nodes[i], as: "fill" })),
+            ...(o.hole ?? []).map((i) => ({ node: nodes[i], as: "hole" })),
+            ...(o.knock ?? []).map((i) => ({ node: nodes[i], as: "knockout" })),
+        ],
+        strokes: nodes.filter((n, i) => !used.has(i) && n[1].stroke !== "none"),
+        fillable: true,
+        picked: { nodes, hidden: [...(o.knock ?? []), ...(o.hole ?? [])] },
+    };
+}
+/** The hand-picked rule for an icon, if it has one. */
+export { overrideFor as pickedFill } from "./fill-overrides.js";
 // ---------- geometry: SVG path → polylines ----------
 function cubic(p0, p1, p2, p3, out) {
     for (let i = 1; i <= 8; i++) {
@@ -240,23 +257,22 @@ export function filledParts(data) {
     if (hit)
         return hit;
     const override = overrideFor(data);
+    if (override) {
+        const result = override.none ? { mask: [], strokes: [...data], fillable: false, plain: true } : fromOverride(data, override);
+        cache.set(data, result);
+        return result;
+    }
     const parts = data.map((node, index) => {
         const shape = nodeShape(node);
         const points = densify(shape.subpaths);
         const solid = node[1].fill === "currentColor" && !node[1].stroke;
-        const forced = !!override?.fill?.includes(index) || !!override?.holes?.includes(index);
-        return { node, index, shape, points, box: boxOf(points), area: polyArea(shape.subpaths), filled: (shape.closed || forced) && !solid, solid };
+        return { node, index, shape, points, box: boxOf(points), area: polyArea(shape.subpaths), filled: shape.closed && !solid, solid };
     });
-    if (override?.none) {
-        const result = { mask: [], strokes: [...data], fillable: false, plain: true };
-        cache.set(data, result);
-        return result;
-    }
     const shapes = parts.filter((p) => p.filled && p.area > 1.5 && p.points.length > 2);
     const containers = (p, min) => shapes.filter((s) => s !== p && s.area > p.area && coverage(p, s) >= min);
     const depth = new Map();
     for (const s of shapes)
-        depth.set(s, override?.fill?.includes(s.index) ? 0 : override?.holes?.includes(s.index) ? 1 : containers(s, 0.9).length);
+        depth.set(s, containers(s, 0.9).length);
     const isFilled = (s) => depth.get(s) % 2 === 0;
     // The shape a part sits in: the smallest one that covers it.
     const container = (p, min) => containers(p, min).sort((a, b) => a.area - b.area)[0];

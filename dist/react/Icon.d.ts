@@ -1,6 +1,8 @@
 import { type SVGProps } from "react";
 import { type IconData } from "./fill.js";
-export type IconVariant = "stroke" | "filled";
+/** "hover": a line icon that turns solid when its button, link, menu item or tile is hovered, focused or highlighted.
+ *  Only icons with a hand-picked fill (fill-overrides.ts) do this; others stay a line. */
+export type IconVariant = "stroke" | "filled" | "hover";
 export type AnyIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill"> & {
     /** Any icon from the Hugeicons set, e.g. `Mic02Icon` from "@tangi/design/icons". */
     icon: IconData;
