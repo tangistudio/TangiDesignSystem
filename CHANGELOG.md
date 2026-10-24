@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.7.0 · 2026-10-23
+
 From Tangi Voice:
 - New project (`FolderAddIcon`, `FolderPlus`) has no filled version: the plus disappeared into the fill. It stays a line, like New voice. The Icons page lists the line-only icons.
 - **Named icons match Tangi Voice's set.** Added `KeyCommand`, `KeyOption`, `KeyEnter`, `SpeakWave`, `VoiceSpark`, `Folder`, `FolderOpen`, `FolderZip`, `FolderPlus`, `Clock`, `Gear`, `LayoutIcon`, `SendUp`. `Export` is now `FileExportIcon` (was a share arrow).
