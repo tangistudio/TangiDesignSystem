@@ -1,8 +1,10 @@
 import { useDeferredValue, useMemo, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import * as All from "@tangi/design/icons";
-import { Icon, type IconData } from "@tangi/design/icons";
-import { Button, Chip, Segmented, SearchField, Switch, X } from "@tangi/design/react";
+import { Icon, filledParts, type IconData } from "@tangi/design/icons";
+import { Button, DownloadSimple, Info, Segmented, SearchField, Switch, Tooltip, X } from "@tangi/design/react";
 import inUse from "../icons-in-use.json";
+import apps from "../../../scripts/apps.json";
 import { Code, Page } from "../ui";
 
 type Entry = { name: string; data: IconData; apps?: string[] };
@@ -22,29 +24,37 @@ const LIBRARY: Entry[] = (() => {
 
 const PAGE = 240;
 
-// Icons whose filled version looked broken, so they stay a line (fill-overrides.ts).
-const LINE_ONLY: [string, IconData][] = [
-  ["New voice", All.AiVoiceIcon],
-  ["New project", All.FolderAddIcon],
-  ["Zip folder", All.FolderZipIcon],
-  ["History", All.HistoryIcon],
-  ["Export", All.FileExportIcon],
-  ["Music file", All.FileMusicIcon],
-];
+// Each app's own icon, from scripts/apps.json, so an icon's panel shows which apps use it.
+const APP_ICON = Object.fromEntries(apps.map((a) => [a.name, (All as unknown as Record<string, IconData>)[a.icon]]));
+
+const hasFill = (e: Entry) => filledParts(e.data).fillable;
+
+/** Downloads an icon as a 24 px SVG in currentColor. */
+function download(e: Entry, filled: boolean) {
+  const svg = renderToStaticMarkup(<Icon icon={e.data} size={24} variant={filled ? "filled" : "stroke"} />)
+    .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+    .replace(/ style="[^"]*"/, "");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  a.download = `${e.name.replace(/Icon$/, "")}${filled ? "-filled" : ""}.svg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 export default function Icons() {
   const [q, setQ] = useState("");
   const [variant, setVariant] = useState<"stroke" | "filled" | "both">("both");
   const [ours, setOurs] = useState(false);
+  const [lineOnly, setLineOnly] = useState(false);
   const [shown, setShown] = useState(PAGE);
   const [picked, setPicked] = useState<Entry | null>(null);
   const query = useDeferredValue(q.trim().toLowerCase().replace(/\s+/g, ""));
   const matches = useMemo(
     () =>
       LIBRARY.filter(
-        (e) => (!ours || e.apps) && (!query || e.name.toLowerCase().includes(query)),
+        (e) => (!ours || e.apps) && (!query || e.name.toLowerCase().includes(query)) && (!lineOnly || !hasFill(e)),
       ),
-    [query, ours],
+    [query, ours, lineOnly],
   );
   const reset = () => setShown(PAGE);
 
@@ -57,21 +67,15 @@ export default function Icons() {
           <a className="text-accent underline-offset-4 hover:underline" href="https://hugeicons.com" target="_blank" rel="noreferrer">
             Hugeicons
           </a>{" "}
-          Stroke Rounded (free, MIT), all part of the Tangi set.
-          <br />
-          Only the body fills, never small parts on top (the trash can fills its bin, not its lid). If a fill would look broken, the icon stays a line.
+          Stroke Rounded (free, MIT), all part of the Tangi set. Filled versions are made by us.{" "}
+          <Tooltip label="Only the body fills. If a fill would look broken, the icon stays a line." style={{ verticalAlign: "middle" }}>
+            <span tabIndex={0} aria-label="How filled versions are made" className="text-ink-faint hover:text-ink-dull inline-flex cursor-help">
+              <Info size={16} />
+            </span>
+          </Tooltip>
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <span className="tg-label">Line only</span>
-        {LINE_ONLY.map(([label, data]) => (
-          <span key={label} className="text-ink-dull inline-flex items-center gap-1.5">
-            <Icon icon={data} size={20} className="text-ink" />
-            {label}
-          </span>
-        ))}
-      </div>
       <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n<Icon icon={Calendar03Icon} variant="filled" />`}</Code>
 
       <section>
@@ -89,6 +93,9 @@ export default function Icons() {
           />
           <label className="text-ink-dull flex items-center gap-2 text-sm">
             <Switch checked={ours} onChange={(e) => (setOurs(e.target.checked), reset())} /> In our apps
+          </label>
+          <label className="text-ink-dull flex items-center gap-2 text-sm">
+            <Switch checked={lineOnly} onChange={(e) => (setLineOnly(e.target.checked), reset())} /> Line only
           </label>
           <span className="text-ink-faint ml-auto text-sm">{matches.length.toLocaleString()}</span>
         </div>
@@ -118,18 +125,33 @@ export default function Icons() {
       {picked && (
         <aside className="bg-app-box border-app-line fixed right-6 bottom-6 z-30 w-80 rounded-3xl border p-5" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
           <div className="flex items-start justify-between gap-2">
-            <div className="font-semibold">{picked.name}</div>
-            <Button size="icon" variant="ghost" aria-label="Close" onClick={() => setPicked(null)}>
-              <X />
-            </Button>
-          </div>
-          {picked.apps && (
-            <div className="mt-2 flex flex-wrap gap-1">
-              {picked.apps.map((a) => (
-                <Chip key={a}>{a}</Chip>
-              ))}
+            <div className="min-w-0">
+              <div className="truncate font-semibold">{picked.name}</div>
+              {picked.apps && (
+                <div className="mt-1.5 flex gap-1">
+                  {picked.apps.map((a) => (
+                    <Tooltip key={a} label={`In ${a}`}>
+                      <span tabIndex={0} aria-label={`In ${a}`} className="bg-app-dark-box text-ink-dull flex size-7 items-center justify-center rounded-lg">
+                        {APP_ICON[a] && <Icon icon={APP_ICON[a]} size={16} />}
+                      </span>
+                    </Tooltip>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
+            <div className="flex shrink-0 gap-1">
+              <Tooltip label={variant === "filled" ? "Download filled SVG" : "Download SVG"}>
+                <Button size="icon" variant="ghost" aria-label="Download SVG" onClick={() => download(picked, variant === "filled")}>
+                  <DownloadSimple />
+                </Button>
+              </Tooltip>
+              <Tooltip label="Close">
+                <Button size="icon" variant="ghost" aria-label="Close" onClick={() => setPicked(null)}>
+                  <X />
+                </Button>
+              </Tooltip>
+            </div>
+          </div>
           <div className="text-ink mt-4 grid grid-cols-4 items-end gap-3">
             {[16, 20, 24, 32].map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
