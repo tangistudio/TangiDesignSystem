@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.9.1 · 2026-10-23
+
 From Tangi Voice:
 - Tooltip: the tail is now in the middle. The tip is centred on whatever is hovered; it only shifts sideways to stay on screen, and the tail still points at the target's centre.
 - **Migration:** none; run `npx tangi-design update`.
