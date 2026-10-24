@@ -6,13 +6,13 @@ import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
 /* Snug, the Tangi tooltip. Timing and placement, shared by every tooltip:
    - shows after 500 ms of hovering, at once on keyboard focus; if another tip closed in the last 400 ms it shows at
      once too, so scanning a toolbar doesn't make you wait each time;
-   - 6 px from what it points at: above it, below if there's no room, always on screen, its tail on the target's centre;
+   - centred on what it points at, 6 px away: above it, below if there's no room; it only shifts sideways to stay on
+     screen, and its tail (in the middle) still points at the target's centre;
    - rendered in a portal on <body> (position: fixed), so a container's overflow or outline can never clip it;
    - hides on pointer leave, click, scroll or Esc. */
 export const TIP_DELAY = 500;
 const TIP_SKIP = 400;
 const TIP_GAP = 6;
-const TAIL = 18; // px from the bubble's left edge
 const EDGE = 8;
 let lastHidden = 0;
 const tipDelay = () => (Date.now() - lastHidden < TIP_SKIP ? 0 : TIP_DELAY);
@@ -41,13 +41,13 @@ function Floating({ target, children }) {
         const { width, height } = el.getBoundingClientRect();
         const cx = target.left + target.width / 2;
         const down = target.top - TIP_GAP - height < EDGE;
-        const left = Math.min(Math.max(cx - TAIL, EDGE), innerWidth - width - EDGE);
+        const left = Math.min(Math.max(cx - width / 2, EDGE), innerWidth - width - EDGE);
         setBelow(down);
         setStyle({
             position: "fixed",
             left,
             top: down ? target.bottom + TIP_GAP : target.top - TIP_GAP - height,
-            ["--tg-tip-arrow"]: `${cx - left - TAIL}px`,
+            ["--tg-tip-arrow"]: `${cx - (left + width / 2)}px`,
         });
     }, [target]);
     return createPortal(_jsx("span", { ref: tip, role: "tooltip", className: "tg-tip", "data-side": below ? "bottom" : "top", style: style, children: children }), document.body);

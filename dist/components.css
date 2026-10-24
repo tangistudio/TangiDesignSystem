@@ -816,8 +816,9 @@
     text-align: center;
   }
 
-  /* Tooltip ("Snug"): cream with a thin outline and no shadow, smaller than a button, a little outlined tail on the left
-     (18 px in, nudged by --tg-tip-arrow so it points at the target's centre). Drawn on <body>, position: fixed. */
+  /* Tooltip ("Snug"): cream with a thin outline and no shadow, smaller than a button, a little outlined tail in the
+     middle (nudged by --tg-tip-arrow when the tip shifts to stay on screen, so it still points at the target's centre).
+     Drawn on <body>, position: fixed. */
   .tg-tip {
     z-index: 70;
     display: flex;
@@ -843,7 +844,7 @@
     content: "";
     position: absolute;
     top: 100%;
-    left: calc(18px + var(--tg-tip-arrow, 0px));
+    left: calc(50% + var(--tg-tip-arrow, 0px));
     width: 8px;
     height: 8px;
     box-sizing: border-box;
