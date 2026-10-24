@@ -138,6 +138,15 @@
     color: var(--tangi-ink);
   }
 
+  /* Soft: the calm choice next to a red action ("Keep it"). Peach, no outline. */
+  .tg-button--soft {
+    background-color: var(--tangi-app-selected);
+    color: var(--tangi-ink);
+  }
+  .tg-button--soft:hover:not(:disabled) {
+    background-color: var(--tangi-app-active);
+  }
+
   .tg-button--danger {
     background-color: var(--tangi-status-error);
     color: var(--tangi-on-accent);
@@ -807,6 +816,75 @@
     text-align: center;
   }
 
+  /* Confirm dialog: asks before anything that can't be undone. The window dims warm and blurs; the card springs in. */
+  .tg-confirm {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: tg-fade-in var(--tangi-motion-base) ease;
+  }
+  .tg-confirm__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--tangi-scrim);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .tg-confirm__card {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    box-sizing: border-box;
+    padding: 28px;
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-app);
+    color: var(--tangi-ink);
+    text-align: center;
+    box-shadow: var(--tangi-shadow-confirm);
+    animation: tg-confirm-in 320ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  .tg-confirm[data-closing] {
+    animation: tg-fade-out var(--tangi-motion-base) ease forwards;
+  }
+  .tg-confirm[data-closing] .tg-confirm__card {
+    animation: tg-confirm-out var(--tangi-motion-base) ease forwards;
+  }
+  .tg-confirm__art {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .tg-confirm__title {
+    margin: 0;
+    font-size: var(--tangi-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .tg-confirm__body {
+    margin: 8px 0 0;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-base);
+  }
+  .tg-confirm__body > * {
+    display: block;
+  }
+  .tg-confirm__actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-confirm__card,
+    .tg-confirm[data-closing] .tg-confirm__card {
+      animation: none;
+    }
+  }
+
   /* Dialog parts (use with .tg-backdrop + .tg-dialog). */
   .tg-dialog__header {
     display: flex;
@@ -840,6 +918,21 @@
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.94);
+  }
+}
+@keyframes tg-confirm-in {
+  from {
+    transform: translateY(8px) scale(0.92);
+  }
+}
+@keyframes tg-confirm-out {
+  to {
+    transform: translateY(4px) scale(0.96);
+  }
+}
+@keyframes tg-fade-out {
+  to {
+    opacity: 0;
   }
 }
 @keyframes tg-fade-in {

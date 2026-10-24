@@ -32,6 +32,7 @@ import {
   Waveform,
   Option,
   Picked,
+  ConfirmDialog,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -68,6 +69,7 @@ export function Buttons() {
           <Button variant="primary" disabled>
             Disabled
           </Button>
+          <Button variant="soft">Keep it</Button>
           <Button variant="ghost">Ghost</Button>
           <ConfirmButton onConfirm={() => {}} title="Delete">
             <Trash /> Delete
@@ -81,6 +83,7 @@ export function Buttons() {
               ["Primary", [["", "accent"], ["hover", "accent-faint"], ["pressed", "accent-deep"], ["text", "on-accent"]]],
               ["Secondary", [["", "app-box"], ["border", "app-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-accent"]]],
+              ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],
               ["Ghost", [["hover", "app-hover"], ["text", "ink-dull"]]],
               ["Danger", [["", "status-error"], ["text", "on-accent"]]],
             ] as [string, [string, string][]][]
@@ -428,11 +431,42 @@ export function BoardPage() {
   );
 }
 
+const PEAR = new URL("../../../assets/avatars/pear.svg", import.meta.url).href;
+
+function Confirms() {
+  const [asking, setAsking] = useState<"voice" | "history" | null>(null);
+  const close = () => setAsking(null);
+  return (
+    <Example
+      title="Confirm"
+      note="Before anything that can't be undone. Two short lines max: what goes, what stays."
+      code={`<ConfirmDialog open={open} title="Delete Pear?" art={<img src={avatar} width={72} />}\n  onConfirm={remove} onClose={close}>\n  <span>This voice and its recording will be deleted.</span>\n  <span>Clips you already made stay in History.</span>\n</ConfirmDialog>`}
+    >
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={() => setAsking("voice")}>
+          <Trash /> Delete a voice
+        </Button>
+        <Button onClick={() => setAsking("history")}>Clear all of history</Button>
+      </div>
+      <ConfirmDialog open={asking === "voice"} title="Delete Pear?" art={<img src={PEAR} alt="" width={72} height={72} />} onConfirm={() => {}} onClose={close}>
+        <span>This voice and its recording will be deleted.</span>
+        <span>Clips you already made stay in History.</span>
+      </ConfirmDialog>
+      <ConfirmDialog open={asking === "history"} title="Clear all of history?" confirm="Clear it all" onConfirm={() => {}} onClose={close}>
+        <span>All 24 clips will be deleted.</span>
+        <span>Your voices and projects stay.</span>
+      </ConfirmDialog>
+    </Example>
+  );
+}
+
 export function Dialogs() {
   const [open, setOpen] = useState(false);
   return (
-    <Page title="Dialogs" intro="For a focused edit. An eyebrow label, a short title, fields, and the footer: a quiet destructive action on the left, Cancel and the primary on the right.">
+    <Page title="Dialogs" intro="Confirm before anything that can't be undone. A task dialog for a focused edit.">
+      <Confirms />
       <Example
+        title="Edit"
         code={`<Dialog open={open} onClose={close} eyebrow="Make a little space" title="A little detail."\n  footer={<>\n    <ConfirmButton className="tg-dialog__start" onConfirm={remove}><Trash /> Delete</ConfirmButton>\n    <Button variant="ghost" onClick={close}>Cancel</Button>\n    <Button variant="primary"><Check /> Save task</Button>\n  </>}>…fields…</Dialog>`}
       >
         <Button variant="primary" onClick={() => setOpen(true)}>

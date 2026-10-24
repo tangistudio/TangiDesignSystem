@@ -6,7 +6,7 @@ import { TangiPair } from "./mascot/TangiPair.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-export type ButtonVariant = "primary" | "secondary" | "recording" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "recording" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: ButtonSize };
 

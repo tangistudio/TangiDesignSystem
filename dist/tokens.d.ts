@@ -18,6 +18,7 @@ export declare const tokens: {
       "sidebar": string;
       "brown": string;
       "sky": string;
+      "scrim": string;
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
@@ -109,6 +110,7 @@ export declare const tokens: {
       "sidebar": string;
       "brown": string;
       "sky": string;
+      "scrim": string;
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
@@ -261,6 +263,11 @@ export declare const tokens: {
       "use": string;
     };
     "sky": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "scrim": {
       "group": string;
       "kind": string;
       "use": string;
@@ -841,10 +848,12 @@ export declare const tokens: {
     "light": {
       "card": string;
       "dialog": string;
+      "confirm": string;
     };
     "dark": {
       "card": string;
       "dialog": string;
+      "confirm": string;
     };
   };
   "brand": {

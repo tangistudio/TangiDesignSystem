@@ -19,6 +19,7 @@ export const tokens = {
       "sidebar": "#ede0cb",
       "brown": "#ecdcc4",
       "sky": "#e4f5f7",
+      "scrim": "#3c1e0a47",
       "app-hover": "#f8e3c6",
       "app-selected": "#f6d9bd",
       "app-active": "#f2cca8",
@@ -110,6 +111,7 @@ export const tokens = {
       "sidebar": "#150e0b",
       "brown": "#38231a",
       "sky": "#e4f5f7",
+      "scrim": "#3c1e0a47",
       "app-hover": "#33241b",
       "app-selected": "#4a2d1d",
       "app-active": "#5a3622",
@@ -265,6 +267,11 @@ export const tokens = {
       "group": "Surfaces",
       "kind": "core",
       "use": "Sky tint for illustrations and landing gradients."
+    },
+    "scrim": {
+      "group": "Surfaces",
+      "kind": "core",
+      "use": "Dims the window behind a confirm dialog: a warm brown at 28%, with a 2 px blur."
     },
     "app-hover": {
       "group": "States",
@@ -851,11 +858,13 @@ export const tokens = {
   "shadow": {
     "light": {
       "card": "0 0 0 1px rgba(90, 50, 20, 0.08)",
-      "dialog": "0 25px 50px -12px rgba(90, 50, 20, 0.25)"
+      "dialog": "0 25px 50px -12px rgba(90, 50, 20, 0.25)",
+      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)"
     },
     "dark": {
       "card": "0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7)",
-      "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.6)"
+      "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
+      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)"
     }
   },
   "brand": {

@@ -4,6 +4,12 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- **`ConfirmDialog`** (`tg-confirm`): asks before anything that can't be undone (delete a voice, a project, all of history). Warm dimmed, slightly blurred backdrop (new colour `scrim`); a centred card on the page colour, 28 px radius and padding, soft warm shadow (new `shadow-confirm`), springing in from 92%. Rendered into `<body>`. Optional picture, a short question, two short lines max (what goes, what stays). **Keep it** (focused) then the red action. Esc or the backdrop cancel.
+- New button variant `soft`: peach (`app-selected`, hover `app-active`), no outline. Used for Keep it.
+- `react-dom` (18+) is now a peer dependency (for the dialog's portal).
+- **Migration:** where the app deletes a whole thing (a project, a voice, all of something) without asking, or with a homemade modal or `window.confirm`, use `ConfirmDialog`. Keep `ConfirmButton` ("Sure?") for small in-place deletes.
+
 ## 0.7.2 · 2026-10-23
 
 From Tangi Voice:

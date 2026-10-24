@@ -4,7 +4,7 @@ export type IconLike = ComponentType<{
     size?: number;
 }>;
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
-export type ButtonVariant = "primary" | "secondary" | "recording" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "recording" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;

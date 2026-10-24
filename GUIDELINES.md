@@ -91,7 +91,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 
 Use `@tangi/design/react` before building anything. Without React, the same look is available as `tg-*` classes.
 
-- **Button** (`tg-button`): `primary` for the single next step, `secondary` for everything else, `recording` only for Stop, `ghost` for toolbar/icon actions, `danger` only inside a confirm. Icon goes before the label, except a forward arrow after it ("Make it →").
+- **Button** (`tg-button`): `primary` for the single next step, `secondary` for everything else, `soft` (peach) for "Keep it" next to a red action, `recording` only for Stop, `ghost` for toolbar/icon actions, `danger` only inside a confirm. Icon goes before the label, except a forward arrow after it ("Make it →").
 - **Tile** (`tg-tile`): a big choice between a few ways to start (Record / System audio / Upload). 20 px icon in a 40 px tinted well, optional one-line description.
 - **Panel** (`tg-panel`), **Card** (`tg-card`), **PageHeader**, **EmptyState** (with the tangerines), **SpeechBubble**, **Keys** (shortcut hints like ⌘↵), **Waveform**, **ConfirmButton** (asks "Sure?" instead of a native confirm dialog).
 - **Forms:** `Field` (label, optional, hint or error) around `Input`, `Textarea`, `Select`; `SearchField`; `Checkbox`; `Switch`. Focus is a tangerine border and soft ring, never browser blue.
@@ -99,7 +99,8 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Content:** `List` + `ListRow` (leading checkbox, label, trailing meta), `Board` + `BoardColumn` + `BoardCard`, `Chip` (dates, tags, statuses; `variant="accent"` for Today, `tone` for a palette colour), `Count` ("0/7"), `Dot` (project colour), `Progress`.
 - **Choosing one thing from a list:** `Option` (`tg-option`) rows: hover `row-hover`, selected `row-selected` plus `<Picked />` (an orange dot with a white tick). Use it for voice lists, right-click menus, engine tiles, history and picture pickers.
 - **Overlays:** `Dialog` (eyebrow, title, fields, footer with a quiet destructive action on the left, Cancel and the primary on the right). Escape and clicking outside close it.
-- Destructive actions confirm inline ("Sure?") rather than in a modal.
+- **Before anything that can't be undone** (delete a voice, a project, all of history): `ConfirmDialog`. The window dims warm (`scrim`) and blurs; the card has an optional picture (an avatar at 72 px), a short bold question ("Delete Pear?", "Clear all of history?"), then **two short lines max**: what goes, then what stays ("The script and its cast will be deleted." / "Recordings you already saved stay."). Buttons: **Keep it** first (`soft`, peach, focused), then the red action (`danger`: "Delete", "Clear it all"). Esc or the backdrop cancel.
+- Small, in-place deletes (one line of a script) confirm inline with `ConfirmButton` ("Sure?").
 
 ## 6. Icons
 

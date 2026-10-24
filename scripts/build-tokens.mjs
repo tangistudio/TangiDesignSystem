@@ -154,6 +154,7 @@ ${tw("text-", "text")}
 ${tw("radius-", "radius")}
   --shadow-card: var(--tangi-shadow-card);
   --shadow-dialog: var(--tangi-shadow-dialog);
+  --shadow-confirm: var(--tangi-shadow-confirm);
   --ease-tangi: var(--tangi-motion-ease);
 }
 

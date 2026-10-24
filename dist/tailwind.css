@@ -29,6 +29,7 @@
   --color-sidebar: var(--tangi-sidebar);
   --color-brown: var(--tangi-brown);
   --color-sky: var(--tangi-sky);
+  --color-scrim: var(--tangi-scrim);
   --color-app-hover: var(--tangi-app-hover);
   --color-app-selected: var(--tangi-app-selected);
   --color-app-active: var(--tangi-app-active);
@@ -226,6 +227,7 @@
   --radius-pill: var(--tangi-radius-pill);
   --shadow-card: var(--tangi-shadow-card);
   --shadow-dialog: var(--tangi-shadow-dialog);
+  --shadow-confirm: var(--tangi-shadow-confirm);
   --ease-tangi: var(--tangi-motion-ease);
 }
 
