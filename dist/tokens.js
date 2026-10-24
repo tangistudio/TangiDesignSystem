@@ -1,6 +1,6 @@
-// @tangi/design 0.8.0. Generated from tokens/tokens.json. Do not edit by hand.
+// @tangi/design 0.9.0. Generated from tokens/tokens.json. Do not edit by hand.
 export const tokens = {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "color": {
     "light": {
       "accent": "#fb7806",

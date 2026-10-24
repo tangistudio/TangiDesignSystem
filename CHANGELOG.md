@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.9.0 · 2026-10-23
+
 From Tangi Voice:
 - **Tooltip ("Snug")**: `Tooltip` (wrap an element; `label`, optional `combo` for a shortcut) and `TitleTips` (mount once; every `title="…"` uses it). Cream, 1 px `app-line` outline, no shadow, 13/18 px, padding 3×9, radius 11, flat keycaps (18 px, radius 6, 10 px glyphs), small outlined tail on the left pointing at the target's centre. 500 ms hover delay, instant on keyboard focus and within 400 ms of another tip; 6 px gap, above or below, kept on screen; drawn on `<body>`; hides on leave, click, scroll or Esc. CSS: `tg-tip`.
 - **Migration:** every icon-only button needs a tooltip: wrap it in `Tooltip`, or mount `<TitleTips />` at the app root and give it a `title`. Replace homemade tooltips and the browser's grey ones. Don't put essential information only in a tooltip.
