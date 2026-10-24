@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { keyLabel } from "./components.js";
 import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
 
-/* Snug, the Tangi tooltip. Timing and placement, shared by every tooltip:
+/* Cosy, the Tangi tooltip. Timing and placement, shared by every tooltip:
    - shows after 500 ms of hovering, at once on keyboard focus; if another tip closed in the last 400 ms it shows at
      once too, so scanning a toolbar doesn't make you wait each time;
    - centred on what it points at, 6 px away: above it, below if there's no room; it only shifts sideways to stay on
@@ -33,7 +33,7 @@ export function TipKeys({ combo }: { combo: string }) {
           const G = GLYPHS[k];
           return (
             <span key={k} aria-hidden>
-              {G ? <G size={10} weight="bold" /> : keyLabel(k)}
+              {G ? <G size={12} weight="bold" /> : keyLabel(k)}
             </span>
           );
         })}

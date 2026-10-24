@@ -20,7 +20,12 @@ const draw = (node: IconNode, i: number, over: Record<string, unknown> = {}) => 
 };
 
 /** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
-export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon, size = 16, variant = "stroke", strokeWidth, style, ...rest }, ref) {
+/** Icons left at the default size get this class, so CSS can size them by where they sit (18 px in buttons). */
+const AUTO = "tg-icon-auto";
+
+export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon, size: sizeProp, variant = "stroke", strokeWidth, style, className: cls, ...rest }, ref) {
+  const size = sizeProp ?? 16;
+  const className = sizeProp === undefined ? (cls ? `${AUTO} ${cls}` : AUTO) : cls;
   const id = useId().replace(/:/g, "");
   const all = variant === "stroke" ? null : filledParts(icon);
   const parts = variant === "hover" && !all?.picked ? null : all;
@@ -33,6 +38,7 @@ export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon
     viewBox: "0 0 24 24",
     fill: "none",
     "aria-hidden": rest["aria-label"] ? undefined : true,
+    className,
     ...rest,
     style: { flexShrink: 0, ...style },
   };

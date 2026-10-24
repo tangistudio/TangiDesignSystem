@@ -50,6 +50,8 @@ import {
   StopIcon,
   Sun03Icon,
   UserGroupIcon,
+  VoiceIcon,
+  Download03Icon,
 } from "@hugeicons/core-free-icons";
 import type { FillOverride, IconData } from "./fill.js";
 
@@ -102,6 +104,11 @@ const OVERRIDES = new Map<unknown, FillOverride>([
   [Alert02Icon, { fill: [0], knock: [1, 2] }],
   [AlertCircleIcon, { fill: [0], knock: [1, 2] }],
   [CancelCircleIcon, { fill: [0], knock: [1] }],
+
+  // "Open in Speak": the square fills, the five bars become see-through gaps.
+  [VoiceIcon, { fill: [0], knock: [1, 2, 3, 4, 5] }],
+  // "Save audio": the front box fills and the arrow shows through; the back box stays a line.
+  [Download03Icon, { fill: [0], knock: [2] }],
 
   // Design-system picks (not in Tangi Voice).
   [CottageIcon, { fill: [2], hole: [1, 3] }],

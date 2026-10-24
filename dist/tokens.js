@@ -936,6 +936,20 @@ export const tokens = {
     "card": "Panels and dialogs.",
     "pill": "Search, progress, switches, dots."
   },
+  "icon": {
+    "inline": "16px",
+    "button": "18px",
+    "nav": "20px",
+    "rail": "22px",
+    "key": "12px"
+  },
+  "iconMeta": {
+    "inline": "Default: icons next to text that isn't a control.",
+    "button": "Icons in buttons, links and menu rows, icon-only or next to a label.",
+    "nav": "Top tabs and sidebar items. Every icon in one nav is the same size.",
+    "rail": "Icon rails (nav with icons only).",
+    "key": "Keycap glyphs (⌘ ⌥ ↵)."
+  },
   "motion": {
     "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
     "fast": "100ms",

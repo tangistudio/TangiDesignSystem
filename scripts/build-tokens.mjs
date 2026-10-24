@@ -9,7 +9,7 @@ const dist = join(root, "dist");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const t = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
 
-const STATIC = { brand: "", font: "font-", text: "text-", radius: "radius-", motion: "motion-" };
+const STATIC = { brand: "", font: "font-", text: "text-", radius: "radius-", icon: "icon-", motion: "motion-" };
 const THEMES = ["light", "dark"];
 const fail = (m) => {
   throw new Error(`tokens.json: ${m}`);
@@ -184,6 +184,8 @@ const data = {
   text: pick("text", "value"),
   radius: pick("radius", "value"),
   radiusMeta: pick("radius", "use"),
+  icon: pick("icon", "value"),
+  iconMeta: pick("icon", "use"),
   motion: pick("motion", "value"),
   motionMeta: pick("motion", "use"),
 };

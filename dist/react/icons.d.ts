@@ -1,6 +1,7 @@
 import { type SVGProps } from "react";
 import { type IconSvgElement } from "@hugeicons/react";
-/** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
+/** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
+ *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
 export declare const ICON_SIZE = 16;
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
     size?: number;
@@ -271,6 +272,22 @@ export declare const LayoutIcon: import("react").ForwardRefExoticComponent<Omit<
     variant?: "stroke" | "filled";
 } & import("react").RefAttributes<SVGSVGElement>>;
 export declare const SendUp: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+/** "Open in Speak" (reuse a clip): the square fills on hover, the bars show through. */
+export declare const Voice: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+/** "Save audio": the front box fills on hover, the arrow shows through. */
+export declare const SaveAudio: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
     size?: number;
     /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
     weight?: "regular" | "bold" | "fill";

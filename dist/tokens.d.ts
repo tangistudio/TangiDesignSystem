@@ -925,6 +925,20 @@ export declare const tokens: {
     "card": string;
     "pill": string;
   };
+  "icon": {
+    "inline": string;
+    "button": string;
+    "nav": string;
+    "rail": string;
+    "key": string;
+  };
+  "iconMeta": {
+    "inline": string;
+    "button": string;
+    "nav": string;
+    "rail": string;
+    "key": string;
+  };
   "motion": {
     "ease": string;
     "fast": string;

@@ -132,3 +132,9 @@ export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, 
     </Button>
   );
 }
+
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
+ *  or "fruit" (a fruit friend, not cropped). `playing` adds a soft accent glow. */
+export function Avatar({ src, size = 32, kind = "photo", playing, alt = "", className }: { src: string; size?: number; kind?: "cover" | "photo" | "fruit"; playing?: boolean; alt?: string; className?: string }) {
+  return <img src={src} alt={alt} width={size} height={size} draggable={false} data-playing={playing || undefined} className={cx("tg-avatar", `tg-avatar--${kind}`, className)} />;
+}

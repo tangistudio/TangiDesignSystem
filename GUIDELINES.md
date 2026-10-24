@@ -101,11 +101,13 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Overlays:** `Dialog` (eyebrow, title, fields, footer with a quiet destructive action on the left, Cancel and the primary on the right). Escape and clicking outside close it.
 - **Before anything that can't be undone** (delete a voice, a project, all of history): `ConfirmDialog`. The window dims warm (`scrim`) and blurs; the card has an optional picture (an avatar at 72 px), a short bold question ("Delete Pear?", "Clear all of history?"), then **two short lines max**: what goes, then what stays ("The script and its cast will be deleted." / "Recordings you already saved stay."). Buttons: **Keep it** first (`soft`, peach, focused), then the red action (`danger`: "Delete", "Clear it all"). Esc or the backdrop cancel.
 - Small, in-place deletes (one line of a script) confirm inline with `ConfirmButton` ("Sure?").
-- **Tooltip ("Snug"):** `Tooltip` around an element, or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13/18 px text, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
+- **Tooltip ("Cosy"):** `Tooltip` around an element, or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13.5/19 px text, padding 5×11, radius 13, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
 
 ## 6. Icons
 
-One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-licensed set, all of it (about 6,000 icons). Never add Hugeicons Pro icons: they can't be redistributed. 16 px default with a 1.8 stroke; 20 px inside tiles and big buttons. Never mix in another icon library.
+One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-licensed set, all of it (about 6,000 icons). Never add Hugeicons Pro icons: they can't be redistributed. Line weight 1.8. Never mix in another icon library.
+
+**Sizes** (tokens `icon-*`): **18 px** in buttons, links and menu rows, both icon-only and next to a label (automatic for icons left at the default size); **20 px** in top tabs and sidebar items, **22 px** in icon rails, with every icon in one nav the same size (Settings and Keyboard shortcuts included); **12 px** keycap glyphs; 16 px next to plain text; 20 px headlining a tile.
 
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.
@@ -119,6 +121,7 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 - Scenes: `idle` (default; eyes follow the pointer), `watch` (loading), `listen` (reacting to a level), `cheer` (done!), `record` (with the mic).
 - They talk in `SpeechBubble`s in the handwriting font: short, one idea per bubble, taking turns.
 - Avatars are fruit and vegetable friends drawn in the same style (`@tangi/design/assets/avatars/`). Don't draw new characters in another style.
+- `Avatar` shows a voice's picture: generated AI covers (`kind="cover"`) sit in a circle with no outline; uploaded photos (`kind="photo"`) keep a thin 10% black ring; fruit friends (`kind="fruit"`) aren't cropped. While a voice plays (`playing`), covers and fruit glow softly in the accent, photos get a soft accent ring.
 
 ## 8. Motion
 

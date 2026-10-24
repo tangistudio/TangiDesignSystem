@@ -526,7 +526,7 @@ export function Tooltips() {
     ["Delete", "mod+backspace", <Trash />],
   ];
   return (
-    <Page title="Tooltip" intro="Snug: for icon-only buttons, shortcuts and cut-off text. Never the only place for something important.">
+    <Page title="Tooltip" intro="Cosy: for icon-only buttons, shortcuts and cut-off text. Never the only place for something important.">
       <Example
         code={`<Tooltip label="Delete" combo="mod+backspace">\n  <Button size="icon" variant="ghost" aria-label="Delete"><Trash /></Button>\n</Tooltip>\n\n// Once near the app root: every title="…" uses it too\n<TitleTips />`}
       >

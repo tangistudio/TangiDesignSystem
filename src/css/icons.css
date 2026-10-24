@@ -1,4 +1,4 @@
-/* Icon hover fill for icons with a hand-picked filled version (fill-overrides.ts). Part of styles.css and
+/* Icon hover fill (hand-picked filled versions, fill-overrides.ts) and icon sizes by context. Part of styles.css and
    tailwind.css; also importable alone as @tangi/design/icons.css. */
 @layer components {
   /* Hand-picked icons (fill-overrides.ts): the fill fades in and inner details turn to see-through gaps when the
@@ -17,4 +17,15 @@
     opacity: 0;
   }
 
+
+  /* Icon sizes: an icon left at the default size follows where it sits. 18 px in buttons, links and menu rows
+     (icon-only or next to a label); 20 px in nav items. Icons given an explicit size (rails, keycaps, tiles) keep it. */
+  :is(button, a, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]) svg.tg-icon-auto {
+    width: var(--tangi-icon-button, 18px);
+    height: var(--tangi-icon-button, 18px);
+  }
+  .tg-nav-item svg.tg-icon-auto {
+    width: var(--tangi-icon-nav, 20px);
+    height: var(--tangi-icon-nav, 20px);
+  }
 }

@@ -71,9 +71,12 @@ import {
   LayoutLeftIcon,
   OptionIcon,
   Settings01Icon,
+  VoiceIcon,
+  Download03Icon,
 } from "@hugeicons/core-free-icons";
 
-/** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
+/** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
+ *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
 export const ICON_SIZE = 16;
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
@@ -89,9 +92,12 @@ export type Icon = ReturnType<typeof icon>;
 // focused or highlighted (CSS: .tg-icon-fill / .tg-icon-knock). Icons without one stay lines (arrows, X, keys, …).
 export function icon(svg: IconSvgElement, name: string) {
   const picked = !!pickedFill(svg as never) && !pickedFill(svg as never)?.none;
-  const C = forwardRef<SVGSVGElement, IconProps>(function I({ size = ICON_SIZE, weight = "regular", variant = "stroke", className, style, ...rest }, ref) {
+  const C = forwardRef<SVGSVGElement, IconProps>(function I({ size: sizeProp, weight = "regular", variant = "stroke", className: cls, style, ...rest }, ref) {
+    // Left at the default size, an icon follows where it sits: 18 px in buttons and menu rows, 20 px in nav items (CSS).
+    const size = sizeProp ?? ICON_SIZE;
+    const className = sizeProp === undefined ? (cls ? `tg-icon-auto ${cls}` : "tg-icon-auto") : cls;
     if (variant === "filled" || (picked && weight !== "bold"))
-      return <AnyIcon ref={ref} icon={svg as never} variant={variant === "filled" ? "filled" : "hover"} size={size} className={className} style={style} {...rest} />;
+      return <AnyIcon ref={ref} icon={svg as never} variant={variant === "filled" ? "filled" : "hover"} size={sizeProp} className={cls} style={style} {...rest} />;
     return (
       <HugeiconsIcon
         ref={ref}
@@ -148,6 +154,10 @@ export const Clock = icon(Clock01Icon, "Clock");
 export const Gear = icon(Settings01Icon, "Gear");
 export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
 export const SendUp = icon(ArrowUp02Icon, "SendUp");
+/** "Open in Speak" (reuse a clip): the square fills on hover, the bars show through. */
+export const Voice = icon(VoiceIcon, "Voice");
+/** "Save audio": the front box fills on hover, the arrow shows through. */
+export const SaveAudio = icon(Download03Icon, "SaveAudio");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
 export const Laptop = icon(LaptopIcon, "Laptop");

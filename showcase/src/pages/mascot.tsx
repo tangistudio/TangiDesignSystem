@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { TangiPair, Switch, Segmented, type Scene } from "@tangi/design/react";
+import { Avatar, TangiPair, Switch, Segmented, type Scene } from "@tangi/design/react";
 import { Code, Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
@@ -100,11 +100,41 @@ export function Mascot() {
   );
 }
 
+const COVER = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4bd99"/><stop offset="1" stop-color="#aa8dde"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="22" cy="24" r="10" fill="#fff" opacity=".35"/></svg>')}`;
+const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f6eadf"/><circle cx="32" cy="26" r="11" fill="#b49886"/><rect x="14" y="40" width="36" height="24" rx="12" fill="#b49886"/></svg>')}`;
+
+function AvatarKinds() {
+  const [playing, setPlaying] = useState(true);
+  const pear = AVATARS.find(([n]) => n === "pear")?.[1] ?? "";
+  return (
+    <Example code={`<Avatar src={cover} kind="cover" playing={isPlaying} size={48} />  // also "photo", "fruit"`}>
+      <div className="flex flex-wrap items-center gap-8 text-sm">
+        {(
+          [
+            ["cover", COVER, "AI cover"],
+            ["photo", PHOTO, "Photo"],
+            ["fruit", pear, "Fruit friend"],
+          ] as const
+        ).map(([kind, src, label]) => (
+          <span key={kind} className="flex items-center gap-3">
+            <Avatar src={src} kind={kind} size={48} playing={playing} />
+            {label}
+          </span>
+        ))}
+        <label className="text-ink-dull flex items-center gap-2">
+          <Switch checked={playing} onChange={(e) => setPlaying(e.target.checked)} /> Playing
+        </label>
+      </div>
+    </Example>
+  );
+}
+
 export function Avatars() {
   const [q, setQ] = useState("");
   const list = AVATARS.filter(([n]) => n.includes(q.toLowerCase()));
   return (
     <Page title="Fruit & vegetable friends" intro={`${AVATARS.length} avatars drawn in the tangerine's style. Each friend has an original look plus personalities.`}>
+      <AvatarKinds />
       <input className="tg-input max-w-xs" placeholder="Find a friend…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
         {list.map(([name, url]) => (

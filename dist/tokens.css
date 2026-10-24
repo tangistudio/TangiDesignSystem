@@ -38,6 +38,11 @@
   --tangi-radius-2xl: 28px;
   --tangi-radius-card: 24px;
   --tangi-radius-pill: 9999px;
+  --tangi-icon-inline: 16px;
+  --tangi-icon-button: 18px;
+  --tangi-icon-nav: 20px;
+  --tangi-icon-rail: 22px;
+  --tangi-icon-key: 12px;
   --tangi-motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --tangi-motion-fast: 100ms;
   --tangi-motion-base: 150ms;

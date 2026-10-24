@@ -7,16 +7,20 @@ import { forwardRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon as AnyIcon } from "./Icon.js";
 import { pickedFill } from "./fill.js";
-import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, Settings01Icon, } from "@hugeicons/core-free-icons";
-/** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
+import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, Settings01Icon, VoiceIcon, Download03Icon, } from "@hugeicons/core-free-icons";
+/** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
+ *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
 export const ICON_SIZE = 16;
 // Icons with a hand-picked fill (fill-overrides.ts) turn solid when their button, link, menu item or tile is hovered,
 // focused or highlighted (CSS: .tg-icon-fill / .tg-icon-knock). Icons without one stay lines (arrows, X, keys, …).
 export function icon(svg, name) {
     const picked = !!pickedFill(svg) && !pickedFill(svg)?.none;
-    const C = forwardRef(function I({ size = ICON_SIZE, weight = "regular", variant = "stroke", className, style, ...rest }, ref) {
+    const C = forwardRef(function I({ size: sizeProp, weight = "regular", variant = "stroke", className: cls, style, ...rest }, ref) {
+        // Left at the default size, an icon follows where it sits: 18 px in buttons and menu rows, 20 px in nav items (CSS).
+        const size = sizeProp ?? ICON_SIZE;
+        const className = sizeProp === undefined ? (cls ? `tg-icon-auto ${cls}` : "tg-icon-auto") : cls;
         if (variant === "filled" || (picked && weight !== "bold"))
-            return _jsx(AnyIcon, { ref: ref, icon: svg, variant: variant === "filled" ? "filled" : "hover", size: size, className: className, style: style, ...rest });
+            return _jsx(AnyIcon, { ref: ref, icon: svg, variant: variant === "filled" ? "filled" : "hover", size: sizeProp, className: cls, style: style, ...rest });
         return (_jsx(HugeiconsIcon, { ref: ref, icon: svg, size: size, strokeWidth: weight === "bold" || weight === "fill" ? 2.2 : 1.8, className: className, "aria-hidden": rest["aria-label"] ? undefined : true, ...rest, style: { flexShrink: 0, ...style } }));
     });
     C.displayName = name;
@@ -61,6 +65,10 @@ export const Clock = icon(Clock01Icon, "Clock");
 export const Gear = icon(Settings01Icon, "Gear");
 export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
 export const SendUp = icon(ArrowUp02Icon, "SendUp");
+/** "Open in Speak" (reuse a clip): the square fills on hover, the bars show through. */
+export const Voice = icon(VoiceIcon, "Voice");
+/** "Save audio": the front box fills on hover, the arrow shows through. */
+export const SaveAudio = icon(Download03Icon, "SaveAudio");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
 export const Laptop = icon(LaptopIcon, "Laptop");

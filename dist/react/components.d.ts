@@ -60,3 +60,13 @@ export declare function ConfirmButton({ onConfirm, children, sure, className, ti
     className?: string;
     title?: string;
 }): import("react").JSX.Element;
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
+ *  or "fruit" (a fruit friend, not cropped). `playing` adds a soft accent glow. */
+export declare function Avatar({ src, size, kind, playing, alt, className }: {
+    src: string;
+    size?: number;
+    kind?: "cover" | "photo" | "fruit";
+    playing?: boolean;
+    alt?: string;
+    className?: string;
+}): import("react").JSX.Element;

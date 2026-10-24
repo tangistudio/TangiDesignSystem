@@ -4,6 +4,13 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice (final picks):
+- **Tooltip look is now Cosy** (was Snug): a touch bigger (13.5/19 px text, padding 5×11, radius 13, 9 px tail, keycaps 20 px with radius 7 and 12 px glyphs). Same thin outline, no shadow, tail centred on the target, same behaviour.
+- **Icon sizes:** an icon left at the default size is now **18 px** inside buttons, links and menu rows (icon-only or next to a label; was 16) and **20 px** in nav items. New tokens `icon-inline` 16, `icon-button` 18, `icon-nav` 20, `icon-rail` 22, `icon-key` 12. Line weight stays 1.8. Default-size icons get the class `tg-icon-auto`; an explicit `size` always wins.
+- **New hover fills:** `Voice` (`VoiceIcon`, "Open in Speak"): the square fills, the five bars show through. `SaveAudio` (`Download03Icon`, "Save audio"): the front box fills, the arrow shows through.
+- **`Avatar`** (`tg-avatar`): AI covers (`kind="cover"`) have no outline; uploaded photos (`kind="photo"`) keep a thin 10% ring; fruit friends (`kind="fruit"`) aren't cropped. `playing` glows softly in the accent (photos: a soft accent ring).
+- **Migration:** remove explicit `size={16}` from icons inside buttons and menu rows so they follow the 18 px rule. In a nav, give every icon the same size (20, or 22 in an icon rail). If the app styles tooltips itself, remove that so Cosy shows. Show voice pictures with `Avatar`.
+
 ## 0.9.1 · 2026-10-23
 
 From Tangi Voice:

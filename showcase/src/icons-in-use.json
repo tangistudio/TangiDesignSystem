@@ -22,9 +22,18 @@
   "ArrowDown02Icon": [
     "Tangi Voice"
   ],
+  "ArrowDownToLineIcon": [
+    "Tangi Voice"
+  ],
   "ArrowLeft02Icon": [
     "Tangi Voice",
     "Tangi Planner"
+  ],
+  "ArrowMoveUpRightIcon": [
+    "Tangi Voice"
+  ],
+  "ArrowReloadHorizontalIcon": [
+    "Tangi Voice"
   ],
   "ArrowRight01Icon": [
     "Tangi Voice"
@@ -37,7 +46,13 @@
   "ArrowTurnBackwardIcon": [
     "Tangi Voice"
   ],
+  "ArrowTurnForwardIcon": [
+    "Tangi Voice"
+  ],
   "ArrowUp02Icon": [
+    "Tangi Voice"
+  ],
+  "ArrowUpRight01Icon": [
     "Tangi Voice"
   ],
   "AudioWave01Icon": [
@@ -69,12 +84,18 @@
   "CircleArrowDown01Icon": [
     "Tangi Voice"
   ],
+  "CircleArrowUpRightIcon": [
+    "Tangi Voice"
+  ],
   "ClapperboardIcon": [
     "Tangi Voice"
   ],
   "Clock01Icon": [
     "Tangi Voice",
     "Tangi Downloader"
+  ],
+  "CloudDownloadIcon": [
+    "Tangi Voice"
   ],
   "CommandIcon": [
     "Tangi Voice"
@@ -89,7 +110,28 @@
     "Tangi Voice",
     "Tangi Planner"
   ],
+  "Download01Icon": [
+    "Tangi Voice"
+  ],
+  "Download02Icon": [
+    "Tangi Voice"
+  ],
+  "Download03Icon": [
+    "Tangi Voice"
+  ],
   "Download04Icon": [
+    "Tangi Voice"
+  ],
+  "Download05Icon": [
+    "Tangi Voice"
+  ],
+  "Download06Icon": [
+    "Tangi Voice"
+  ],
+  "DownloadCircle01Icon": [
+    "Tangi Voice"
+  ],
+  "DownloadSquare01Icon": [
     "Tangi Voice"
   ],
   "EarIcon": [
@@ -101,7 +143,13 @@
   "Facebook01Icon": [
     "Tangi Downloader"
   ],
+  "FileDownloadIcon": [
+    "Tangi Voice"
+  ],
   "FileExportIcon": [
+    "Tangi Voice"
+  ],
+  "FileImportIcon": [
     "Tangi Voice"
   ],
   "FileMusicIcon": [
@@ -110,10 +158,16 @@
   "Film01Icon": [
     "Tangi Voice"
   ],
+  "FloppyDiskIcon": [
+    "Tangi Voice"
+  ],
   "Folder01Icon": [
     "Tangi Voice"
   ],
   "FolderAddIcon": [
+    "Tangi Voice"
+  ],
+  "FolderDownloadIcon": [
     "Tangi Voice"
   ],
   "FolderOpenIcon": [
@@ -152,6 +206,9 @@
     "Tangi Voice",
     "Tangi Downloader"
   ],
+  "InboxDownloadIcon": [
+    "Tangi Voice"
+  ],
   "InformationCircleIcon": [
     "Tangi Voice",
     "Tangi Downloader"
@@ -174,10 +231,19 @@
   "Linkedin01Icon": [
     "Tangi Downloader"
   ],
+  "LinkSquare02Icon": [
+    "Tangi Voice"
+  ],
   "ListIcon": [
     "Tangi Planner"
   ],
   "Loading03Icon": [
+    "Tangi Voice"
+  ],
+  "Login03Icon": [
+    "Tangi Voice"
+  ],
+  "MessageEdit01Icon": [
     "Tangi Voice"
   ],
   "Mic02Icon": [
@@ -193,10 +259,16 @@
   "NewTwitterIcon": [
     "Tangi Downloader"
   ],
+  "NoteEditIcon": [
+    "Tangi Voice"
+  ],
   "OptionIcon": [
     "Tangi Voice"
   ],
   "PauseIcon": [
+    "Tangi Voice"
+  ],
+  "PencilEdit01Icon": [
     "Tangi Voice"
   ],
   "PencilEdit02Icon": [
@@ -212,25 +284,49 @@
   "Presentation01Icon": [
     "Tangi Voice"
   ],
+  "Recycle03Icon": [
+    "Tangi Voice"
+  ],
   "RedditIcon": [
     "Tangi Downloader"
   ],
+  "Redo02Icon": [
+    "Tangi Voice"
+  ],
+  "Redo03Icon": [
+    "Tangi Voice"
+  ],
   "Refresh01Icon": [
+    "Tangi Voice"
+  ],
+  "RepeatIcon": [
+    "Tangi Voice"
+  ],
+  "RepeatOne01Icon": [
+    "Tangi Voice"
+  ],
+  "ReplyIcon": [
     "Tangi Voice"
   ],
   "RulerIcon": [
     "Tangi Planner"
   ],
+  "SaveIcon": [
+    "Tangi Voice"
+  ],
   "Search01Icon": [
     "Tangi Voice",
     "Tangi Planner"
   ],
-  "Settings01Icon": [
+  "SentIcon": [
     "Tangi Voice"
   ],
-  "Settings02Icon": [
+  "Settings01Icon": [
     "Tangi Voice",
     "Tangi Downloader"
+  ],
+  "Settings02Icon": [
+    "Tangi Voice"
   ],
   "Share08Icon": [
     "Tangi Downloader"
@@ -245,6 +341,15 @@
     "Tangi Voice",
     "Tangi Planner"
   ],
+  "SquareArrowRight01Icon": [
+    "Tangi Voice"
+  ],
+  "SquareArrowUpRight02Icon": [
+    "Tangi Voice"
+  ],
+  "SquareArrowUpRightIcon": [
+    "Tangi Voice"
+  ],
   "SquareKanbanIcon": [
     "Tangi Planner"
   ],
@@ -257,6 +362,9 @@
   "Sun03Icon": [
     "Tangi Voice",
     "Tangi Planner"
+  ],
+  "TextCreationIcon": [
+    "Tangi Voice"
   ],
   "Tick02Icon": [
     "Tangi Voice",
@@ -283,6 +391,9 @@
   ],
   "VimeoIcon": [
     "Tangi Downloader"
+  ],
+  "VoiceIcon": [
+    "Tangi Voice"
   ],
   "WifiDisconnected02Icon": [
     "Tangi Downloader"

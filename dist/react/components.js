@@ -70,3 +70,8 @@ export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, 
     }, [armed]);
     return (_jsx(Button, { size: "sm", variant: armed ? "danger" : "ghost", title: title, "aria-label": title, onClick: () => (armed ? (setArmed(false), onConfirm()) : setArmed(true)), className: className, children: armed ? sure : children }));
 }
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
+ *  or "fruit" (a fruit friend, not cropped). `playing` adds a soft accent glow. */
+export function Avatar({ src, size = 32, kind = "photo", playing, alt = "", className }) {
+    return _jsx("img", { src: src, alt: alt, width: size, height: size, draggable: false, "data-playing": playing || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, className) });
+}

@@ -816,26 +816,26 @@
     text-align: center;
   }
 
-  /* Tooltip ("Snug"): cream with a thin outline and no shadow, smaller than a button, a little outlined tail in the
-     middle (nudged by --tg-tip-arrow when the tip shifts to stay on screen, so it still points at the target's centre).
+  /* Tooltip ("Cosy"): cream with a thin outline and no shadow, a touch smaller than a button, a little outlined tail in
+     the middle (nudged by --tg-tip-arrow when the tip shifts to stay on screen, so it still points at the target's centre).
      Drawn on <body>, position: fixed. */
   .tg-tip {
     z-index: 70;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     box-sizing: border-box;
     width: max-content;
     max-width: 260px;
-    padding: 3px 9px;
+    padding: 5px 11px;
     border: 1px solid var(--tangi-app-line);
-    border-radius: 11px;
+    border-radius: 13px;
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
     font-family: var(--tangi-font-sans);
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 400;
-    line-height: 18px;
+    line-height: 19px;
     letter-spacing: 0;
     pointer-events: none;
     animation: tg-fade-in var(--tangi-motion-base) ease;
@@ -845,8 +845,8 @@
     position: absolute;
     top: 100%;
     left: calc(50% + var(--tg-tip-arrow, 0px));
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     box-sizing: border-box;
     background: inherit;
     border-right: 1px solid var(--tangi-app-line);
@@ -863,7 +863,7 @@
     border-radius: 3px 0 0 0;
     transform: translate(-50%, 50%) rotate(45deg) skew(8deg, 8deg);
   }
-  /* Flat keycaps: 18 px tall, radius 6, 10 px glyphs, no lip. */
+  /* Flat keycaps: 20 px tall, radius 7, 12 px glyphs, no lip. */
   .tg-tip__keys {
     display: inline-flex;
     align-items: center;
@@ -874,14 +874,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 18px;
-    min-width: 18px;
+    height: 20px;
+    min-width: 20px;
     box-sizing: border-box;
-    padding: 0 4px;
-    border-radius: 6px;
+    padding: 0 5px;
+    border-radius: 7px;
     background-color: rgba(0, 0, 0, 0.06);
     color: var(--tangi-ink-dull);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 600;
     line-height: 1;
   }
@@ -892,6 +892,29 @@
     .tg-tip {
       animation: none;
     }
+  }
+
+  /* Avatar: a voice's picture in a circle. AI covers have no outline; uploaded photos keep a thin 10% ring; fruit
+     friends aren't cropped. Playing: covers and fruit glow softly in the accent, photos get a soft accent ring. */
+  .tg-avatar {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: filter var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
+  }
+  .tg-avatar--photo {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  .tg-avatar--fruit {
+    border-radius: 0;
+    object-fit: contain;
+  }
+  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit)[data-playing] {
+    filter: drop-shadow(0 0 6px var(--tangi-accent));
+  }
+  .tg-avatar--photo[data-playing] {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tangi-accent) 30%, transparent);
   }
 
   /* Confirm dialog: asks before anything that can't be undone. The window dims warm and blurs; the card springs in. */

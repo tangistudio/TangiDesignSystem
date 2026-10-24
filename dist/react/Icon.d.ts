@@ -11,7 +11,6 @@ export type AnyIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill"> & {
     variant?: IconVariant;
     strokeWidth?: number;
 };
-/** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
 export declare const Icon: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref"> & {
     /** Any icon from the Hugeicons set, e.g. `Mic02Icon` from "@tangi/design/icons". */
     icon: IconData;
