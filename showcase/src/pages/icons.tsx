@@ -22,6 +22,14 @@ const LIBRARY: Entry[] = (() => {
 
 const PAGE = 240;
 
+// Icons whose filled version looked broken, so they stay a line (fill-overrides.ts).
+const LINE_ONLY: [string, IconData][] = [
+  ["New voice", All.AiVoiceIcon],
+  ["New project", All.FolderAddIcon],
+  ["Export", All.FileExportIcon],
+  ["Music file", All.FileMusicIcon],
+];
+
 export default function Icons() {
   const [q, setQ] = useState("");
   const [variant, setVariant] = useState<"stroke" | "filled" | "both">("both");
@@ -53,6 +61,15 @@ export default function Icons() {
         </>
       }
     >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <span className="tg-label">Line only</span>
+        {LINE_ONLY.map(([label, data]) => (
+          <span key={label} className="text-ink-dull inline-flex items-center gap-1.5">
+            <Icon icon={data} size={20} className="text-ink" />
+            {label}
+          </span>
+        ))}
+      </div>
       <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n<Icon icon={Calendar03Icon} variant="filled" />`}</Code>
 
       <section>

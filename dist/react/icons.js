@@ -7,7 +7,7 @@ import { forwardRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon as AnyIcon } from "./Icon.js";
 import { pickedFill } from "./fill.js";
-import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, Share08Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, } from "@hugeicons/core-free-icons";
+import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, Settings01Icon, } from "@hugeicons/core-free-icons";
 /** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
 export const ICON_SIZE = 16;
 // Icons with a hand-picked fill (fill-overrides.ts) turn solid when their button, link, menu item or tile is hovered,
@@ -39,13 +39,28 @@ export const ClockCounterClockwise = icon(HistoryIcon, "ClockCounterClockwise");
 export const Copy = icon(Copy01Icon, "Copy");
 export const DownloadSimple = icon(Download04Icon, "DownloadSimple");
 export const Ear = icon(EarIcon, "Ear");
-export const Export = icon(Share08Icon, "Export");
+export const Export = icon(FileExportIcon, "Export");
 export const FileAudio = icon(FileMusicIcon, "FileAudio");
 export const FilmScript = icon(Film01Icon, "FilmScript");
 export const FilmSlate = icon(ClapperboardIcon, "FilmSlate");
 export const GearSix = icon(Settings02Icon, "GearSix");
 export const GithubLogo = icon(GithubIcon, "GithubLogo");
 export const House = icon(Home01Icon, "House");
+/** Keycap glyphs for shortcut hints. */
+export const KeyCommand = icon(CommandIcon, "KeyCommand");
+export const KeyOption = icon(OptionIcon, "KeyOption");
+export const KeyEnter = icon(CornerDownLeftIcon, "KeyEnter");
+// Tangi Voice navigation and projects.
+export const SpeakWave = icon(AudioWave01Icon, "SpeakWave");
+export const VoiceSpark = icon(AiVoiceIcon, "VoiceSpark");
+export const Folder = icon(Folder01Icon, "Folder");
+export const FolderOpen = icon(FolderOpenIcon, "FolderOpen");
+export const FolderZip = icon(FolderZipIcon, "FolderZip");
+export const FolderPlus = icon(FolderAddIcon, "FolderPlus");
+export const Clock = icon(Clock01Icon, "Clock");
+export const Gear = icon(Settings01Icon, "Gear");
+export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
+export const SendUp = icon(ArrowUp02Icon, "SendUp");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
 export const Laptop = icon(LaptopIcon, "Laptop");

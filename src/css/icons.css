@@ -1,0 +1,20 @@
+/* Icon hover fill for icons with a hand-picked filled version (fill-overrides.ts). Part of styles.css and
+   tailwind.css; also importable alone as @tangi/design/icons.css. */
+@layer components {
+  /* Hand-picked icons (fill-overrides.ts): the fill fades in and inner details turn to see-through gaps when the
+     button, link, menu item, option or tile holding the icon is hovered, focused or highlighted. */
+  .tg-icon-fill {
+    opacity: 0;
+    transition: opacity var(--tangi-motion-base, 150ms) ease;
+  }
+  .tg-icon-knock {
+    transition: opacity var(--tangi-motion-base, 150ms) ease;
+  }
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-fill {
+    opacity: 1;
+  }
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-knock {
+    opacity: 0;
+  }
+
+}

@@ -318,22 +318,6 @@
     animation: tg-bar 0.8s ease-in-out infinite;
   }
 
-  /* Hand-picked icons (fill-overrides.ts): the fill fades in and inner details turn to see-through gaps when the
-     button, link, menu item, option or tile holding the icon is hovered, focused or highlighted. */
-  .tg-icon-fill {
-    opacity: 0;
-    transition: opacity var(--tangi-motion-base) ease;
-  }
-  .tg-icon-knock {
-    transition: opacity var(--tangi-motion-base) ease;
-  }
-  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-fill {
-    opacity: 1;
-  }
-  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-knock {
-    opacity: 0;
-  }
-
   /* Rows you pick from (voice lists, menus, engine tiles, history, picture pickers). Hover is a light accent tint,
      selected a clearly stronger one plus the Picked mark, so pointing never looks like choosing. */
   .tg-option {

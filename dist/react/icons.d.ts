@@ -185,6 +185,98 @@ export declare const House: import("react").ForwardRefExoticComponent<Omit<SVGPr
     /** "filled" draws the solid version (closed shapes filled, details cut out). */
     variant?: "stroke" | "filled";
 } & import("react").RefAttributes<SVGSVGElement>>;
+/** Keycap glyphs for shortcut hints. */
+export declare const KeyCommand: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const KeyOption: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const KeyEnter: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const SpeakWave: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const VoiceSpark: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Folder: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FolderOpen: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FolderZip: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const FolderPlus: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Clock: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const Gear: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const LayoutIcon: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
+export declare const SendUp: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
+    size?: number;
+    /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
+    weight?: "regular" | "bold" | "fill";
+    /** "filled" draws the solid version (closed shapes filled, details cut out). */
+    variant?: "stroke" | "filled";
+} & import("react").RefAttributes<SVGSVGElement>>;
 export declare const Image: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
     size?: number;
     /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */

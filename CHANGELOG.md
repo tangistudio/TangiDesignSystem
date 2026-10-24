@@ -4,6 +4,12 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- New project (`FolderAddIcon`, `FolderPlus`) has no filled version: the plus disappeared into the fill. It stays a line, like New voice. The Icons page lists the line-only icons.
+- **Named icons match Tangi Voice's set.** Added `KeyCommand`, `KeyOption`, `KeyEnter`, `SpeakWave`, `VoiceSpark`, `Folder`, `FolderOpen`, `FolderZip`, `FolderPlus`, `Clock`, `Gear`, `LayoutIcon`, `SendUp`. `Export` is now `FileExportIcon` (was a share arrow).
+- New entry points: `@tangi/design/react/icons` (the named icons and `icon()`, nothing else) and `@tangi/design/icons.css` (only the hover-fill rules; already part of `styles.css` and `tailwind.css`).
+- **Migration:** if you used `Export`, it now shows a file with an arrow instead of a share arrow. To move an app's own icon file onto the shared set, see "Icons" in the README.
+
 ## 0.6.0 · 2026-10-23
 
 From Tangi Voice:

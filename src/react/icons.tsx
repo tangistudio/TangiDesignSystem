@@ -50,7 +50,6 @@ import {
   Presentation01Icon,
   Refresh01Icon,
   Settings02Icon,
-  Share08Icon,
   ShuffleIcon,
   SparklesIcon,
   SquareLock02Icon,
@@ -60,6 +59,18 @@ import {
   Undo02Icon,
   Upload01Icon,
   UserGroupIcon,
+  AiVoiceIcon,
+  AudioWave01Icon,
+  Clock01Icon,
+  CornerDownLeftIcon,
+  FileExportIcon,
+  Folder01Icon,
+  FolderAddIcon,
+  FolderOpenIcon,
+  FolderZipIcon,
+  LayoutLeftIcon,
+  OptionIcon,
+  Settings01Icon,
 } from "@hugeicons/core-free-icons";
 
 /** Default icon size, in px. Use 20 for icons that headline a tile or a big button. */
@@ -115,13 +126,28 @@ export const ClockCounterClockwise = icon(HistoryIcon, "ClockCounterClockwise");
 export const Copy = icon(Copy01Icon, "Copy");
 export const DownloadSimple = icon(Download04Icon, "DownloadSimple");
 export const Ear = icon(EarIcon, "Ear");
-export const Export = icon(Share08Icon, "Export");
+export const Export = icon(FileExportIcon, "Export");
 export const FileAudio = icon(FileMusicIcon, "FileAudio");
 export const FilmScript = icon(Film01Icon, "FilmScript");
 export const FilmSlate = icon(ClapperboardIcon, "FilmSlate");
 export const GearSix = icon(Settings02Icon, "GearSix");
 export const GithubLogo = icon(GithubIcon, "GithubLogo");
 export const House = icon(Home01Icon, "House");
+/** Keycap glyphs for shortcut hints. */
+export const KeyCommand = icon(CommandIcon, "KeyCommand");
+export const KeyOption = icon(OptionIcon, "KeyOption");
+export const KeyEnter = icon(CornerDownLeftIcon, "KeyEnter");
+// Tangi Voice navigation and projects.
+export const SpeakWave = icon(AudioWave01Icon, "SpeakWave");
+export const VoiceSpark = icon(AiVoiceIcon, "VoiceSpark");
+export const Folder = icon(Folder01Icon, "Folder");
+export const FolderOpen = icon(FolderOpenIcon, "FolderOpen");
+export const FolderZip = icon(FolderZipIcon, "FolderZip");
+export const FolderPlus = icon(FolderAddIcon, "FolderPlus");
+export const Clock = icon(Clock01Icon, "Clock");
+export const Gear = icon(Settings01Icon, "Gear");
+export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
+export const SendUp = icon(ArrowUp02Icon, "SendUp");
 export const Image = icon(Image01Icon, "Image");
 export const Keyboard = icon(CommandIcon, "Keyboard");
 export const Laptop = icon(LaptopIcon, "Laptop");

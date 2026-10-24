@@ -95,6 +95,8 @@ import { Button, Tile, PageHeader, EmptyState, TangiPair, Microphone, UploadSimp
 
 Any of the ~6,000 Hugeicons, with a filled variant: `import { Icon, Calendar03Icon } from "@tangi/design/icons"` then `<Icon icon={Calendar03Icon} variant="filled" />`.
 
+Named icons only (for an app's own `icons.tsx`, or a Phosphor alias for third-party components): `export * from "@tangi/design/react/icons";`. With hover fills, include their CSS: `@tangi/design/icons.css` (already in `styles.css` / `tailwind.css`).
+
 Tokens in JS (canvas, charts, native shells): `import { tokens, cssVar } from "@tangi/design/tokens"`. Assets: `@tangi/design/assets/logo.svg`, `@tangi/design/assets/avatars/pear.svg`.
 
 ### 4. Theme

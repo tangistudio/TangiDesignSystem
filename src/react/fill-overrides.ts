@@ -62,6 +62,7 @@ const OVERRIDES = new Map<unknown, FillOverride>([
   [AiVoiceIcon, { none: true }],
   [FileExportIcon, { none: true }],
   [FileMusicIcon, { none: true }],
+  [FolderAddIcon, { none: true }],
   [CosIcon, { none: true }],
 
   [Book02Icon, { fill: [1], knock: [0] }],
@@ -90,7 +91,6 @@ const OVERRIDES = new Map<unknown, FillOverride>([
   [Folder01Icon, { fill: [0] }],
   [FolderOpenIcon, { fill: [1] }],
   [FolderZipIcon, { fill: [1], knock: [0] }],
-  [FolderAddIcon, { fill: [0] }],
   [Clock01Icon, { fill: [0], knock: [1] }],
   [Settings01Icon, { fill: [0], hole: [1] }],
   [LayoutLeftIcon, { fill: [0], knock: [1] }],

@@ -19,6 +19,10 @@
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
     },
+    "./react/icons": {
+      "types": "./dist/react/icons.d.ts",
+      "default": "./dist/react/icons.js"
+    },
     "./icons": {
       "types": "./dist/react/icons-all.d.ts",
       "default": "./dist/react/icons-all.js"
@@ -31,6 +35,7 @@
     "./styles.css": "./dist/styles.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
+    "./icons.css": "./dist/icons.css",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
