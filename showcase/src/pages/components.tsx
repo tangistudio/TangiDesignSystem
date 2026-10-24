@@ -34,6 +34,8 @@ import {
   Picked,
   ConfirmDialog,
   Tooltip,
+  Voice,
+  SaveAudio,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -521,7 +523,8 @@ export function Dialogs() {
 export function Tooltips() {
   const tools: [string, string | undefined, ReactNode][] = [
     ["Record", "mod+r", <Microphone />],
-    ["Upload", undefined, <UploadSimple />],
+    ["Use again", undefined, <Voice />],
+    ["Save audio", undefined, <SaveAudio />],
     ["Make it better", "mod+enter", <Sparkle />],
     ["Delete", "mod+backspace", <Trash />],
   ];

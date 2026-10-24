@@ -154,7 +154,8 @@ export const Clock = icon(Clock01Icon, "Clock");
 export const Gear = icon(Settings01Icon, "Gear");
 export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
 export const SendUp = icon(ArrowUp02Icon, "SendUp");
-/** "Open in Speak" (reuse a clip): the square fills on hover, the bars show through. */
+/** The "use" icon: "Use again" (reopen the editor with the same voice and text) and "Use this voice". The square fills
+ *  on hover, the bars show through. */
 export const Voice = icon(VoiceIcon, "Voice");
 /** "Save audio": the front box fills on hover, the arrow shows through. */
 export const SaveAudio = icon(Download03Icon, "SaveAudio");

@@ -4,6 +4,11 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice (confirmed):
+- `Voice` (`VoiceIcon`, hover fill: the square fills, the bars show through) is the "use" icon in every app: **"Use again"** (reopen the editor with the same voice and text) and "Use this voice" in voice menus.
+- Tooltip rule: an icon-only button's tooltip names what happens to the user's thing ("Use again", "Save audio", "Delete"), not where it navigates ("Open in Speak"). Word list: say "Use again", not "Open in Speak", "Reuse" or "Duplicate".
+- **Migration:** rename tooltips like "Open in Speak" or "Reuse" to "Use again", and give that action the `Voice` icon.
+
 ## 0.10.0 · 2026-10-24
 
 From Tangi Voice (final picks):

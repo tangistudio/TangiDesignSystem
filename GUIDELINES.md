@@ -101,7 +101,7 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Overlays:** `Dialog` (eyebrow, title, fields, footer with a quiet destructive action on the left, Cancel and the primary on the right). Escape and clicking outside close it.
 - **Before anything that can't be undone** (delete a voice, a project, all of history): `ConfirmDialog`. The window dims warm (`scrim`) and blurs; the card has an optional picture (an avatar at 72 px), a short bold question ("Delete Pear?", "Clear all of history?"), then **two short lines max**: what goes, then what stays ("The script and its cast will be deleted." / "Recordings you already saved stay."). Buttons: **Keep it** first (`soft`, peach, focused), then the red action (`danger`: "Delete", "Clear it all"). Esc or the backdrop cancel.
 - Small, in-place deletes (one line of a script) confirm inline with `ConfirmButton` ("Sure?").
-- **Tooltip ("Cosy"):** `Tooltip` around an element, or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13.5/19 px text, padding 5×11, radius 13, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
+- **Tooltip ("Cosy"):** `Tooltip` around an element, or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13.5/19 px text, padding 5×11, radius 13, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. Name what happens to the user's thing, not where it goes: "Use again", "Save audio", "Delete", not "Open in Speak". Short, a verb first; "use" is the shared verb for reusing something. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
 
 ## 6. Icons
 
@@ -111,6 +111,7 @@ One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-lic
 
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.
+- **One icon per action, everywhere.** "Use again" (reopen with the same voice and text, to tweak and make it again) and "Use this voice" use `Voice` (`VoiceIcon`); "Save audio" uses `SaveAudio` (`Download03Icon`); delete uses `Trash`.
 - Filled versions: `variant="filled"` on any icon, and named icons with a hand-picked fill turn solid on hover. **Rule: only the body fills, never small parts on top (the trash can fills its bin, not its lid). An icon only gets a filled version if it reads cleanly at 16–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), New project (`FolderAddIcon`), the zip folder (`FolderZipIcon`), History (`HistoryIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
 
 ## 7. The tangerines
@@ -150,6 +151,7 @@ Words we use, consistently across every app:
 | record, upload | capture, ingest, import (for audio from the user) |
 | script | prompt, input text |
 | project | workspace, document |
+| Use again, Use this voice | Open in Speak, Reuse, Duplicate (for reopening a clip or picking a voice) |
 | Delete … ? → Sure? | Are you sure you want to permanently delete…? |
 
 ## 10. Accessibility

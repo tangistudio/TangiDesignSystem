@@ -105,7 +105,7 @@ const OVERRIDES = new Map<unknown, FillOverride>([
   [AlertCircleIcon, { fill: [0], knock: [1, 2] }],
   [CancelCircleIcon, { fill: [0], knock: [1] }],
 
-  // "Open in Speak": the square fills, the five bars become see-through gaps.
+  // "Use again" / "Use this voice": the square fills, the five bars become see-through gaps.
   [VoiceIcon, { fill: [0], knock: [1, 2, 3, 4, 5] }],
   // "Save audio": the front box fills and the arrow shows through; the back box stays a line.
   [Download03Icon, { fill: [0], knock: [2] }],

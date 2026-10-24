@@ -278,7 +278,8 @@ export declare const SendUp: import("react").ForwardRefExoticComponent<Omit<SVGP
     /** "filled" draws the solid version (closed shapes filled, details cut out). */
     variant?: "stroke" | "filled";
 } & import("react").RefAttributes<SVGSVGElement>>;
-/** "Open in Speak" (reuse a clip): the square fills on hover, the bars show through. */
+/** The "use" icon: "Use again" (reopen the editor with the same voice and text) and "Use this voice". The square fills
+ *  on hover, the bars show through. */
 export declare const Voice: import("react").ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, "fill" | "ref" | "strokeWidth"> & {
     size?: number;
     /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */
