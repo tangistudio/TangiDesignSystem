@@ -1,5 +1,6 @@
-// Hand-picked filled versions. Rule: an icon only gets a filled version if it reads cleanly at 16–20 px. If the fill
-// would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover.
+// Hand-picked filled versions. Rule: only the body fills, never small parts on top (the trash can fills its bin, not
+// its lid). An icon only gets a filled version if it reads cleanly at 16–20 px; if the fill would look broken (busy
+// inner detail, open strokes), it has none and stays a line, even on hover.
 //   none:  no filled version.
 //   fill:  shapes (by index in the icon data) that fill in.
 //   knock: inner details (clock hands, trash lines) that become see-through gaps in the fill.
@@ -18,6 +19,7 @@ const OVERRIDES = new Map([
     [FileExportIcon, { none: true }],
     [FileMusicIcon, { none: true }],
     [FolderAddIcon, { none: true }],
+    [FolderZipIcon, { none: true }],
     [CosIcon, { none: true }],
     [Book02Icon, { fill: [1], knock: [0] }],
     [CheckmarkCircle02Icon, { fill: [0], knock: [1] }],
@@ -39,12 +41,12 @@ const OVERRIDES = new Map([
     [SparklesIcon, { fill: [0, 1] }],
     [StopIcon, { fill: [0] }],
     [Sun03Icon, { fill: [0] }],
-    [Delete02Icon, { fill: [0, 1], knock: [2, 3] }],
+    // Only the bin fills; the lid and handle (path 1) stay a line.
+    [Delete02Icon, { fill: [0], knock: [2, 3] }],
     [UserGroupIcon, { fill: [0, 1] }],
     [Home01Icon, { fill: [0] }],
     [Folder01Icon, { fill: [0] }],
     [FolderOpenIcon, { fill: [1] }],
-    [FolderZipIcon, { fill: [1], knock: [0] }],
     [Clock01Icon, { fill: [0], knock: [1] }],
     [Settings01Icon, { fill: [0], hole: [1] }],
     [LayoutLeftIcon, { fill: [0], knock: [1] }],

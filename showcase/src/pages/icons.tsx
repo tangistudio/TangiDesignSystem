@@ -26,6 +26,7 @@ const PAGE = 240;
 const LINE_ONLY: [string, IconData][] = [
   ["New voice", All.AiVoiceIcon],
   ["New project", All.FolderAddIcon],
+  ["Zip folder", All.FolderZipIcon],
   ["Export", All.FileExportIcon],
   ["Music file", All.FileMusicIcon],
 ];
@@ -57,7 +58,7 @@ export default function Icons() {
           </a>{" "}
           Stroke Rounded (free, MIT), all part of the Tangi set.
           <br />
-          An icon only gets a filled version if it reads cleanly at 16–20 px; otherwise it stays a line, even on hover.
+          Only the body fills, never small parts on top (the trash can fills its bin, not its lid). If a fill would look broken, the icon stays a line.
         </>
       }
     >
