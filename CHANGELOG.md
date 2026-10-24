@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- History / Clear history (`HistoryIcon`, named `ClockCounterClockwise`) has no filled version: filled, the open circle and arrowhead broke into a blob. It stays a line, like New voice, New project and the zip folder.
+- **Migration:** none; run `npx tangi-design update`. If the app keeps its own fill table, make `HistoryIcon` line-only.
+
 ## 0.7.1 · 2026-10-23
 
 From Tangi Voice:

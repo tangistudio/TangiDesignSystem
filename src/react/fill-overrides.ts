@@ -65,11 +65,11 @@ const OVERRIDES = new Map<unknown, FillOverride>([
   [FileMusicIcon, { none: true }],
   [FolderAddIcon, { none: true }],
   [FolderZipIcon, { none: true }],
+  [HistoryIcon, { none: true }],
   [CosIcon, { none: true }],
 
   [Book02Icon, { fill: [1], knock: [0] }],
   [CheckmarkCircle02Icon, { fill: [0], knock: [1] }],
-  [HistoryIcon, { fill: [0], knock: [1] }],
   [Copy01Icon, { fill: [0] }],
   [Download04Icon, { fill: [0] }],
   [Film01Icon, { fill: [0], knock: [1, 2, 3, 4, 5] }],

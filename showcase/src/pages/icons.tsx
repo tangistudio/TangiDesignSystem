@@ -27,6 +27,7 @@ const LINE_ONLY: [string, IconData][] = [
   ["New voice", All.AiVoiceIcon],
   ["New project", All.FolderAddIcon],
   ["Zip folder", All.FolderZipIcon],
+  ["History", All.HistoryIcon],
   ["Export", All.FileExportIcon],
   ["Music file", All.FileMusicIcon],
 ];
