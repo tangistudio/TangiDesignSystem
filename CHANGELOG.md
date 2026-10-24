@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.10.0 · 2026-10-24
+
 From Tangi Voice (final picks):
 - **Tooltip look is now Cosy** (was Snug): a touch bigger (13.5/19 px text, padding 5×11, radius 13, 9 px tail, keycaps 20 px with radius 7 and 12 px glyphs). Same thin outline, no shadow, tail centred on the target, same behaviour.
 - **Icon sizes:** an icon left at the default size is now **18 px** inside buttons, links and menu rows (icon-only or next to a label; was 16) and **20 px** in nav items. New tokens `icon-inline` 16, `icon-button` 18, `icon-nav` 20, `icon-rail` 22, `icon-key` 12. Line weight stays 1.8. Default-size icons get the class `tg-icon-auto`; an explicit `size` always wins.
