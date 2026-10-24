@@ -816,6 +816,83 @@
     text-align: center;
   }
 
+  /* Tooltip ("Snug"): cream with a thin outline and no shadow, smaller than a button, a little outlined tail on the left
+     (18 px in, nudged by --tg-tip-arrow so it points at the target's centre). Drawn on <body>, position: fixed. */
+  .tg-tip {
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 260px;
+    padding: 3px 9px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: 11px;
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+    font-family: var(--tangi-font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    pointer-events: none;
+    animation: tg-fade-in var(--tangi-motion-base) ease;
+  }
+  .tg-tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(18px + var(--tg-tip-arrow, 0px));
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    background: inherit;
+    border-right: 1px solid var(--tangi-app-line);
+    border-bottom: 1px solid var(--tangi-app-line);
+    border-radius: 0 0 3px 0;
+    transform: translate(-50%, -50%) rotate(45deg) skew(8deg, 8deg);
+  }
+  .tg-tip[data-side="bottom"]::after {
+    top: auto;
+    bottom: 100%;
+    border: 0;
+    border-top: 1px solid var(--tangi-app-line);
+    border-left: 1px solid var(--tangi-app-line);
+    border-radius: 3px 0 0 0;
+    transform: translate(-50%, 50%) rotate(45deg) skew(8deg, 8deg);
+  }
+  /* Flat keycaps: 18 px tall, radius 6, 10 px glyphs, no lip. */
+  .tg-tip__keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--tangi-font-sans);
+  }
+  .tg-tip__keys > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    min-width: 18px;
+    box-sizing: border-box;
+    padding: 0 4px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--tangi-ink-dull);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-tip__keys > span {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-tip {
+      animation: none;
+    }
+  }
+
   /* Confirm dialog: asks before anything that can't be undone. The window dims warm and blurs; the card springs in. */
   .tg-confirm {
     position: fixed;

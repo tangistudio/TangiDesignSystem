@@ -33,6 +33,7 @@ import {
   Option,
   Picked,
   ConfirmDialog,
+  Tooltip,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -512,6 +513,35 @@ export function Dialogs() {
             </Field>
           </div>
         </Dialog>
+      </Example>
+    </Page>
+  );
+}
+
+export function Tooltips() {
+  const tools: [string, string | undefined, ReactNode][] = [
+    ["Record", "mod+r", <Microphone />],
+    ["Upload", undefined, <UploadSimple />],
+    ["Make it better", "mod+enter", <Sparkle />],
+    ["Delete", "mod+backspace", <Trash />],
+  ];
+  return (
+    <Page title="Tooltip" intro="Snug: for icon-only buttons, shortcuts and cut-off text. Never the only place for something important.">
+      <Example
+        code={`<Tooltip label="Delete" combo="mod+backspace">\n  <Button size="icon" variant="ghost" aria-label="Delete"><Trash /></Button>\n</Tooltip>\n\n// Once near the app root: every title="…" uses it too\n<TitleTips />`}
+      >
+        <div className="flex gap-1">
+          {tools.map(([label, combo, icon]) => (
+            <Tooltip key={label} label={label} combo={combo}>
+              <Button size="icon" variant="ghost" aria-label={label}>
+                {icon}
+              </Button>
+            </Tooltip>
+          ))}
+          <span className="text-ink-dull ml-4 max-w-40 truncate self-center text-sm" title="Sweet, zesty, juicy, bright: that's how my voice should sound.">
+            Sweet, zesty, juicy, bright: that's how my voice should sound.
+          </span>
+        </div>
       </Example>
     </Page>
   );

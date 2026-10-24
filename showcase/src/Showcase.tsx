@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
-import { Button, CaretDown, CaretRight, Moon, Sun, useTheme } from "@tangi/design/react";
+import { Button, CaretDown, CaretRight, Moon, Sun, TitleTips, useTheme } from "@tangi/design/react";
 import { tokens } from "@tangi/design/tokens";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Brand, Interface, Overview, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, Dialogs, Inputs, Little, Lists, Navigation, Pickers, ProgressPage, Tiles } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, Dialogs, Inputs, Little, Lists, Navigation, Pickers, ProgressPage, Tiles, Tooltips } from "./pages/components";
 import { Avatars, Mascot } from "./pages/mascot";
 import { Words } from "./pages/words";
 
@@ -66,6 +66,7 @@ const NAV: { label: string; items: Item[] }[] = [
         label: "Overlays & navigation",
         children: [
           { id: "dialogs", label: "Dialogs", page: Dialogs },
+          { id: "tooltip", label: "Tooltip", page: Tooltips },
           { id: "navigation", label: "Navigation", page: Navigation },
         ],
       },
@@ -160,6 +161,7 @@ export function Showcase() {
           </Button>
         </div>
       </aside>
+      <TitleTips />
       <main ref={main} className="min-w-0 flex-1 overflow-y-auto">
         <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
           <Page />
