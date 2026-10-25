@@ -9,7 +9,7 @@ const EXIT_MS = 150;
  * Content: an optional picture, a short question, then two short lines max: what goes, then what stays.
  * Portalled to <body>, so it always covers the whole window.
  */
-export function ConfirmDialog({ open, title, children, art, confirm = "Delete", cancel = "Keep it", onConfirm, onClose, }) {
+export function ConfirmDialog({ open, title, children, art, extra, confirm = "Delete", cancel = "Keep it", onConfirm, onClose, }) {
     const [shown, setShown] = useState(open);
     const [closing, setClosing] = useState(false);
     const keep = useRef(null);
@@ -41,5 +41,5 @@ export function ConfirmDialog({ open, title, children, art, confirm = "Delete", 
     }, [open, onClose]);
     if (!shown || typeof document === "undefined")
         return null;
-    return createPortal(_jsxs("div", { className: "tg-confirm", "data-closing": closing || undefined, children: [_jsx("div", { className: "tg-confirm__scrim", onClick: onClose }), _jsxs("div", { role: "alertdialog", "aria-modal": "true", "aria-labelledby": titleId, "aria-describedby": children ? bodyId : undefined, className: "tg-confirm__card", children: [art && _jsx("div", { className: "tg-confirm__art", children: art }), _jsx("h2", { id: titleId, className: "tg-confirm__title", children: title }), children && (_jsx("p", { id: bodyId, className: "tg-confirm__body", children: children })), _jsxs("div", { className: "tg-confirm__actions", children: [_jsx(Button, { ref: keep, variant: "soft", onClick: onClose, children: cancel }), _jsx(Button, { variant: "danger", onClick: () => (onConfirm(), onClose()), children: confirm })] })] })] }), document.body);
+    return createPortal(_jsxs("div", { className: "tg-confirm", "data-closing": closing || undefined, children: [_jsx("div", { className: "tg-confirm__scrim", onClick: onClose }), _jsxs("div", { role: "alertdialog", "aria-modal": "true", "aria-labelledby": titleId, "aria-describedby": children ? bodyId : undefined, className: "tg-confirm__card", "data-wide": extra ? "" : undefined, children: [art && _jsx("div", { className: "tg-confirm__art", children: art }), _jsx("h2", { id: titleId, className: "tg-confirm__title", children: title }), children && (_jsx("p", { id: bodyId, className: "tg-confirm__body", children: children })), extra && _jsx("div", { className: "tg-confirm__extra", children: extra }), _jsxs("div", { className: "tg-confirm__actions", children: [_jsx(Button, { ref: keep, variant: "soft", onClick: onClose, children: cancel }), _jsx(Button, { variant: "danger", onClick: () => (onConfirm(), onClose()), children: confirm })] })] })] }), document.body);
 }

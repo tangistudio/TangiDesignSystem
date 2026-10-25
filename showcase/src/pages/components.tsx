@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Checkbox,
+  OptionCheck,
   Chip,
   ConfirmButton,
   Count,
@@ -226,7 +227,23 @@ export function Inputs() {
           </div>
         </Example>
       </div>
+      <OptionCheckExample />
     </Page>
+  );
+}
+
+function OptionCheckExample() {
+  const [models, setModels] = useState(false);
+  return (
+    <Example
+      title="Option check"
+      note="A choice inside a dialog or panel. Sizes go in the second line, so the title never wraps."
+      code={`<OptionCheck checked={models} onChange={setModels}\n  title="Also remove the voice models"\n  hint="Frees 13.6 GB. They download again if you make a voice later." />`}
+    >
+      <div className="max-w-md">
+        <OptionCheck checked={models} onChange={setModels} title="Also remove the voice models" hint="Frees 13.6 GB. They download again if you make a voice later." />
+      </div>
+    </Example>
   );
 }
 
@@ -492,7 +509,8 @@ export function BoardPage() {
 const PEAR = new URL("../../../assets/avatars/pear.svg", import.meta.url).href;
 
 function Confirms() {
-  const [asking, setAsking] = useState<"voice" | "history" | null>(null);
+  const [asking, setAsking] = useState<"voice" | "history" | "fresh" | null>(null);
+  const [models, setModels] = useState(false);
   const close = () => setAsking(null);
   return (
     <Example
@@ -505,6 +523,7 @@ function Confirms() {
           <Trash /> Delete a voice
         </Button>
         <Button onClick={() => setAsking("history")}>Clear all of history</Button>
+        <Button onClick={() => setAsking("fresh")}>Delete all my data</Button>
       </div>
       <ConfirmDialog open={asking === "voice"} title="Delete Pear?" art={<img src={PEAR} alt="" width={72} height={72} />} onConfirm={() => {}} onClose={close}>
         <span>This voice and its recording will be deleted.</span>
@@ -513,6 +532,17 @@ function Confirms() {
       <ConfirmDialog open={asking === "history"} title="Clear all of history?" confirm="Clear it all" onConfirm={() => {}} onClose={close}>
         <span>All 24 clips will be deleted.</span>
         <span>Your voices and projects stay.</span>
+      </ConfirmDialog>
+      <ConfirmDialog
+        open={asking === "fresh"}
+        title="Delete all your data?"
+        confirm="Delete everything"
+        extra={<OptionCheck checked={models} onChange={setModels} title="Also remove the voice models" hint="Frees 13.6 GB. They download again if you make a voice later." />}
+        onConfirm={() => {}}
+        onClose={close}
+      >
+        <span>Your voices, recordings, history and projects</span>
+        <span>are removed from this Mac. No undo.</span>
       </ConfirmDialog>
     </Example>
   );

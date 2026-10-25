@@ -329,6 +329,70 @@
 
   /* Rows you pick from (voice lists, menus, engine tiles, history, picture pickers). Hover is a light accent tint,
      selected a clearly stronger one plus the Picked mark, so pointing never looks like choosing. */
+  /* A choice inside a dialog or panel: the whole soft card is the checkbox. */
+  .tg-option-check {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--tangi-radius-lg);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--tangi-motion-fast) ease;
+  }
+  .tg-option-check:hover {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-option-check[aria-checked="true"] {
+    background-color: var(--tangi-row-selected);
+  }
+  .tg-option-check:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-option-check__box {
+    display: flex;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    margin-top: 2px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--tangi-app-divider);
+    border-radius: 6px;
+    color: var(--tangi-on-accent);
+    transition: background-color var(--tangi-motion-fast) ease, border-color var(--tangi-motion-fast) ease;
+  }
+  .tg-option-check[aria-checked="true"] .tg-option-check__box {
+    border-color: var(--tangi-accent);
+    background-color: var(--tangi-accent);
+  }
+  .tg-option-check__box svg {
+    width: 12px;
+    height: 12px;
+  }
+  .tg-option-check__text {
+    min-width: 0;
+  }
+  .tg-option-check__title {
+    display: block;
+    font-size: var(--tangi-text-base);
+    font-weight: 500;
+  }
+  .tg-option-check__hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-sm);
+  }
+
   .tg-option {
     display: flex;
     width: 100%;
@@ -1055,6 +1119,13 @@
   }
   .tg-confirm__body > * {
     display: block;
+  }
+  .tg-confirm__card[data-wide] {
+    max-width: 28rem;
+  }
+  .tg-confirm__extra {
+    margin-top: 20px;
+    text-align: left;
   }
   .tg-confirm__actions {
     display: flex;

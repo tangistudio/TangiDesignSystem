@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
  * Content: an optional picture, a short question, then two short lines max: what goes, then what stays.
  * Portalled to <body>, so it always covers the whole window.
  */
-export declare function ConfirmDialog({ open, title, children, art, confirm, cancel, onConfirm, onClose, }: {
+export declare function ConfirmDialog({ open, title, children, art, extra, confirm, cancel, onConfirm, onClose, }: {
     open: boolean;
     /** The question, e.g. "Delete Pear?" or "Clear all of history?". */
     title: ReactNode;
@@ -13,6 +13,8 @@ export declare function ConfirmDialog({ open, title, children, art, confirm, can
     children?: ReactNode;
     /** Optional picture on top, e.g. the voice's avatar at 72 px. */
     art?: ReactNode;
+    /** Something to choose before confirming (e.g. an <OptionCheck>), left-aligned under the message. Widens the card. */
+    extra?: ReactNode;
     confirm?: ReactNode;
     cancel?: ReactNode;
     onConfirm: () => void;

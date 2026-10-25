@@ -4,6 +4,11 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- **`OptionCheck`**: a choice inside a dialog or panel. The whole soft card is the click target (`role="checkbox"`, `aria-checked`): `app-box`, hover `row-hover`, checked `row-selected`. A 20 px tick box (6 px radius, 2 px `app-divider` border) fills `accent` with a bold `on-accent` tick. A 16 px medium title and an optional 14 px `ink-dull` `hint`. Sizes and numbers go in the hint, so the title never wraps. CSS: `tg-option-check`.
+- **`ConfirmDialog` `extra`**: optional slot under the message for an `OptionCheck` (or similar), left-aligned with a 20 px gap. When present, the card widens from 24 rem (max-w-sm) to 28 rem (max-w-md). Buttons unchanged.
+- **Migration:** replace bare checkboxes inside dialogs and panels with `OptionCheck` (move sizes and numbers into `hint`). If a confirm asks an extra question, pass it as `ConfirmDialog`'s `extra`. `Checkbox` stays for list rows.
+
 ## 0.11.0 · 2026-10-24
 
 From Tangi Voice:

@@ -3,6 +3,17 @@ import { type IconLike } from "./components.js";
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
 export declare const Checkbox: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & import("react").RefAttributes<HTMLInputElement>>;
+/**
+ * A choice inside a dialog or panel (replaces a bare checkbox there): a soft card you click anywhere on, with a tick box
+ * in the accent colour, a title and an optional quieter line. Checked, it takes the selected tint.
+ * Put numbers like sizes in `hint`, not the title, so the title never wraps.
+ */
+export declare function OptionCheck({ checked, onChange, title, hint, className, ...rest }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "title" | "role"> & {
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    title: ReactNode;
+    hint?: ReactNode;
+}): import("react").JSX.Element;
 export declare const Switch: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role"> & import("react").RefAttributes<HTMLInputElement>>;
 /** Small label for dates, tags and statuses. `variant="accent"` for "Today"-style highlights, `tone` for a palette colour. */
 export declare function Chip({ icon: I, tone, variant, className, style, children, ...rest }: HTMLAttributes<HTMLSpanElement> & {

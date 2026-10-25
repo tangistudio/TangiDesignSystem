@@ -15,6 +15,7 @@ export function ConfirmDialog({
   title,
   children,
   art,
+  extra,
   confirm = "Delete",
   cancel = "Keep it",
   onConfirm,
@@ -27,6 +28,8 @@ export function ConfirmDialog({
   children?: ReactNode;
   /** Optional picture on top, e.g. the voice's avatar at 72 px. */
   art?: ReactNode;
+  /** Something to choose before confirming (e.g. an <OptionCheck>), left-aligned under the message. Widens the card. */
+  extra?: ReactNode;
   confirm?: ReactNode;
   cancel?: ReactNode;
   onConfirm: () => void;
@@ -66,7 +69,7 @@ export function ConfirmDialog({
   return createPortal(
     <div className="tg-confirm" data-closing={closing || undefined}>
       <div className="tg-confirm__scrim" onClick={onClose} />
-      <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={children ? bodyId : undefined} className="tg-confirm__card">
+      <div role="alertdialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={children ? bodyId : undefined} className="tg-confirm__card" data-wide={extra ? "" : undefined}>
         {art && <div className="tg-confirm__art">{art}</div>}
         <h2 id={titleId} className="tg-confirm__title">
           {title}
@@ -76,6 +79,7 @@ export function ConfirmDialog({
             {children}
           </p>
         )}
+        {extra && <div className="tg-confirm__extra">{extra}</div>}
         <div className="tg-confirm__actions">
           <Button ref={keep} variant="soft" onClick={onClose}>
             {cancel}

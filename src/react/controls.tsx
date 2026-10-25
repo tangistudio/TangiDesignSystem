@@ -23,6 +23,44 @@ export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HT
   return <input ref={ref} type="checkbox" className={cx("tg-checkbox", className)} {...rest} />;
 });
 
+/**
+ * A choice inside a dialog or panel (replaces a bare checkbox there): a soft card you click anywhere on, with a tick box
+ * in the accent colour, a title and an optional quieter line. Checked, it takes the selected tint.
+ * Put numbers like sizes in `hint`, not the title, so the title never wraps.
+ */
+export function OptionCheck({
+  checked,
+  onChange,
+  title,
+  hint,
+  className,
+  ...rest
+}: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "title" | "role"> & {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  title: ReactNode;
+  hint?: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={checked}
+      className={cx("tg-option-check", className)}
+      onClick={() => onChange(!checked)}
+      {...rest}
+    >
+      <span className="tg-option-check__box" aria-hidden="true">
+        {checked && <Check size={12} weight="bold" />}
+      </span>
+      <span className="tg-option-check__text">
+        <span className="tg-option-check__title">{title}</span>
+        {hint && <span className="tg-option-check__hint">{hint}</span>}
+      </span>
+    </button>
+  );
+}
+
 export const Switch = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">>(function Switch({ className, ...rest }, ref) {
   return <input ref={ref} type="checkbox" role="switch" className={cx("tg-switch", className)} {...rest} />;
 });
