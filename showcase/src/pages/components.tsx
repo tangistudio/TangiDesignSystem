@@ -33,6 +33,9 @@ import {
   Option,
   Picked,
   ConfirmDialog,
+  Sun,
+  Moon,
+  Picker,
   Tooltip,
   Voice,
   SaveAudio,
@@ -227,6 +230,57 @@ export function Inputs() {
   );
 }
 
+function PickerExample() {
+  const [mic, setMic] = useState("default");
+  const [named, setNamed] = useState(false);
+  const [mood, setMood] = useState("all");
+  const mics = named ? ["MacBook Pro Microphone", "AirPods Pro"] : ["Microphone 1", "Microphone 2"];
+  return (
+    <Example
+      title="Picker"
+      note="Choose one of many. Use it instead of the browser's select."
+      code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]}\n  footer={(close) => (\n    <button className="tg-picker__action" onClick={() => reveal().then(close)}>\n      Show mic names<small>Asks your Mac to let Tangi use the mic once.</small>\n    </button>\n  )} />`}
+    >
+      <div className="flex flex-wrap items-center gap-8">
+        <div className="flex items-center gap-3 text-sm">
+          <span className="text-ink-dull">Record with</span>
+          <Picker
+            label="Microphone"
+            value={mic}
+            onChange={setMic}
+            options={[{ value: "default", label: "System default" }, ...mics.map((m, i) => ({ value: `m${i}`, label: m }))]}
+            className="max-w-64"
+            menuWidth={288}
+            footer={
+              named
+                ? undefined
+                : (close) => (
+                    <button type="button" className="tg-picker__action" onClick={() => (setNamed(true), close())}>
+                      Show mic names
+                      <small>Asks your Mac to let Tangi use the mic once.</small>
+                    </button>
+                  )
+            }
+          />
+        </div>
+        <Picker
+          label="Mood"
+          value={mood}
+          onChange={setMood}
+          align="start"
+          menuWidth={220}
+          options={[
+            { value: "all", label: "All moods" },
+            { value: "calm", label: "Calm", icon: <Moon /> },
+            { value: "bright", label: "Bright", icon: <Sun /> },
+            { value: "playful", label: "Playful", icon: <Sparkle /> },
+          ]}
+        />
+      </div>
+    </Example>
+  );
+}
+
 function OptionList() {
   const voices = ["Me, chatty", "Me, slow and dramatic", "Pear (AI)", "Lemon (AI)"];
   const [voice, setVoice] = useState(voices[0]);
@@ -275,6 +329,7 @@ export function Pickers() {
   const [day, setDay] = useState<Date>(start);
   return (
     <Page title="Pickers" intro="Choosing a view, a day, or one thing from a list.">
+      <PickerExample />
       <OptionList />
       <Example
         title="Segmented control"

@@ -1,0 +1,25 @@
+import { type ReactNode } from "react";
+export type PickerOption<T extends string> = {
+    value: T;
+    label: string;
+    icon?: ReactNode;
+};
+/**
+ * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `row-hover`, the
+ * pick `row-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
+ * outside closes it too; arrow keys, Home and End move between rows.
+ */
+export declare function Picker<T extends string>({ value, options, onChange, label, align, className, menuWidth, footer, }: {
+    value: T;
+    options: PickerOption<T>[];
+    onChange: (v: T) => void;
+    /** What's being picked, for screen readers ("Microphone"). */
+    label: string;
+    /** Which edge of the trigger the menu lines up with. */
+    align?: "start" | "end";
+    className?: string;
+    /** Menu width in px. */
+    menuWidth?: number;
+    /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
+    footer?: (close: () => void) => ReactNode;
+}): import("react").JSX.Element;

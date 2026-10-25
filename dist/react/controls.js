@@ -23,6 +23,8 @@ export function Dot({ tone, color, className, style }) {
 export function Segmented({ options, value, onChange, label, className }) {
     return (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", className), children: options.map(({ value: v, label: l, icon: I }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, onClick: () => onChange(v), children: [I && _jsx(I, {}), l] }, v))) }));
 }
+/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
+ *  inside forms where the system menu helps (countries, time zones). */
 export const Select = forwardRef(function Select({ inline, className, ...rest }, ref) {
     return _jsx("select", { ref: ref, className: cx("tg-select", inline && "tg-select--inline", className), ...rest });
 });

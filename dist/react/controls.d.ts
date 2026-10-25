@@ -30,6 +30,8 @@ export declare function Segmented<T extends string>({ options, value, onChange, 
     label: string;
     className?: string;
 }): import("react").JSX.Element;
+/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
+ *  inside forms where the system menu helps (countries, time zones). */
 export declare const Select: import("react").ForwardRefExoticComponent<SelectHTMLAttributes<HTMLSelectElement> & {
     inline?: boolean;
 } & import("react").RefAttributes<HTMLSelectElement>>;

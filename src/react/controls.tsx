@@ -68,6 +68,8 @@ export function Segmented<T extends string>({ options, value, onChange, label, c
   );
 }
 
+/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
+ *  inside forms where the system menu helps (countries, time zones). */
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement> & { inline?: boolean }>(function Select({ inline, className, ...rest }, ref) {
   return <select ref={ref} className={cx("tg-select", inline && "tg-select--inline", className)} {...rest} />;
 });
