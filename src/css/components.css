@@ -329,6 +329,128 @@
 
   /* Rows you pick from (voice lists, menus, engine tiles, history, picture pickers). Hover is a light accent tint,
      selected a clearly stronger one plus the Picked mark, so pointing never looks like choosing. */
+  /* Toasts: a soft pill at the bottom centre, no outline. <Toaster /> places and stacks them. */
+  .tg-toast {
+    display: flex;
+    width: fit-content;
+    max-width: min(520px, calc(100vw - 48px));
+    box-sizing: border-box;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--tangi-radius-lg);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+    font-size: 15px;
+    line-height: 1.375;
+    text-align: left;
+    box-shadow: var(--tangi-shadow-toast);
+    cursor: default;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-toast {
+    background-color: var(--tangi-app-light-box);
+  }
+  .tg-toast__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .tg-toast[data-kind="success"] .tg-toast__icon {
+    color: var(--tangi-status-success);
+  }
+  .tg-toast[data-kind="error"] .tg-toast__icon {
+    color: var(--tangi-status-error);
+  }
+  .tg-toaster {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 0;
+    pointer-events: none;
+  }
+  .tg-toaster__item {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    transform-origin: bottom center;
+    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity var(--tangi-motion-base) ease, height 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    pointer-events: auto;
+    animation: tg-toast-in 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  /* Bridges the gap between spread toasts so the stack stays open while the pointer moves across it. */
+  .tg-toaster__item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: var(--tg-toast-gap, 10px);
+  }
+  .tg-toaster__item[data-behind] .tg-toast {
+    height: 100%;
+    overflow: hidden;
+  }
+  .tg-toaster__item[data-behind] .tg-toast > * {
+    opacity: 0;
+  }
+  .tg-toast > * {
+    transition: opacity var(--tangi-motion-base) ease;
+  }
+  .tg-toaster__item[data-closing],
+  .tg-toaster__item[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-toaster__item {
+      transition: opacity var(--tangi-motion-base) ease;
+      animation: tg-fade-in var(--tangi-motion-base) ease;
+    }
+  }
+
+  /* A message catalog for a design page: kind, words, where, id and a Show button. */
+  .tg-messages {
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-app-box);
+  }
+  .tg-messages__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+  }
+  .tg-messages__row + .tg-messages__row {
+    border-top: 1px solid var(--tangi-app-line);
+  }
+  .tg-messages__kind {
+    width: 64px;
+    flex-shrink: 0;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .tg-messages__kind[data-kind="success"] {
+    color: var(--tangi-status-success);
+  }
+  .tg-messages__kind[data-kind="error"] {
+    color: var(--tangi-status-error);
+  }
+  .tg-messages__text {
+    min-width: 0;
+    flex: 1;
+  }
+  .tg-messages__words {
+    display: block;
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-messages__where {
+    display: block;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+  }
+
   /* A choice inside a dialog or panel: the whole soft card is the checkbox. */
   .tg-option-check {
     display: flex;
@@ -1183,6 +1305,12 @@
 @keyframes tg-confirm-out {
   to {
     transform: translateY(4px) scale(0.96);
+  }
+}
+@keyframes tg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 @keyframes tg-fade-out {

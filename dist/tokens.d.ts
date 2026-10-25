@@ -849,11 +849,13 @@ export declare const tokens: {
       "card": string;
       "dialog": string;
       "confirm": string;
+      "toast": string;
     };
     "dark": {
       "card": string;
       "dialog": string;
       "confirm": string;
+      "toast": string;
     };
   };
   "brand": {

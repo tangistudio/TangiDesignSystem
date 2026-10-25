@@ -4,6 +4,13 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- **Toasts.** `Toast` is the pill: bottom centre, no outline, radius 16, padding 16×10, 15 px `ink`, max `min(520px, 100vw - 48px)`. It's `app-box` (`app-light-box` in dark) with the new `shadow-toast` token. Icons only where they help: success green `CheckCircle`, error red `WarningCircle` (both fill on hover), info none, and none when the words have an emoji.
+- `<Toaster />` places them: 28 px from the bottom, 10 px gap, 3 visible, older ones tucked behind the newest, hover spreads them and pauses the timers. Gone after 4 s (6 s for errors) or on click. `toast(text, { kind })` and `toast.dismiss(id)`. CSS: `tg-toast`, `tg-toaster`.
+- **Message catalog.** Every app keeps its toasts in one file: `message(kind, where, words, sample)`; `notify = createNotify(MESSAGES)` then `notify("freed", "4.5 GB")`. `<MessageCatalog />` lists them (kind, words, where, id, Show) for a design page. `why(e)` turns anything thrown into the reason.
+- Copy: plain and short. Say what happened and the one thing to do. Problems start with "Couldn't …" plus the reason.
+- **Migration:** move every toast into one catalog file and call `notify(id, …)` instead of raw toasts. Mount `<Toaster />` once, or keep Sonner with `position="bottom-center" offset={28} gap={10} visibleToasts={3}` rendering our `Toast` via `toast.custom` and passed as `createNotify(MESSAGES, show)`. Drop outlines and per-kind backgrounds from old toasts. Add `<MessageCatalog />` to the app's design page.
+
 ## 0.13.0 · 2026-10-24
 
 From Tangi Voice:

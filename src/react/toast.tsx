@@ -1,0 +1,204 @@
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { Button, cx } from "./components.js";
+import { CheckCircle, WarningCircle } from "./icons.js";
+
+/**
+ * Toasts: a soft pill at the bottom centre, no outline, a gentle shadow (a lighter surface in dark mode), 15 px text,
+ * gone after 4 s (6 s for problems) or on click. Up to 3 stack, older ones tucked behind the newest.
+ * Icons only where they help: success a green tick, problems a red warning, information none, and never an icon
+ * when the words already have an emoji ("Coming soon 🍊").
+ * Every message lives in one catalog (see `message` / `createNotify` / `MessageCatalog`); code calls notify(id, …).
+ */
+export type ToastKind = "success" | "error" | "info";
+
+const EMOJI = /\p{Extended_Pictographic}/u;
+const hasEmoji = (text: ReactNode) => typeof text === "string" && EMOJI.test(text);
+/** Default icon rule: success and error get one, info doesn't, and an emoji in the words is icon enough. */
+export const toastWantsIcon = (kind: ToastKind, text: ReactNode) => kind !== "info" && !hasEmoji(text);
+
+/** The pill itself. Use it alone with another toaster (e.g. Sonner's `toast.custom`), or let <Toaster /> show it. */
+export function Toast({
+  kind = "info",
+  icon,
+  onClick,
+  className,
+  children,
+}: {
+  kind?: ToastKind;
+  /** Defaults to the rule above; pass false to drop it, true to force it. */
+  icon?: boolean;
+  onClick?: () => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  const showIcon = icon ?? toastWantsIcon(kind, children);
+  return (
+    <div role={kind === "error" ? "alert" : "status"} className={cx("tg-toast", className)} data-kind={kind} onClick={onClick}>
+      {showIcon && kind !== "info" && (
+        <span className="tg-toast__icon">{kind === "success" ? <CheckCircle /> : <WarningCircle />}</span>
+      )}
+      <span>{children}</span>
+    </div>
+  );
+}
+
+type Item = { id: number; kind: ToastKind; text: ReactNode; icon?: boolean; duration: number; closing?: boolean };
+let items: Item[] = [];
+let nextId = 1;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+const subscribe = (l: () => void) => (listeners.add(l), () => listeners.delete(l));
+const EXIT_MS = 150;
+
+/** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
+export function toast(text: ReactNode, { kind = "info", icon, duration }: { kind?: ToastKind; icon?: boolean; duration?: number } = {}) {
+  const id = nextId++;
+  items = [...items, { id, kind, text, icon, duration: duration ?? (kind === "error" ? 6000 : 4000) }];
+  emit();
+  return id;
+}
+toast.dismiss = (id?: number) => {
+  const gone = items.filter((t) => (id === undefined || t.id === id) && !t.closing);
+  if (!gone.length) return;
+  items = items.map((t) => (gone.includes(t) ? { ...t, closing: true } : t));
+  emit();
+  setTimeout(() => ((items = items.filter((t) => !gone.some((g) => g.id === t.id))), emit()), EXIT_MS);
+};
+
+/**
+ * Places the toasts: bottom centre, 28 px up, 10 px apart when spread, up to 3 visible. Mount once near the root.
+ * Hovering spreads the stack and pauses the timers.
+ */
+export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }: { offset?: number; gap?: number; visibleToasts?: number }) {
+  const all = useSyncExternalStore(subscribe, () => items, () => items);
+  const [hover, setHover] = useState(false);
+  const [heights, setHeights] = useState<Record<number, number>>({});
+  const nodes = useRef(new Map<number, HTMLDivElement>());
+  const timers = useRef(new Map<number, { left: number; start: number; t?: ReturnType<typeof setTimeout> }>());
+
+  // Timers: each toast counts down while the stack isn't hovered.
+  useEffect(() => {
+    const live = new Set(all.map((t) => t.id));
+    for (const [id, tm] of timers.current) if (!live.has(id)) (clearTimeout(tm.t), timers.current.delete(id));
+    for (const t of all) {
+      if (t.closing) continue;
+      const tm = timers.current.get(t.id) ?? { left: t.duration, start: 0 };
+      timers.current.set(t.id, tm);
+      if (hover && tm.t) {
+        clearTimeout(tm.t);
+        tm.t = undefined;
+        tm.left -= Date.now() - tm.start;
+      } else if (!hover && !tm.t) {
+        tm.start = Date.now();
+        tm.t = setTimeout(() => toast.dismiss(t.id), Math.max(tm.left, 0));
+      }
+    }
+  }, [all, hover]);
+  useEffect(() => () => timers.current.forEach((tm) => clearTimeout(tm.t)), []);
+  useEffect(() => {
+    if (!all.length) setHover(false);
+  }, [all.length]);
+
+  useLayoutEffect(() => {
+    const next: Record<number, number> = {};
+    nodes.current.forEach((el, id) => (next[id] = (el.firstElementChild as HTMLElement | null)?.scrollHeight ?? 0));
+    if (Object.keys(next).some((k) => next[+k] !== heights[+k]) || Object.keys(next).length !== Object.keys(heights).length) setHeights(next);
+  });
+
+  if (typeof document === "undefined") return null;
+  const shown = [...all].reverse(); // newest first
+  const front = shown[0] ? heights[shown[0].id] : undefined;
+  let lift = 0;
+  return createPortal(
+    <section className="tg-toaster" aria-live="polite" aria-label="Notifications" style={{ bottom: offset }}>
+      {shown.map((t, i) => {
+        const y = hover ? -lift : -i * 10;
+        lift += (heights[t.id] ?? 0) + gap;
+        const behind = !hover && i > 0;
+        return (
+          <div
+            key={t.id}
+            ref={(el) => void (el ? nodes.current.set(t.id, el) : nodes.current.delete(t.id))}
+            className="tg-toaster__item"
+            data-behind={behind || undefined}
+            data-closing={t.closing || undefined}
+            data-hidden={i >= visibleToasts || undefined}
+            style={{
+              zIndex: shown.length - i,
+              transform: `translateX(-50%) translateY(${y}px) scale(${hover ? 1 : 1 - i * 0.05})`,
+              height: behind && front ? front : undefined,
+              ["--tg-toast-gap" as string]: `${gap}px`,
+            }}
+            onPointerEnter={() => setHover(true)}
+            onPointerLeave={() => setHover(false)}
+          >
+            <Toast kind={t.kind} icon={t.icon} onClick={() => toast.dismiss(t.id)}>
+              {t.text}
+            </Toast>
+          </div>
+        );
+      })}
+    </section>,
+    document.body,
+  );
+}
+
+/** One message in an app's catalog: its kind, where it shows up, the words (a function for variables), a sample. */
+export type Message<A extends unknown[] = []> = { kind: ToastKind; where: string; text: (...args: A) => string; sample?: A; icon?: boolean };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyMessage = Message<any[]>;
+type ArgsOf<M> = M extends Message<infer A> ? A : never;
+
+/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
+export const message = <A extends unknown[] = []>(kind: ToastKind, where: string, text: (...args: A) => string, sample?: A, icon?: boolean): Message<A> => ({
+  kind,
+  where,
+  text,
+  sample,
+  icon,
+});
+
+/** "the disk is full" from anything thrown, for "Couldn't … : <why>" messages. */
+export const why = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+type Show = (text: string, opts: { kind: ToastKind; icon?: boolean }) => unknown;
+
+/**
+ * Turns a catalog into notify("freed", "4.5 GB"). Shows with <Toaster /> by default; pass `show` to use another
+ * toaster (e.g. Sonner: (text, o) => sonner.custom((id) => <Toast {...o} onClick={() => sonner.dismiss(id)}>{text}</Toast>)).
+ */
+export function createNotify<M extends Record<string, AnyMessage>>(messages: M, show: Show = toast) {
+  return function notify<K extends keyof M & string>(id: K, ...args: ArgsOf<M[K]>) {
+    const m = messages[id];
+    return show(m.text(...args), { kind: m.kind, icon: m.icon });
+  };
+}
+
+/** Every message in a catalog with its kind, words, where it shows up and id, and a Show button: for a design page. */
+export function MessageCatalog<M extends Record<string, AnyMessage>>({ messages, notify }: { messages: M; notify: (id: keyof M & string, ...args: never) => unknown }) {
+  return (
+    <div className="tg-messages">
+      {(Object.keys(messages) as (keyof M & string)[]).map((id) => {
+        const m = messages[id];
+        const sample = (m.sample ?? []) as unknown[];
+        return (
+          <div key={id} className="tg-messages__row">
+            <span className="tg-messages__kind" data-kind={m.kind}>
+              {m.kind}
+            </span>
+            <span className="tg-messages__text">
+              <span className="tg-messages__words">{m.text(...sample)}</span>
+              <span className="tg-messages__where">
+                {m.where} · <code>{id}</code>
+              </span>
+            </span>
+            <Button size="sm" variant="secondary" onClick={() => (notify as (id: string, ...args: unknown[]) => unknown)(id, ...sample)}>
+              Show
+            </Button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

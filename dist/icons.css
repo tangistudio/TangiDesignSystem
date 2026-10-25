@@ -10,10 +10,10 @@
   .tg-icon-knock {
     transition: opacity var(--tangi-motion-base, 150ms) ease;
   }
-  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-fill {
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"], .tg-toast):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-fill {
     opacity: 1;
   }
-  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-knock {
+  :is(button, a, label, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"], .tg-toast):is(:hover, :focus-visible, [data-highlighted]):not(:disabled):not([data-disabled]) .tg-icon-knock {
     opacity: 0;
   }
 
@@ -21,7 +21,7 @@
   /* Icon sizes: every icon is 18 px. An icon left at the default size inside anything clickable follows this rule
      (icon-only or with a label); nav items take 20 px. An explicit `size` is a deliberate exception (rails 22,
      tiny glyphs 12, tile pictures 20–24) and is kept. */
-  :is(button, a, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]) svg.tg-icon-auto {
+  :is(button, a, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"], .tg-toast) svg.tg-icon-auto {
     width: var(--tangi-icon-button, 18px);
     height: var(--tangi-icon-button, 18px);
   }

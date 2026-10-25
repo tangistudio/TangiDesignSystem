@@ -1,5 +1,5 @@
 // Hand-picked filled versions. Rule: only the body fills, never small parts on top (the trash can fills its bin, not
-// its lid). An icon only gets a filled version if it reads cleanly at 16–20 px; if the fill would look broken (busy
+// its lid). An icon only gets a filled version if it reads cleanly at 18–20 px; if the fill would look broken (busy
 // inner detail, open strokes), it has none and stays a line, even on hover.
 //   none:  no filled version.
 //   fill:  shapes (by index in the icon data) that fill in.

@@ -1,0 +1,123 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { Button, cx } from "./components.js";
+import { CheckCircle, WarningCircle } from "./icons.js";
+const EMOJI = /\p{Extended_Pictographic}/u;
+const hasEmoji = (text) => typeof text === "string" && EMOJI.test(text);
+/** Default icon rule: success and error get one, info doesn't, and an emoji in the words is icon enough. */
+export const toastWantsIcon = (kind, text) => kind !== "info" && !hasEmoji(text);
+/** The pill itself. Use it alone with another toaster (e.g. Sonner's `toast.custom`), or let <Toaster /> show it. */
+export function Toast({ kind = "info", icon, onClick, className, children, }) {
+    const showIcon = icon ?? toastWantsIcon(kind, children);
+    return (_jsxs("div", { role: kind === "error" ? "alert" : "status", className: cx("tg-toast", className), "data-kind": kind, onClick: onClick, children: [showIcon && kind !== "info" && (_jsx("span", { className: "tg-toast__icon", children: kind === "success" ? _jsx(CheckCircle, {}) : _jsx(WarningCircle, {}) })), _jsx("span", { children: children })] }));
+}
+let items = [];
+let nextId = 1;
+const listeners = new Set();
+const emit = () => listeners.forEach((l) => l());
+const subscribe = (l) => (listeners.add(l), () => listeners.delete(l));
+const EXIT_MS = 150;
+/** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
+export function toast(text, { kind = "info", icon, duration } = {}) {
+    const id = nextId++;
+    items = [...items, { id, kind, text, icon, duration: duration ?? (kind === "error" ? 6000 : 4000) }];
+    emit();
+    return id;
+}
+toast.dismiss = (id) => {
+    const gone = items.filter((t) => (id === undefined || t.id === id) && !t.closing);
+    if (!gone.length)
+        return;
+    items = items.map((t) => (gone.includes(t) ? { ...t, closing: true } : t));
+    emit();
+    setTimeout(() => ((items = items.filter((t) => !gone.some((g) => g.id === t.id))), emit()), EXIT_MS);
+};
+/**
+ * Places the toasts: bottom centre, 28 px up, 10 px apart when spread, up to 3 visible. Mount once near the root.
+ * Hovering spreads the stack and pauses the timers.
+ */
+export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }) {
+    const all = useSyncExternalStore(subscribe, () => items, () => items);
+    const [hover, setHover] = useState(false);
+    const [heights, setHeights] = useState({});
+    const nodes = useRef(new Map());
+    const timers = useRef(new Map());
+    // Timers: each toast counts down while the stack isn't hovered.
+    useEffect(() => {
+        const live = new Set(all.map((t) => t.id));
+        for (const [id, tm] of timers.current)
+            if (!live.has(id))
+                (clearTimeout(tm.t), timers.current.delete(id));
+        for (const t of all) {
+            if (t.closing)
+                continue;
+            const tm = timers.current.get(t.id) ?? { left: t.duration, start: 0 };
+            timers.current.set(t.id, tm);
+            if (hover && tm.t) {
+                clearTimeout(tm.t);
+                tm.t = undefined;
+                tm.left -= Date.now() - tm.start;
+            }
+            else if (!hover && !tm.t) {
+                tm.start = Date.now();
+                tm.t = setTimeout(() => toast.dismiss(t.id), Math.max(tm.left, 0));
+            }
+        }
+    }, [all, hover]);
+    useEffect(() => () => timers.current.forEach((tm) => clearTimeout(tm.t)), []);
+    useEffect(() => {
+        if (!all.length)
+            setHover(false);
+    }, [all.length]);
+    useLayoutEffect(() => {
+        const next = {};
+        nodes.current.forEach((el, id) => (next[id] = el.firstElementChild?.scrollHeight ?? 0));
+        if (Object.keys(next).some((k) => next[+k] !== heights[+k]) || Object.keys(next).length !== Object.keys(heights).length)
+            setHeights(next);
+    });
+    if (typeof document === "undefined")
+        return null;
+    const shown = [...all].reverse(); // newest first
+    const front = shown[0] ? heights[shown[0].id] : undefined;
+    let lift = 0;
+    return createPortal(_jsx("section", { className: "tg-toaster", "aria-live": "polite", "aria-label": "Notifications", style: { bottom: offset }, children: shown.map((t, i) => {
+            const y = hover ? -lift : -i * 10;
+            lift += (heights[t.id] ?? 0) + gap;
+            const behind = !hover && i > 0;
+            return (_jsx("div", { ref: (el) => void (el ? nodes.current.set(t.id, el) : nodes.current.delete(t.id)), className: "tg-toaster__item", "data-behind": behind || undefined, "data-closing": t.closing || undefined, "data-hidden": i >= visibleToasts || undefined, style: {
+                    zIndex: shown.length - i,
+                    transform: `translateX(-50%) translateY(${y}px) scale(${hover ? 1 : 1 - i * 0.05})`,
+                    height: behind && front ? front : undefined,
+                    ["--tg-toast-gap"]: `${gap}px`,
+                }, onPointerEnter: () => setHover(true), onPointerLeave: () => setHover(false), children: _jsx(Toast, { kind: t.kind, icon: t.icon, onClick: () => toast.dismiss(t.id), children: t.text }) }, t.id));
+        }) }), document.body);
+}
+/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
+export const message = (kind, where, text, sample, icon) => ({
+    kind,
+    where,
+    text,
+    sample,
+    icon,
+});
+/** "the disk is full" from anything thrown, for "Couldn't … : <why>" messages. */
+export const why = (e) => (e instanceof Error ? e.message : String(e));
+/**
+ * Turns a catalog into notify("freed", "4.5 GB"). Shows with <Toaster /> by default; pass `show` to use another
+ * toaster (e.g. Sonner: (text, o) => sonner.custom((id) => <Toast {...o} onClick={() => sonner.dismiss(id)}>{text}</Toast>)).
+ */
+export function createNotify(messages, show = toast) {
+    return function notify(id, ...args) {
+        const m = messages[id];
+        return show(m.text(...args), { kind: m.kind, icon: m.icon });
+    };
+}
+/** Every message in a catalog with its kind, words, where it shows up and id, and a Show button: for a design page. */
+export function MessageCatalog({ messages, notify }) {
+    return (_jsx("div", { className: "tg-messages", children: Object.keys(messages).map((id) => {
+            const m = messages[id];
+            const sample = (m.sample ?? []);
+            return (_jsxs("div", { className: "tg-messages__row", children: [_jsx("span", { className: "tg-messages__kind", "data-kind": m.kind, children: m.kind }), _jsxs("span", { className: "tg-messages__text", children: [_jsx("span", { className: "tg-messages__words", children: m.text(...sample) }), _jsxs("span", { className: "tg-messages__where", children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }), _jsx(Button, { size: "sm", variant: "secondary", onClick: () => notify(id, ...sample), children: "Show" })] }, id));
+        }) }));
+}

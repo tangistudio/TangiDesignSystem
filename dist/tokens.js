@@ -859,12 +859,14 @@ export const tokens = {
     "light": {
       "card": "0 0 0 1px rgba(90, 50, 20, 0.08)",
       "dialog": "0 25px 50px -12px rgba(90, 50, 20, 0.25)",
-      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)"
+      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)",
+      "toast": "0 14px 36px -14px rgba(40, 20, 5, 0.45), 0 2px 8px -4px rgba(40, 20, 5, 0.18)"
     },
     "dark": {
       "card": "0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7)",
       "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
-      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)"
+      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)",
+      "toast": "0 16px 40px -12px rgba(0, 0, 0, 0.7)"
     }
   },
   "brand": {
