@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.11.0 · 2026-10-24
+
 From Tangi Voice:
 - **`Picker`**: choose one of many. Large secondary pill with the current choice and a caret that turns while open (`aria-label` "<what>: <current>"); a popover 8 px away, end-aligned by default, of `Option`-style rows (16 px, `row-hover` / `row-selected` + `Picked`, optional icon), role listbox/option. Picking, Esc or a click outside closes it; arrow keys, Home and End move. Optional `footer` for one extra action under a full-bleed divider (`tg-picker__action`). CSS: `tg-picker`, `tg-popover`.
 - `Select` (the styled native select) is now only for long native lists inside forms; use `Picker` instead.
