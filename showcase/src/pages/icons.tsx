@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as All from "@tangi/design/icons";
 import { Icon, filledParts, type IconData } from "@tangi/design/icons";
-import { Button, DownloadSimple, Info, Segmented, SearchField, Switch, Tooltip, X } from "@tangi/design/react";
+import { Button, DownloadSimple, Segmented, SearchField, Switch, Tooltip, X } from "@tangi/design/react";
 import inUse from "../icons-in-use.json";
 import apps from "../../../scripts/apps.json";
 import { Code, Page } from "../ui";
@@ -67,12 +67,9 @@ export default function Icons() {
           <a className="text-accent underline-offset-4 hover:underline" href="https://hugeicons.com" target="_blank" rel="noreferrer">
             Hugeicons
           </a>{" "}
-          Stroke Rounded (free, MIT), all part of the Tangi set. Filled versions are made by us.{" "}
-          <Tooltip label="Only the body fills. If a fill would look broken, the icon stays a line." style={{ verticalAlign: "middle" }}>
-            <span tabIndex={0} aria-label="How filled versions are made" className="text-ink-faint hover:text-ink-dull inline-flex cursor-help">
-              <Info size={16} />
-            </span>
-          </Tooltip>
+          Stroke Rounded (free, MIT), all part of the Tangi set.
+          <br />
+          Filled versions added by Tangi Studio.
         </>
       }
     >
