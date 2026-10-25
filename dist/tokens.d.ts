@@ -931,6 +931,7 @@ export declare const tokens: {
     "nav": string;
     "rail": string;
     "key": string;
+    "tile": string;
   };
   "iconMeta": {
     "inline": string;
@@ -938,6 +939,7 @@ export declare const tokens: {
     "nav": string;
     "rail": string;
     "key": string;
+    "tile": string;
   };
   "motion": {
     "ease": string;

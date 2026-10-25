@@ -6,11 +6,11 @@ const draw = (node, i, over = {}) => {
     const { key: _key, ...rest } = attrs;
     return createElement(tag, { ...rest, key: i, ...over });
 };
-/** Renders any Hugeicons icon the Tangi way: 16 px, 1.8 stroke, round caps, optional filled variant. */
+/** Renders any Hugeicons icon the Tangi way: 18 px, 1.8 stroke, round caps, optional filled variant. */
 /** Icons left at the default size get this class, so CSS can size them by where they sit (18 px in buttons). */
 const AUTO = "tg-icon-auto";
 export const Icon = forwardRef(function Icon({ icon, size: sizeProp, variant = "stroke", strokeWidth, style, className: cls, ...rest }, ref) {
-    const size = sizeProp ?? 16;
+    const size = sizeProp ?? 18;
     const className = sizeProp === undefined ? (cls ? `${AUTO} ${cls}` : AUTO) : cls;
     const id = useId().replace(/:/g, "");
     const all = variant === "stroke" ? null : filledParts(icon);

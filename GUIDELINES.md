@@ -110,12 +110,17 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 
 One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-licensed set, all of it (about 6,000 icons). Never add Hugeicons Pro icons: they can't be redistributed. Line weight 1.8. Never mix in another icon library.
 
-**Sizes** (tokens `icon-*`): **18 px** in buttons, links and menu rows, both icon-only and next to a label (automatic for icons left at the default size); **20 px** in top tabs and sidebar items, **22 px** in icon rails, with every icon in one nav the same size (Settings and Keyboard shortcuts included); **12 px** keycap glyphs; 16 px next to plain text; 20 px headlining a tile.
+**Sizes** (tokens `icon-*`): **every icon is 18 px**, line 1.8 (2.2 for `weight="bold"`), everywhere: buttons with a label, icon-only buttons, menus and right-click menus, list rows, inline with text, and info icons (an ⓘ with a tooltip matches the buttons next to it). `ICON_SIZE` is 18; leave `size` off. Only three exceptions, each set with an explicit `size`:
+1. **Navigation:** one size per nav, every item the same (Settings and utility icons included): **20 px** top tabs and sidebar (`icon-nav`), **22 px** icon rails and docks (`icon-rail`).
+2. **Tiny glyphs inside another shape:** keycaps, the Picked tick, a checkbox tick, a play/stop badge on an avatar, a glyph in a `Chip`: **12 px** (`icon-key`).
+3. **Big pictures** that headline a tile or a large round button (record button, "New project" tile, option tiles): **20–24 px** (`icon-tile`).
+
+An explicit `size` means "this is an exception"; anything else stays at the default.
 
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.
 - **One icon per action, everywhere.** "Use again" (reopen with the same voice and text, to tweak and make it again) and "Use this voice" use `Voice` (`VoiceIcon`); "Save audio" uses `SaveAudio` (`Download03Icon`); delete uses `Trash`.
-- Filled versions: `variant="filled"` on any icon, and named icons with a hand-picked fill turn solid on hover. **Rule: only the body fills, never small parts on top (the trash can fills its bin, not its lid). An icon only gets a filled version if it reads cleanly at 16–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), New project (`FolderAddIcon`), the zip folder (`FolderZipIcon`), History (`HistoryIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
+- Filled versions: `variant="filled"` on any icon, and named icons with a hand-picked fill turn solid on hover. **Rule: only the body fills, never small parts on top (the trash can fills its bin, not its lid). An icon only gets a filled version if it reads cleanly at 18–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), New project (`FolderAddIcon`), the zip folder (`FolderZipIcon`), History (`HistoryIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
 
 ## 7. The tangerines
 

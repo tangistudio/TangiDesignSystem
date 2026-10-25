@@ -168,7 +168,7 @@ function CopySwatch({ name, hex, dark }: { name: string; hex: string; dark: bool
         style={{ background: hex, color: dark ? "#fff" : "#2a160b" }}
       >
         <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>
-          {copied ? <Check size={16} /> : <Copy size={16} />}
+          {copied ? <Check /> : <Copy />}
         </span>
       </button>
     </Tooltip>

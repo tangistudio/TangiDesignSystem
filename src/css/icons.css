@@ -18,8 +18,9 @@
   }
 
 
-  /* Icon sizes: an icon left at the default size follows where it sits. 18 px in buttons, links and menu rows
-     (icon-only or next to a label); 20 px in nav items. Icons given an explicit size (rails, keycaps, tiles) keep it. */
+  /* Icon sizes: every icon is 18 px. An icon left at the default size inside anything clickable follows this rule
+     (icon-only or with a label); nav items take 20 px. An explicit `size` is a deliberate exception (rails 22,
+     tiny glyphs 12, tile pictures 20–24) and is kept. */
   :is(button, a, [role="button"], [role="menuitem"], [role="radio"], [role="option"], [role="tab"]) svg.tg-icon-auto {
     width: var(--tangi-icon-button, 18px);
     height: var(--tangi-icon-button, 18px);

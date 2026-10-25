@@ -10,7 +10,7 @@ import { pickedFill } from "./fill.js";
 import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, Settings01Icon, VoiceIcon, Download03Icon, } from "@hugeicons/core-free-icons";
 /** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
  *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
-export const ICON_SIZE = 16;
+export const ICON_SIZE = 18;
 // Icons with a hand-picked fill (fill-overrides.ts) turn solid when their button, link, menu item or tile is hovered,
 // focused or highlighted (CSS: .tg-icon-fill / .tg-icon-knock). Icons without one stay lines (arrows, X, keys, …).
 export function icon(svg, name) {

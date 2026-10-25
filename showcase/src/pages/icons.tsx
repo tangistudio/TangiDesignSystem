@@ -70,6 +70,8 @@ export default function Icons() {
           Stroke Rounded (free, MIT), all part of the Tangi set.
           <br />
           Filled versions added by Tangi Studio.
+          <br />
+          <span className="text-ink-faint">18 px everywhere · nav 20, rails 22 · tiny glyphs 12 · tile pictures 24</span>
         </>
       }
     >
@@ -129,7 +131,7 @@ export default function Icons() {
                   {picked.apps.map((a) => (
                     <Tooltip key={a} label={`In ${a}`}>
                       <span tabIndex={0} aria-label={`In ${a}`} className="bg-app-dark-box text-ink-dull flex size-7 items-center justify-center rounded-lg">
-                        {APP_ICON[a] && <Icon icon={APP_ICON[a]} size={16} />}
+                        {APP_ICON[a] && <Icon icon={APP_ICON[a]} />}
                       </span>
                     </Tooltip>
                   ))}

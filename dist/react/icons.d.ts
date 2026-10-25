@@ -2,7 +2,7 @@ import { type SVGProps } from "react";
 import { type IconSvgElement } from "@hugeicons/react";
 /** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
  *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
-export declare const ICON_SIZE = 16;
+export declare const ICON_SIZE = 18;
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
     size?: number;
     /** "bold" (and "fill" on icons without a hand-picked fill) is a thicker line. Icons with one fill on hover instead. */

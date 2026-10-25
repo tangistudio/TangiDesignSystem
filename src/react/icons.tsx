@@ -77,7 +77,7 @@ import {
 
 /** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
  *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
-export const ICON_SIZE = 16;
+export const ICON_SIZE = 18;
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "fill" | "strokeWidth"> & {
   size?: number;
