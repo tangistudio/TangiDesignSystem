@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.13.0 · 2026-10-24
+
 From Tangi Voice:
 - **Every icon is 18 px**, line 1.8, everywhere: buttons with a label, icon-only buttons, menus and right-click menus, list rows, inline with text, and info icons. `ICON_SIZE` and `<Icon>` now default to 18 (was 16). Token `icon-inline` is now 18px.
 - Only exceptions, set with an explicit `size`: navigation 20 px (top tabs, sidebar) or 22 px (rails, docks), one size per nav; tiny glyphs inside another shape 12 px (keycaps, Picked tick, checkbox tick, avatar play/stop badge, chip glyph); big pictures headlining a tile or large round button 20–24 px (new token `icon-tile`, 24px).
