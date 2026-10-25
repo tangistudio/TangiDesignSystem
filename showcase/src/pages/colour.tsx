@@ -1,5 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
-import { Chip, SpeechBubble, TangiPair, type Tone } from "@tangi/design/react";
+import { useState } from "react";
+import { Check, Chip, Copy, SpeechBubble, TangiPair, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -153,6 +154,27 @@ export function Interface() {
   );
 }
 
+/** A ramp swatch: hover shows a copy icon, click copies its hex. */
+function CopySwatch({ name, hex, dark }: { name: string; hex: string; dark: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const value = hex.toUpperCase();
+  return (
+    <Tooltip label={copied ? "Copied" : `${name} · ${value}`} style={{ display: "block" }}>
+      <button
+        type="button"
+        aria-label={`Copy ${name} ${value}`}
+        onClick={() => navigator.clipboard?.writeText(value).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
+        className="group flex h-10 w-full cursor-pointer items-center justify-center rounded-lg"
+        style={{ background: hex, color: dark ? "#fff" : "#2a160b" }}
+      >
+        <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>
+          {copied ? <Check size={16} /> : <Copy size={16} />}
+        </span>
+      </button>
+    </Tooltip>
+  );
+}
+
 export function Palette() {
   const steps = tokens.palette.rampSteps;
   const ramp = tokens.palette.ramp as Record<string, string>;
@@ -171,7 +193,7 @@ export function Palette() {
           <div key={h} className="grid grid-cols-[64px_repeat(9,1fr)] items-center gap-1.5">
             <span className="text-sm font-medium">{h}</span>
             {steps.map((s) => (
-              <span key={s} className="h-10 rounded-lg" style={{ background: ramp[`${h}-${s}`] }} title={`${h}-${s} · ${ramp[`${h}-${s}`].toUpperCase()}`} />
+              <CopySwatch key={s} name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500} />
             ))}
           </div>
         ))}
