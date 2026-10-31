@@ -134,14 +134,22 @@
     border-color: var(--tangi-accent-deep);
   }
 
+  /* Secondary is fill only; outline is line only. Its fill matches cards and panels (app-box), so on those surfaces it
+     takes the page colour instead and reads as a soft dip. Any app-box surface sets --tg-button-fill, including
+     Tailwind's bg-app-box; add class="tg-on-box" to other custom boxes. */
+  :where(.tg-panel, .tg-dialog, .tg-popover, .tg-messages, .tg-board__card, .bg-app-box, .tg-on-box) {
+    --tg-button-fill: var(--tangi-app);
+  }
+  :where(.tg-confirm__card, .bg-app, .tg-on-page) {
+    --tg-button-fill: var(--tangi-app-button);
+  }
   .tg-button--secondary {
-    background-color: var(--tangi-app-button);
-    border-color: color-mix(in srgb, var(--tangi-app-line) 50%, transparent);
+    background-color: var(--tg-button-fill, var(--tangi-app-button));
+    border-color: transparent;
     color: var(--tangi-ink);
   }
   .tg-button--secondary:hover:not(:disabled) {
     background-color: var(--tangi-app-hover);
-    border-color: color-mix(in srgb, var(--tangi-app-line) 70%, transparent);
   }
   .tg-button--secondary:active:not(:disabled) {
     background-color: var(--tangi-app-selected);

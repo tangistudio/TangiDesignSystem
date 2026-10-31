@@ -91,7 +91,7 @@ export function Buttons() {
           {(
             [
               ["Primary", [["", "accent"], ["hover", "accent-faint"], ["pressed", "accent-deep"], ["text", "on-accent"]]],
-              ["Secondary", [["", "app-box"], ["border", "app-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
+              ["Secondary", [["", "app-button"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-accent"]]],
               ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],
               ["Outline", [["border", "app-divider"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
