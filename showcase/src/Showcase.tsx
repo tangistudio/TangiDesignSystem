@@ -5,6 +5,7 @@ import { Motion, Shape, Type } from "./pages/foundations";
 import { Brand, Interface, Overview, Palette } from "./pages/colour";
 import { BoardPage, Buttons, Cards, Chips, Dialogs, Inputs, Little, Lists, Navigation, Pickers, ProgressPage, Tiles, Tooltips } from "./pages/components";
 import { Avatars, Mascot } from "./pages/mascot";
+import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 
@@ -84,6 +85,7 @@ const NAV: { label: string; items: Item[] }[] = [
       { id: "icons", label: "Icons", page: Icons },
       { id: "mascot", label: "The tangerines", page: Mascot },
       { id: "avatars", label: "Fruit friends", page: Avatars },
+      { id: "cast", label: "Cast (exploring)", page: Cast },
       { id: "words", label: "Voice & words", page: Words },
     ],
   },
