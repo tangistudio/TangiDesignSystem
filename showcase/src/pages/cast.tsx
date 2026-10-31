@@ -40,7 +40,7 @@ const url = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURICompon
 
 // Measured once in the browser: the body colour (largest filled shape) and a simpler drawing without the small dots
 // (seeds, freckles, pores). Lines and the face stay: they're what makes each one who they are.
-const analysed = new Map<string, { body: string; simple: string }>();
+const analysed = new Map<string, { body: string; simple: string; left: number; right: number }>();
 function analyse(name: string) {
   const hit = analysed.get(name);
   if (hit) return hit;
@@ -49,7 +49,7 @@ function analyse(name: string) {
   host.style.cssText = "position:absolute;left:-9999px;top:0;width:64px;height:64px;visibility:hidden";
   host.innerHTML = src;
   document.body.append(host);
-  let body = { area: 0, color: "#FF9A1F" };
+  let body = { area: 0, color: "#FF9A1F", left: 6, right: 58 };
   const dots: Element[] = [];
   const shapes: [Element, string, number][] = [];
   host.querySelectorAll("path,circle,ellipse,rect").forEach((el) => {
@@ -58,7 +58,7 @@ function analyse(name: string) {
     if (!fill.startsWith("#") || KEEP.has(fill)) return;
     const b = (el as SVGGraphicsElement).getBBox();
     const area = b.width * b.height;
-    if (area > body.area) body = { area, color: fill };
+    if (area > body.area) body = { area, color: fill, left: b.x, right: b.x + b.width };
     if (!el.getAttribute("stroke") && area < 22) dots.push(el);
     else shapes.push([el, fill, area]);
   });
@@ -68,41 +68,40 @@ function analyse(name: string) {
     const c = hex(h);
     return (Math.max(...c) - Math.min(...c)) / 255;
   };
-  for (const [, fill, area] of shapes) if (area > body.area * 0.55 && sat(fill) > sat(body.color)) body = { area: body.area, color: fill };
+  for (const [, fill, area] of shapes) if (area > body.area * 0.55 && sat(fill) > sat(body.color)) body = { ...body, color: fill };
   // Flat: shading in the body's own colour family (darker rims, lighter cheeks) becomes the one body colour.
   const bh = hue(body.color);
   for (const [el, fill, area] of shapes) if (area > 22 && Math.abs(((hue(fill) - bh + 540) % 360) - 180) < 16) el.setAttribute("fill", body.color);
   const simple = host.innerHTML;
   host.remove();
-  const out = { body: body.color, simple };
+  const out = { body: body.color, simple, left: body.left, right: body.right };
   analysed.set(name, out);
   return out;
 }
 
-type Legs = "sticks" | "tiptoe" | "noodle" | "knees" | "bird" | "boots" | "stubs" | "hop";
-type Arms = "none" | "wave" | "up" | "hips" | "nubs" | "hold";
-type Feet = "round" | "shoe" | "pointy" | "none";
-type Style = { legs: Legs; arms: Arms; feet: Feet; sx: number; sy: number; lean: number };
-type Who = { name: string; legs: number; size: number; arms?: boolean; stretch?: number; style: Style };
+export type Legs = "none" | "sticks" | "noodle" | "knees" | "tiptoe" | "bird" | "boots" | "stubs" | "hop";
+export type Arms = "none" | "relaxed" | "wave" | "cheer" | "hips" | "hold" | "point";
+export type Feet = "none" | "round" | "shoe" | "pointy";
+export type Recipe = { name: string; legs: Legs; legLength: number; arms: Arms; hands: boolean; feet: Feet; tilt: number };
 
-// Heights vary like a family photo. `style` is each one's own look when Variety is on.
-const CAST: Who[] = [
-  { name: "broccoli", legs: 52, size: 1.05, stretch: 1.25, style: { legs: "knees", arms: "up", feet: "shoe", sx: 0.95, sy: 1.3, lean: -3 } },
-  { name: "blueberry", legs: 34, size: 1, arms: true, style: { legs: "noodle", arms: "wave", feet: "round", sx: 1.15, sy: 0.95, lean: 0 } },
-  { name: "carrot", legs: 46, size: 0.95, stretch: 1.3, style: { legs: "tiptoe", arms: "hips", feet: "pointy", sx: 0.9, sy: 1.4, lean: 4 } },
-  { name: "lemon", legs: 22, size: 1, style: { legs: "bird", arms: "nubs", feet: "none", sx: 1.2, sy: 0.9, lean: -2 } },
-  { name: "tangerine", legs: 30, size: 1.05, arms: true, style: { legs: "boots", arms: "wave", feet: "shoe", sx: 1.05, sy: 1, lean: -4 } },
-  { name: "avocado", legs: 40, size: 0.9, stretch: 1.2, style: { legs: "sticks", arms: "hold", feet: "shoe", sx: 0.95, sy: 1.25, lean: 0 } },
-  { name: "peach", legs: 12, size: 0.9, style: { legs: "stubs", arms: "hold", feet: "round", sx: 1.1, sy: 0.9, lean: 0 } },
-  { name: "pomegranate", legs: 26, size: 0.95, arms: true, style: { legs: "knees", arms: "up", feet: "round", sx: 1, sy: 1, lean: 3 } },
-  { name: "strawberry", legs: 18, size: 0.85, style: { legs: "hop", arms: "wave", feet: "round", sx: 1, sy: 1.05, lean: 6 } },
-  { name: "pumpkin", legs: 6, size: 1, style: { legs: "stubs", arms: "none", feet: "round", sx: 1.2, sy: 0.85, lean: 0 } },
-  { name: "tomato", legs: 14, size: 0.85, arms: true, style: { legs: "noodle", arms: "hips", feet: "shoe", sx: 1, sy: 1, lean: -5 } },
-  { name: "watermelon", legs: 8, size: 0.95, style: { legs: "sticks", arms: "nubs", feet: "shoe", sx: 1.15, sy: 0.9, lean: 2 } },
-];
-const UNIFORM: Style = { legs: "sticks", arms: "wave", feet: "shoe", sx: 1, sy: 1, lean: 0 };
+const NAMES = ["tangerine", "lemon", "blueberry", "broccoli", "carrot", "avocado", "peach", "pomegranate", "strawberry", "pumpkin", "tomato", "watermelon"];
 
-type Look = { palette: Palette; legs: "none" | "even" | "mixed"; stretch: boolean; arms: boolean; variety: boolean; simple: boolean };
+// Each friend's own look. Bodies are never stretched: height comes from the legs.
+const PRESETS: Record<string, Recipe> = {
+  broccoli: { name: "broccoli", legs: "knees", legLength: 50, arms: "cheer", hands: true, feet: "shoe", tilt: -2 },
+  carrot: { name: "carrot", legs: "tiptoe", legLength: 48, arms: "hips", hands: false, feet: "pointy", tilt: 3 },
+  blueberry: { name: "blueberry", legs: "noodle", legLength: 34, arms: "wave", hands: true, feet: "round", tilt: 0 },
+  avocado: { name: "avocado", legs: "sticks", legLength: 42, arms: "relaxed", hands: false, feet: "shoe", tilt: 0 },
+  tangerine: { name: "tangerine", legs: "boots", legLength: 30, arms: "wave", hands: true, feet: "shoe", tilt: -3 },
+  pomegranate: { name: "pomegranate", legs: "knees", legLength: 26, arms: "point", hands: true, feet: "round", tilt: 2 },
+  lemon: { name: "lemon", legs: "bird", legLength: 24, arms: "none", hands: false, feet: "none", tilt: -2 },
+  strawberry: { name: "strawberry", legs: "hop", legLength: 18, arms: "wave", hands: true, feet: "round", tilt: 5 },
+  pumpkin: { name: "pumpkin", legs: "stubs", legLength: 6, arms: "none", hands: false, feet: "round", tilt: 0 },
+  peach: { name: "peach", legs: "stubs", legLength: 12, arms: "hold", hands: true, feet: "round", tilt: 0 },
+  watermelon: { name: "watermelon", legs: "sticks", legLength: 10, arms: "relaxed", hands: true, feet: "shoe", tilt: 2 },
+  tomato: { name: "tomato", legs: "noodle", legLength: 14, arms: "hips", hands: false, feet: "shoe", tilt: -4 },
+};
+const SAME: Omit<Recipe, "name" | "legLength"> = { legs: "sticks", arms: "relaxed", hands: false, feet: "shoe", tilt: 0 };
 
 function Foot({ x, y, side, kind, c }: { x: number; y: number; side: -1 | 1; kind: Feet; c: string }) {
   if (kind === "none") return null;
@@ -111,22 +110,25 @@ function Foot({ x, y, side, kind, c }: { x: number; y: number; side: -1 | 1; kin
   return <rect x={side < 0 ? x - 10 : x - 4} y={y - 3} width="14" height="6" rx="3" fill={c} />;
 }
 
-function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: number; hip: number; G: number; L: number; c: string; f: string }) {
+function LegsArt({ r, lx, rx, hip, G, c, f }: { r: Recipe; lx: number; rx: number; hip: number; G: number; c: string; f: string }) {
+  const L = r.legLength;
   const end = G - 3;
-  const feet = (kind: Feet = s.feet) => (
+  const line = (d: string, w: number, key?: string) => <path key={key} d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+  const feet = (
     <>
-      <Foot x={lx} y={G - 1} side={-1} kind={kind} c={f} />
-      <Foot x={rx} y={G - 1} side={1} kind={kind} c={f} />
+      <Foot x={lx} y={G - 1} side={-1} kind={r.feet} c={f} />
+      <Foot x={rx} y={G - 1} side={1} kind={r.feet} c={f} />
     </>
   );
-  const line = (d: string, w: number) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
-  switch (s.legs) {
+  switch (r.legs) {
+    case "none":
+      return null;
     case "tiptoe":
       return (
         <g>
           {line(`M${lx} ${hip}V${end}`, 4)}
           {line(`M${rx} ${hip}V${end}`, 4)}
-          {feet()}
+          {feet}
         </g>
       );
     case "noodle":
@@ -134,15 +136,15 @@ function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: num
         <g>
           {line(`M${lx} ${hip}C${lx - 8} ${hip + L * 0.35} ${lx + 8} ${hip + L * 0.65} ${lx} ${end}`, 7)}
           {line(`M${rx} ${hip}C${rx - 8} ${hip + L * 0.35} ${rx + 8} ${hip + L * 0.65} ${rx} ${end}`, 7)}
-          {feet()}
+          {feet}
         </g>
       );
     case "knees":
       return (
         <g>
-          {line(`M${lx} ${hip}L${lx - 6} ${hip + L * 0.55}L${lx} ${end}`, 7)}
-          {line(`M${rx} ${hip}L${rx + 6} ${hip + L * 0.55}L${rx} ${end}`, 7)}
-          {feet()}
+          {line(`M${lx} ${hip}Q${lx - 9} ${hip + L * 0.5} ${lx} ${end}`, 7)}
+          {line(`M${rx} ${hip}Q${rx + 9} ${hip + L * 0.5} ${rx} ${end}`, 7)}
+          {feet}
         </g>
       );
     case "bird":
@@ -150,9 +152,7 @@ function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: num
         <g>
           {line(`M${lx} ${hip}V${G - 1}`, 3)}
           {line(`M${rx} ${hip}V${G - 1}`, 3)}
-          {[lx, rx].map((x) => (
-            <g key={x}>{line(`M${x - 5} ${G}L${x} ${G - 1.5}L${x + 5} ${G}M${x} ${G - 1.5}L${x} ${G + 0.5}`, 2.5)}</g>
-          ))}
+          {[lx, rx].map((x) => line(`M${x - 5} ${G}L${x} ${G - 1.5}L${x + 5} ${G}M${x} ${G - 1.5}L${x} ${G + 0.5}`, 2.5, String(x)))}
         </g>
       );
     case "boots":
@@ -160,8 +160,8 @@ function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: num
         <g>
           {line(`M${lx} ${hip}V${end}`, 7)}
           {line(`M${rx} ${hip}V${end}`, 7)}
-          <path d={`M${lx - 5} ${G - 14}h10v8h1a4 4 0 0 1 0 8h-11a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z`} fill={f} transform={`translate(${-2} 0)`} />
-          <path d={`M${rx + 5} ${G - 14}h-10v8h-1a4 4 0 0 0 0 8h11a4 4 0 0 0 4 -4v0a4 4 0 0 0 -4 -4z`} fill={f} transform={`translate(${2} 0)`} />
+          <path d={`M${lx - 7} ${G - 14}h10v8h1a4 4 0 0 1 0 8h-11a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4z`} fill={f} />
+          <path d={`M${rx + 7} ${G - 14}h-10v8h-1a4 4 0 0 0 0 8h11a4 4 0 0 0 4 -4v0a4 4 0 0 0 -4 -4z`} fill={f} />
         </g>
       );
     case "stubs":
@@ -169,16 +169,16 @@ function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: num
         <g>
           {line(`M${lx} ${hip}V${end}`, 12)}
           {line(`M${rx} ${hip}V${end}`, 12)}
-          {feet()}
+          {feet}
         </g>
       );
     case "hop":
       return (
         <g>
           {line(`M${lx} ${hip}V${end}`, 7)}
-          {line(`M${rx} ${hip}L${rx + 7} ${hip + L * 0.6 + 4}L${rx + 16} ${hip + L * 0.35}`, 7)}
-          <Foot x={lx} y={G - 1} side={-1} kind={s.feet} c={f} />
-          <ellipse cx={rx + 18} cy={hip + L * 0.35} rx="4" ry="3.2" fill={f} />
+          {line(`M${rx} ${hip}Q${rx + 6} ${hip + L * 0.7 + 4} ${rx + 15} ${hip + L * 0.4}`, 7)}
+          <Foot x={lx} y={G - 1} side={-1} kind={r.feet} c={f} />
+          {r.feet !== "none" && <ellipse cx={rx + 17} cy={hip + L * 0.4 - 1} rx="4.5" ry="3.4" fill={f} />}
         </g>
       );
     default:
@@ -186,192 +186,285 @@ function LegsArt({ s, lx, rx, hip, G, L, c, f }: { s: Style; lx: number; rx: num
         <g>
           {line(`M${lx} ${hip}V${end}`, 8)}
           {line(`M${rx} ${hip}V${end}`, 8)}
-          {feet()}
+          {feet}
         </g>
       );
   }
 }
 
-function ArmsArt({ kind, l, r, y, c }: { kind: Arms; l: number; r: number; y: number; c: string }) {
-  const p = (d: string): ReactNode => <path d={d} fill="none" stroke={c} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />;
+// Arms are smooth tubes that start behind the body (so the join never shows), one even thickness, round ends.
+// Each path ends at the hand. `front` ones (holding something) are drawn over the body.
+function arms(kind: Arms, y: number, left: number, right: number): { d: string; hand: [number, number]; front?: boolean }[] {
+  // Shoulders sit just inside the body's own edges, so arms fit narrow (carrot) and wide (pumpkin) friends alike.
+  const L = left + 5;
+  const R = right - 5;
+  const relaxedL = { d: `M${L} ${y}C${L - 7} ${y + 3} ${L - 9} ${y + 11} ${L - 7} ${y + 19}`, hand: [L - 7, y + 19] as [number, number] };
+  const relaxedR = { d: `M${R} ${y}C${R + 7} ${y + 3} ${R + 9} ${y + 11} ${R + 7} ${y + 19}`, hand: [R + 7, y + 19] as [number, number] };
   switch (kind) {
+    case "relaxed":
+      return [relaxedL, relaxedR];
     case "wave":
-      return (
-        <g>
-          {p(`M${l} ${y}q-9 6 -8 17`)}
-          {p(`M${r} ${y}q10 -6 9 -21`)}
-        </g>
-      );
-    case "up":
-      return (
-        <g>
-          {p(`M${l} ${y}q-11 -4 -11 -21`)}
-          {p(`M${r} ${y}q11 -4 11 -21`)}
-        </g>
-      );
+      return [relaxedL, { d: `M${R} ${y}C${R + 9} ${y - 1} ${R + 13} ${y - 10} ${R + 11} ${y - 21}`, hand: [R + 11, y - 21] }];
+    case "cheer":
+      return [
+        { d: `M${L} ${y}C${L - 9} ${y - 2} ${L - 13} ${y - 11} ${L - 11} ${y - 22}`, hand: [L - 11, y - 22] },
+        { d: `M${R} ${y}C${R + 9} ${y - 2} ${R + 13} ${y - 11} ${R + 11} ${y - 22}`, hand: [R + 11, y - 22] },
+      ];
     case "hips":
-      return (
-        <g>
-          {p(`M${l} ${y - 4}l-10 7l8 9`)}
-          {p(`M${r} ${y - 4}l10 7l-8 9`)}
-        </g>
-      );
-    case "nubs":
-      return (
-        <g>
-          {p(`M${l} ${y}l-7 4`)}
-          {p(`M${r} ${y}l7 4`)}
-        </g>
-      );
+      return [
+        { d: `M${L} ${y - 4}C${L - 13} ${y - 6} ${L - 19} ${y + 6} ${L - 9} ${y + 11}S${L} ${y + 13} ${L + 2} ${y + 12}`, hand: [L + 2, y + 12] },
+        { d: `M${R} ${y - 4}C${R + 13} ${y - 6} ${R + 19} ${y + 6} ${R + 9} ${y + 11}S${R} ${y + 13} ${R - 2} ${y + 12}`, hand: [R - 2, y + 12] },
+      ];
     case "hold":
-      return (
-        <g>
-          {p(`M${l} ${y}q-6 12 6 17`)}
-          {p(`M${r} ${y}q6 12 -6 17`)}
-        </g>
-      );
+      // Comes round from the sides and meets in front, like holding something to the tummy.
+      return [
+        { d: `M${L - 6} ${y + 2}C${L - 10} ${y + 12} ${L - 2} ${y + 20} ${L + 12} ${y + 19}`, hand: [L + 12, y + 19], front: true },
+        { d: `M${R + 6} ${y + 2}C${R + 10} ${y + 12} ${R + 2} ${y + 20} ${R - 12} ${y + 19}`, hand: [R - 12, y + 19], front: true },
+      ];
+    case "point":
+      return [relaxedL, { d: `M${R} ${y}C${R + 8} ${y} ${R + 14} ${y - 2} ${R + 21} ${y - 6}`, hand: [R + 21, y - 6] }];
     default:
-      return null;
+      return [];
   }
 }
 
-/** One character: the fruit as the body, legs and arms in a deeper shade of its own colour, a soft shadow. */
-function Figure({ who, look, unit = 1 }: { who: Who; look: Look; unit?: number }) {
-  const { body, simple } = analyse(who.name);
-  const s: Style = look.variety ? who.style : { ...UNIFORM, arms: who.arms ? "wave" : "none", sy: look.stretch ? (who.stretch ?? 1) : 1 };
-  const L = look.legs === "none" ? 0 : look.legs === "even" ? 22 : who.legs;
-  const head = 64 * s.sy;
-  const width = 64 * s.sx;
-  const top = 26;
-  const hip = top + head - 10;
-  const G = top + head + L + 3;
-  const H = G + 4;
-  const k = Math.min(s.sx, 1.15);
-  const [lx, rx] = [32 - 7 * k, 32 + 7 * k];
+function ArmsArt({ kind, y, hands, c, front, left, right }: { kind: Arms; y: number; hands: boolean; c: string; front: boolean; left: number; right: number }) {
+  return (
+    <g>
+      {arms(kind, y, left, right)
+        .filter((a) => !!a.front === front)
+        .map((a, i) => (
+          <g key={i}>
+            <path d={a.d} fill="none" stroke={c} strokeWidth="5.5" strokeLinecap="round" />
+            {hands && <circle cx={a.hand[0]} cy={a.hand[1]} r="4.2" fill={c} />}
+          </g>
+        ))}
+    </g>
+  );
+}
+
+type Look = { palette: Palette; simple: boolean };
+
+/** One character: the fruit as drawn (never stretched), legs and arms in a deeper shade of its own colour. */
+function Figure({ r, look, unit = 1, svgRef }: { r: Recipe; look: Look; unit?: number; svgRef?: React.Ref<SVGSVGElement> }) {
+  const { body, simple, left, right } = analyse(r.name);
+  const L = r.legs === "none" ? 0 : r.legLength;
+  const top = 28;
+  const hip = top + 54;
+  const G = top + 64 + L + 3;
+  const H = G + 5;
+  const [lx, rx] = [25, 39];
   const bodyC = tint(body, look.palette);
   const limb = mix(bodyC, INK, 0.16);
   const foot = mix(bodyC, INK, 0.62);
-  const img = useMemo(() => url(recolour(look.simple ? simple : (SVG[who.name] ?? ""), look.palette)), [who.name, look.palette, look.simple, simple]);
-  const w = 96 * who.size * unit;
+  const img = useMemo(() => url(recolour(look.simple ? simple : (SVG[r.name] ?? ""), look.palette)), [r.name, look.palette, look.simple, simple]);
+  const w = 104 * unit;
+  const shoulder = top + 38;
   return (
-    <svg viewBox={`-16 0 96 ${H}`} width={w} height={(w * H) / 96} style={{ overflow: "visible", display: "block" }} aria-label={who.name}>
-      <ellipse cx="32" cy={G + 1} rx={22 * k} ry="3.2" fill="#3C2414" opacity="0.10" />
-      {L > 0 && <LegsArt s={s} lx={lx} rx={rx} hip={hip} G={G} L={L} c={limb} f={foot} />}
-      <g transform={`rotate(${s.lean} 32 ${hip})`}>
-        {look.arms && <ArmsArt kind={s.arms} l={32 - width * 0.44} r={32 + width * 0.44} y={top + head * 0.6} c={limb} />}
-        <image href={img} x={32 - width / 2} y={top} width={width} height={head} preserveAspectRatio="none" />
+    <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`-20 0 104 ${H}`} width={w} height={(w * H) / 104} style={{ overflow: "visible", display: "block" }} aria-label={r.name}>
+      <ellipse cx="32" cy={G + 1} rx="22" ry="3.2" fill="#3C2414" opacity="0.10" />
+      <LegsArt r={{ ...r, legLength: L }} lx={lx} rx={rx} hip={hip} G={G} c={limb} f={foot} />
+      <g transform={`rotate(${r.tilt} 32 ${hip})`}>
+        <ArmsArt kind={r.arms} y={shoulder} hands={r.hands} c={limb} front={false} left={left} right={right} />
+        <image href={img} x="0" y={top} width="64" height="64" />
+        <ArmsArt kind={r.arms} y={shoulder} hands={r.hands} c={limb} front left={left} right={right} />
       </g>
     </svg>
+  );
+}
+
+const LEGS: [Legs, string][] = [
+  ["none", "None"],
+  ["sticks", "Sticks"],
+  ["noodle", "Noodle"],
+  ["knees", "Bowed"],
+  ["tiptoe", "Thin"],
+  ["bird", "Bird"],
+  ["boots", "Boots"],
+  ["stubs", "Stubby"],
+  ["hop", "Hop"],
+];
+const ARMS: [Arms, string][] = [
+  ["none", "None"],
+  ["relaxed", "Relaxed"],
+  ["wave", "Wave"],
+  ["cheer", "Cheer"],
+  ["hips", "Hands on hips"],
+  ["hold", "Holding"],
+  ["point", "Point"],
+];
+const FEET: [Feet, string][] = [
+  ["none", "None"],
+  ["round", "Round"],
+  ["shoe", "Shoes"],
+  ["pointy", "Pointy"],
+];
+const PALETTES: [Palette, string][] = [
+  ["original", "As drawn"],
+  ["touch", "A bit lighter"],
+  ["lighter", "Lighter"],
+  ["soft", "Soft"],
+];
+
+function Chips<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  return (
+    <div className="flex flex-wrap gap-1.5" role="radiogroup">
+      {options.map(([v, l]) => (
+        <button
+          key={v}
+          type="button"
+          role="radio"
+          aria-checked={value === v}
+          onClick={() => onChange(v)}
+          className={`tg-button tg-button--sm ${value === v ? "tg-button--primary" : "tg-button--secondary"}`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const Row = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div className="flex flex-col gap-2">
+    <div className="text-ink-dull text-xs font-semibold uppercase">{label}</div>
+    {children}
+  </div>
+);
+
+const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
+
+function Builder({ look, setLook }: { look: Look; setLook: (l: Look) => void }) {
+  const [r, setR] = useState<Recipe>(PRESETS.tangerine);
+  const set = (p: Partial<Recipe>) => setR((x) => ({ ...x, ...p }));
+  const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const shuffle = () =>
+    setR((x) => ({
+      name: x.name,
+      legs: pick(LEGS.slice(1))[0],
+      legLength: 8 + Math.round(Math.random() * 44),
+      arms: pick(ARMS)[0],
+      hands: Math.random() > 0.4,
+      feet: pick(FEET.slice(1))[0],
+      tilt: Math.round(Math.random() * 10 - 5),
+    }));
+  const download = () => {
+    if (!svg) return;
+    const a = document.createElement("a");
+    a.href = url(new XMLSerializer().serializeToString(svg));
+    a.download = `tangi-${r.name}.svg`;
+    a.click();
+  };
+  const thumbs = useMemo(() => Object.fromEntries(NAMES.map((n) => [n, url(recolour(SVG[n] ?? "", look.palette))])), [look.palette]);
+  return (
+    <div className="grid gap-4 lg:grid-cols-[1fr_420px]">
+      <div className="bg-app-box rounded-card flex min-h-[460px] flex-col items-center justify-center p-6">
+        <Figure r={r} look={look} unit={2.4} svgRef={setSvg} />
+      </div>
+      <div className="bg-app-box rounded-card flex flex-col gap-5 p-5">
+        <Row label="Who">
+          <div className="grid grid-cols-6 gap-1.5">
+            {NAMES.map((n) => (
+              <button
+                key={n}
+                type="button"
+                title={n}
+                aria-label={n}
+                aria-pressed={r.name === n}
+                onClick={() => setR(PRESETS[n])}
+                className={`rounded-xl p-1 transition-colors ${r.name === n ? "bg-row-selected" : "hover:bg-row-hover"}`}
+              >
+                <img src={thumbs[n]} alt="" width={44} height={44} className="mx-auto" />
+              </button>
+            ))}
+          </div>
+        </Row>
+        <Row label="Colour">
+          <Chips value={look.palette} options={PALETTES} onChange={(palette) => setLook({ ...look, palette })} />
+        </Row>
+        <Row label="Legs">
+          <Chips value={r.legs} options={LEGS} onChange={(legs) => set({ legs })} />
+          {r.legs !== "none" && (
+            <input type="range" min={4} max={60} value={r.legLength} onChange={(e) => set({ legLength: +e.target.value })} aria-label="Leg length" className="accent-[var(--tangi-accent)]" />
+          )}
+        </Row>
+        <Row label="Feet">
+          <Chips value={r.feet} options={FEET} onChange={(feet) => set({ feet })} />
+        </Row>
+        <Row label="Arms">
+          <Chips value={r.arms} options={ARMS} onChange={(arms) => set({ arms })} />
+          {r.arms !== "none" && (
+            <label className="text-ink-dull flex items-center gap-2 text-sm">
+              <Switch checked={r.hands} onChange={(e) => set({ hands: e.target.checked })} /> Round hands
+            </label>
+          )}
+        </Row>
+        <Row label="Tilt">
+          <input type="range" min={-8} max={8} value={r.tilt} onChange={(e) => set({ tilt: +e.target.value })} aria-label="Tilt" className="accent-[var(--tangi-accent)]" />
+        </Row>
+        <label className="text-ink-dull flex items-center gap-2 text-sm">
+          <Switch checked={look.simple} onChange={(e) => setLook({ ...look, simple: e.target.checked })} /> Simpler (no dots, flat shading)
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="tg-button tg-button--secondary tg-button--md" onClick={shuffle}>
+            Shuffle
+          </button>
+          <button type="button" className="tg-button tg-button--secondary tg-button--md" onClick={() => setR(PRESETS[r.name])}>
+            Reset
+          </button>
+          <button type="button" className="tg-button tg-button--secondary tg-button--md" onClick={download}>
+            Download SVG
+          </button>
+          <button type="button" className="tg-button tg-button--ghost tg-button--md" onClick={() => navigator.clipboard?.writeText(JSON.stringify(r))}>
+            Copy recipe
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
 // Back row taller, front row small and stubby, overlapping like a group photo.
 const BACK = ["broccoli", "carrot", "blueberry", "avocado", "tangerine", "pomegranate", "lemon"];
 const FRONT = ["strawberry", "pumpkin", "peach", "watermelon", "tomato"];
-const by = (n: string) => CAST.find((c) => c.name === n)!;
 
-function Lineup({ look }: { look: Look }) {
+function Lineup({ look, same }: { look: Look; same: boolean }) {
+  const recipe = (n: string): Recipe => (same ? { ...SAME, name: n, legLength: 24 } : PRESETS[n]);
   return (
     <div className="flex flex-col items-center" style={{ paddingTop: 12 }}>
       <div className="flex items-end">
         {BACK.map((n, i) => (
-          <div key={n} style={{ marginLeft: i ? -46 : 0, zIndex: i % 2 ? 2 : 1 }}>
-            <Figure who={by(n)} look={look} unit={1.6} />
+          <div key={n} style={{ marginLeft: i ? -52 : 0, zIndex: i % 2 ? 2 : 1 }}>
+            <Figure r={recipe(n)} look={look} unit={1.5} />
           </div>
         ))}
       </div>
       <div className="flex items-end" style={{ marginTop: -70, zIndex: 3, gap: 0 }}>
         {FRONT.map((n) => (
-          <Figure key={n} who={by(n)} look={look} unit={1.45} />
+          <div key={n} style={{ marginLeft: -16 }}>
+            <Figure r={recipe(n)} look={look} unit={1.4} />
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-const BEFORE_AFTER: [string, Look][] = [
-  ["As drawn", { palette: "original", legs: "none", stretch: false, arms: false, variety: false, simple: false }],
-  ["A bit lighter, legs", { palette: "touch", legs: "mixed", stretch: false, arms: true, variety: false, simple: false }],
-  ["Soft, varied, simpler", { palette: "soft", legs: "mixed", stretch: true, arms: true, variety: true, simple: true }],
-];
-
 export function Cast() {
-  const [palette, setPalette] = useState<Palette>("touch");
-  const [legs, setLegs] = useState<Look["legs"]>("mixed");
-  const [stretch, setStretch] = useState(true);
-  const [arms, setArms] = useState(true);
-  const [variety, setVariety] = useState(true);
-  const [simple, setSimple] = useState(false);
-  const look: Look = { palette, legs, stretch, arms, variety, simple };
+  const [look, setLook] = useState<Look>({ palette: "touch", simple: false });
+  const [same, setSame] = useState(false);
   return (
-    <Page title="Cast" intro="Exploring the fruit friends as a cast: lighter colours, legs and different heights. Not in the package yet.">
-      <div className="bg-app/90 sticky top-0 z-10 -mx-2 mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2 backdrop-blur">
-        <Segmented
-          label="Colour"
-          value={palette}
-          onChange={setPalette}
-          options={[
-            { value: "original", label: "As drawn" },
-            { value: "touch", label: "A bit lighter" },
-            { value: "lighter", label: "Lighter" },
-            { value: "soft", label: "Soft" },
-          ]}
-        />
-        <Segmented
-          label="Legs"
-          value={legs}
-          onChange={setLegs}
-          options={[
-            { value: "none", label: "No legs" },
-            { value: "even", label: "Same legs" },
-            { value: "mixed", label: "Mixed heights" },
-          ]}
-        />
-        <label className="text-ink-dull flex items-center gap-2 text-sm">
-          <Switch checked={variety} onChange={(e) => setVariety(e.target.checked)} /> Variety
-        </label>
-        <label className="text-ink-dull flex items-center gap-2 text-sm">
-          <Switch checked={simple} onChange={(e) => setSimple(e.target.checked)} /> Simpler
-        </label>
-        <label className="text-ink-dull flex items-center gap-2 text-sm">
-          <Switch checked={arms} onChange={(e) => setArms(e.target.checked)} /> Arms
-        </label>
-        {!variety && (
-          <label className="text-ink-dull flex items-center gap-2 text-sm">
-            <Switch checked={stretch} onChange={(e) => setStretch(e.target.checked)} /> Taller bodies
-          </label>
-        )}
-      </div>
+    <Page title="Cast" intro="Build a fruit friend: legs, feet, arms and colour. Bodies are never stretched. Not in the package yet.">
+      <Section title="Builder">
+        <Builder look={look} setLook={setLook} />
+      </Section>
 
       <Section title="Together">
+        <label className="text-ink-dull mb-3 flex items-center gap-2 text-sm">
+          <Switch checked={same} onChange={(e) => setSame(e.target.checked)} /> Everyone the same
+        </label>
         <div className="bg-app-box rounded-card overflow-hidden px-6 pt-4 pb-8">
-          <Lineup look={look} />
-        </div>
-      </Section>
-
-      <Section title="One by one">
-        <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-          {CAST.map((w) => (
-            <figure key={w.name} className="bg-app-box rounded-card m-0 flex flex-col items-center justify-end gap-2 px-2 pt-4 pb-3" style={{ minHeight: 300 }}>
-              <Figure who={w} look={look} unit={1.2} />
-              <figcaption className="text-ink-dull text-xs capitalize">{w.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Before and after">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {BEFORE_AFTER.map(([t, l]) => (
-            <figure key={t} className="bg-app-box rounded-card m-0 flex flex-col items-center gap-2 p-4">
-              <div className="flex items-end" style={{ minHeight: 260 }}>
-                {["carrot", "tangerine", "pumpkin"].map((n) => (
-                  <Figure key={n} who={by(n)} look={l} unit={0.95} />
-                ))}
-              </div>
-              <figcaption className="text-ink-dull text-xs">{t}</figcaption>
-            </figure>
-          ))}
+          <Lineup look={look} same={same} />
         </div>
       </Section>
     </Page>
