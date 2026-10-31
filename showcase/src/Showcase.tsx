@@ -9,6 +9,8 @@ import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 
 const Icons = lazy(() => import("./pages/icons"));
+// shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
+const Compare = lazy(() => import("./pages/compare").then((m) => ({ default: m.Compare })));
 
 type Leaf = { id: string; label: string; page: ComponentType };
 type Branch = { id: string; label: string; children: Leaf[] };
@@ -73,6 +75,7 @@ const NAV: { label: string; items: Item[] }[] = [
         ],
       },
       { id: "little", label: "Little things", page: Little },
+      { id: "compare", label: "Compare with shadcn", page: Compare },
     ],
   },
   {

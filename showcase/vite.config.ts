@@ -15,6 +15,8 @@ export default defineConfig({
       "@tangi/design/react": r("../src/react/index.ts"),
       "@tangi/design/icons": r("../src/react/icons-all.ts"),
       "@tangi/design/tokens": r("../dist/tokens.js"),
+      // shadcn copies on the Compare page use next-themes; point it at our theme.
+      "next-themes": r("./src/shadcn/next-themes.ts"),
     },
   },
   server: { port: 5199 },
