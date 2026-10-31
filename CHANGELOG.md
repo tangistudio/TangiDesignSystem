@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.16.0 · 2026-10-31
+
 From Tangi Voice:
 - **New colour token `outline-line`** (Lines): a soft neutral ring. Light `#eadcc5` (app-divider 55% into app-box), dark `#574b44` (ink 22% into app-box). `tg-button--outline` uses it instead of `app-divider`, which read as a dark ring. The border stays the same on hover; the fill still turns `app-hover`.
 - **`Picker` `variant`**: `"secondary"` (default) or `"outline"`, for a picker that sits straight on the page. Replaces hand-styled `className="tg-picker--outline"`.
