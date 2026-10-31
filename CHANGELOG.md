@@ -8,7 +8,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 From Tangi Voice:
 - **Secondary is fill only, outline is line only.** `tg-button--secondary` no longer draws its faint `app-line` border (transparent, on hover too), so it no longer looks like `outline`. This also applies to Pickers, which use secondary by default.
-- **Migration:** nothing to change in code. Drop any local override that removed the secondary border. Where a secondary button relied on its faint ring to separate it from a same-coloured surface, use `variant="outline"` instead.
+- Without the border, secondary's fill (`app-button`) would vanish on cards (`app-box`, the same colour). So on `app-box` surfaces it now fills with the page colour (`app`) and reads as a soft dip. That covers `tg-panel`, `tg-dialog`, `tg-popover`, `tg-board__card` and anything with Tailwind's `bg-app-box`, automatically through `--tg-button-fill`. Add `class="tg-on-box"` to other custom boxes.
+- **Migration:** nothing to change in code. Drop any local override that removed the secondary border. If a custom card isn't `bg-app-box` or a `tg-*` surface but has the `app-box` colour, add `tg-on-box` to it.
 
 ## 0.16.0 · 2026-10-31
 
