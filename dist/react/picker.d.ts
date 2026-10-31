@@ -9,7 +9,7 @@ export type PickerOption<T extends string> = {
  * pick `row-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows.
  */
-export declare function Picker<T extends string>({ value, options, onChange, label, align, className, menuWidth, footer, }: {
+export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, }: {
     value: T;
     options: PickerOption<T>[];
     onChange: (v: T) => void;
@@ -17,6 +17,8 @@ export declare function Picker<T extends string>({ value, options, onChange, lab
     label: string;
     /** Which edge of the trigger the menu lines up with. */
     align?: "start" | "end";
+    /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page. */
+    variant?: "secondary" | "outline";
     className?: string;
     /** Menu width in px. */
     menuWidth?: number;

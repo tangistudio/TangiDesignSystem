@@ -284,7 +284,7 @@ function PickerExample() {
   return (
     <Example
       title="Picker"
-      note="Choose one of many. Use it instead of the browser's select."
+      note="Choose one of many. Use it instead of the browser's select. Outline when it sits straight on the page."
       code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]}\n  footer={(close) => (\n    <button className="tg-picker__action" onClick={() => reveal().then(close)}>\n      Show mic names<small>Asks your Mac to let Tangi use the mic once.</small>\n    </button>\n  )} />`}
     >
       <div className="flex flex-wrap items-center gap-8">
@@ -311,6 +311,7 @@ function PickerExample() {
         </div>
         <Picker
           label="Mood"
+          variant="outline"
           value={mood}
           onChange={setMood}
           align="start"

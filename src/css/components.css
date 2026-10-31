@@ -84,7 +84,7 @@
   .tg-button--md {
     min-height: 34px;
     padding: 4px 12px;
-    font-size: var(--tangi-text-sm);
+    font-size: var(--tangi-text-md);
   }
   .tg-button--xs {
     min-height: 24px;
@@ -165,9 +165,12 @@
   }
 
   /* Outline: a quieter bordered button, no fill. */
+  .tg-button--outline,
+  .tg-button--outline:hover:not(:disabled) {
+    border-color: var(--tangi-outline-line);
+  }
   .tg-button--outline {
     background-color: transparent;
-    border-color: var(--tangi-app-divider);
     color: var(--tangi-ink);
   }
   .tg-button--outline:hover:not(:disabled) {

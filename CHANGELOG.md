@@ -4,6 +4,13 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice:
+- **New colour token `outline-line`** (Lines): a soft neutral ring. Light `#eadcc5` (app-divider 55% into app-box), dark `#574b44` (ink 22% into app-box). `tg-button--outline` uses it instead of `app-divider`, which read as a dark ring. The border stays the same on hover; the fill still turns `app-hover`.
+- **`Picker` `variant`**: `"secondary"` (default) or `"outline"`, for a picker that sits straight on the page. Replaces hand-styled `className="tg-picker--outline"`.
+- **Fix: Picker menu placement.** The menu was measured before it had its width, so it could open at the window's left edge. It now measures at `menuWidth` and lines up with the trigger. Workarounds can go.
+- **Fix: `md` buttons are 14 px text** (new `text-md` token, 0.875rem). They were 12.8 px (`text-sm`).
+- **Migration:** drop any local outline-ring colour and use `--tangi-outline-line` / `border-outline-line`. Replace `className="tg-picker--outline"` and its CSS with `<Picker variant="outline">`. Remove Picker placement workarounds.
+
 ## 0.15.0 · 2026-10-30
 
 - **Button**: new `outline` variant (bordered `app-divider`, no fill, hover `app-hover`) and `link` variant (accent text, underline on hover, no padding). New sizes `xs` (24 px, 12 px text, 14 px icons), `icon-xs` (24), `icon-sm` (28) and `icon-lg` (38); `lg` (38) stays the default. Still pill-rounded.

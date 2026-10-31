@@ -22,6 +22,7 @@
   --tangi-text-tiny: 0.7rem;
   --tangi-text-xs: 0.75rem;
   --tangi-text-sm: 0.8rem;
+  --tangi-text-md: 0.875rem;
   --tangi-text-base: 1rem;
   --tangi-text-lg: 1.125rem;
   --tangi-text-xl: 1.25rem;
@@ -163,6 +164,7 @@
   --tangi-row-hover: #fb78060d;
   --tangi-row-selected: #fb780621;
   --tangi-app-line: #f2d8b6;
+  --tangi-outline-line: #eadcc5;
   --tangi-app-divider: #d9c5a6;
   --tangi-sidebar-line: #e0cdb0;
   --tangi-app-shade: #8a5a38;
@@ -262,6 +264,7 @@
   --tangi-row-hover: #fb78060d;
   --tangi-row-selected: #fb780621;
   --tangi-app-line: #3f2e24;
+  --tangi-outline-line: #574b44;
   --tangi-app-divider: #5a4435;
   --tangi-sidebar-line: #33241b;
   --tangi-app-shade: #000000;

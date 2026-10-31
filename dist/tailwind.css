@@ -36,6 +36,7 @@
   --color-row-hover: var(--tangi-row-hover);
   --color-row-selected: var(--tangi-row-selected);
   --color-app-line: var(--tangi-app-line);
+  --color-outline-line: var(--tangi-outline-line);
   --color-app-divider: var(--tangi-app-divider);
   --color-sidebar-line: var(--tangi-sidebar-line);
   --color-app-shade: var(--tangi-app-shade);
@@ -209,6 +210,7 @@
   --text-tiny: var(--tangi-text-tiny);
   --text-xs: var(--tangi-text-xs);
   --text-sm: var(--tangi-text-sm);
+  --text-md: var(--tangi-text-md);
   --text-base: var(--tangi-text-base);
   --text-lg: var(--tangi-text-lg);
   --text-xl: var(--tangi-text-xl);

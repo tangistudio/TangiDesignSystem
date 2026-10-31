@@ -20,6 +20,7 @@ export function Picker<T extends string>({
   onChange,
   label,
   align = "end",
+  variant = "secondary",
   className,
   menuWidth = 256,
   footer,
@@ -31,6 +32,8 @@ export function Picker<T extends string>({
   label: string;
   /** Which edge of the trigger the menu lines up with. */
   align?: "start" | "end";
+  /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page. */
+  variant?: "secondary" | "outline";
   className?: string;
   /** Menu width in px. */
   menuWidth?: number;
@@ -40,11 +43,14 @@ export function Picker<T extends string>({
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<CSSProperties>({ visibility: "hidden" });
+  // Hidden at its final width while it's measured, so placing it uses the real size (not the whole window).
+  const hidden: CSSProperties = { position: "fixed", left: 0, top: 0, width: menuWidth, visibility: "hidden" };
+  const [style, setStyle] = useState<CSSProperties>(hidden);
   const listId = useId();
   const current = options.find((o) => o.value === value) ?? options[0];
   const close = (refocus = true) => {
     setOpen(false);
+    setStyle(hidden);
     if (refocus) trigger.current?.focus();
   };
 
@@ -94,12 +100,13 @@ export function Picker<T extends string>({
     <>
       <Button
         ref={trigger}
+        variant={variant}
         className={cx("tg-picker", className)}
         aria-label={`${label}: ${current?.label ?? ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (setStyle(hidden), setOpen((o) => !o))}
         onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
       >
         {current?.icon}
