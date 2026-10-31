@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.17.0 · 2026-10-31
+
 From Tangi Voice:
 - **Secondary is fill only, outline is line only.** `tg-button--secondary` no longer draws its faint `app-line` border (transparent, on hover too), so it no longer looks like `outline`. This also applies to Pickers, which use secondary by default.
 - **Migration:** nothing to change in code. Drop any local override that removed the secondary border. Where a secondary button relied on its faint ring to separate it from a same-coloured surface, use `variant="outline"` instead.
