@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Button**: new `outline` variant (bordered `app-divider`, no fill, hover `app-hover`) and `link` variant (accent text, underline on hover, no padding). New sizes `xs` (24 px, 12 px text, 14 px icons), `icon-xs` (24), `icon-sm` (28) and `icon-lg` (38); `lg` (38) stays the default. Still pill-rounded.
+- **`ButtonGroup`**: buttons joined in a row; only the ends are rounded. CSS: `tg-button-group`.
+- Additive, no migration. Use `outline` / `link` instead of hand-made bordered or link-looking buttons, and `ButtonGroup` instead of hand-joined button rows.
+
 ## 0.14.0 · 2026-10-25
 
 From Tangi Voice:

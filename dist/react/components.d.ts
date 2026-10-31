@@ -4,17 +4,21 @@ export type IconLike = ComponentType<{
     size?: number;
 }>;
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
-export type ButtonVariant = "primary" | "secondary" | "soft" | "recording" | "ghost" | "danger";
-export type ButtonSize = "sm" | "md" | "lg" | "icon";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "outline" | "ghost" | "link" | "recording" | "danger";
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg";
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
 };
-/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `recording` for Stop. */
+/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `outline` for a quieter
+ *  bordered one; `link` for an action that reads like a link; `recording` for Stop. Sizes: lg 38 (default), md 34, sm 30,
+ *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. */
 export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
 } & import("react").RefAttributes<HTMLButtonElement>>;
+/** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
+export declare function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
 export declare const Tile: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     icon: IconLike;

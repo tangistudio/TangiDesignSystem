@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
+  ButtonGroup,
   Board,
   BoardCard,
   BoardColumn,
@@ -61,7 +62,7 @@ export function Buttons() {
     <Page title="Buttons" intro="Flat pills. One primary per screen.">
       <Example
         title="Variants"
-        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button>Go back</Button>  // secondary is the default\n<Button variant="recording"><Stop /> Stop recording</Button>\n<Button variant="ghost">…</Button>  <ConfirmButton onConfirm={…}>Delete</ConfirmButton>`}
+        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button>Go back</Button>  // secondary is the default\n<Button variant="recording"><Stop /> Stop recording</Button>\n<Button variant="outline">…</Button>  <Button variant="link">…</Button>\n<Button variant="ghost">…</Button>  <ConfirmButton onConfirm={…}>Delete</ConfirmButton>`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">
@@ -77,7 +78,9 @@ export function Buttons() {
             Disabled
           </Button>
           <Button variant="soft">Keep it</Button>
+          <Button variant="outline">Outline</Button>
           <Button variant="ghost">Ghost</Button>
+          <Button variant="link">Link</Button>
           <ConfirmButton onConfirm={() => {}} title="Delete">
             <Trash /> Delete
           </ConfirmButton>
@@ -91,7 +94,9 @@ export function Buttons() {
               ["Secondary", [["", "app-box"], ["border", "app-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-accent"]]],
               ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],
+              ["Outline", [["border", "app-divider"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Ghost", [["hover", "app-hover"], ["text", "ink-dull"]]],
+              ["Link", [["text", "accent"]]],
               ["Danger", [["", "status-error"], ["text", "on-accent"]]],
             ] as [string, [string, string][]][]
           ).map(([v, items]) => (
@@ -102,19 +107,43 @@ export function Buttons() {
           ))}
         </div>
       </Section>
-      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  <Button size="sm" />  <Button size="icon" aria-label="…" />`}>
+      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 32, 38`}>
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">
             Make it <ArrowRight />
           </Button>
           <Button size="md">Medium</Button>
           <Button size="sm">Small</Button>
+          <Button size="xs">Tiny</Button>
+          <Button size="icon-lg" aria-label="Sparkle">
+            <Sparkle />
+          </Button>
           <Button size="icon" aria-label="Sparkle">
+            <Sparkle />
+          </Button>
+          <Button size="icon-sm" aria-label="Sparkle">
+            <Sparkle />
+          </Button>
+          <Button size="icon-xs" aria-label="Sparkle">
             <Sparkle />
           </Button>
           <Button size="icon" variant="ghost" aria-label="Add">
             <Plus />
           </Button>
+        </div>
+      </Example>
+      <Example title="Group" note="Buttons joined in a row; only the ends are rounded." code={`<ButtonGroup>\n  <Button variant="outline">Archive</Button>\n  <Button variant="outline">Report</Button>\n  <Button variant="outline">Snooze</Button>\n</ButtonGroup>`}>
+        <div className="flex flex-wrap items-center gap-4">
+          <ButtonGroup>
+            <Button variant="outline">Archive</Button>
+            <Button variant="outline">Report</Button>
+            <Button variant="outline">Snooze</Button>
+          </ButtonGroup>
+          <ButtonGroup>
+            <Button size="md">Day</Button>
+            <Button size="md">Week</Button>
+            <Button size="md">Month</Button>
+          </ButtonGroup>
         </div>
       </Example>
       <Section title="Rules">

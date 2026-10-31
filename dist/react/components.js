@@ -2,10 +2,16 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useEffect, useState } from "react";
 import { TangiPair } from "./mascot/TangiPair.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
-/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `recording` for Stop. */
+/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `outline` for a quieter
+ *  bordered one; `link` for an action that reads like a link; `recording` for Stop. Sizes: lg 38 (default), md 34, sm 30,
+ *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. */
 export const Button = forwardRef(function Button({ variant = "secondary", size = "lg", className, type = "button", ...rest }, ref) {
     return _jsx("button", { ref: ref, type: type, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest });
 });
+/** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
+export function ButtonGroup({ className, ...rest }) {
+    return _jsx("div", { role: "group", className: cx("tg-button-group", className), ...rest });
+}
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
 export const Tile = forwardRef(function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
     return (_jsxs("button", { ref: ref, type: type, "data-active": active || undefined, className: cx("tg-tile", className), ...rest, children: [_jsx("span", { className: "tg-tile__icon", children: _jsx(I, { size: 20 }) }), _jsxs("span", { className: "tg-tile__text", children: [_jsx("span", { children: label }), description && _jsx("span", { className: "tg-tile__description", children: description })] })] }));

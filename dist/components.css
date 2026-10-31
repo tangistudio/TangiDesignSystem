@@ -86,12 +86,38 @@
     padding: 4px 12px;
     font-size: var(--tangi-text-sm);
   }
-  .tg-button--icon {
+  .tg-button--xs {
+    min-height: 24px;
+    gap: 4px;
+    padding: 0 8px;
+    font-size: var(--tangi-text-xs);
+  }
+  .tg-button--icon,
+  .tg-button--icon-xs,
+  .tg-button--icon-sm,
+  .tg-button--icon-lg {
     min-height: 0;
     width: 32px;
     height: 32px;
     padding: 0;
     border-radius: var(--tangi-radius-pill);
+  }
+  .tg-button--icon-xs {
+    width: 24px;
+    height: 24px;
+  }
+  .tg-button--icon-sm {
+    width: 28px;
+    height: 28px;
+  }
+  .tg-button--icon-lg {
+    width: 38px;
+    height: 38px;
+  }
+  /* The 24 px buttons are too small for an 18 px icon: 14 px there. */
+  :is(.tg-button--xs, .tg-button--icon-xs) svg.tg-icon-auto {
+    width: 14px;
+    height: 14px;
   }
 
   .tg-button--primary {
@@ -136,6 +162,52 @@
   .tg-button--ghost:hover:not(:disabled) {
     background-color: var(--tangi-app-hover);
     color: var(--tangi-ink);
+  }
+
+  /* Outline: a quieter bordered button, no fill. */
+  .tg-button--outline {
+    background-color: transparent;
+    border-color: var(--tangi-app-divider);
+    color: var(--tangi-ink);
+  }
+  .tg-button--outline:hover:not(:disabled) {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-button--outline:active:not(:disabled) {
+    background-color: var(--tangi-app-selected);
+  }
+
+  /* Link: an action that reads like a link (accent text, underline on hover). */
+  .tg-button--link {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--tangi-accent);
+    text-underline-offset: 4px;
+  }
+  .tg-button--link:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  /* Button group: joined in a row, only the ends rounded. */
+  .tg-button-group {
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .tg-button-group > .tg-button:not(:first-child) {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .tg-button-group > .tg-button:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .tg-button-group > .tg-button:hover,
+  .tg-button-group > .tg-button:focus-visible {
+    position: relative;
+    z-index: 1;
   }
 
   /* Soft: the calm choice next to a red action ("Keep it"). Peach, no outline. */
