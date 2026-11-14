@@ -1,5 +1,5 @@
 [
-  { "name": "Tangi Voice", "path": "~/Dada", "icon": "Mic02Icon" },
+  { "name": "Tangi Voice", "path": "~/Tangi Voice", "icon": "Mic02Icon" },
   { "name": "Tangi Downloader", "path": "~/Tangi Downloader", "icon": "Download04Icon" },
   { "name": "Tangi Planner", "path": "~/Moosh Planner", "icon": "Calendar03Icon" }
 ]

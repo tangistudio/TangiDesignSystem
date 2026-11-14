@@ -124,6 +124,7 @@ Tangi Voice currently keeps its own copy (`src/tangi.css`, `src/icons.tsx`, `src
 - `pnpm build`: tokens → `dist/` (CSS variables, Tailwind theme, JS), then compile the React components. Commit `dist/`.
 - `pnpm check`: build, typecheck and a production build of the showcase.
 - `pnpm release patch|minor|major`: see above.
+- `ideas/`: parked ideas for each app (`ideas/tangi-voice.md`), with what we know so far. Not part of the package.
 
 ## Credits
 
