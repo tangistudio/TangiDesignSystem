@@ -1,49 +1,70 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
-import { CheckCircle, WarningCircle } from "./icons.js";
+import { CheckCircle, Warning, WarningCircle, X } from "./icons.js";
 
 /**
- * Toasts: a soft pill at the bottom centre, no outline, a gentle shadow (a lighter surface in dark mode), 15 px text,
- * gone after 4 s (6 s for problems) or on click. Up to 3 stack, older ones tucked behind the newest.
- * Icons only where they help: success a green tick, problems a red warning, information none, and never an icon
- * when the words already have an emoji ("Coming soon 🍊").
+ * Toasts: a soft pill at the bottom centre, no outline, a gentle shadow (a lighter surface in dark mode), 15 px text.
+ * How long they stay: done 4 s (6 s with an action such as Undo), information 4 s, heads-up 8 s, problems until closed.
+ * A toast that stays gets a × to close it; clicking the toast itself doesn't close it, so its words can be selected.
+ * Up to 3 stack, older ones tucked behind the newest. Icons only where they help: done a green tick, heads-up an amber
+ * warning, problems a red warning, information none, and never an icon when the words already have an emoji.
  * Every message lives in one catalog (see `message` / `createNotify` / `MessageCatalog`); code calls notify(id, …).
  */
-export type ToastKind = "success" | "error" | "info";
+export type ToastKind = "success" | "error" | "info" | "heads-up";
+export type ToastAction = { label: ReactNode; onClick: () => void };
 
 const EMOJI = /\p{Extended_Pictographic}/u;
 const hasEmoji = (text: ReactNode) => typeof text === "string" && EMOJI.test(text);
 /** Default icon rule: success and error get one, info doesn't, and an emoji in the words is icon enough. */
 export const toastWantsIcon = (kind: ToastKind, text: ReactNode) => kind !== "info" && !hasEmoji(text);
 
+const ICONS = { success: CheckCircle, error: WarningCircle, "heads-up": Warning } as const;
+
 /** The pill itself. Use it alone with another toaster (e.g. Sonner's `toast.custom`), or let <Toaster /> show it. */
 export function Toast({
   kind = "info",
   icon,
-  onClick,
+  action,
+  onClose,
   className,
   children,
 }: {
   kind?: ToastKind;
   /** Defaults to the rule above; pass false to drop it, true to force it. */
   icon?: boolean;
-  onClick?: () => void;
+  /** One action pill, e.g. Undo or Try again. Picking it closes the toast. */
+  action?: ToastAction;
+  /** Shows a × (only for toasts that stay until closed). */
+  onClose?: () => void;
   className?: string;
   children: ReactNode;
 }) {
   const showIcon = icon ?? toastWantsIcon(kind, children);
+  const I = kind === "info" ? null : ICONS[kind];
   return (
-    <div role={kind === "error" ? "alert" : "status"} className={cx("tg-toast", className)} data-kind={kind} onClick={onClick}>
-      {showIcon && kind !== "info" && (
-        <span className="tg-toast__icon">{kind === "success" ? <CheckCircle /> : <WarningCircle />}</span>
+    <div role={kind === "error" ? "alert" : "status"} className={cx("tg-toast", className)} data-kind={kind}>
+      {showIcon && I && (
+        <span className="tg-toast__icon">
+          <I />
+        </span>
       )}
-      <span>{children}</span>
+      <span className="tg-toast__words">{children}</span>
+      {action && (
+        <Button size="sm" className="tg-toast__action" onClick={() => (action.onClick(), onClose?.())}>
+          {action.label}
+        </Button>
+      )}
+      {onClose && (
+        <button type="button" className="tg-toast__close" aria-label="Close" title="Close" onClick={onClose}>
+          <X size={14} />
+        </button>
+      )}
     </div>
   );
 }
 
-type Item = { id: number; kind: ToastKind; text: ReactNode; icon?: boolean; duration: number; closing?: boolean };
+type Item = { id: number; kind: ToastKind; text: ReactNode; icon?: boolean; action?: ToastAction; duration: number; closing?: boolean };
 let items: Item[] = [];
 let nextId = 1;
 const listeners = new Set<() => void>();
@@ -52,9 +73,13 @@ const subscribe = (l: () => void) => (listeners.add(l), () => listeners.delete(l
 const EXIT_MS = 150;
 
 /** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
-export function toast(text: ReactNode, { kind = "info", icon, duration }: { kind?: ToastKind; icon?: boolean; duration?: number } = {}) {
+/** Default stay: problems until closed, heads-up 8 s, done 4 s (6 s with an action), information 4 s. */
+export const toastDuration = (kind: ToastKind, action?: ToastAction) =>
+  kind === "error" ? Infinity : kind === "heads-up" ? 8000 : kind === "success" && action ? 6000 : 4000;
+
+export function toast(text: ReactNode, { kind = "info", icon, action, duration }: { kind?: ToastKind; icon?: boolean; action?: ToastAction; duration?: number } = {}) {
   const id = nextId++;
-  items = [...items, { id, kind, text, icon, duration: duration ?? (kind === "error" ? 6000 : 4000) }];
+  items = [...items, { id, kind, text, icon, action, duration: duration ?? toastDuration(kind, action) }];
   emit();
   return id;
 }
@@ -85,6 +110,7 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }: { offset?:
       if (t.closing) continue;
       const tm = timers.current.get(t.id) ?? { left: t.duration, start: 0 };
       timers.current.set(t.id, tm);
+      if (!Number.isFinite(t.duration)) continue;
       if (hover && tm.t) {
         clearTimeout(tm.t);
         tm.t = undefined;
@@ -133,7 +159,7 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }: { offset?:
             onPointerEnter={() => setHover(true)}
             onPointerLeave={() => setHover(false)}
           >
-            <Toast kind={t.kind} icon={t.icon} onClick={() => toast.dismiss(t.id)}>
+            <Toast kind={t.kind} icon={t.icon} action={t.action} onClose={Number.isFinite(t.duration) ? undefined : () => toast.dismiss(t.id)}>
               {t.text}
             </Toast>
           </div>

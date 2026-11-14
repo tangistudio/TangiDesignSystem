@@ -1,27 +1,38 @@
 import { type ReactNode } from "react";
 /**
- * Toasts: a soft pill at the bottom centre, no outline, a gentle shadow (a lighter surface in dark mode), 15 px text,
- * gone after 4 s (6 s for problems) or on click. Up to 3 stack, older ones tucked behind the newest.
- * Icons only where they help: success a green tick, problems a red warning, information none, and never an icon
- * when the words already have an emoji ("Coming soon 🍊").
+ * Toasts: a soft pill at the bottom centre, no outline, a gentle shadow (a lighter surface in dark mode), 15 px text.
+ * How long they stay: done 4 s (6 s with an action such as Undo), information 4 s, heads-up 8 s, problems until closed.
+ * A toast that stays gets a × to close it; clicking the toast itself doesn't close it, so its words can be selected.
+ * Up to 3 stack, older ones tucked behind the newest. Icons only where they help: done a green tick, heads-up an amber
+ * warning, problems a red warning, information none, and never an icon when the words already have an emoji.
  * Every message lives in one catalog (see `message` / `createNotify` / `MessageCatalog`); code calls notify(id, …).
  */
-export type ToastKind = "success" | "error" | "info";
+export type ToastKind = "success" | "error" | "info" | "heads-up";
+export type ToastAction = {
+    label: ReactNode;
+    onClick: () => void;
+};
 /** Default icon rule: success and error get one, info doesn't, and an emoji in the words is icon enough. */
 export declare const toastWantsIcon: (kind: ToastKind, text: ReactNode) => boolean;
 /** The pill itself. Use it alone with another toaster (e.g. Sonner's `toast.custom`), or let <Toaster /> show it. */
-export declare function Toast({ kind, icon, onClick, className, children, }: {
+export declare function Toast({ kind, icon, action, onClose, className, children, }: {
     kind?: ToastKind;
     /** Defaults to the rule above; pass false to drop it, true to force it. */
     icon?: boolean;
-    onClick?: () => void;
+    /** One action pill, e.g. Undo or Try again. Picking it closes the toast. */
+    action?: ToastAction;
+    /** Shows a × (only for toasts that stay until closed). */
+    onClose?: () => void;
     className?: string;
     children: ReactNode;
 }): import("react").JSX.Element;
 /** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
-export declare function toast(text: ReactNode, { kind, icon, duration }?: {
+/** Default stay: problems until closed, heads-up 8 s, done 4 s (6 s with an action), information 4 s. */
+export declare const toastDuration: (kind: ToastKind, action?: ToastAction) => number;
+export declare function toast(text: ReactNode, { kind, icon, action, duration }?: {
     kind?: ToastKind;
     icon?: boolean;
+    action?: ToastAction;
     duration?: number;
 }): number;
 export declare namespace toast {

@@ -4,6 +4,31 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+From Tangi Voice (Sepideh's decided picks, Nov 5 to Nov 11; trials left out):
+
+- **Light background: Linen.** Page `app` #FBF8F3 with white cards (`app-box` #FFFFFF), `app-hover` #F4EEE5, `app-line` #EFE8DD, `app-selected` #FBE4CF, `sidebar` #F4EFE7, `sidebar-line` #E8E0D4. Ink is a touch cooler: `ink` #2B211A, `ink-dull` #5F544B, `ink-faint` #776B61. Dark (Mocha) keeps its main surfaces; its derived tokens are tuned (`app-light-box` #33251D, `app-button`/`app-overlay` #2E211A, `app-input` #261B15, `menu` #261B15, `menu-hover` #6B3414, …).
+- **Older alias names with their own values.** `app-light-box`, `app-darker-box`, `app-overlay`, `app-button`, `app-input`, `app-focus`, `app-selected-item`, `app-frame`, `app-slider`, `app-explorer-scrollbar`, `sidebar-button`, `sidebar-divider`, `sidebar-shade`, `brown-soft`, `card-ink` and `menu*` now carry tuned values per theme instead of pointing at a core token. Same names, nothing renamed.
+- **Tangerine is the soft orange.** `accent` #F28C55 (dark #F59A68), hover #EA7C42 (#F7AC82), pressed #DD6E34 (#E8864F). Text on it (`on-accent`) is dark brown #2A160B in both themes. New `on-pick` (the tick on `Picked`, checkboxes and option checks: white in light) and `on-recording` (Stop recording's text: always cream). New `.tg-accent-ink` for small accent text.
+- **Row hover is a wash of ink** (6% light, 8% dark) instead of accent 5%. Row selected stays accent 13%.
+- **Buttons are "Medium" by default:** `lg` is 36 px with 15 px text and 5×12 padding (was 38 px, 16 px); `icon` is 30 px (was 32).
+- **Controls are "Even":** secondary buttons, pickers, segmented tracks and the off switch share one fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Replaces the page-colour dip; `--tg-button-fill` is gone (use `--tg-control` / `--tg-control-hover` if you must override).
+- **Danger is soft red:** a red tint with deep red text (light: error 13% into the card, text error 78% with black; dark: 42%, text 18% with white). New `danger-solid` (white on deep red) for the rare loud case. ConfirmDialog's action uses the soft red.
+- **Title spacing is "Natural":** page titles −0.025em (was −0.05em), section titles −0.01em, other headings −0.015em.
+- **Fields:** a soft tangerine border on hover (accent 16% into the card) and focus (28%); no glow ring.
+- **Toasts:** new `heads-up` kind (amber `Warning`). Stay times: done and info 4 s (6 s with an action), heads-up 8 s, problems until closed. A toast that stays gets a ×; clicking a toast no longer closes it, and its words can be selected. One action pill (`action: { label: "Undo", onClick }`). Spring motion (520 ms with a little overshoot in, 220 ms out, scales from 0.9; a plain 200 ms fade with reduced motion). `toastDuration()` exported.
+- **New components:** `Notice` (a standing heads-up pill, amber or red), `CopyField` (read-only value + Copy, "Text copied"), `Slider` (4 px track, 14 px knob), `WaveDots` (bobbing "…").
+- **Words:** one sentence per line; never an em dash.
+- **Migration:**
+  - Remove local overrides of the background, accent, row hover, button size, title tracking, controls fill and soft-red danger that match the values above; the package now ships them.
+  - Text on the accent is now dark. If you put white text or icons on `bg-accent`, use `text-on-accent`; ticks on an accent dot use `on-pick`; Stop recording uses `on-recording`.
+  - Replace any use of `--tg-button-fill` with `--tg-control` (and `--tg-control-hover`).
+  - Toasts of kind `error` now stay until closed; if a problem toast should still go away by itself, pass `duration`. Code that relied on click-to-dismiss should use the × or an action.
+  - Where a destructive button must stay loud (solid red), use `variant="danger-solid"`.
+
+- **A button on a toast shows in dark mode.** Secondary's dip (the page colour) nearly vanished on the dark toast, the lightest surface on screen (1.2:1). In dark it's now a lighter pill (13% ink into the toast colour, 20% on hover). Light is unchanged. No migration.
+- **Toasts are wider: 600 px at most** (was 520). At 520, a toast with a button ("Open Storage settings") wrapped its words onto a third line. At 600 every one of Tangi Voice's 32 toasts fits in two lines. No migration; a project that sets its own toaster width (Sonner's `--width`) should match it.
+- **Tooltips sit above everything.** `.tg-tip` was z-index 70, so a tooltip on a button inside a toast (Sonner draws toasts at 999999999) showed behind the toast. Now it's the top layer. No migration.
+
 ## 0.17.0 · 2026-10-31
 
 From Tangi Voice:

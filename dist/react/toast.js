@@ -2,15 +2,17 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
-import { CheckCircle, WarningCircle } from "./icons.js";
+import { CheckCircle, Warning, WarningCircle, X } from "./icons.js";
 const EMOJI = /\p{Extended_Pictographic}/u;
 const hasEmoji = (text) => typeof text === "string" && EMOJI.test(text);
 /** Default icon rule: success and error get one, info doesn't, and an emoji in the words is icon enough. */
 export const toastWantsIcon = (kind, text) => kind !== "info" && !hasEmoji(text);
+const ICONS = { success: CheckCircle, error: WarningCircle, "heads-up": Warning };
 /** The pill itself. Use it alone with another toaster (e.g. Sonner's `toast.custom`), or let <Toaster /> show it. */
-export function Toast({ kind = "info", icon, onClick, className, children, }) {
+export function Toast({ kind = "info", icon, action, onClose, className, children, }) {
     const showIcon = icon ?? toastWantsIcon(kind, children);
-    return (_jsxs("div", { role: kind === "error" ? "alert" : "status", className: cx("tg-toast", className), "data-kind": kind, onClick: onClick, children: [showIcon && kind !== "info" && (_jsx("span", { className: "tg-toast__icon", children: kind === "success" ? _jsx(CheckCircle, {}) : _jsx(WarningCircle, {}) })), _jsx("span", { children: children })] }));
+    const I = kind === "info" ? null : ICONS[kind];
+    return (_jsxs("div", { role: kind === "error" ? "alert" : "status", className: cx("tg-toast", className), "data-kind": kind, children: [showIcon && I && (_jsx("span", { className: "tg-toast__icon", children: _jsx(I, {}) })), _jsx("span", { className: "tg-toast__words", children: children }), action && (_jsx(Button, { size: "sm", className: "tg-toast__action", onClick: () => (action.onClick(), onClose?.()), children: action.label })), onClose && (_jsx("button", { type: "button", className: "tg-toast__close", "aria-label": "Close", title: "Close", onClick: onClose, children: _jsx(X, { size: 14 }) }))] }));
 }
 let items = [];
 let nextId = 1;
@@ -19,9 +21,11 @@ const emit = () => listeners.forEach((l) => l());
 const subscribe = (l) => (listeners.add(l), () => listeners.delete(l));
 const EXIT_MS = 150;
 /** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
-export function toast(text, { kind = "info", icon, duration } = {}) {
+/** Default stay: problems until closed, heads-up 8 s, done 4 s (6 s with an action), information 4 s. */
+export const toastDuration = (kind, action) => kind === "error" ? Infinity : kind === "heads-up" ? 8000 : kind === "success" && action ? 6000 : 4000;
+export function toast(text, { kind = "info", icon, action, duration } = {}) {
     const id = nextId++;
-    items = [...items, { id, kind, text, icon, duration: duration ?? (kind === "error" ? 6000 : 4000) }];
+    items = [...items, { id, kind, text, icon, action, duration: duration ?? toastDuration(kind, action) }];
     emit();
     return id;
 }
@@ -54,6 +58,8 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }) {
                 continue;
             const tm = timers.current.get(t.id) ?? { left: t.duration, start: 0 };
             timers.current.set(t.id, tm);
+            if (!Number.isFinite(t.duration))
+                continue;
             if (hover && tm.t) {
                 clearTimeout(tm.t);
                 tm.t = undefined;
@@ -90,7 +96,7 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }) {
                     transform: `translateX(-50%) translateY(${y}px) scale(${hover ? 1 : 1 - i * 0.05})`,
                     height: behind && front ? front : undefined,
                     ["--tg-toast-gap"]: `${gap}px`,
-                }, onPointerEnter: () => setHover(true), onPointerLeave: () => setHover(false), children: _jsx(Toast, { kind: t.kind, icon: t.icon, onClick: () => toast.dismiss(t.id), children: t.text }) }, t.id));
+                }, onPointerEnter: () => setHover(true), onPointerLeave: () => setHover(false), children: _jsx(Toast, { kind: t.kind, icon: t.icon, action: t.action, onClose: Number.isFinite(t.duration) ? undefined : () => toast.dismiss(t.id), children: t.text }) }, t.id));
         }) }), document.body);
 }
 /** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */

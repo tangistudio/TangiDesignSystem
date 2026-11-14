@@ -1,5 +1,9 @@
 import { useState, type ReactNode } from "react";
 import {
+  CopyField,
+  Notice,
+  Slider,
+  WaveDots,
   ButtonGroup,
   Board,
   BoardCard,
@@ -91,13 +95,13 @@ export function Buttons() {
           {(
             [
               ["Primary", [["", "accent"], ["hover", "accent-faint"], ["pressed", "accent-deep"], ["text", "on-accent"]]],
-              ["Secondary", [["", "app-button"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
-              ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-accent"]]],
+              ["Secondary", [["fill", "ink 9% into the surface"], ["hover", "ink 14%"], ["pressed", "app-selected"], ["text", "ink"]]],
+              ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-recording"]]],
               ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],
-              ["Outline", [["border", "app-divider"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
+              ["Outline", [["border", "outline-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Ghost", [["hover", "app-hover"], ["text", "ink-dull"]]],
               ["Link", [["text", "accent"]]],
-              ["Danger", [["", "status-error"], ["text", "on-accent"]]],
+              ["Danger", [["fill", "status-error 13%"], ["text", "status-error 78% black"]]],
             ] as [string, [string, string][]][]
           ).map(([v, items]) => (
             <div key={v} className="flex flex-wrap items-center gap-4 px-4 py-2.5">
@@ -348,7 +352,7 @@ function OptionList() {
         <div className="space-y-2 text-sm">
           {(
             [
-              ["Hover", "row-hover", "accent 5%"],
+              ["Hover", "row-hover", "ink 6%"],
               ["Selected", "row-selected", "accent 13% + Picked"],
             ] as const
           ).map(([label, t, note]) => (
@@ -686,9 +690,39 @@ export function Navigation() {
   );
 }
 
+function LittleNew() {
+  const [level, setLevel] = useState(40);
+  return (
+    <div className="mb-4 grid gap-4 md:grid-cols-2">
+      <Example title="Notice" note="A standing heads-up in place. For something that just happened, use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
+        <div className="flex flex-col items-start gap-2">
+          <Notice>The voice engine is off.</Notice>
+          <Notice tone="red">Couldn't reach the voice engine.</Notice>
+        </div>
+      </Example>
+      <Example title="Copy field" code={`<CopyField label="path" value="~/Library/Application Support/Tangi Voice" />`}>
+        <CopyField label="path" value="~/Library/Application Support/Tangi Voice" />
+      </Example>
+      <Example title="Slider" code={`<Slider value={v} onChange={(e) => setV(+e.target.value)} aria-label="Outline" />`}>
+        <div className="flex items-center gap-3">
+          <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
+          <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>
+        </div>
+      </Example>
+      <Example title="Waiting dots" code={`Making your voice<WaveDots />`}>
+        <span className="text-ink-dull">
+          Making your voice
+          <WaveDots />
+        </span>
+      </Example>
+    </div>
+  );
+}
+
 export function Little() {
   return (
-    <Page title="Little things" intro="Speech bubbles for the tangerines, key hints, and the voice waveform.">
+    <Page title="Little things" intro="Notices, copy fields, sliders, speech bubbles, key hints and the voice waveform.">
+      <LittleNew />
       <div className="grid gap-4 md:grid-cols-2">
         <Example title="Speech bubble" code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
           <div className="flex flex-col items-center gap-2">

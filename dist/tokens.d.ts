@@ -6,8 +6,10 @@ export declare const tokens: {
       "accent-faint": string;
       "accent-deep": string;
       "on-accent": string;
+      "on-pick": string;
       "recording": string;
       "recording-hover": string;
+      "on-recording": string;
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
@@ -99,8 +101,10 @@ export declare const tokens: {
       "accent-faint": string;
       "accent-deep": string;
       "on-accent": string;
+      "on-pick": string;
       "recording": string;
       "recording-hover": string;
+      "on-recording": string;
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
@@ -209,12 +213,22 @@ export declare const tokens: {
       "kind": string;
       "use": string;
     };
+    "on-pick": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
     "recording": {
       "group": string;
       "kind": string;
       "use": string;
     };
     "recording-hover": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "on-recording": {
       "group": string;
       "kind": string;
       "use": string;
@@ -327,37 +341,31 @@ export declare const tokens: {
     "app-light-box": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-overlay": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-input": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-button": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-focus": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-darker-box": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-overlay-shade": {
@@ -369,25 +377,21 @@ export declare const tokens: {
     "app-slider": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-selected-item": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-frame": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "app-explorer-scrollbar": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "sidebar-box": {
@@ -417,13 +421,11 @@ export declare const tokens: {
     "sidebar-divider": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "sidebar-button": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "sidebar-selected": {
@@ -435,19 +437,16 @@ export declare const tokens: {
     "sidebar-shade": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu-line": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu-ink": {
@@ -459,37 +458,31 @@ export declare const tokens: {
     "menu-faint": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu-hover": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu-selected": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "menu-shade": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "brown-soft": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "card-ink": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "bubble": {

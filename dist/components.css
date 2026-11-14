@@ -6,7 +6,7 @@
     font-size: var(--tangi-text-4xl);
     line-height: 1.11;
     font-weight: 700;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.025em;
   }
   .tg-page-subtitle {
     margin: 0;
@@ -18,7 +18,7 @@
     margin: 0;
     font-size: var(--tangi-text-xl);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
   }
   .tg-label {
     font-size: var(--tangi-text-xs);
@@ -50,12 +50,12 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 38px;
-    padding: 6px 12px;
+    min-height: 36px;
+    padding: 5px 12px;
     border: 1px solid transparent;
     border-radius: var(--tangi-radius-xl);
     font: inherit;
-    font-size: var(--tangi-text-base);
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.025em;
     line-height: 1.5;
@@ -97,8 +97,8 @@
   .tg-button--icon-sm,
   .tg-button--icon-lg {
     min-height: 0;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border-radius: var(--tangi-radius-pill);
   }
@@ -134,22 +134,24 @@
     border-color: var(--tangi-accent-deep);
   }
 
-  /* Secondary is fill only; outline is line only. Its fill matches cards and panels (app-box), so on those surfaces it
-     takes the page colour instead and reads as a soft dip. Any app-box surface sets --tg-button-fill, including
-     Tailwind's bg-app-box; add class="tg-on-box" to other custom boxes. */
+  /* Controls ("Even"): secondary buttons, pickers, segmented tracks and the off switch share one fill, a little ink
+     into whatever they sit on. On the page: ink 9% (hover 14%). On app-box surfaces (Panel, Dialog, popovers, board
+     cards, Tailwind's bg-app-box, or class="tg-on-box"): ink 6% (hover 10%). Secondary is fill only; outline is line only. */
   :where(.tg-panel, .tg-dialog, .tg-popover, .tg-messages, .tg-board__card, .bg-app-box, .tg-on-box) {
-    --tg-button-fill: var(--tangi-app);
+    --tg-control: color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box));
+    --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
   }
-  :where(.tg-confirm__card, .bg-app, .tg-on-page) {
-    --tg-button-fill: var(--tangi-app-button);
+  :where(.bg-app, .tg-on-page) {
+    --tg-control: color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app));
+    --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app));
   }
   .tg-button--secondary {
-    background-color: var(--tg-button-fill, var(--tangi-app-button));
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
     border-color: transparent;
     color: var(--tangi-ink);
   }
   .tg-button--secondary:hover:not(:disabled) {
-    background-color: var(--tangi-app-hover);
+    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
   }
   .tg-button--secondary:active:not(:disabled) {
     background-color: var(--tangi-app-selected);
@@ -157,7 +159,7 @@
 
   .tg-button--recording {
     background-color: var(--tangi-recording);
-    color: var(--tangi-on-accent);
+    color: var(--tangi-on-recording);
   }
   .tg-button--recording:hover:not(:disabled) {
     background-color: var(--tangi-recording-hover);
@@ -230,12 +232,27 @@
     background-color: var(--tangi-app-active);
   }
 
+  /* Danger: soft red (a red tint with deep red text). danger-solid: white on deep red, for the rare loud case. */
   .tg-button--danger {
-    background-color: var(--tangi-status-error);
-    color: var(--tangi-on-accent);
+    background-color: color-mix(in srgb, var(--tangi-status-error) 13%, var(--tangi-app-box));
+    color: color-mix(in srgb, var(--tangi-status-error) 78%, black);
   }
   .tg-button--danger:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--tangi-status-error) 85%, black);
+    background-color: color-mix(in srgb, var(--tangi-status-error) 20%, var(--tangi-app-box));
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-button--danger {
+    background-color: color-mix(in srgb, var(--tangi-status-error) 42%, var(--tangi-app-box));
+    color: color-mix(in srgb, var(--tangi-status-error) 18%, white);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-button--danger:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--tangi-status-error) 52%, var(--tangi-app-box));
+  }
+  .tg-button--danger-solid {
+    background-color: color-mix(in srgb, var(--tangi-status-error) 88%, black);
+    color: #fff;
+  }
+  .tg-button--danger-solid:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--tangi-status-error) 78%, black);
   }
 
   /* ---------- Option tile (the opening's Record / System audio / Upload) ---------- */
@@ -339,10 +356,12 @@
   .tg-input::placeholder {
     color: var(--tangi-ink-faint);
   }
+  .tg-input:hover {
+    border-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
+  }
   .tg-input:focus {
-    border-color: var(--tangi-accent);
+    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
     background-color: var(--tangi-app-focus);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tangi-accent) 20%, transparent);
   }
 
   /* ---------- Navigation ---------- */
@@ -416,7 +435,8 @@
   .tg-toast {
     display: flex;
     width: fit-content;
-    max-width: min(520px, calc(100vw - 48px));
+    /* Wide enough that a toast with a button needs two lines at most (measured on Tangi Voice's 32 toasts: 560 px). */
+    max-width: min(600px, calc(100vw - 48px));
     box-sizing: border-box;
     align-items: center;
     gap: 10px;
@@ -433,6 +453,14 @@
   :where(.tangi-dark, [data-theme="dark"]) .tg-toast {
     background-color: var(--tangi-app-light-box);
   }
+  /* In dark the toast is the lightest surface on screen, so secondary's usual dip (the page colour) nearly vanished
+     on it (1.2:1). There it's a lighter pill instead: a little ink into the toast colour, a little more on hover. */
+  :where(.tangi-dark, [data-theme="dark"]) .tg-toast .tg-button--secondary {
+    background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-toast .tg-button--secondary:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--tangi-ink) 20%, var(--tangi-app-light-box));
+  }
   .tg-toast__icon {
     display: flex;
     flex-shrink: 0;
@@ -442,6 +470,36 @@
   }
   .tg-toast[data-kind="error"] .tg-toast__icon {
     color: var(--tangi-status-error);
+  }
+  .tg-toast[data-kind="heads-up"] .tg-toast__icon {
+    color: var(--tangi-amber-ink);
+  }
+  /* The words can be selected (clicking a toast doesn't close it). */
+  .tg-toast__words {
+    user-select: text;
+    cursor: text;
+  }
+  .tg-toast__action {
+    flex-shrink: 0;
+    margin-left: 4px;
+  }
+  .tg-toast__close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: -4px -8px -4px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--tangi-ink-faint);
+    cursor: pointer;
+  }
+  .tg-toast__close:hover {
+    background-color: var(--tangi-app-hover);
+    color: var(--tangi-ink);
   }
   .tg-toaster {
     position: fixed;
@@ -457,9 +515,13 @@
     left: 50%;
     display: flex;
     transform-origin: bottom center;
-    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity var(--tangi-motion-base) ease, height 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* Spring: a little overshoot when it arrives or the stack moves; a quick, plain exit. */
+    transition:
+      transform 520ms cubic-bezier(0.34, 1.45, 0.64, 1),
+      opacity 260ms ease-out,
+      height 420ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: auto;
-    animation: tg-toast-in 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: tg-toast-in 520ms cubic-bezier(0.34, 1.45, 0.64, 1);
   }
   /* Bridges the gap between spread toasts so the stack stays open while the pointer moves across it. */
   .tg-toaster__item::after {
@@ -485,11 +547,136 @@
     opacity: 0;
     pointer-events: none;
   }
+  .tg-toaster__item[data-closing] {
+    transition:
+      transform 220ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 180ms ease;
+  }
   @media (prefers-reduced-motion: reduce) {
     .tg-toaster__item {
-      transition: opacity var(--tangi-motion-base) ease;
-      animation: tg-fade-in var(--tangi-motion-base) ease;
+      transition: opacity 200ms ease;
+      animation: tg-fade-in 200ms ease;
     }
+  }
+
+  /* Notice: a soft pill that hugs its words, with a warning icon. Amber for a heads-up, red for a problem. */
+  .tg-notice {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 14px 6px 10px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-amber-faint);
+    color: var(--tangi-amber-ink);
+    font-size: var(--tangi-text-md);
+    line-height: 1.4;
+  }
+  .tg-notice[data-tone="red"] {
+    background-color: var(--tangi-red-faint);
+    color: var(--tangi-red-ink);
+  }
+  .tg-notice > svg {
+    flex-shrink: 0;
+  }
+
+  /* Copy field: a read-only value with a Copy button. */
+  .tg-copy-field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 4px 4px 4px 12px;
+    border-radius: var(--tangi-radius-md);
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box)));
+    font-family: var(--tangi-font-mono);
+    font-size: var(--tangi-text-md);
+  }
+  .tg-copy-field__value {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: all;
+  }
+
+  /* Slider: a 4 px round track (filled up to the knob) and a 14 px knob in the theme colour. */
+  .tg-slider {
+    appearance: none;
+    width: 100%;
+    height: 14px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .tg-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--tangi-accent) var(--tg-slider-fill, 0%), var(--tangi-app-slider) var(--tg-slider-fill, 0%));
+  }
+  .tg-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--tangi-accent) var(--tg-slider-fill, 0%), var(--tangi-app-slider) var(--tg-slider-fill, 0%));
+  }
+  .tg-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tangi-accent);
+  }
+  .tg-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tangi-accent);
+  }
+  .tg-slider:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tangi-accent) 40%, transparent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* Wave dots: bobbing "…" after a waiting word. */
+  .tg-wave-dots {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+  .tg-wave-dots > span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: currentColor;
+    animation: tg-wave-dot 1s ease-in-out infinite;
+  }
+  .tg-wave-dots > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .tg-wave-dots > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-wave-dots > span {
+      animation: none;
+    }
+  }
+
+  /* Accent text that stays readable at small sizes: a deeper orange in light, plain accent in dark. */
+  .tg-accent-ink {
+    color: color-mix(in srgb, var(--tangi-accent) 72%, black);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-accent-ink {
+    color: var(--tangi-accent);
   }
 
   /* A message catalog for a design page: kind, words, where, id and a Show button. */
@@ -519,6 +706,9 @@
   }
   .tg-messages__kind[data-kind="error"] {
     color: var(--tangi-status-error);
+  }
+  .tg-messages__kind[data-kind="heads-up"] {
+    color: var(--tangi-amber-ink);
   }
   .tg-messages__text {
     min-width: 0;
@@ -572,7 +762,7 @@
     justify-content: center;
     border: 2px solid var(--tangi-app-divider);
     border-radius: 6px;
-    color: var(--tangi-on-accent);
+    color: var(--tangi-on-pick);
     transition: background-color var(--tangi-motion-fast) ease, border-color var(--tangi-motion-fast) ease;
   }
   .tg-option-check[aria-checked="true"] .tg-option-check__box {
@@ -718,7 +908,7 @@
     height: 20px;
     border-radius: 50%;
     background-color: var(--tangi-accent);
-    color: var(--tangi-on-accent);
+    color: var(--tangi-on-pick);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -760,7 +950,7 @@
     width: 10px;
     height: 6px;
     margin-top: -2px;
-    border: solid var(--tangi-on-accent);
+    border: solid var(--tangi-on-pick);
     border-width: 0 0 2px 2px;
     transform: rotate(-45deg) scale(0);
     transition: transform var(--tangi-motion-base) var(--tangi-motion-ease);
@@ -789,7 +979,7 @@
     height: 22px;
     margin: 0;
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-app-divider);
+    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
     cursor: pointer;
     transition: background-color var(--tangi-motion-base) ease;
   }
@@ -873,7 +1063,7 @@
     gap: 2px;
     padding: 3px;
     border-radius: var(--tangi-radius-md);
-    background-color: var(--tangi-app-dark-box);
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
   }
   .tg-segmented__option {
     display: inline-flex;
@@ -1170,9 +1360,10 @@
 
   /* Tooltip ("Cosy"): cream with a thin outline and no shadow, a touch smaller than a button, a little outlined tail in
      the middle (nudged by --tg-tip-arrow when the tip shifts to stay on screen, so it still points at the target's centre).
-     Drawn on <body>, position: fixed. */
+     Drawn on <body>, position: fixed, above everything (toasts from other toasters such as Sonner sit at 999999999,
+     and a tooltip on a toast's own button must still show in front of it). */
   .tg-tip {
-    z-index: 70;
+    z-index: 2147483647;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -1315,7 +1506,7 @@
     margin: 0;
     font-size: var(--tangi-text-xl);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
   }
   .tg-confirm__body {
     margin: 8px 0 0;
@@ -1390,10 +1581,20 @@
     transform: translateY(4px) scale(0.96);
   }
 }
+@keyframes tg-wave-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+}
 @keyframes tg-toast-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateX(-50%) translateY(16px) scale(0.9);
   }
 }
 @keyframes tg-fade-out {

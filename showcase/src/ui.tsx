@@ -126,7 +126,7 @@ export function Tokens({ items }: { items: [string, string][] }) {
     <div className="flex flex-wrap gap-x-4 gap-y-1.5">
       {items.map(([label, t]) => (
         <span key={label + t} className="inline-flex items-center gap-1.5 text-xs" title={meta(t)?.use}>
-          <span className="border-app-line size-3.5 rounded border" style={{ background: `var(--tangi-${t})` }} />
+          {/^[a-z0-9-]+$/.test(t) && <span className="border-app-line size-3.5 rounded border" style={{ background: `var(--tangi-${t})` }} />}
           <span className="text-ink-faint">{label}</span>
           <code className="text-ink-dull">{t}</code>
         </span>

@@ -4,6 +4,7 @@ export * from "./confirm.js";
 export * from "./tooltip.js";
 export * from "./picker.js";
 export * from "./toast.js";
+export * from "./extras.js";
 export * from "./icons.js";
 export * from "./theme.js";
 export { TangiPair, type Scene } from "./mascot/TangiPair.js";
