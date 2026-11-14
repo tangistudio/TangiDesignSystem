@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.18.0 · 2026-11-14
+
 From Tangi Voice (Sepideh's decided picks, Nov 5 to Nov 11; trials left out):
 
 - **Light background: Linen.** Page `app` #FBF8F3 with white cards (`app-box` #FFFFFF), `app-hover` #F4EEE5, `app-line` #EFE8DD, `app-selected` #FBE4CF, `sidebar` #F4EFE7, `sidebar-line` #E8E0D4. Ink is a touch cooler: `ink` #2B211A, `ink-dull` #5F544B, `ink-faint` #776B61. Dark (Mocha) keeps its main surfaces; its derived tokens are tuned (`app-light-box` #33251D, `app-button`/`app-overlay` #2E211A, `app-input` #261B15, `menu` #261B15, `menu-hover` #6B3414, …).
