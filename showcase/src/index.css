@@ -1,3 +1,45 @@
 @import "tailwindcss";
 @import "../../dist/tailwind.css";
 @import "./shadcn/theme.css";
+
+/* Showcase shell: home boxes, and an area's menu + page sliding in. Flat: no shadows. */
+.ds-box {
+  transition:
+    background-color var(--tangi-motion-base) ease,
+    transform var(--tangi-motion-base) ease;
+}
+.ds-box:hover {
+  background-color: var(--tangi-row-hover);
+  transform: translateY(-2px);
+}
+.ds-box:focus-visible {
+  outline: 2px solid var(--tangi-accent);
+  outline-offset: 2px;
+}
+.ds-menu {
+  animation: ds-slide-menu 260ms var(--tangi-motion-ease);
+}
+.ds-page {
+  animation: ds-slide-page 320ms var(--tangi-motion-ease);
+}
+@keyframes ds-slide-menu {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes ds-slide-page {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-menu,
+  .ds-page {
+    animation: none;
+  }
+  .ds-box:hover {
+    transform: none;
+  }
+}
