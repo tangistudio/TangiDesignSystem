@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 
 import { Button, Moon, Sun, TitleTips, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
-  ArrowLeft01Icon,
+  ArrowDown01Icon,
+  ArrowRight01Icon,
   Archive02Icon,
   CursorPointer01Icon,
   DashboardSquare01Icon,
@@ -195,28 +196,57 @@ function Home() {
   );
 }
 
-/** An area opened: its own short menu slides in on the left, the page on the right. */
+/** An area opened: the whole design system in the menu, as categories, with the open area expanded and the rest
+ *  closed behind chevrons. The page slides in on the right. */
 function Reader({ area, page }: { area: Area; page: Leaf }) {
   const main = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<Record<string, boolean>>({ [area.id]: true });
+  useEffect(() => setOpen((o) => (o[area.id] ? o : { ...o, [area.id]: true })), [area.id]);
   useEffect(() => {
     main.current?.scrollTo(0, 0);
   }, [page]);
   const Page = page.page;
   return (
     <div className="flex h-screen">
-      <aside key={area.id} className="ds-menu bg-sidebar border-sidebar-line flex w-60 shrink-0 flex-col border-r">
-        <a href="#/" className="tg-nav-item mx-3 mt-4 text-sm">
-          <Icon icon={ArrowLeft01Icon} /> All
+      <aside className="ds-menu bg-sidebar border-sidebar-line flex w-64 shrink-0 flex-col border-r">
+        <a href="#/" className="flex items-center gap-2.5 px-5 pt-5 pb-4 no-underline">
+          <img src={TANGI} alt="" className="size-8" />
+          <span className="text-ink text-[15px] font-bold tracking-tight">Tangi design</span>
         </a>
-        <div className="flex items-center gap-3 px-5 pt-5 pb-3">
-          <AreaMark area={area} size={32} />
-          <span className="font-semibold leading-tight">{area.label}</span>
-        </div>
-        <nav className="flex-1 overflow-y-auto px-3" aria-label={area.label}>
-          {area.pages.map((p) => (
-            <a key={p.id} href={href(area, p)} className="tg-nav-item py-1.5 text-sm" aria-current={p.id === page.id ? "page" : undefined}>
-              {p.label}
-            </a>
+        <nav className="flex-1 space-y-4 overflow-y-auto px-3 pb-4" aria-label="Design system">
+          {GROUPS.map((g) => (
+            <div key={g}>
+              <div className="tg-label px-3 pb-1">{g}</div>
+              {AREAS.filter((a) => a.group === g).map((a) =>
+                a.pages.length === 1 ? (
+                  <a key={a.id} href={href(a)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === area.id ? "page" : undefined}>
+                    <span className="ds-chev" />
+                    {a.label}
+                  </a>
+                ) : (
+                  <div key={a.id}>
+                    <button
+                      type="button"
+                      className="tg-nav-item w-full cursor-pointer border-0 bg-transparent py-1.5 text-left text-sm"
+                      aria-expanded={!!open[a.id]}
+                      onClick={() => setOpen((o) => ({ ...o, [a.id]: !o[a.id] }))}
+                    >
+                      <Icon icon={open[a.id] ? ArrowDown01Icon : ArrowRight01Icon} size={16} className="ds-chev" />
+                      {a.label}
+                    </button>
+                    {open[a.id] && (
+                      <div className="border-sidebar-line ml-5 border-l pl-2">
+                        {a.pages.map((p) => (
+                          <a key={p.id} href={href(a, p)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === area.id && p.id === page.id ? "page" : undefined}>
+                            {p.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ),
+              )}
+            </div>
           ))}
         </nav>
         <div className="border-sidebar-line flex items-center justify-between border-t px-4 py-3">

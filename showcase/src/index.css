@@ -43,3 +43,11 @@
     transform: none;
   }
 }
+
+/* Menu chevrons: closed areas point right, the open one points down; single pages keep the same indent. */
+.ds-chev {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--tangi-ink-faint);
+}
