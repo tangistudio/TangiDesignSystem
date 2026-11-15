@@ -94,7 +94,7 @@ export function Buttons() {
         <div className="divide-app-line border-app-line divide-y rounded-2xl border">
           {(
             [
-              ["Primary", [["", "accent"], ["hover", "accent-faint"], ["pressed", "accent-deep"], ["text", "on-accent"]]],
+              ["Primary", [["", "ink"], ["hover", "ink 86%"], ["pressed", "ink 76%"], ["text", "app"]]],
               ["Secondary", [["fill", "ink 9% into the surface"], ["hover", "ink 14%"], ["pressed", "app-selected"], ["text", "ink"]]],
               ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-recording"]]],
               ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],

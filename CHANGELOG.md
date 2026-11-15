@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Primary buttons are ink** (Tangi Voice's "Ink" main buttons): fill `ink`, hover ink 86% into the page, pressed 76%, text `app`. Dark in light mode, light in dark mode. Disabled is ink 9% with `ink-faint` text. The theme colour stays for switches, picks, focus and links, not buttons. **Migration:** nothing to change; remove any local override that made main buttons ink. If something relied on primary being orange (e.g. an orange "Record" call to action), check it still reads as the main step.
+
 - **Contrast is now enforced.** `pnpm build` checks 46 text-on-surface pairs (ink, ink-dull, ink-faint on the page, cards and sidebar; text on accent, Stop, selected rows and code) in both themes and fails below AA (4.5:1). The results ship in `tokens.contrast`. Dark `ink-faint` is a touch lighter (#A08878, was #9A8272) so it reads on cards (was 4.48:1). No migration.
 
 - **16 new components.** Shared: `Menu`, `ContextMenu`, `MenuItem`, `MenuSub` (flyout), `MenuSeparator`, `MenuLabel`; `Popover`; `SettingsGroup` + `SettingsRow`; `Tabs` (line, pill); `RadioGroup`; `GrowTextarea`; `Spinner`; `Skeleton`; `ToastGallery`. Tools (for Tangi Tweak and other developer tools): `Toolbar` (+ spacer, separator, status), `Tree`, `Split`, `StatusBar` + `StatusItem`, `Table`, `LogList`, `LevelTag`, `Highlight`, `FilterBar`, `CodeBlock`, `monacoTheme()`, and the `tg-dense` container. New `code-*` colour tokens (light and dark, readable on `code-bg`). No dependencies added. Additive; no migration.

@@ -91,8 +91,8 @@
 /* A quiet tangerine peeking in at the top right: a soft circle and a small leaf. */
 .ds-hero__tangerine {
   position: absolute;
-  top: -6px;
-  right: -70px;
+  top: -14px;
+  right: -60px;
   width: 240px;
   height: 240px;
   pointer-events: none;
@@ -122,8 +122,8 @@
   padding: 4px;
   box-sizing: border-box;
   border-radius: 50%;
-  background-color: var(--tangi-accent);
-  color: var(--tangi-on-accent);
+  background-color: var(--tangi-ink);
+  color: var(--tangi-app);
 }
 .ds-pill:hover {
   background-color: var(--tangi-row-hover);
@@ -155,8 +155,8 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-top: 48px;
-  padding-top: 28px;
+  margin: 48px -32px 0;
+  padding: 28px 32px 0;
   border-top: 1px solid var(--tangi-app-line);
 }
 .ds-stats__n {

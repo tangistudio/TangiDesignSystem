@@ -120,18 +120,23 @@
     height: 14px;
   }
 
+  /* Primary ("Ink"): the one main button is ink, not the theme colour. Dark in light mode, light in dark mode.
+     The theme colour stays for toggles, picks, focus and links. */
   .tg-button--primary {
-    background-color: var(--tangi-accent);
-    border-color: var(--tangi-accent);
-    color: var(--tangi-on-accent);
+    background-color: var(--tangi-ink);
+    border-color: transparent;
+    color: var(--tangi-app);
   }
   .tg-button--primary:hover:not(:disabled) {
-    background-color: var(--tangi-accent-faint);
-    border-color: var(--tangi-accent-faint);
+    background-color: color-mix(in srgb, var(--tangi-ink) 86%, var(--tangi-app));
   }
   .tg-button--primary:active:not(:disabled) {
-    background-color: var(--tangi-accent-deep);
-    border-color: var(--tangi-accent-deep);
+    background-color: color-mix(in srgb, var(--tangi-ink) 76%, var(--tangi-app));
+  }
+  .tg-button--primary:disabled {
+    background-color: color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app));
+    color: var(--tangi-ink-faint);
+    opacity: 1;
   }
 
   /* Controls ("Even"): secondary buttons, pickers, segmented tracks and the off switch share one fill, a little ink

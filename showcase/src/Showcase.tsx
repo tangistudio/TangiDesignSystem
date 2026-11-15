@@ -407,11 +407,13 @@ function Home() {
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
         <svg className="ds-hero__tangerine" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="110" r="88" />
-          <path className="ds-hero__leaf" d="M100 24c4-14 22-22 40-18-4 16-22 24-40 18z" />
+          <g transform="rotate(-24 100 110)">
+            <circle cx="100" cy="110" r="84" />
+            <path className="ds-hero__leaf" d="M100 28c-6-14-24-20-42-14 6 16 24 22 42 14z" />
+          </g>
         </svg>
         <a href="#/changes" className="ds-pill no-underline">
-          <Sparkle /> What's new in v{tokens.version} <span aria-hidden>›</span>
+          <Sparkle weight="bold" /> What's new in v{tokens.version} <span aria-hidden>›</span>
         </a>
         <h1 className="ds-hero__title">
           <span className="text-accent">Tangi</span> Design System
