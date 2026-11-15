@@ -389,7 +389,7 @@ function Tile({ to, name, kind, children }: { to: string; name: string; kind: st
       </div>
       <div className="ds-tile__name">
         <span className="text-ink font-semibold">{name}</span>
-        <span className="text-ink-faint text-xs">{kind}</span>
+        <span className="text-ink-faint text-[14px]">{kind}</span>
         <span className="text-ink-faint ml-auto">→</span>
       </div>
     </a>
@@ -407,9 +407,20 @@ function Home() {
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
         <svg className="ds-hero__tangerine" viewBox="0 0 200 200" aria-hidden="true">
-          <g transform="rotate(-24 100 110)">
-            <circle cx="100" cy="110" r="84" />
-            <path className="ds-hero__leaf" d="M100 28c-6-14-24-20-42-14 6 16 24 22 42 14z" />
+          <g transform="rotate(-22 100 112)">
+            <path className="ds-t-body" d="M100 50C88 40 64 38 44 50 22 64 12 90 14 118c2 42 40 70 86 70s84-28 86-70c2-28-8-54-30-68-20-12-44-10-56 0z" />
+            <path className="ds-t-shine" d="M42 92c6-16 18-26 32-30" />
+            <g className="ds-t-dots">
+              <circle cx="62" cy="128" r="2.6" />
+              <circle cx="76" cy="150" r="2.2" />
+              <circle cx="132" cy="96" r="2.4" />
+              <circle cx="148" cy="134" r="2.6" />
+              <circle cx="120" cy="160" r="2.2" />
+              <circle cx="96" cy="82" r="2" />
+            </g>
+            <path className="ds-t-stem" d="M98 50c0-6 1-11 4-15" />
+            <path className="ds-t-leaf" d="M100 38C92 22 70 16 50 24c8 18 30 24 50 14z" />
+            <path className="ds-t-leaf2" d="M102 38c6-14 22-20 38-14-6 15-22 21-38 14z" />
           </g>
         </svg>
         <a href="#/changes" className="ds-pill no-underline">
@@ -430,7 +441,7 @@ function Home() {
           {stats.map(([n, l]) => (
             <div key={l}>
               <div className="ds-stats__n">{n}</div>
-              <div className="text-ink-dull text-sm">{l}</div>
+              <div className="text-ink-dull text-[15px]">{l}</div>
             </div>
           ))}
         </div>
@@ -447,7 +458,7 @@ function Home() {
           <a key={s} href={href(firstOf(s))} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
             <AreaMark area={firstOf(s)} />
             <span className="text-ink mt-2 text-lg font-semibold">{title}</span>
-            <span className="text-ink-dull text-sm">{line}</span>
+            <span className="text-ink-dull text-[15px]">{line}</span>
           </a>
         ))}
       </section>
@@ -458,7 +469,7 @@ function Home() {
             <h2 className="tg-section-title">Principles</h2>
             <p className="text-ink-dull mt-1">What every Tangi screen is judged by.</p>
           </div>
-          <a href="#/start/principles" className="text-accent text-sm">
+          <a href="#/start/principles" className="text-accent text-[15px]">
             Principles & tone →
           </a>
         </div>
@@ -466,7 +477,7 @@ function Home() {
           {PRINCIPLES.map((p) => (
             <div key={p.word} className="bg-app-box rounded-card p-5">
               <div className="text-xl font-bold tracking-tight">{p.word}</div>
-              <p className="text-ink-dull mt-1 text-sm">{p.line}</p>
+              <p className="text-ink-dull mt-1 text-[15px]">{p.line}</p>
             </div>
           ))}
         </div>
@@ -478,7 +489,7 @@ function Home() {
             <h2 className="tg-section-title">Components</h2>
             <p className="text-ink-dull mt-1">Every tile is the real component, from the same CSS the apps use.</p>
           </div>
-          <a href={href(firstOf("Components"))} className="text-accent text-sm">
+          <a href={href(firstOf("Components"))} className="text-accent text-[15px]">
             View all {COMPONENTS} →
           </a>
         </div>
@@ -544,7 +555,7 @@ function Home() {
               <span className="bg-row-selected text-accent grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold">{k + 1}</span>
               <div>
                 <div className="font-semibold">{a}</div>
-                <div className="text-ink-dull text-sm">{b}</div>
+                <div className="text-ink-dull text-[15px]">{b}</div>
               </div>
             </div>
           ))}
