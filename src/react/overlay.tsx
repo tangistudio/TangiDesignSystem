@@ -1,0 +1,393 @@
+import {
+  cloneElement,
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import { cx, type IconLike } from "./components.js";
+import { CaretRight } from "./icons.js";
+
+const GAP = 8;
+const EDGE = 16;
+
+type Side = "bottom" | "top" | "right" | "left";
+type Align = "start" | "end";
+type Anchor = { left: number; top: number; right: number; bottom: number };
+
+/** Places a floating box next to an anchor: on `side`, lined up at `align`, flipped when it wouldn't fit and kept
+ *  16 px inside the window. Measured hidden first, so it never flashes in the wrong spot. */
+function place(a: Anchor, box: { width: number; height: number }, side: Side, align: Align): CSSProperties {
+  const w = innerWidth;
+  const h = innerHeight;
+  let left: number;
+  let top: number;
+  if (side === "bottom" || side === "top") {
+    const below = side === "bottom" ? a.bottom + GAP + box.height <= h - EDGE || a.top - GAP - box.height < EDGE : a.top - GAP - box.height < EDGE;
+    top = below ? a.bottom + GAP : a.top - GAP - box.height;
+    left = align === "end" ? a.right - box.width : a.left;
+  } else {
+    const right = side === "right" ? a.right + box.width + EDGE <= w || a.left - box.width < EDGE : a.left - box.width < EDGE;
+    left = right ? a.right - 4 : a.left - box.width + 4;
+    top = align === "end" ? a.bottom - box.height : a.top - 8;
+  }
+  return {
+    position: "fixed",
+    left: Math.min(Math.max(left, EDGE), w - box.width - EDGE),
+    top: Math.min(Math.max(top, EDGE), h - box.height - EDGE),
+  };
+}
+
+const HIDDEN: CSSProperties = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
+
+/** A floating box drawn on <body>. Closes on Esc, a click outside, scroll-away resize. Use Popover or Menu instead of
+ *  this directly. */
+function Floating({
+  anchor,
+  side,
+  align,
+  onClose,
+  className,
+  style,
+  children,
+  role,
+  ignore,
+  onKeyDown,
+  autoFocus,
+  label,
+  onPointerEnter,
+  onPointerLeave,
+}: {
+  anchor: () => Anchor | null;
+  side: Side;
+  align: Align;
+  onClose: (refocus: boolean) => void;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+  role?: string;
+  ignore?: () => Element | null;
+  onKeyDown?: (e: ReactKeyboardEvent) => void;
+  autoFocus?: () => void;
+  label?: string;
+  onPointerEnter?: () => void;
+  onPointerLeave?: () => void;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<CSSProperties>(HIDDEN);
+  useLayoutEffect(() => {
+    const a = anchor();
+    if (!a || !box.current) return;
+    const r = box.current.getBoundingClientRect();
+    setPos(place(a, { width: r.width, height: r.height }, side, align));
+  }, []);
+  useEffect(() => {
+    autoFocus?.();
+    const away = (e: PointerEvent) => {
+      const n = e.target as Node;
+      if (box.current?.contains(n) || ignore?.()?.contains(n)) return;
+      if ((n as Element).closest?.("[data-tg-floating]")) return;
+      onClose(false);
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), onClose(true));
+    const shut = () => onClose(false);
+    document.addEventListener("pointerdown", away, true);
+    window.addEventListener("keydown", key);
+    window.addEventListener("resize", shut);
+    return () => {
+      document.removeEventListener("pointerdown", away, true);
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("resize", shut);
+    };
+  }, []);
+  return createPortal(
+    <div ref={box} data-tg-floating="" role={role} aria-label={label} className={className} style={{ ...style, ...pos }} onKeyDown={onKeyDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
+      {children}
+    </div>,
+    document.body,
+  );
+}
+
+const rectOf = (el: Element | null): Anchor | null => {
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+};
+
+/**
+ * A general popover: a soft card that opens from a trigger (any element; it gets onClick and aria-expanded).
+ * For choosing one of many use Picker; for a list of actions use Menu.
+ */
+export function Popover({
+  trigger,
+  children,
+  side = "bottom",
+  align = "start",
+  width,
+  label,
+  className,
+}: {
+  trigger: ReactElement<{ onClick?: (e: React.MouseEvent) => void; "aria-expanded"?: boolean; "aria-haspopup"?: string; ref?: unknown }>;
+  /** The content, or a function that gets `close`. */
+  children: ReactNode | ((close: () => void) => ReactNode);
+  side?: Side;
+  align?: Align;
+  width?: number;
+  label?: string;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const host = useRef<HTMLSpanElement>(null);
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) (host.current?.firstElementChild as HTMLElement | null)?.focus();
+  };
+  return (
+    <>
+      <span ref={host} style={{ display: "contents" }}>
+        {cloneElement(trigger, {
+          "aria-expanded": open,
+          "aria-haspopup": "dialog",
+          onClick: (e: React.MouseEvent) => (trigger.props.onClick?.(e), setOpen((o) => !o)),
+        })}
+      </span>
+      {open && (
+        <Floating
+          anchor={() => rectOf(host.current?.firstElementChild ?? null)}
+          ignore={() => host.current}
+          side={side}
+          align={align}
+          onClose={close}
+          role="dialog"
+          label={label}
+          className={cx("tg-popover tg-popover--card", className)}
+          style={{ width }}
+        >
+          {typeof children === "function" ? children(() => close()) : children}
+        </Floating>
+      )}
+    </>
+  );
+}
+
+// ---------- Menu ----------
+
+type MenuCtx = { close: (refocus?: boolean) => void };
+const MenuContext = createContext<MenuCtx>({ close: () => {} });
+
+const rows = (el: Element | null) => [...(el?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [])];
+function moveFocus(e: ReactKeyboardEvent, onLeft?: () => void) {
+  const list = rows(e.currentTarget);
+  const i = list.indexOf(document.activeElement as HTMLElement);
+  const to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : null;
+  if (e.key === "ArrowLeft" && onLeft) return e.preventDefault(), e.stopPropagation(), onLeft();
+  if (to === null) return;
+  e.preventDefault();
+  list[(to + list.length) % list.length]?.focus();
+}
+
+/** A list of actions that opens from a trigger (a "⋯" button, a toolbar button). Items: MenuItem, MenuSub,
+ *  MenuSeparator, MenuLabel. Arrow keys move, → opens a sub-menu, Esc closes. */
+export function Menu({
+  trigger,
+  children,
+  align = "start",
+  label,
+  width = 220,
+}: {
+  trigger: ReactElement<{ onClick?: (e: React.MouseEvent) => void; "aria-expanded"?: boolean; "aria-haspopup"?: string }>;
+  children: ReactNode;
+  align?: Align;
+  label: string;
+  width?: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const host = useRef<HTMLSpanElement>(null);
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) (host.current?.firstElementChild as HTMLElement | null)?.focus();
+  };
+  return (
+    <>
+      <span ref={host} style={{ display: "contents" }}>
+        {cloneElement(trigger, {
+          "aria-expanded": open,
+          "aria-haspopup": "menu",
+          onClick: (e: React.MouseEvent) => (trigger.props.onClick?.(e), setOpen((o) => !o)),
+        })}
+      </span>
+      {open && (
+        <MenuContext.Provider value={{ close }}>
+          <Floating
+            anchor={() => rectOf(host.current?.firstElementChild ?? null)}
+            ignore={() => host.current}
+            side="bottom"
+            align={align}
+            onClose={close}
+            role="menu"
+            label={label}
+            className="tg-popover tg-menu"
+            style={{ width }}
+            onKeyDown={moveFocus}
+            autoFocus={() => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus())}
+          >
+            {children}
+          </Floating>
+        </MenuContext.Provider>
+      )}
+    </>
+  );
+}
+
+/** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
+export function ContextMenu({ children, menu, label, width = 220 }: { children: ReactElement<{ onContextMenu?: (e: React.MouseEvent) => void; onKeyDown?: (e: React.KeyboardEvent) => void }>; menu: ReactNode; label: string; width?: number }) {
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const close = () => setAt(null);
+  return (
+    <>
+      {cloneElement(children, {
+        onContextMenu: (e: React.MouseEvent) => {
+          children.props.onContextMenu?.(e);
+          e.preventDefault();
+          setAt({ x: e.clientX, y: e.clientY });
+        },
+        onKeyDown: (e: React.KeyboardEvent) => {
+          children.props.onKeyDown?.(e);
+          if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+            e.preventDefault();
+            const r = (e.currentTarget as Element).getBoundingClientRect();
+            setAt({ x: r.left + 12, y: r.top + 12 });
+          }
+        },
+      })}
+      {at && (
+        <MenuContext.Provider value={{ close }}>
+          <Floating
+            key={`${at.x},${at.y}`}
+            anchor={() => ({ left: at.x, right: at.x, top: at.y - GAP, bottom: at.y - GAP })}
+            side="bottom"
+            align="start"
+            onClose={close}
+            role="menu"
+            label={label}
+            className="tg-popover tg-menu"
+            style={{ width }}
+            onKeyDown={moveFocus}
+            autoFocus={() => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus())}
+          >
+            {menu}
+          </Floating>
+        </MenuContext.Provider>
+      )}
+    </>
+  );
+}
+
+/** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
+export function MenuItem({
+  icon: I,
+  children,
+  onSelect,
+  danger,
+  disabled,
+  keys,
+}: {
+  icon?: IconLike;
+  children: ReactNode;
+  onSelect?: () => void;
+  danger?: boolean;
+  disabled?: boolean;
+  keys?: ReactNode;
+}) {
+  const { close } = useContext(MenuContext);
+  return (
+    <button
+      type="button"
+      role="menuitem"
+      tabIndex={-1}
+      aria-disabled={disabled || undefined}
+      className="tg-menu__item"
+      data-danger={danger || undefined}
+      onClick={() => {
+        if (disabled) return;
+        close(true);
+        onSelect?.();
+      }}
+    >
+      {I ? <I /> : <span className="tg-menu__gap" />}
+      <span className="tg-menu__label">{children}</span>
+      {keys && <span className="tg-menu__keys">{keys}</span>}
+    </button>
+  );
+}
+
+/** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
+export function MenuSub({ icon: I, label, children, width = 200 }: { icon?: IconLike; label: ReactNode; children: ReactNode; width?: number }) {
+  const [open, setOpen] = useState(false);
+  const row = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const parent = useContext(MenuContext);
+  const show = () => (clearTimeout(timer.current), setOpen(true));
+  const hide = () => (clearTimeout(timer.current), (timer.current = setTimeout(() => setOpen(false), 160)));
+  return (
+    <>
+      <button
+        ref={row}
+        type="button"
+        role="menuitem"
+        tabIndex={-1}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        className="tg-menu__item"
+        data-open={open || undefined}
+        onPointerEnter={show}
+        onPointerLeave={hide}
+        onClick={show}
+        onKeyDown={(e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show())}
+      >
+        {I ? <I /> : <span className="tg-menu__gap" />}
+        <span className="tg-menu__label">{label}</span>
+        <CaretRight size={14} className="tg-menu__caret" />
+      </button>
+      {open && (
+        <MenuContext.Provider value={parent}>
+          <Floating
+            anchor={() => rectOf(row.current)}
+            ignore={() => row.current}
+            side="right"
+            align="start"
+            onClose={(refocus) => (setOpen(false), refocus && row.current?.focus())}
+            role="menu"
+            className="tg-popover tg-menu"
+            style={{ width }}
+            onKeyDown={(e) => moveFocus(e, () => (setOpen(false), row.current?.focus()))}
+            onPointerEnter={show}
+            onPointerLeave={hide}
+            autoFocus={() => requestAnimationFrame(() => rows(document.getElementById(id))[0]?.focus())}
+          >
+            <div id={id} role="none" style={{ display: "contents" }}>
+              {children}
+            </div>
+          </Floating>
+        </MenuContext.Provider>
+      )}
+    </>
+  );
+}
+
+export const MenuSeparator = () => <div role="separator" className="tg-menu__separator" />;
+export const MenuLabel = ({ children }: { children: ReactNode }) => (
+  <div role="presentation" className="tg-menu__heading">
+    {children}
+  </div>
+);

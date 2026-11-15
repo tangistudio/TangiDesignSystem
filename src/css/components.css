@@ -829,6 +829,767 @@
     box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4);
   }
 
+  /* Popover (general): a soft card that opens from a trigger. */
+  .tg-popover--card {
+    max-width: calc(100vw - 32px);
+    padding: 16px;
+  }
+
+  /* Menu and right-click menu: rows of actions in a popover. Rows have 16 px corners, like Option rows. */
+  .tg-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    border-radius: 20px;
+  }
+  .tg-menu__item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--tangi-radius-lg);
+    background: transparent;
+    color: var(--tangi-ink);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  .tg-menu__item:hover,
+  .tg-menu__item:focus-visible,
+  .tg-menu__item[data-open] {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-menu__item[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .tg-menu__item[aria-disabled="true"]:hover {
+    background: transparent;
+  }
+  .tg-menu__item[data-danger] {
+    color: color-mix(in srgb, var(--tangi-status-error) 78%, black);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-menu__item[data-danger] {
+    color: color-mix(in srgb, var(--tangi-status-error) 40%, white);
+  }
+  .tg-menu__gap {
+    width: 18px;
+    flex-shrink: 0;
+  }
+  .tg-menu__label {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tg-menu__keys {
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-menu__caret {
+    color: var(--tangi-ink-faint);
+  }
+  .tg-menu__separator {
+    height: 1px;
+    margin: 6px 10px;
+    background-color: var(--tangi-app-line);
+  }
+  .tg-menu__heading {
+    padding: 8px 10px 4px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Settings: titled groups of rows on one card; label and hint on the left, the control on the right. */
+  .tg-settings + .tg-settings {
+    margin-top: 40px;
+  }
+  .tg-settings__header {
+    margin-bottom: 12px;
+  }
+  .tg-settings__title {
+    margin: 0;
+    font-size: var(--tangi-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .tg-settings__description {
+    margin: 4px 0 0;
+    color: var(--tangi-ink-dull);
+  }
+  .tg-settings__card {
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app-box);
+    --tg-control: color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box));
+    --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
+  }
+  .tg-settings__row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+    padding: 14px 24px;
+  }
+  .tg-settings__row + .tg-settings__row {
+    border-top: 1px solid var(--tangi-app-line);
+  }
+  .tg-settings__text {
+    min-width: 0;
+    flex: 1;
+  }
+  .tg-settings__label {
+    display: block;
+    font-weight: 500;
+  }
+  .tg-settings__hint {
+    margin-top: 2px;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-md);
+  }
+  .tg-settings__control {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Tabs: line (an underline, for dense panels) or pill (on the control fill). */
+  .tg-tabs__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tg-tabs[data-variant="line"] .tg-tabs__bar {
+    border-bottom: 1px solid var(--tangi-app-line);
+  }
+  .tg-tabs__list {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+  }
+  .tg-tabs__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tg-tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--tangi-ink-dull);
+    font: inherit;
+    font-size: var(--tangi-text-md);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--tangi-motion-fast) ease, background-color var(--tangi-motion-fast) ease, box-shadow var(--tangi-motion-fast) ease;
+  }
+  .tg-tabs__tab:hover {
+    color: var(--tangi-ink);
+  }
+  .tg-tabs[data-variant="line"] .tg-tabs__tab {
+    margin-bottom: -1px;
+    box-shadow: inset 0 -2px 0 transparent;
+  }
+  .tg-tabs[data-variant="line"] .tg-tabs__tab[aria-selected="true"] {
+    color: var(--tangi-ink);
+    box-shadow: inset 0 -2px 0 var(--tangi-accent);
+  }
+  .tg-tabs[data-variant="pill"] .tg-tabs__list {
+    flex: 0 0 auto;
+    padding: 3px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+  }
+  .tg-tabs[data-variant="pill"] .tg-tabs__tab {
+    height: 30px;
+    padding: 0 14px;
+    border-radius: var(--tangi-radius-pill);
+  }
+  .tg-tabs[data-variant="pill"] .tg-tabs__tab[aria-selected="true"] {
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+  }
+  .tg-tabs__tab:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+    border-radius: 8px;
+  }
+  .tg-tabs__count {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-xs);
+    line-height: 18px;
+    text-align: center;
+  }
+  .tg-tabs__panel {
+    padding-top: 16px;
+  }
+
+  /* Radio group: a few choices, all visible, each with an optional hint. */
+  .tg-radios {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tg-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--tangi-radius-lg);
+    background: transparent;
+    color: var(--tangi-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  .tg-radio:hover:not(:disabled) {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-radio:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-radio:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .tg-radio__dot {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    box-sizing: border-box;
+    border: 2px solid var(--tangi-app-divider);
+    border-radius: 50%;
+    transition: border-color var(--tangi-motion-fast) ease;
+  }
+  .tg-radio__dot::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--tangi-accent);
+    transform: scale(0);
+    transition: transform var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-radio[aria-checked="true"] .tg-radio__dot {
+    border-color: var(--tangi-accent);
+  }
+  .tg-radio[aria-checked="true"] .tg-radio__dot::after {
+    transform: scale(1);
+  }
+  .tg-radio__label {
+    display: block;
+    font-weight: 500;
+  }
+  .tg-radio__hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-md);
+  }
+
+  /* Growing text box. */
+  .tg-grow {
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  /* Spinner and skeleton. */
+  .tg-spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border: 2px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: tg-spin 0.8s linear infinite;
+  }
+  .tg-skeleton {
+    display: block;
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
+    animation: tg-breathe 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-spinner {
+      animation-duration: 2s;
+    }
+    .tg-skeleton {
+      animation: none;
+    }
+  }
+
+  /* Toolbar: a compact row of controls on top of a panel. */
+  .tg-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--tangi-app-line);
+  }
+  .tg-toolbar__spacer {
+    flex: 1;
+  }
+  .tg-toolbar__separator {
+    width: 1px;
+    height: 20px;
+    margin: 0 6px;
+    background-color: var(--tangi-app-line);
+  }
+  .tg-toolbar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 8px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-md);
+  }
+
+  /* Tree: a file list or outline. Rows indent by depth. */
+  .tg-tree {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    outline: none;
+  }
+  .tg-tree__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 6px 0 calc(6px + var(--tg-tree-depth, 0) * 16px);
+    border-radius: 10px;
+    color: var(--tangi-ink);
+    font-size: var(--tangi-text-md);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+  .tg-tree__row:hover {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-tree__row[aria-selected="true"] {
+    background-color: var(--tangi-row-selected);
+  }
+  .tg-tree__row:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-tree__row[data-folder] {
+    font-weight: 600;
+  }
+  .tg-tree__row[data-faint] .tg-tree__label {
+    color: var(--tangi-ink-faint);
+    font-style: italic;
+  }
+  .tg-tree__row > svg {
+    flex-shrink: 0;
+    color: var(--tangi-ink-dull);
+  }
+  .tg-tree__caret {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 14px;
+    color: var(--tangi-ink-faint);
+  }
+  .tg-tree__label {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tg-tree__meta {
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+  }
+  .tg-tree__close {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--tangi-ink-faint);
+    cursor: pointer;
+    opacity: 0;
+  }
+  .tg-tree__row:hover .tg-tree__close,
+  .tg-tree__row[aria-selected="true"] .tg-tree__close {
+    opacity: 1;
+  }
+  .tg-tree__close:hover {
+    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box)));
+    color: var(--tangi-ink);
+  }
+
+  /* Split: two panes and a handle to drag between them. */
+  .tg-split {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+  .tg-split[data-direction="column"] {
+    flex-direction: column;
+  }
+  /* A split inside a pane fills it. */
+  .tg-split__pane > .tg-split {
+    height: 100%;
+  }
+  .tg-split__pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .tg-split__handle {
+    position: relative;
+    flex: 0 0 1px;
+    background-color: var(--tangi-app-line);
+    outline: none;
+    transition: background-color var(--tangi-motion-base) ease;
+  }
+  /* A wider, invisible grab area around the 1 px line. */
+  .tg-split__handle::after {
+    content: "";
+    position: absolute;
+    inset: 0 -4px;
+    cursor: col-resize;
+  }
+  .tg-split[data-direction="column"] > .tg-split__handle::after {
+    inset: -4px 0;
+    cursor: row-resize;
+  }
+  .tg-split__handle:hover,
+  .tg-split__handle:focus-visible {
+    background-color: var(--tangi-accent);
+  }
+  .tg-resizing,
+  .tg-resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+  }
+
+  /* Status bar along the bottom of a tool window. */
+  .tg-statusbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 26px;
+    padding: 0 8px;
+    border-top: 1px solid var(--tangi-app-line);
+    background-color: var(--tangi-sidebar);
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-xs);
+  }
+  .tg-statusbar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  button.tg-statusbar__item {
+    cursor: pointer;
+  }
+  button.tg-statusbar__item:hover {
+    background-color: var(--tangi-row-hover);
+    color: var(--tangi-ink);
+  }
+  .tg-statusbar__item[data-tone="error"] > svg {
+    color: var(--tangi-status-error);
+  }
+  .tg-statusbar__item[data-tone="warning"] > svg {
+    color: var(--tangi-amber-ink);
+  }
+  .tg-statusbar__item[data-tone="success"] > svg {
+    color: var(--tangi-status-success);
+  }
+
+  /* Table: compact rows, thin lines, quiet headers. */
+  .tg-table-wrap {
+    overflow: auto;
+  }
+  .tg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--tangi-text-md);
+  }
+  .tg-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 32px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--tangi-app-line);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .tg-table td {
+    height: 36px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--tangi-app-line);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 0;
+  }
+  .tg-table td[data-mono] {
+    font-family: var(--tangi-font-mono);
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-table tbody tr[data-clickable] {
+    cursor: pointer;
+    outline: none;
+  }
+  .tg-table tbody tr[data-clickable]:hover {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-table tbody tr[aria-selected="true"] {
+    background-color: var(--tangi-row-selected);
+  }
+  .tg-table tbody tr:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-table__empty {
+    height: 80px;
+    color: var(--tangi-ink-faint);
+    text-align: center;
+  }
+
+  /* Log level tags and search highlights. */
+  .tg-level {
+    display: inline-block;
+    flex-shrink: 0;
+    min-width: 40px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
+  }
+  .tg-level[data-level="debug"] {
+    background-color: var(--tangi-stone-faint);
+    color: var(--tangi-stone-ink);
+  }
+  .tg-level[data-level="info"] {
+    background-color: var(--tangi-blue-faint);
+    color: var(--tangi-blue-ink);
+  }
+  .tg-level[data-level="warn"] {
+    background-color: var(--tangi-amber-faint);
+    color: var(--tangi-amber-ink);
+  }
+  .tg-level[data-level="error"] {
+    background-color: var(--tangi-red-faint);
+    color: var(--tangi-red-ink);
+  }
+  .tg-mark {
+    padding: 0 1px;
+    border-radius: 3px;
+    background-color: color-mix(in srgb, var(--tangi-amber) 45%, transparent);
+    color: inherit;
+  }
+
+  /* Log: one line per entry. */
+  .tg-log {
+    font-family: var(--tangi-font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .tg-log__row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  }
+  .tg-log__row[data-level="warn"] {
+    background-color: color-mix(in srgb, var(--tangi-amber) 6%, transparent);
+  }
+  .tg-log__row[data-level="error"] {
+    background-color: color-mix(in srgb, var(--tangi-red) 7%, transparent);
+  }
+  .tg-log__time,
+  .tg-log__source {
+    flex-shrink: 0;
+    color: var(--tangi-ink-faint);
+  }
+  .tg-log__text {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: var(--tangi-ink);
+  }
+  .tg-log .tg-level {
+    font-family: var(--tangi-font-sans);
+  }
+
+  /* Filter bar: one compact row of filters. */
+  .tg-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Code: a snippet in the code-* colours. */
+  .tg-code {
+    margin: 0;
+    padding: 14px 16px;
+    overflow: auto;
+    border-radius: var(--tangi-radius-lg);
+    background-color: var(--tangi-code-bg);
+    color: var(--tangi-code-ink);
+    font-family: var(--tangi-font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  .tg-code[data-lines] {
+    counter-reset: tg-line;
+  }
+  .tg-code[data-lines] .tg-code__line::before {
+    counter-increment: tg-line;
+    content: counter(tg-line);
+    display: inline-block;
+    width: 2.5ch;
+    margin-right: 16px;
+    color: var(--tangi-code-line-number);
+    text-align: right;
+    user-select: none;
+  }
+  .tg-code ::selection {
+    background-color: var(--tangi-code-selection);
+  }
+  .tg-tk-comment {
+    color: var(--tangi-code-comment);
+    font-style: italic;
+  }
+  .tg-tk-keyword {
+    color: var(--tangi-code-keyword);
+  }
+  .tg-tk-string {
+    color: var(--tangi-code-string);
+  }
+  .tg-tk-number {
+    color: var(--tangi-code-number);
+  }
+  .tg-tk-function {
+    color: var(--tangi-code-function);
+  }
+  .tg-tk-property {
+    color: var(--tangi-code-property);
+  }
+  .tg-tk-punct {
+    color: var(--tangi-code-punct);
+  }
+
+  /* Toast gallery: every message as a real toast. */
+  .tg-toast-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px 16px;
+  }
+  .tg-toast-gallery__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+  .tg-toast-gallery__item figcaption {
+    padding-left: 4px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+  }
+
+  /* Dense: tool screens (developer tools, tables, editors). Put class="tg-dense" on a container: buttons, fields,
+     rows and tabs inside get tighter. Roomy app screens stay as they are. */
+  .tg-dense .tg-button {
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 13px;
+  }
+  .tg-dense :is(.tg-button--icon, .tg-button--icon-sm, .tg-button--icon-xs, .tg-button--icon-lg) {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+  .tg-dense .tg-button svg.tg-icon-auto {
+    width: 16px;
+    height: 16px;
+  }
+  .tg-dense .tg-input {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-search > input {
+    height: 28px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-option,
+  .tg-dense .tg-menu__item {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-tabs__tab {
+    height: 30px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-segmented__option {
+    height: 24px;
+    font-size: 12px;
+  }
+  .tg-dense .tg-table td {
+    height: 28px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-tree__row {
+    height: 24px;
+    font-size: 13px;
+  }
+  .tg-dense .tg-settings__row {
+    min-height: 48px;
+    padding: 8px 16px;
+  }
+
   /* Picker: choose one of many. A gray pill with the choice and a caret, opening a popover of Option rows. */
   .tg-picker {
     max-width: 100%;
@@ -1589,6 +2350,16 @@
   }
   30% {
     transform: translateY(-3px);
+  }
+}
+@keyframes tg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tg-breathe {
+  50% {
+    opacity: 0.55;
   }
 }
 @keyframes tg-toast-in {

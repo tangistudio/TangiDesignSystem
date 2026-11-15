@@ -5,6 +5,7 @@ import {
   ArrowDown01Icon,
   ArrowRight01Icon,
   Archive02Icon,
+  ComputerTerminal01Icon,
   CursorPointer01Icon,
   DashboardSquare01Icon,
   GitCompareIcon,
@@ -26,6 +27,7 @@ import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 import { Archive } from "./pages/archive";
+import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 
 const Icons = lazy(() => import("./pages/icons"));
 // shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
@@ -77,18 +79,20 @@ const AREAS: Area[] = [
     id: "forms",
     group: "Components",
     label: "Forms & pickers",
-    blurb: "Fields, checks, switches and choosing one of many.",
+    blurb: "Fields, checks, tabs, radios, settings rows and pickers.",
     icon: InputTextIcon,
     pages: [
       { id: "inputs", label: "Inputs & fields", page: Inputs },
       { id: "pickers", label: "Pickers", page: Pickers },
+      { id: "tabs", label: "Tabs, radios & text", page: TabsPage },
+      { id: "settings", label: "Settings", page: SettingsPage },
     ],
   },
   {
     id: "content",
     group: "Components",
     label: "Content",
-    blurb: "Cards, lists, boards, chips and progress.",
+    blurb: "Cards, lists, boards, chips, progress and loading.",
     icon: DashboardSquare01Icon,
     pages: [
       { id: "cards", label: "Cards & panels", page: Cards },
@@ -96,19 +100,37 @@ const AREAS: Area[] = [
       { id: "board", label: "Board", page: BoardPage },
       { id: "chips", label: "Chips, counts & dots", page: Chips },
       { id: "progress", label: "Progress", page: ProgressPage },
+      { id: "loading", label: "Loading", page: Loading },
     ],
   },
   {
     id: "overlays",
     group: "Components",
     label: "Overlays & navigation",
-    blurb: "Dialogs, tooltips, toasts and moving around.",
+    blurb: "Dialogs, menus, popovers, tooltips and toasts.",
     icon: Layers01Icon,
     pages: [
       { id: "dialogs", label: "Dialogs", page: Dialogs },
+      { id: "menus", label: "Menus & popovers", page: Menus },
       { id: "tooltip", label: "Tooltip", page: Tooltips },
       { id: "toasts", label: "Toasts", page: Toasts },
       { id: "navigation", label: "Navigation", page: Navigation },
+    ],
+  },
+  {
+    id: "tools",
+    group: "Components",
+    label: "Tools",
+    blurb: "Dense pieces for developer tools like Tangi Tweak.",
+    icon: ComputerTerminal01Icon,
+    pages: [
+      { id: "workbench", label: "Workbench", page: WorkbenchPage },
+      { id: "toolbars", label: "Toolbar & status bar", page: ToolbarsPage },
+      { id: "tree", label: "Tree", page: TreePage },
+      { id: "splits", label: "Split panes", page: SplitsPage },
+      { id: "tables", label: "Tables, logs & filters", page: TablesPage },
+      { id: "code", label: "Code", page: CodePage },
+      { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
   { id: "little", group: "Components", label: "Little things", blurb: "Keycaps, waveforms and small details.", icon: StarIcon, pages: [{ id: "little", label: "Little things", page: Little }] },

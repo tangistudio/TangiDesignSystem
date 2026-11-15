@@ -1,4 +1,4 @@
-import { Button, MessageCatalog, Toast, createNotify, message, toast } from "@tangi/design/react";
+import { Button, MessageCatalog, Toast, ToastGallery, createNotify, message, toast } from "@tangi/design/react";
 import { Example, Page } from "../ui";
 
 // A sample catalog, from Tangi Voice. Each app keeps its own in one file and calls notify(id, …).
@@ -42,6 +42,9 @@ export function Toasts() {
         code={`export const MESSAGES = {\n  freed: message("success", "Settings → Free up space", (size: string) => \`Freed \${size}\`, ["4.5 GB"]),\n};\nexport const notify = createNotify(MESSAGES);\n<MessageCatalog messages={MESSAGES} notify={notify} />`}
       >
         <MessageCatalog messages={MESSAGES} notify={notify} />
+      </Example>
+      <Example title="Gallery" note="Every message drawn as a real toast, to review the words together." code={`<ToastGallery messages={MESSAGES} />`}>
+        <ToastGallery messages={MESSAGES} />
       </Example>
     </Page>
   );

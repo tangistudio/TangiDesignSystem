@@ -1,0 +1,67 @@
+import { type ReactElement, type ReactNode } from "react";
+import { type IconLike } from "./components.js";
+type Side = "bottom" | "top" | "right" | "left";
+type Align = "start" | "end";
+/**
+ * A general popover: a soft card that opens from a trigger (any element; it gets onClick and aria-expanded).
+ * For choosing one of many use Picker; for a list of actions use Menu.
+ */
+export declare function Popover({ trigger, children, side, align, width, label, className, }: {
+    trigger: ReactElement<{
+        onClick?: (e: React.MouseEvent) => void;
+        "aria-expanded"?: boolean;
+        "aria-haspopup"?: string;
+        ref?: unknown;
+    }>;
+    /** The content, or a function that gets `close`. */
+    children: ReactNode | ((close: () => void) => ReactNode);
+    side?: Side;
+    align?: Align;
+    width?: number;
+    label?: string;
+    className?: string;
+}): import("react").JSX.Element;
+/** A list of actions that opens from a trigger (a "⋯" button, a toolbar button). Items: MenuItem, MenuSub,
+ *  MenuSeparator, MenuLabel. Arrow keys move, → opens a sub-menu, Esc closes. */
+export declare function Menu({ trigger, children, align, label, width, }: {
+    trigger: ReactElement<{
+        onClick?: (e: React.MouseEvent) => void;
+        "aria-expanded"?: boolean;
+        "aria-haspopup"?: string;
+    }>;
+    children: ReactNode;
+    align?: Align;
+    label: string;
+    width?: number;
+}): import("react").JSX.Element;
+/** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
+export declare function ContextMenu({ children, menu, label, width }: {
+    children: ReactElement<{
+        onContextMenu?: (e: React.MouseEvent) => void;
+        onKeyDown?: (e: React.KeyboardEvent) => void;
+    }>;
+    menu: ReactNode;
+    label: string;
+    width?: number;
+}): import("react").JSX.Element;
+/** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
+export declare function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, }: {
+    icon?: IconLike;
+    children: ReactNode;
+    onSelect?: () => void;
+    danger?: boolean;
+    disabled?: boolean;
+    keys?: ReactNode;
+}): import("react").JSX.Element;
+/** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
+export declare function MenuSub({ icon: I, label, children, width }: {
+    icon?: IconLike;
+    label: ReactNode;
+    children: ReactNode;
+    width?: number;
+}): import("react").JSX.Element;
+export declare const MenuSeparator: () => import("react").JSX.Element;
+export declare const MenuLabel: ({ children }: {
+    children: ReactNode;
+}) => import("react").JSX.Element;
+export {};

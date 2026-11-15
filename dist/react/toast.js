@@ -127,3 +127,11 @@ export function MessageCatalog({ messages, notify }) {
             return (_jsxs("div", { className: "tg-messages__row", children: [_jsx("span", { className: "tg-messages__kind", "data-kind": m.kind, children: m.kind }), _jsxs("span", { className: "tg-messages__text", children: [_jsx("span", { className: "tg-messages__words", children: m.text(...sample) }), _jsxs("span", { className: "tg-messages__where", children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }), _jsx(Button, { size: "sm", variant: "secondary", onClick: () => notify(id, ...sample), children: "Show" })] }, id));
         }) }));
 }
+/** Every message in a catalog drawn as a real toast, side by side, so all the words can be reviewed at once. */
+export function ToastGallery({ messages, className }) {
+    return (_jsx("div", { className: cx("tg-toast-gallery", className), children: Object.keys(messages).map((id) => {
+            const m = messages[id];
+            const text = m.text(...(m.sample ?? []));
+            return (_jsxs("figure", { className: "tg-toast-gallery__item", children: [_jsx(Toast, { kind: m.kind, icon: m.icon, onClose: m.kind === "error" ? () => { } : undefined, children: text }), _jsxs("figcaption", { children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }, id));
+        }) }));
+}

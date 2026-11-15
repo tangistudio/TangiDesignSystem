@@ -66,6 +66,17 @@ export const tokens = {
       "status-warning": "#c5953b",
       "status-error": "#df8075",
       "status-info": "#58a5e4",
+      "code-bg": "#f6f1ea",
+      "code-ink": "#2b211a",
+      "code-comment": "#77695b",
+      "code-keyword": "#a84b1c",
+      "code-string": "#4a7536",
+      "code-number": "#2c6a9e",
+      "code-function": "#7448a8",
+      "code-property": "#80530c",
+      "code-punct": "#6b5d51",
+      "code-line-number": "#ada093",
+      "code-selection": "#fbe4cf",
       "red": "#df8075",
       "red-ink": "#984740",
       "red-faint": "#f7e1de",
@@ -161,6 +172,17 @@ export const tokens = {
       "status-warning": "#c99d4e",
       "status-error": "#e1897f",
       "status-info": "#66abe5",
+      "code-bg": "#19110d",
+      "code-ink": "#f6eadf",
+      "code-comment": "#9a8272",
+      "code-keyword": "#f59a68",
+      "code-string": "#a5cf84",
+      "code-number": "#8cc0ee",
+      "code-function": "#cdb0f5",
+      "code-property": "#e8c27e",
+      "code-punct": "#c9b6a6",
+      "code-line-number": "#6b5848",
+      "code-selection": "#4a2d1d",
       "red": "#e1897f",
       "red-ink": "#fbb7af",
       "red-faint": "#4c312b",
@@ -521,6 +543,61 @@ export const tokens = {
       "kind": "alias",
       "alias": "blue",
       "use": "Information. Meaning, not decoration."
+    },
+    "code-bg": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code blocks and code editors: the background."
+    },
+    "code-ink": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: plain text and names."
+    },
+    "code-comment": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: comments (italic)."
+    },
+    "code-keyword": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: keywords (const, return, if). The deep end of tangerine."
+    },
+    "code-string": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: strings."
+    },
+    "code-number": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: numbers and true/false."
+    },
+    "code-function": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: function names."
+    },
+    "code-property": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: properties after a dot, keys."
+    },
+    "code-punct": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: brackets and punctuation."
+    },
+    "code-line-number": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: line numbers in the gutter."
+    },
+    "code-selection": {
+      "group": "Code",
+      "kind": "core",
+      "use": "Code: selected text and the current line."
     },
     "red": {
       "group": "Palette",

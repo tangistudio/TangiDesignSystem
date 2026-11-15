@@ -76,6 +76,17 @@
   --color-status-warning: var(--tangi-status-warning);
   --color-status-error: var(--tangi-status-error);
   --color-status-info: var(--tangi-status-info);
+  --color-code-bg: var(--tangi-code-bg);
+  --color-code-ink: var(--tangi-code-ink);
+  --color-code-comment: var(--tangi-code-comment);
+  --color-code-keyword: var(--tangi-code-keyword);
+  --color-code-string: var(--tangi-code-string);
+  --color-code-number: var(--tangi-code-number);
+  --color-code-function: var(--tangi-code-function);
+  --color-code-property: var(--tangi-code-property);
+  --color-code-punct: var(--tangi-code-punct);
+  --color-code-line-number: var(--tangi-code-line-number);
+  --color-code-selection: var(--tangi-code-selection);
   --color-red: var(--tangi-red);
   --color-red-ink: var(--tangi-red-ink);
   --color-red-faint: var(--tangi-red-faint);

@@ -65,6 +65,17 @@ export declare const tokens: {
       "status-warning": string;
       "status-error": string;
       "status-info": string;
+      "code-bg": string;
+      "code-ink": string;
+      "code-comment": string;
+      "code-keyword": string;
+      "code-string": string;
+      "code-number": string;
+      "code-function": string;
+      "code-property": string;
+      "code-punct": string;
+      "code-line-number": string;
+      "code-selection": string;
       "red": string;
       "red-ink": string;
       "red-faint": string;
@@ -160,6 +171,17 @@ export declare const tokens: {
       "status-warning": string;
       "status-error": string;
       "status-info": string;
+      "code-bg": string;
+      "code-ink": string;
+      "code-comment": string;
+      "code-keyword": string;
+      "code-string": string;
+      "code-number": string;
+      "code-function": string;
+      "code-property": string;
+      "code-punct": string;
+      "code-line-number": string;
+      "code-selection": string;
       "red": string;
       "red-ink": string;
       "red-faint": string;
@@ -519,6 +541,61 @@ export declare const tokens: {
       "group": string;
       "kind": string;
       "alias": string;
+      "use": string;
+    };
+    "code-bg": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-ink": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-comment": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-keyword": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-string": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-number": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-function": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-property": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-punct": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-line-number": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "code-selection": {
+      "group": string;
+      "kind": string;
       "use": string;
     };
     "red": {

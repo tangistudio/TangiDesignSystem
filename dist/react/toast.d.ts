@@ -75,4 +75,9 @@ export declare function MessageCatalog<M extends Record<string, AnyMessage>>({ m
     messages: M;
     notify: (id: keyof M & string, ...args: never) => unknown;
 }): import("react").JSX.Element;
+/** Every message in a catalog drawn as a real toast, side by side, so all the words can be reviewed at once. */
+export declare function ToastGallery<M extends Record<string, AnyMessage>>({ messages, className }: {
+    messages: M;
+    className?: string;
+}): import("react").JSX.Element;
 export {};

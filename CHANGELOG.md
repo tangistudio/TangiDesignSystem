@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **16 new components.** Shared: `Menu`, `ContextMenu`, `MenuItem`, `MenuSub` (flyout), `MenuSeparator`, `MenuLabel`; `Popover`; `SettingsGroup` + `SettingsRow`; `Tabs` (line, pill); `RadioGroup`; `GrowTextarea`; `Spinner`; `Skeleton`; `ToastGallery`. Tools (for Tangi Tweak and other developer tools): `Toolbar` (+ spacer, separator, status), `Tree`, `Split`, `StatusBar` + `StatusItem`, `Table`, `LogList`, `LevelTag`, `Highlight`, `FilterBar`, `CodeBlock`, `monacoTheme()`, and the `tg-dense` container. New `code-*` colour tokens (light and dark, readable on `code-bg`). No dependencies added. Additive; no migration.
+
 ## 0.18.0 · 2026-11-14
 
 From Tangi Voice (Sepideh's decided picks, Nov 5 to Nov 11; trials left out):

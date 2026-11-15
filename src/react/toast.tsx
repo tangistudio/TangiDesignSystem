@@ -228,3 +228,25 @@ export function MessageCatalog<M extends Record<string, AnyMessage>>({ messages,
     </div>
   );
 }
+
+/** Every message in a catalog drawn as a real toast, side by side, so all the words can be reviewed at once. */
+export function ToastGallery<M extends Record<string, AnyMessage>>({ messages, className }: { messages: M; className?: string }) {
+  return (
+    <div className={cx("tg-toast-gallery", className)}>
+      {(Object.keys(messages) as (keyof M & string)[]).map((id) => {
+        const m = messages[id];
+        const text = m.text(...((m.sample ?? []) as unknown[]));
+        return (
+          <figure key={id} className="tg-toast-gallery__item">
+            <Toast kind={m.kind} icon={m.icon} onClose={m.kind === "error" ? () => {} : undefined}>
+              {text}
+            </Toast>
+            <figcaption>
+              {m.where} · <code>{id}</code>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
