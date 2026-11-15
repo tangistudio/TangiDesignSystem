@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New pieces go to the design system by themselves.** `npx tangi-design propose <id> --name … --what … --picture shot.png` sends a piece the app built (or draws differently) to the design system's `proposals/` folder, where the showcase lists it under Review. The AGENTS.md block now tells every project's agent to do this without being asked. **Migration:** run `npx tangi-design sync` so the project's AGENTS.md has the new rule.
+
 - **Tangi Voice's pieces are now in the system.** `ThemeTile`/`ThemeTiles` (light tick on the pick), `LayoutTile`/`LayoutTiles` (all four drawings show the same page card), `StartPill`, `Rail` (with `look`), `ScriptBox`, `StoryCard`, `RecordingBars` (Stop is primary), `PausePill`, `FeelingPill`, `MenuPanel`/`MenuRow`, `FeelingsMenu`, `ColonMenu`, `QualityMenu`, `LanguageMenu`, `PersonalUse` and `Walkthrough`. Their styles are in the new `pieces.css`, included in `styles.css` and `tailwind.css`. **Migration:** Tangi Voice replaces its local copies with these, one at a time; other apps use them where they need the same thing.
 
 - **Toasts, shortcuts and Persian for every app.** `TOASTS` and `APPS` list every toast each app shows (all of Tangi Voice's to start). `SHORTCUTS` lists each app's keys and `SHARED_SHORTCUTS` the ones that mean the same everywhere. New `font-persian` token and Shabnam shipped in `assets/fonts` (SIL OFL, loads only for Persian letters), with `scriptFont`, `ScriptText` and `LtrPill` helpers. **Migration:** apps add their toasts and keys to the catalog; Tangi Voice can drop its own Shabnam copy and `@font-face` and use `font-persian`.

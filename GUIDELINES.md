@@ -201,6 +201,10 @@ Words we use, consistently across every app:
 - Visible focus everywhere (`:focus-visible` is a 2 px tangerine ring by default; don't remove it).
 - Hit targets at least 32 px; primary actions 38 px+.
 
+## New pieces from the apps
+
+When an app needs something the system doesn't have, its agent builds it locally from tokens and runs `npx tangi-design propose` with a screenshot. That writes `proposals/<app>/<id>.json` and the picture into this repo. The showcase then shows a **Review** tab with every piece waiting for a decision, from every app. The owner decides; the decision is written into the file's `decision` field, and the piece either moves into the system or stays in the app.
+
 ## Changing the system
 
 Something missing or wrong? Change it **here**, in the Tangi Design System repo, not in a project: edit `tokens/tokens.json` or the components, note it in `CHANGELOG.md` under *Unreleased* (with a **Migration** line if projects must change code) and release. Projects then pull it with `npx tangi-design update`.

@@ -7,7 +7,8 @@
 // Works from a project's node_modules (`npx tangi-design …`) or straight from the design system repo
 // (`node "/path/to/Tangi Design System/bin/tangi-design.mjs" check` inside a project that isn't connected yet).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatFindings, scan } from "./check.mjs";
@@ -214,14 +215,49 @@ function info() {
   );
 }
 
+/** Tell the design system about a piece this project built that the system doesn't have (or draws differently).
+ *  Writes proposals/<app>/<id>.json (+ pictures) into the design system repo, where its Review page lists it. */
+function propose() {
+  const id = args.find((a) => !a.startsWith("--"));
+  const opt = (k) => {
+    const i = args.indexOf(`--${k}`);
+    return i >= 0 ? args[i + 1] : undefined;
+  };
+  if (!id || !/^[a-z0-9-]+$/.test(id) || !opt("name") || !opt("what"))
+    fail('Usage: tangi-design propose <kebab-id> --name "Plain name" --what "One line: what it is." [--source src/File.tsx:12] [--picture shot.png] [--dark shot-dark.png] [--use "When to use."] [--avoid "When not to."] [--similar SystemComponent] [--notes "…"]');
+  const pkg = projectPkg();
+  const app = (pkg.tangiDesign?.app ?? pkg.productName ?? pkg.name ?? basename(cwd)).toString();
+  const slug = app.toLowerCase().replace(/^@[^/]+\//, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const ds = localSource(depSpec(pkg));
+  const root = ds && existsSync(join(ds, "tokens/tokens.json")) ? join(ds, "proposals") : join(cwd, ".tangi-proposals");
+  const dir = join(root, slug);
+  mkdirSync(dir, { recursive: true });
+  const pictures = {};
+  for (const [k, file] of [["picture", `${id}.png`], ["dark", `${id}-dark.png`]]) {
+    const from = opt(k);
+    if (!from) continue;
+    if (!existsSync(resolve(cwd, from))) fail(`No picture at ${from}`);
+    copyFileSync(resolve(cwd, from), join(dir, file));
+    pictures[k] = file;
+  }
+  const entry = { id, app, name: opt("name"), what: opt("what"), source: opt("source"), whenToUse: opt("use"), whenNotToUse: opt("avoid"), similar: opt("similar"), notes: opt("notes"), proposed: new Date().toISOString().slice(0, 10) };
+  writeFileSync(join(dir, `${id}.json`), JSON.stringify(Object.fromEntries(Object.entries(entry).filter(([, v]) => v)), null, 2) + "\n");
+  console.log(
+    root.endsWith(".tangi-proposals")
+      ? `Saved to ${relative(cwd, dir)}/${id}.json. The design system isn't a local folder here, so tell the user to pass it on.`
+      : `Sent to the design system: proposals/${slug}/${id}.json${pictures.picture ? " with its picture" : " (add --picture so it can be reviewed by eye)"}. It's on the Review page now.`,
+  );
+}
+
 const cmd = process.argv[2];
 if (cmd === "sync" || cmd === "init") sync();
 else if (cmd === "update" || cmd === "pull") update();
 else if (cmd === "check" || cmd === "doctor") check();
 else if (cmd === "info") info();
+else if (cmd === "propose") propose();
 else {
   console.log(
-    "Usage: tangi-design <sync|update|check|info>\n  sync    add/refresh the Tangi block in AGENTS.md\n  update  install the newest release, sync, print the changes to apply\n  check   version status, pending changes and drift (exits 1 if anything is off; --json for machines)\n  info    show the installed version",
+    "Usage: tangi-design <sync|update|check|info|propose>\n  sync    add/refresh the Tangi block in AGENTS.md\n  update  install the newest release, sync, print the changes to apply\n  check   version status, pending changes and drift (exits 1 if anything is off; --json for machines)\n  info    show the installed version\n  propose tell the design system about a piece this project built that it doesn't have",
   );
   process.exit(cmd ? 1 : 0);
 }

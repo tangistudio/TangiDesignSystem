@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, MagnifyingGlass, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { Button, Chip, Count, MagnifyingGlass, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -42,6 +42,7 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "./friends/big.png";
@@ -317,8 +318,8 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-type View = "changelog" | null;
-const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : null);
+type View = "changelog" | "review" | null;
+const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : null);
 
 function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
@@ -337,6 +338,11 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
             {s}
           </a>
         ))}
+        {PENDING > 0 && (
+          <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined} title="New pieces from the apps, waiting for you">
+            Review <Count>{PENDING}</Count>
+          </a>
+        )}
       </nav>
       <span className="flex-1" />
       <button type="button" className="ds-search-button" onClick={onSearch}>
@@ -559,7 +565,7 @@ export function Showcase() {
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : view ? "Changelog · Tangi Design System" : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${view === "review" ? "Review" : "Changelog"} · Tangi Design System` : "Tangi Design System";
     main.current?.scrollTo(0, 0);
   }, [route, view]);
   const Page = route?.page.page;
@@ -573,6 +579,8 @@ export function Showcase() {
         <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !view ? "tg-page-panel mr-3 mb-3" : ""}`}>
           {view === "changelog" ? (
             <Changes />
+          ) : view === "review" ? (
+            <Review />
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
