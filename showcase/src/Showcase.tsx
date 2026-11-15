@@ -40,6 +40,7 @@ import { Toasts } from "./pages/toasts";
 import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, Principles } from "./pages/docs";
+import { Changes } from "./pages/changes";
 
 const Icons = lazy(() => import("./pages/icons"));
 // shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
@@ -202,116 +203,12 @@ const readRoute = (): Route => {
   return null;
 };
 
-// ---------- What's new: shown until seen, then gone ----------
-
-type News = { id: string; title: string; line: string; to: string; pages: string[]; preview: () => ReactNode };
-// Each item carries a small live preview: the real component, drawn small.
-const NEWS: News[] = [
-  {
-    id: "16-components",
-    title: "Menus, tabs, settings rows and more",
-    line: "Right-click menus, popovers, tabs, radios, spinners and skeletons.",
-    to: "#/overlays/menus",
-    pages: ["menus", "tabs", "settings", "loading"],
-    preview: () => (
-      <div className="tg-popover tg-menu" style={{ width: 170, position: "static" }}>
-        <span className="tg-menu__item">Rename</span>
-        <span className="tg-menu__item" data-open="">Move to ›</span>
-        <span className="tg-menu__item" data-danger="">Delete</span>
-      </div>
-    ),
-  },
-  {
-    id: "tools",
-    title: "Tools for Tangi Tweak",
-    line: "Toolbar, file tree, split panes, logs, tables, code colours and a dense size.",
-    to: "#/tools/workbench",
-    pages: ["workbench", "toolbars", "tree", "splits", "tables", "code", "dense"],
-    preview: () => (
-      <div className="bg-app-box w-48 overflow-hidden rounded-xl font-mono text-[10px]">
-        <div className="border-app-line flex gap-3 border-b px-3 py-1.5 font-sans text-[11px]">
-          <span className="text-ink">Log</span>
-          <span className="text-ink-faint">Network</span>
-        </div>
-        <div className="text-ink-dull px-3 py-1">
-          <span className="text-blue-ink">Info</span> strategy active
-        </div>
-        <div className="text-ink-dull px-3 py-1">
-          <span className="text-red-ink">Error</span> unexpected token
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "principles",
-    title: "Principles & tone",
-    line: "Simple, playful, warm and honest, written down.",
-    to: "#/start/principles",
-    pages: ["principles"],
-    preview: () => (
-      <div className="flex flex-wrap justify-center gap-1.5">
-        {["Simple", "Playful", "Warm", "Honest"].map((w) => (
-          <span key={w} className="bg-app-box rounded-full px-3 py-1 text-sm font-semibold">
-            {w}
-          </span>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "linen",
-    title: "Tangi Voice's new look",
-    line: "Linen background, the soft orange, Medium buttons and soft red.",
-    to: "#/actions/buttons",
-    pages: ["buttons"],
-    preview: () => (
-      <div className="flex gap-2">
-        <Button variant="primary">Make clip</Button>
-        <Button variant="danger">Delete</Button>
-      </div>
-    ),
-  },
-  {
-    id: "toasts",
-    title: "Heads-up toasts and a gallery",
-    line: "Amber heads-ups, Undo, and every message drawn at once.",
-    to: "#/overlays/toasts",
-    pages: ["toasts"],
-    preview: () => <Toast kind="heads-up">Your mic is quiet.</Toast>,
-  },
-  {
-    id: "little",
-    title: "Notice, copy field, slider",
-    line: "Small pieces from Tangi Voice, now shared.",
-    to: "#/little/little",
-    pages: ["little"],
-    preview: () => <Notice>The voice engine is off.</Notice>,
-  },
-];
-const SEEN_KEY = "tangi-ds-seen";
-function useSeen() {
-  const [seen, setSeen] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
-    } catch {
-      return [];
-    }
-  });
-  const mark = (ids: string[]) =>
-    setSeen((s) => {
-      const next = [...new Set([...s, ...ids])];
-      if (next.length !== s.length) localStorage.setItem(SEEN_KEY, JSON.stringify(next));
-      return next;
-    });
-  const unseen = NEWS.filter((n) => !seen.includes(n.id));
-  return { unseen, mark, isNewPage: (id: string) => unseen.some((n) => n.pages.includes(id)) };
-}
-
 // ---------- Counts for the home page ----------
 
 const COMPONENTS = [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10].flatMap((m) => Object.entries(m).filter(([k, v]) => /^[A-Z]/.test(k) && (typeof v === "function" || (typeof v === "object" && v)))).length;
 const t = tokens as unknown as Record<string, unknown>;
 const size = (o: unknown) => (o && typeof o === "object" ? Object.keys(o).length : 0);
+const CONTRAST = ((tokens as unknown as { contrast?: { checks: unknown[] } }).contrast?.checks.length ?? 0);
 const TOKENS = size((t.color as Record<string, unknown>)?.light) + size(t.brand) + ["font", "text", "radius", "motion", "icon"].reduce((n, k) => n + size(t[k]), 0) + size((t.shadow as Record<string, unknown>)?.light);
 
 // ---------- Pieces ----------
@@ -330,67 +227,6 @@ function ThemeButton() {
     <Button size="icon" variant="ghost" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={theme === "dark" ? "Light" : "Dark"}>
       {theme === "dark" ? <Sun /> : <Moon />}
     </Button>
-  );
-}
-
-const NewChip = () => <span className="ds-new">New</span>;
-
-function WhatsNew({ news }: { news: ReturnType<typeof useSeen> }) {
-  const [open, setOpen] = useState(false);
-  const shown = useRef<News[]>([]);
-  const wasNew = useRef(false);
-  const box = useRef<HTMLDivElement>(null);
-  const toggle = () => {
-    if (!open) {
-      wasNew.current = news.unseen.length > 0;
-      shown.current = wasNew.current ? news.unseen : NEWS.slice(0, 4);
-      news.mark(news.unseen.map((n) => n.id));
-    }
-    setOpen((o) => !o);
-  };
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
-    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const shut = () => setOpen(false);
-    document.addEventListener("pointerdown", away);
-    window.addEventListener("keydown", key);
-    window.addEventListener("hashchange", shut);
-    return () => (document.removeEventListener("pointerdown", away), window.removeEventListener("keydown", key), window.removeEventListener("hashchange", shut));
-  }, [open]);
-  const count = news.unseen.length;
-  return (
-    <div ref={box} className="relative">
-      <Button size="icon" variant="ghost" onClick={toggle} aria-expanded={open} aria-label={count ? `What's new: ${count}` : "What's new"} title="What's new">
-        <Sparkle />
-        {count > 0 && <span className="ds-dot">{count}</span>}
-      </Button>
-      {open && (
-        <div className="tg-popover ds-news" role="dialog" aria-label="What's new">
-          <div className="mb-2 flex items-baseline justify-between px-2">
-            <span className="font-semibold">What's new</span>
-            <span className="text-ink-faint text-xs">v{tokens.version}</span>
-          </div>
-          <div className="ds-news__list">
-            {shown.current.map((n) => (
-              <div key={n.id} className="ds-news__item">
-                <div className="ds-news__thumb" aria-hidden="true" inert>
-                  <div className="ds-news__scale">{n.preview()}</div>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="font-medium">{n.title}</span>
-                  <span className="text-ink-dull text-sm">{n.line}</span>
-                  <a href={n.to} onClick={() => setOpen(false)} className="ds-news__go">
-                    Take a look →
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-ink-faint px-2 pt-2 text-xs">{wasNew.current ? "Seen now, so they won't show up as new again." : "Nothing new since you last looked. These were the latest."}</p>
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -469,12 +305,12 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Header({ route, news, onSearch }: { route: Route; news: ReturnType<typeof useSeen>; onSearch: () => void }) {
+function Header({ route, changes, onSearch }: { route: Route; changes: boolean; onSearch: () => void }) {
   return (
     <header className="ds-header">
       <a href="#/" className="flex items-center gap-2.5 no-underline">
         <img src={TANGI} alt="" className="size-8" />
-        <span className="text-ink text-[17px] font-bold tracking-tight">Tangi design</span>
+        <span className="text-ink text-[17px] font-bold tracking-tight">Tangi Design System</span>
         <span className="ds-version">v{tokens.version}</span>
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
@@ -483,6 +319,9 @@ function Header({ route, news, onSearch }: { route: Route; news: ReturnType<type
             {s}
           </a>
         ))}
+        <a href="#/changes" className="ds-tab" aria-current={changes ? "page" : undefined}>
+          Changes
+        </a>
       </nav>
       <span className="flex-1" />
       <button type="button" className="ds-search-button" onClick={onSearch}>
@@ -490,13 +329,12 @@ function Header({ route, news, onSearch }: { route: Route; news: ReturnType<type
         <span>Search docs…</span>
         <kbd>⌘K</kbd>
       </button>
-      <WhatsNew news={news} />
       <ThemeButton />
     </header>
   );
 }
 
-function Sidebar({ route, news }: { route: NonNullable<Route>; news: ReturnType<typeof useSeen> }) {
+function Sidebar({ route }: { route: NonNullable<Route> }) {
   const [open, setOpen] = useState<Record<string, boolean>>({ [route.area.id]: true });
   useEffect(() => setOpen((o) => (o[route.area.id] ? o : { ...o, [route.area.id]: true })), [route.area.id]);
   return (
@@ -506,12 +344,10 @@ function Sidebar({ route, news }: { route: NonNullable<Route>; news: ReturnType<
           <div key={s}>
             <div className="tg-label px-3 pb-1">{s}</div>
             {AREAS.filter((a) => a.section === s).map((a) => {
-              const anyNew = a.pages.some((p) => news.isNewPage(p.id));
               return a.pages.length === 1 ? (
                 <a key={a.id} href={href(a)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id ? "page" : undefined}>
                   <span className="ds-chev" />
                   {a.label}
-                  {anyNew && <NewChip />}
                 </a>
               ) : (
                 <div key={a.id}>
@@ -523,14 +359,12 @@ function Sidebar({ route, news }: { route: NonNullable<Route>; news: ReturnType<
                   >
                     <Icon icon={open[a.id] ? ArrowDown01Icon : ArrowRight01Icon} size={16} className="ds-chev" />
                     {a.label}
-                    {anyNew && !open[a.id] && <NewChip />}
                   </button>
                   {open[a.id] && (
                     <div className="border-sidebar-line ml-5 border-l pl-2">
                       {a.pages.map((p) => (
                         <a key={p.id} href={href(a, p)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id && p.id === route.page.id ? "page" : undefined}>
                           {p.label}
-                          {news.isNewPage(p.id) && <NewChip />}
                         </a>
                       ))}
                     </div>
@@ -562,27 +396,26 @@ function Tile({ to, name, kind, children }: { to: string; name: string; kind: st
   );
 }
 
-function Home({ news }: { news: ReturnType<typeof useSeen> }) {
-  const latest = news.unseen[0];
+function Home() {
   const stats: [string, string][] = [
     [String(TOKENS), "design tokens"],
     [String(COMPONENTS), "components"],
-    ["2", "themes, one set of names"],
-    ["0", "hard-coded colours"],
-    ["AA", "contrast, checked"],
+    ["2", "themes, light and dark"],
+    ["AA", `contrast, ${CONTRAST} text pairs checked`],
   ];
   return (
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
-        {latest && (
-          <a href={latest.to} onClick={() => news.mark([latest.id])} className="ds-pill no-underline">
-            <Sparkle /> New: {latest.title} <span aria-hidden>›</span>
-          </a>
-        )}
+        <svg className="ds-hero__tangerine" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="110" r="88" />
+          <path className="ds-hero__leaf" d="M100 24c4-14 22-22 40-18-4 16-22 24-40 18z" />
+        </svg>
+        <a href="#/changes" className="ds-pill no-underline">
+          <Sparkle /> What's new in v{tokens.version} <span aria-hidden>›</span>
+        </a>
         <h1 className="ds-hero__title">
-          One look for every Tangi app, <em>warm, simple and a little playful.</em>
+          <span className="text-accent">Tangi</span> Design System
         </h1>
-        <p className="ds-hero__lead">Tokens, components, the tangerines and how we talk, in one place. Every app pulls from here, so a change lands everywhere.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <a href={href(AREAS[0], AREAS[0].pages[1])}>
             <Button variant="primary">Get started</Button>
@@ -724,40 +557,38 @@ function Home({ news }: { news: ReturnType<typeof useSeen> }) {
 export function Showcase() {
   const [route, setRoute] = useState(readRoute);
   const [searching, setSearching] = useState(false);
-  const news = useSeen();
+  const [changes, setChanges] = useState(() => location.hash.startsWith("#/changes"));
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    const on = () => setRoute(readRoute());
+    const on = () => (setRoute(readRoute()), setChanges(location.hash.startsWith("#/changes")));
     window.addEventListener("hashchange", on);
     const key = (e: KeyboardEvent) => (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && (e.preventDefault(), setSearching(true));
     window.addEventListener("keydown", key);
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi design system` : "Tangi design system";
+    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "Changes · Tangi Design System" : "Tangi Design System";
     main.current?.scrollTo(0, 0);
-    if (route) {
-      const seenNow = NEWS.filter((n) => n.pages.includes(route.page.id)).map((n) => n.id);
-      if (seenNow.length) news.mark(seenNow);
-    }
-  }, [route]);
+  }, [route, changes]);
   const Page = route?.page.page;
   return (
     <div className="flex h-screen flex-col">
       <TitleTips />
       <Toaster />
-      <Header route={route} news={news} onSearch={() => setSearching(true)} />
+      <Header route={changes ? null : route} changes={changes} onSearch={() => setSearching(true)} />
       <div className="flex min-h-0 flex-1">
-        {route && <Sidebar route={route} news={news} />}
+        {route && !changes && <Sidebar route={route} />}
         <main ref={main} className="min-w-0 flex-1 overflow-y-auto">
-          {route && Page ? (
+          {changes ? (
+            <Changes />
+          ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
                 <Page />
               </Suspense>
             </div>
           ) : (
-            <Home news={news} />
+            <Home />
           )}
         </main>
       </div>

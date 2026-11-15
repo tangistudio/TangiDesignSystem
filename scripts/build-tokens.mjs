@@ -161,6 +161,34 @@ ${tw("radius-", "radius")}
 
 ${readFileSync(join(root, "src/css/tailwind-extras.css"), "utf8")}`;
 
+// ---------- Contrast: every text-on-surface pair must reach AA (4.5:1) in both themes, or the build fails ----------
+const flatten = (fg, bg) => {
+  // A see-through colour (8-digit hex) is drawn on the page colour first.
+  if (fg.length !== 9) return fg;
+  const a = parseInt(fg.slice(7), 16) / 255;
+  return toHex(fromHex(fg.slice(0, 7)).map((x, i) => x * a + fromHex(bg)[i] * (1 - a)));
+};
+const TEXT_PAIRS = [
+  ...["ink", "ink-dull", "ink-faint"].flatMap((f) => ["app", "app-box", "sidebar"].map((b) => [f, b])),
+  ["ink", "app-selected"],
+  ["ink", "row-selected"],
+  ["ink", "row-hover"],
+  ["on-accent", "accent"],
+  ["on-recording", "recording"],
+  ["card-ink", "brown"],
+  ...["code-ink", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-property", "code-punct"].map((f) => [f, "code-bg"]),
+];
+const contrastChecks = [];
+for (const theme of THEMES)
+  for (const [f, b] of TEXT_PAIRS) {
+    if (!colors[f] || !colors[b]) continue;
+    const page = colors.app[theme];
+    const ratio = contrast(flatten(colors[f][theme], page), flatten(colors[b][theme], page));
+    contrastChecks.push({ theme, text: f, on: b, ratio: Math.round(ratio * 100) / 100 });
+  }
+const failing = contrastChecks.filter((c) => c.ratio < 4.5);
+if (failing.length) fail(`contrast below AA (4.5:1): ${failing.map((c) => `${c.text} on ${c.on} (${c.theme}) ${c.ratio}`).join(", ")}`);
+
 // ---------- JS / JSON ----------
 const pick = (group, key) => Object.fromEntries(Object.entries(t[group]).filter(([, tok]) => tok[key] !== undefined).map(([n, tok]) => [n, tok[key]]));
 const pickColors = (theme) => Object.fromEntries(Object.entries(colors).map(([n, tok]) => [n, tok[theme]]));
@@ -189,6 +217,7 @@ const data = {
   iconMeta: pick("icon", "use"),
   motion: pick("motion", "value"),
   motionMeta: pick("motion", "use"),
+  contrast: { level: "AA", min: 4.5, checks: contrastChecks },
 };
 const json = JSON.stringify(data, null, 2);
 const tokensJs = `${banner.replace("/*", "//").replace(" */", "")}export const tokens = ${json};

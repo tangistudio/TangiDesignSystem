@@ -1037,6 +1037,11 @@ export declare const tokens: {
     "stagger": string;
     "spring": string;
   };
+  "contrast": {
+    "level": string;
+    "min": number;
+    "checks": object[];
+  };
 };
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;

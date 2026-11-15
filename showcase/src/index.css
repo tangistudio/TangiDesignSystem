@@ -65,84 +65,6 @@
   font-family: inherit;
   font-size: 12px;
 }
-.ds-dot {
-  position: absolute;
-  top: 0;
-  right: -2px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  border-radius: 999px;
-  background-color: var(--tangi-accent);
-  color: var(--tangi-on-accent);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 16px;
-  text-align: center;
-}
-.ds-news {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 50;
-  width: 460px;
-  padding: 12px;
-}
-.ds-news__list {
-  display: flex;
-  max-height: min(70vh, 640px);
-  flex-direction: column;
-  gap: 4px;
-  overflow-y: auto;
-}
-.ds-news__item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px;
-  border-radius: 16px;
-  color: var(--tangi-ink);
-}
-.ds-news__item:hover {
-  background-color: var(--tangi-row-hover);
-}
-/* A small live preview of the real component. */
-.ds-news__thumb {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  overflow: hidden;
-  width: 150px;
-  height: 96px;
-  border-radius: 14px;
-  background-color: var(--tangi-app);
-  pointer-events: none;
-}
-.ds-news__scale {
-  transform: scale(0.62);
-}
-.ds-news__go {
-  align-self: flex-start;
-  margin-top: 2px;
-  color: var(--tangi-accent);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.ds-news__go:hover {
-  text-decoration: underline;
-}
-.ds-new {
-  margin-left: auto;
-  padding: 0 6px;
-  border-radius: 999px;
-  background-color: var(--tangi-row-selected);
-  color: var(--tangi-ink);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 16px;
-}
 .ds-side {
   width: 260px;
   flex-shrink: 0;
@@ -166,26 +88,20 @@
   background-color: var(--tangi-app-box);
   text-align: center;
 }
-.ds-hero::before,
-.ds-hero::after {
-  content: "";
+/* A quiet tangerine peeking in at the top right: a soft circle and a small leaf. */
+.ds-hero__tangerine {
   position: absolute;
-  border-radius: 50%;
+  top: -6px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
   pointer-events: none;
 }
-.ds-hero::before {
-  top: -120px;
-  right: -90px;
-  width: 260px;
-  height: 260px;
-  background-color: var(--tangi-row-selected);
+.ds-hero__tangerine circle {
+  fill: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
 }
-.ds-hero::after {
-  bottom: -160px;
-  left: -120px;
-  width: 300px;
-  height: 300px;
-  border: 40px solid color-mix(in srgb, var(--tangi-ink) 4%, transparent);
+.ds-hero__tangerine .ds-hero__leaf {
+  fill: color-mix(in srgb, var(--tangi-leaf) 38%, var(--tangi-app-box));
 }
 .ds-pill {
   position: relative;
@@ -216,8 +132,9 @@
   position: relative;
   max-width: 860px;
   margin: 0 auto;
-  font-size: clamp(34px, 5vw, 56px);
-  font-weight: 800;
+  margin-bottom: 32px;
+  font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
@@ -236,7 +153,7 @@
 .ds-stats {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-top: 48px;
   padding-top: 28px;
@@ -351,4 +268,51 @@
   .ds-page {
     animation: none;
   }
+}
+
+/* Changes page. */
+.ds-added {
+  display: block;
+  padding: 6px 6px 10px;
+  border-radius: 20px;
+  transition: background-color var(--tangi-motion-base) ease;
+}
+.ds-added:hover {
+  background-color: var(--tangi-row-hover);
+}
+.ds-added__stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: 110px;
+  border-radius: 16px;
+  background-color: var(--tangi-app);
+  pointer-events: none;
+}
+.ds-added__scale {
+  transform: scale(0.8);
+}
+.ds-changes {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-changes li {
+  padding: 10px 0;
+  border-top: 1px solid var(--tangi-app-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ds-changes__title {
+  font-weight: 600;
+}
+.ds-changes li[data-migration] .ds-changes__title {
+  color: var(--tangi-amber-ink);
+}
+.ds-code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
+  font-family: var(--tangi-font-mono);
+  font-size: 0.88em;
 }
