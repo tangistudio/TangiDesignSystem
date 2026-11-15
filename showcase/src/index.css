@@ -21,7 +21,7 @@
   margin-left: 4px;
   padding: 3px 10px;
   border: 1px solid var(--tangi-outline-line);
-  border-radius: 999px;
+  border-radius: var(--tangi-radius-pill);
   color: var(--tangi-ink-dull);
   font-size: var(--tangi-text-xs);
   font-weight: 500;
@@ -38,7 +38,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--tangi-radius-pill);
   color: var(--tangi-ink-dull);
   font-size: var(--tangi-text-sm);
   font-weight: 500;
@@ -61,7 +61,7 @@
   margin-right: 4px;
   padding: 0 6px 0 12px;
   border: 1px solid var(--tangi-app-line);
-  border-radius: 999px;
+  border-radius: var(--tangi-radius-pill);
   background-color: var(--tangi-app-box);
   color: var(--tangi-ink-faint);
   font: inherit;
@@ -75,7 +75,7 @@
 .ds-search-button kbd {
   margin-left: auto;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--tangi-radius-pill);
   background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
   font-family: inherit;
   font-size: var(--tangi-text-tiny);
@@ -98,7 +98,7 @@
   overflow: hidden;
   margin-top: 24px;
   padding: 72px 32px 40px;
-  border-radius: 32px;
+  border-radius: var(--tangi-radius-card);
   background-color: var(--tangi-app-box);
   text-align: center;
 }
@@ -180,7 +180,7 @@
   padding: 16px;
   background-color: var(--tangi-app);
   margin: 8px 8px 0;
-  border-radius: 18px;
+  border-radius: var(--tangi-radius-lg);
   pointer-events: none;
 }
 .ds-tile__name {
@@ -241,7 +241,7 @@
   gap: 12px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--tangi-radius-lg);
   background: transparent;
   color: var(--tangi-ink);
   font: inherit;
@@ -270,7 +270,7 @@
 .ds-added {
   display: block;
   padding: 6px;
-  border-radius: 20px;
+  border-radius: var(--tangi-radius-xl);
   transition: background-color var(--tangi-motion-base) ease;
 }
 .ds-added:hover {
@@ -281,7 +281,7 @@
   place-items: center;
   overflow: hidden;
   height: 100px;
-  border-radius: 16px;
+  border-radius: var(--tangi-radius-lg);
   background-color: var(--tangi-app);
   pointer-events: none;
   transition: transform var(--tangi-motion-base) ease;
@@ -327,7 +327,7 @@
   min-width: 200px;
   min-height: 80px;
   padding: 16px;
-  border-radius: 18px;
+  border-radius: var(--tangi-radius-lg);
   background-color: var(--tangi-app);
   box-shadow: 0 0 0 1px var(--tangi-app-line);
   opacity: 0;
@@ -368,7 +368,7 @@
 }
 .ds-code {
   padding: 1px 5px;
-  border-radius: 6px;
+  border-radius: var(--tangi-radius-sm);
   background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
   font-family: var(--tangi-font-mono);
   font-size: 0.88em;
@@ -381,7 +381,7 @@
   min-height: 180px;
   padding: 20px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--tangi-radius-lg);
   background-color: var(--tangi-app);
 }
 .ds-review__use {

@@ -21,7 +21,7 @@ export const PRINCIPLES: { word: string; lines: [string, string]; picture: React
   },
   {
     word: "Playful",
-    lines: ["Fun, casual and clear. Not corporate.", "Talk like a friend: say \"you\" and keep it short."],
+    lines: ["Fun, casual and clear.", "Talk like a friend: say \"you\" and keep it short."],
     picture: (
       <div className="grid gap-1.5 text-sm">
         <span className="flex items-center gap-2">
