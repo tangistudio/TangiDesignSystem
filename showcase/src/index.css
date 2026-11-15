@@ -86,20 +86,52 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 50;
-  width: 340px;
+  width: 460px;
   padding: 12px;
+}
+.ds-news__list {
+  display: flex;
+  max-height: min(70vh, 640px);
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
 }
 .ds-news__item {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 8px;
-  border-radius: 14px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border-radius: 16px;
   color: var(--tangi-ink);
-  text-decoration: none;
 }
 .ds-news__item:hover {
   background-color: var(--tangi-row-hover);
+}
+/* A small live preview of the real component. */
+.ds-news__thumb {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  width: 150px;
+  height: 96px;
+  border-radius: 14px;
+  background-color: var(--tangi-app);
+  pointer-events: none;
+}
+.ds-news__scale {
+  transform: scale(0.62);
+}
+.ds-news__go {
+  align-self: flex-start;
+  margin-top: 2px;
+  color: var(--tangi-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ds-news__go:hover {
+  text-decoration: underline;
 }
 .ds-new {
   margin-left: auto;

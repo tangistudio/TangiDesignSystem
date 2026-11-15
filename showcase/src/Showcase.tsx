@@ -204,14 +204,89 @@ const readRoute = (): Route => {
 
 // ---------- What's new: shown until seen, then gone ----------
 
-type News = { id: string; title: string; line: string; to: string; pages: string[] };
+type News = { id: string; title: string; line: string; to: string; pages: string[]; preview: () => ReactNode };
+// Each item carries a small live preview: the real component, drawn small.
 const NEWS: News[] = [
-  { id: "16-components", title: "Menus, tabs, settings rows and more", line: "Right-click menus, popovers, tabs, radios, growing text, spinners and skeletons.", to: "#/overlays/menus", pages: ["menus", "tabs", "settings", "loading"] },
-  { id: "tools", title: "Tools for Tangi Tweak", line: "Toolbar, file tree, split panes, logs, tables, code colours and a dense size.", to: "#/tools/workbench", pages: ["workbench", "toolbars", "tree", "splits", "tables", "code", "dense"] },
-  { id: "principles", title: "Principles & tone", line: "Simple, playful, warm and honest, written down.", to: "#/start/principles", pages: ["principles"] },
-  { id: "linen", title: "Tangi Voice's new look", line: "Linen background, the soft orange, Medium buttons and soft red.", to: "#/actions/buttons", pages: ["buttons"] },
-  { id: "toasts", title: "Heads-up toasts and a gallery", line: "Amber heads-ups, Undo, and every message drawn at once.", to: "#/overlays/toasts", pages: ["toasts"] },
-  { id: "little", title: "Notice, copy field, slider", line: "Small pieces from Tangi Voice, now shared.", to: "#/little/little", pages: ["little"] },
+  {
+    id: "16-components",
+    title: "Menus, tabs, settings rows and more",
+    line: "Right-click menus, popovers, tabs, radios, spinners and skeletons.",
+    to: "#/overlays/menus",
+    pages: ["menus", "tabs", "settings", "loading"],
+    preview: () => (
+      <div className="tg-popover tg-menu" style={{ width: 170, position: "static" }}>
+        <span className="tg-menu__item">Rename</span>
+        <span className="tg-menu__item" data-open="">Move to ›</span>
+        <span className="tg-menu__item" data-danger="">Delete</span>
+      </div>
+    ),
+  },
+  {
+    id: "tools",
+    title: "Tools for Tangi Tweak",
+    line: "Toolbar, file tree, split panes, logs, tables, code colours and a dense size.",
+    to: "#/tools/workbench",
+    pages: ["workbench", "toolbars", "tree", "splits", "tables", "code", "dense"],
+    preview: () => (
+      <div className="bg-app-box w-48 overflow-hidden rounded-xl font-mono text-[10px]">
+        <div className="border-app-line flex gap-3 border-b px-3 py-1.5 font-sans text-[11px]">
+          <span className="text-ink">Log</span>
+          <span className="text-ink-faint">Network</span>
+        </div>
+        <div className="text-ink-dull px-3 py-1">
+          <span className="text-blue-ink">Info</span> strategy active
+        </div>
+        <div className="text-ink-dull px-3 py-1">
+          <span className="text-red-ink">Error</span> unexpected token
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "principles",
+    title: "Principles & tone",
+    line: "Simple, playful, warm and honest, written down.",
+    to: "#/start/principles",
+    pages: ["principles"],
+    preview: () => (
+      <div className="flex flex-wrap justify-center gap-1.5">
+        {["Simple", "Playful", "Warm", "Honest"].map((w) => (
+          <span key={w} className="bg-app-box rounded-full px-3 py-1 text-sm font-semibold">
+            {w}
+          </span>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "linen",
+    title: "Tangi Voice's new look",
+    line: "Linen background, the soft orange, Medium buttons and soft red.",
+    to: "#/actions/buttons",
+    pages: ["buttons"],
+    preview: () => (
+      <div className="flex gap-2">
+        <Button variant="primary">Make clip</Button>
+        <Button variant="danger">Delete</Button>
+      </div>
+    ),
+  },
+  {
+    id: "toasts",
+    title: "Heads-up toasts and a gallery",
+    line: "Amber heads-ups, Undo, and every message drawn at once.",
+    to: "#/overlays/toasts",
+    pages: ["toasts"],
+    preview: () => <Toast kind="heads-up">Your mic is quiet.</Toast>,
+  },
+  {
+    id: "little",
+    title: "Notice, copy field, slider",
+    line: "Small pieces from Tangi Voice, now shared.",
+    to: "#/little/little",
+    pages: ["little"],
+    preview: () => <Notice>The voice engine is off.</Notice>,
+  },
 ];
 const SEEN_KEY = "tangi-ds-seen";
 function useSeen() {
@@ -263,10 +338,12 @@ const NewChip = () => <span className="ds-new">New</span>;
 function WhatsNew({ news }: { news: ReturnType<typeof useSeen> }) {
   const [open, setOpen] = useState(false);
   const shown = useRef<News[]>([]);
+  const wasNew = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const toggle = () => {
     if (!open) {
-      shown.current = news.unseen.length ? news.unseen : NEWS.slice(0, 4);
+      wasNew.current = news.unseen.length > 0;
+      shown.current = wasNew.current ? news.unseen : NEWS.slice(0, 4);
       news.mark(news.unseen.map((n) => n.id));
     }
     setOpen((o) => !o);
@@ -294,13 +371,23 @@ function WhatsNew({ news }: { news: ReturnType<typeof useSeen> }) {
             <span className="font-semibold">What's new</span>
             <span className="text-ink-faint text-xs">v{tokens.version}</span>
           </div>
-          {shown.current.map((n) => (
-            <a key={n.id} href={n.to} onClick={() => setOpen(false)} className="ds-news__item">
-              <span className="font-medium">{n.title}</span>
-              <span className="text-ink-dull text-sm">{n.line}</span>
-            </a>
-          ))}
-          <p className="text-ink-faint px-2 pt-2 text-xs">{news.unseen.length ? "" : "You've seen everything new. These were the latest."}</p>
+          <div className="ds-news__list">
+            {shown.current.map((n) => (
+              <div key={n.id} className="ds-news__item">
+                <div className="ds-news__thumb" aria-hidden="true" inert>
+                  <div className="ds-news__scale">{n.preview()}</div>
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="font-medium">{n.title}</span>
+                  <span className="text-ink-dull text-sm">{n.line}</span>
+                  <a href={n.to} onClick={() => setOpen(false)} className="ds-news__go">
+                    Take a look →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-ink-faint px-2 pt-2 text-xs">{wasNew.current ? "Seen now, so they won't show up as new again." : "Nothing new since you last looked. These were the latest."}</p>
         </div>
       )}
     </div>
