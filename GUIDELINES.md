@@ -9,7 +9,7 @@ Calm, warm and clear. Tangi is the brand and the two tangerines are its face. Th
 - **Simple.** As few clicks and steps as possible. One main button per screen, defaults that work, short everyday words.
 - **Playful.** The tangerines bring the fun. The words stay clear: no jokes or puns in buttons, messages or errors.
 - **Warm.** Soft colours, round corners, friendly words. Cream backgrounds, coffee text and one tangerine accent.
-- **Honest.** Says what happened and what to do next. No dark patterns.
+- **Helpful.** Says what happened and what to do next, in plain words. No tech words and no dark patterns.
 
 How it looks: soft and flat (generous radii, pill buttons, tinted icon wells, no shadows on controls), system fonts, nothing loaded from the internet.
 
@@ -26,7 +26,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Page background | `app` |
 | Raised: cards, panels, inputs, buttons, menus, dialogs, tiles | `app-box` with an `app-line` border |
 | Sunken: wells, tracks, segmented and progress backgrounds | `app-dark-box` |
-| Sidebar | `sidebar`, with `sidebar-line` for its borders |
+| App frame (Tangi Voice "Clear · soft") | The nav sits on the page colour (`.tg-frame`, `app`), not a darker sidebar. The page is an inset panel in the same colour with a faint hairline edge (`.tg-page-panel`: `app`, `radius-card`, `app-divider` at 38%). White cards (`app-box`) sit on it. `sidebar` is only for a classic full-height sidebar. |
 | Hover / selected / pressed | `app-hover` / `app-selected` / `app-active` |
 | Rows you pick from (voice lists, menus, history, pickers): hover / selected | `row-hover` (a see-through wash of ink: 6% light, 8% dark) / `row-selected` (accent 13%) plus the `Picked` mark. Pointing should never look like choosing. |
 | Controls ("Even"): secondary buttons, pickers, segmented tracks, the off switch | one shared fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Automatic; see Button. |

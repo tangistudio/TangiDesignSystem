@@ -239,7 +239,7 @@ export function Changes() {
   const versions = parse(changelog);
   return (
     <article className="mx-auto max-w-4xl px-8 py-12">
-      <h1 className="tg-page-title">Changes</h1>
+      <h1 className="tg-page-title">What's new</h1>
       <p className="tg-page-subtitle mt-2">Every version: what it added, what changed. Hover a name to see it.</p>
       <div className="mt-10 space-y-6">
         {versions.map((v) => (

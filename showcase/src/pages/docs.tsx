@@ -22,9 +22,9 @@ export const PRINCIPLES: { word: string; line: string; points: string[] }[] = [
     points: ["Cream pages, coffee text, one orange accent.", "No cold greys and no shadows on controls.", "Talks to people as \"you\", never \"the user\"."],
   },
   {
-    word: "Honest",
-    line: "Says what happened and what to do next.",
-    points: ["Problems start with \"Couldn't…\" and the reason.", "Privacy in plain words: no accounts, no cloud, no tracking.", "Nothing important hidden in a tooltip."],
+    word: "Helpful",
+    line: "Says what happened and what to do next, in plain words.",
+    points: ["Problems start with \"Couldn't…\" and the reason.", "No tech words: \"voice\", not \"model\".", "Nothing important hidden in a tooltip."],
   },
 ];
 

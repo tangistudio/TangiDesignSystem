@@ -310,7 +310,7 @@ function Search({ onClose }: { onClose: () => void }) {
 
 function Header({ route, changes, onSearch }: { route: Route; changes: boolean; onSearch: () => void }) {
   return (
-    <header className="ds-header">
+    <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
       <a href="#/" className="flex items-center gap-2.5 no-underline">
         <img src={TANGI} alt="" className="size-8" />
         <span className="text-ink text-lg font-bold tracking-tight">Tangi Design System</span>
@@ -323,7 +323,7 @@ function Header({ route, changes, onSearch }: { route: Route; changes: boolean; 
           </a>
         ))}
         <a href="#/changes" className="ds-tab" aria-current={changes ? "page" : undefined}>
-          Changes
+          What's new
         </a>
       </nav>
       <span className="flex-1" />
@@ -411,18 +411,12 @@ function Home() {
       <section className="ds-hero">
         <img className="ds-friend ds-friend--big" src={bigFriend} alt="" aria-hidden="true" />
         <img className="ds-friend ds-friend--small" src={smallFriend} alt="" aria-hidden="true" />
-        <a href="#/changes" className="ds-pill no-underline">
-          <Icon icon={TaskDaily01Icon} size={16} /> What's new in v{tokens.version} <span aria-hidden>›</span>
-        </a>
         <h1 className="ds-hero__title">
           <span className="text-accent">Tangi</span> Design System
         </h1>
         <div className="flex flex-wrap justify-center gap-3">
           <a href={href(AREAS[0], AREAS[0].pages[1])}>
             <Button variant="primary">Get started</Button>
-          </a>
-          <a href={href(firstOf("Components"))}>
-            <Button>View components</Button>
           </a>
         </div>
         <div className="ds-stats">
@@ -438,13 +432,20 @@ function Home() {
       <section className="mt-6 grid gap-3 md:grid-cols-3">
         {(
           [
-            ["Docs & foundations", "Principles, colour, type and setup.", "Docs"],
-            ["Components", `${COMPONENTS} live components, ready to use.`, "Components"],
-            ["Brand", "Icons, the tangerines and their fruit friends.", "Brand"],
-          ] as [string, string, Section][]
-        ).map(([title, line, s]) => (
-          <a key={s} href={href(firstOf(s))} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
-            <AreaMark area={firstOf(s)} />
+            ["Docs & foundations", "Principles, colour, type and setup.", href(firstOf("Docs")), <AreaMark area={firstOf("Docs")} />],
+            ["Brand", "Icons, the tangerines and their fruit friends.", href(firstOf("Brand")), <AreaMark area={firstOf("Brand")} />],
+            [
+              "What's new",
+              `What changed in v${tokens.version} and before.`,
+              "#/changes",
+              <span className="bg-row-selected text-accent grid size-10 shrink-0 place-items-center rounded-xl">
+                <Icon icon={TaskDaily01Icon} size={22} />
+              </span>,
+            ],
+          ] as [string, string, string, ReactNode][]
+        ).map(([title, line, to, mark]) => (
+          <a key={title} href={to} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
+            {mark}
             <span className="text-ink mt-2 text-lg font-semibold">{title}</span>
             <span className="text-ink-dull text-sm">{line}</span>
           </a>
@@ -475,7 +476,7 @@ function Home() {
         <div className="mb-4 flex items-end justify-between">
           <div>
             <h2 className="tg-section-title">Components</h2>
-            <p className="text-ink-dull mt-1">Every tile is the real component, from the same CSS the apps use.</p>
+            <p className="text-ink-dull mt-1">A few of the {COMPONENTS} components every Tangi app uses.</p>
           </div>
           <a href={href(firstOf("Components"))} className="text-accent text-sm">
             View all {COMPONENTS} →
@@ -568,18 +569,18 @@ export function Showcase() {
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "Changes · Tangi Design System" : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "What's new · Tangi Design System" : "Tangi Design System";
     main.current?.scrollTo(0, 0);
   }, [route, changes]);
   const Page = route?.page.page;
   return (
-    <div className="flex h-screen flex-col">
+    <div className="tg-frame flex h-screen flex-col">
       <TitleTips />
       <Toaster />
       <Header route={changes ? null : route} changes={changes} onSearch={() => setSearching(true)} />
       <div className="flex min-h-0 flex-1">
         {route && !changes && <Sidebar route={route} />}
-        <main ref={main} className="min-w-0 flex-1 overflow-y-auto">
+        <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !changes ? "tg-page-panel mr-3 mb-3" : ""}`}>
           {changes ? (
             <Changes />
           ) : route && Page ? (

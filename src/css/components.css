@@ -1,5 +1,17 @@
 /* Tangi component classes (prefix tg-). Plain CSS, so they work with or without Tailwind; the React components use them. */
 @layer components {
+  /* ---------- App frame (Tangi Voice "Clear · soft") ---------- */
+  /* The nav sits straight on the page colour, with no darker sidebar. The page is an inset panel in the same colour,
+     told apart only by a faint hairline edge. */
+  .tg-frame {
+    background-color: var(--tangi-app);
+  }
+  .tg-page-panel {
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tangi-app-divider) 38%, transparent);
+  }
+
   /* ---------- Type ---------- */
   .tg-page-title {
     margin: 0;
