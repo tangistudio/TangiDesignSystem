@@ -17,6 +17,7 @@ import {
   ShapesIcon,
   StarIcon,
   BookOpen01Icon,
+  TaskDaily01Icon,
   type IconData,
 } from "@tangi/design/icons";
 import { tokens } from "@tangi/design/tokens";
@@ -421,7 +422,7 @@ function Home() {
           </span>
         </div>
         <a href="#/changes" className="ds-pill no-underline">
-          <Sparkle weight="bold" /> What's new in v{tokens.version} <span aria-hidden>›</span>
+          <Icon icon={TaskDaily01Icon} size={16} /> What's new in v{tokens.version} <span aria-hidden>›</span>
         </a>
         <h1 className="ds-hero__title">
           <span className="text-accent">Tangi</span> Design System
