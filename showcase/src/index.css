@@ -89,52 +89,20 @@
   text-align: center;
 }
 /* The Tangi pair sits on either side of the title, each holding a token. */
+/* The painted Tangi pair holding tokens, 46px either side of the title. */
 .ds-friend {
   position: absolute;
-  top: 96px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.ds-friend--big {
-  left: 48px;
-}
-.ds-friend--small {
-  right: 56px;
-  top: 126px;
-}
-.ds-held {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: -34px;
-  padding: 5px 20px;
-  border-radius: 999px;
-  background-color: var(--tangi-app-box);
-  box-shadow: 0 0 0 1px var(--tangi-app-line);
-  color: var(--tangi-ink);
-  font-family: var(--tangi-font-mono);
-  font-size: 13px;
-}
-/* Cartoon hands grip the chip's ends; the arms reach up behind into the body. */
-.ds-hand {
-  position: absolute;
-  bottom: 50%;
-  margin-bottom: -22px;
   pointer-events: none;
 }
-.ds-hand--left {
-  left: -13px;
+.ds-friend--big {
+  top: 116px;
+  right: calc(50% + 318px);
+  height: 160px;
 }
-.ds-hand--right {
-  right: -13px;
-  transform: scaleX(-1);
-}
-.ds-held__swatch {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
+.ds-friend--small {
+  top: 140px;
+  left: calc(50% + 318px);
+  height: 132px;
 }
 @media (max-width: 1080px) {
   .ds-friend {
@@ -333,7 +301,11 @@
   transform: scale(1.03);
 }
 .ds-added__scale {
-  transform: scale(0.6);
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  white-space: nowrap;
+  zoom: 0.6;
 }
 .ds-added__name {
   padding: 8px 4px 2px;

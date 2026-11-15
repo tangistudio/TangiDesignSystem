@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, MagnifyingGlass, TangiPair, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { Button, Chip, MagnifyingGlass, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -42,6 +42,8 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, Principles } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import bigFriend from "./friends/big.png";
+import smallFriend from "./friends/small.png";
 
 const Icons = lazy(() => import("./pages/icons"));
 // shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
@@ -397,21 +399,6 @@ function Tile({ to, name, kind, children }: { to: string; name: string; kind: st
   );
 }
 
-/** A cartoon hand gripping the end of a chip: an outlined arm reaching down from the body and four stacked fingers,
- *  drawn like the mic-holding Tangi in Figma. Mirror it with `side="right"`. */
-function GripHand({ side, fill, line }: { side: "left" | "right"; fill: string; line: string }) {
-  const finger = (y: number, w: number) => (
-    <rect key={y} x={11} y={y} width={w} height={7} rx={3.5} fill={fill} stroke={line} strokeWidth={1.6} />
-  );
-  return (
-    <svg className={`ds-hand ds-hand--${side}`} viewBox="0 0 30 46" width={30} height={46} aria-hidden="true">
-      <path d="M6 0C3 9 4 18 13 23" fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" />
-      <path d="M6 0C3 9 4 18 13 23" fill="none" stroke={fill} strokeWidth={3} strokeLinecap="round" />
-      {[finger(16, 14), finger(22, 15), finger(28, 14), finger(34, 12)]}
-    </svg>
-  );
-}
-
 function Home() {
   const stats: [string, string][] = [
     [String(TOKENS), "design tokens"],
@@ -422,24 +409,8 @@ function Home() {
   return (
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
-        <div className="ds-friend ds-friend--big" aria-hidden="true">
-          <TangiPair only="big" height={150} />
-          <span className="ds-held">
-            <GripHand side="left" fill="var(--tangi-tangerine)" line="#b84b00" />
-            <span className="ds-held__swatch" style={{ background: "var(--tangi-accent)" }} />
-            accent
-            <GripHand side="right" fill="var(--tangi-tangerine)" line="#b84b00" />
-          </span>
-        </div>
-        <div className="ds-friend ds-friend--small" aria-hidden="true">
-          <TangiPair only="small" height={150} />
-          <span className="ds-held">
-            <GripHand side="left" fill="var(--tangi-tangerine-light)" line="#c85a00" />
-            <span className="ds-held__swatch" style={{ background: "var(--tangi-leaf)" }} />
-            leaf
-            <GripHand side="right" fill="var(--tangi-tangerine-light)" line="#c85a00" />
-          </span>
-        </div>
+        <img className="ds-friend ds-friend--big" src={bigFriend} alt="" aria-hidden="true" />
+        <img className="ds-friend ds-friend--small" src={smallFriend} alt="" aria-hidden="true" />
         <a href="#/changes" className="ds-pill no-underline">
           <Icon icon={TaskDaily01Icon} size={16} /> What's new in v{tokens.version} <span aria-hidden>›</span>
         </a>

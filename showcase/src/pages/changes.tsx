@@ -95,8 +95,8 @@ const tree = (
 
 type Peek = { to: string; preview: ReactNode };
 const P: Record<string, Peek> = {
-  Notice: { to: "#/little/little", preview: <Notice>The voice engine is off.</Notice> },
-  CopyField: { to: "#/little/little", preview: <div style={{ width: 220 }}><CopyField value="~/Library/Tangi Voice" /></div> },
+  Notice: { to: "#/little/little", preview: <Notice>Voice engine is off.</Notice> },
+  CopyField: { to: "#/little/little", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
   Slider: { to: "#/little/little", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
   WaveDots: { to: "#/little/little", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
   Menu: { to: "#/overlays/menus", preview: menu },
@@ -154,7 +154,7 @@ const P: Record<string, Peek> = {
   FilterBar: { to: "#/tools/tables", preview: log },
   CodeBlock: { to: "#/tools/code", preview: <div style={{ width: 220 }}><CodeBlock code={'const voice = "Pear";'} /></div> },
   Picker: { to: "#/forms/pickers", preview: <Picker label="Mic" value="a" onChange={() => {}} options={[{ value: "a", label: "System default" }]} /> },
-  OptionCheck: { to: "#/forms/inputs", preview: <div style={{ width: 240 }}><OptionCheck checked onChange={() => {}} title="Also remove models" /></div> },
+  OptionCheck: { to: "#/forms/inputs", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },
   ButtonGroup: { to: "#/actions/buttons", preview: <ButtonGroup><Button variant="outline">Day</Button><Button variant="outline">Week</Button></ButtonGroup> },
   primary: { to: "#/actions/buttons", preview: <Button variant="primary">Make clip</Button> },
   danger: { to: "#/actions/buttons", preview: <Button variant="danger">Delete</Button> },
