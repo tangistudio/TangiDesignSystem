@@ -72,7 +72,7 @@ Later:
 
 export function GetStarted() {
   return (
-    <Page title="Get started" intro="Copy this and give it to your project's agent. It sets everything up.">
+    <Page title="Get started">
       <Code>{AGENT}</Code>
       <Principles />
     </Page>

@@ -26,8 +26,8 @@ export function Section({ title, intro, children }: { title?: string; intro?: Re
 export function Code({ children }: { children: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="bg-app-dark-box group relative rounded-xl">
-      <pre className="text-ink-dull overflow-x-auto py-3 pr-12 pl-4 font-mono text-xs leading-relaxed">{children}</pre>
+    <div className="bg-code-bg group relative rounded-xl">
+      <pre className="text-code-ink overflow-x-auto py-3 pr-12 pl-4 font-mono text-xs leading-relaxed">{children}</pre>
       <button
         aria-label={copied ? "Copied" : "Copy"}
         title={copied ? "Copied" : "Copy"}
