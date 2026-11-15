@@ -2,136 +2,244 @@
   {
     "id": "context-menu",
     "name": "Right-click menu",
-    "source": "src/tangi.css:491",
+    "source": "src/app/screens/Voices.tsx:148",
     "what": "Actions on a row, opened with a right click.",
     "whenToUse": "For actions on one thing, like Rename or Delete.",
     "whenNotToUse": "For picking one of many, use the picker.",
-    "notes": ""
+    "notes": "Voice's own menu with a danger row at the end; the system's ContextMenu came from it but Voice still uses its copy."
   },
   {
     "id": "picker-popover",
     "name": "Voice picker",
-    "source": "src/tangi.css:531",
+    "source": "src/app/VoicePicker.tsx:63",
     "what": "A pop-up list to choose a voice.",
     "whenToUse": "To choose one item from a list with pictures.",
     "whenNotToUse": "For actions, use a menu.",
-    "notes": ""
+    "notes": "Each row has the voice's picture and the pick gets a filled tick; New voice sits at the bottom."
   },
   {
     "id": "tooltip",
     "name": "Tooltip",
-    "source": "src/tangi.css:561",
+    "source": "src/app/theme/tips.tsx:44",
     "what": "A short label on hover.",
     "whenToUse": "For icon-only buttons and cut-off text.",
     "whenNotToUse": "Never for something people must read.",
-    "notes": ""
+    "notes": "Voice's Cosy look with flat keycaps beside the label."
   },
   {
     "id": "segmented",
     "name": "Segmented control",
-    "source": "src/index.css:563",
+    "source": "src/app/screens/Settings.tsx:361",
     "what": "Two to four choices side by side.",
     "whenToUse": "For a few short options, like System, Light, Dark.",
     "whenNotToUse": "For more than four options, use a picker.",
-    "notes": ""
+    "notes": "Settings' Mode switch with icons; drawn by hand in Settings, not the system's Segmented."
   },
   {
     "id": "buttons",
     "name": "Buttons",
-    "source": "src/index.css:490",
-    "what": "Text and icon buttons.",
+    "source": "src/app/theme/DesignSystem.tsx:306",
+    "what": "Every button kind and size Voice uses.",
     "whenToUse": "",
     "whenNotToUse": "",
-    "notes": ""
+    "notes": "Voice uses the system's Button; this is here to compare the soft and danger looks and the 38 px large size."
   },
   {
     "id": "page-header",
     "name": "Page title",
-    "source": "src/tangi.css:336",
+    "source": "src/app/kit.tsx:49",
     "what": "The title and one line under it.",
     "whenToUse": "At the top of every screen.",
     "whenNotToUse": "",
-    "notes": ""
+    "notes": "The greeting changes with the time of day."
   },
   {
     "id": "settings-rows",
     "name": "Settings rows",
-    "source": "",
+    "source": "src/app/screens/Settings.tsx:165",
     "what": "A label, one line of hint and a control.",
-    "whenToUse": "For settings screens.",
-    "whenNotToUse": "",
-    "notes": ""
+    "whenToUse": "",
+    "whenNotToUse": "For a long form, use fields.",
+    "notes": "Rows sit in one white card with lines between them, like the system's SettingsGroup, which Voice doesn't use yet."
   },
   {
     "id": "toast",
     "name": "Toast",
-    "source": "src/tangi.css:1025",
+    "source": "src/app/toasts.tsx:188",
     "what": "A short message at the bottom.",
     "whenToUse": "For something that just happened.",
     "whenNotToUse": "For a problem that stays, use a notice.",
-    "notes": ""
+    "notes": "Done, Problem with Try again and a Problem that stays with the close button."
   },
   {
     "id": "theme-tiles",
     "name": "Theme tiles",
-    "source": "",
+    "source": "src/app/screens/Settings.tsx:239",
     "what": "Small previews to pick a colour theme.",
-    "whenToUse": "",
-    "whenNotToUse": "",
+    "whenToUse": "To pick a colour theme with a tiny preview of each.",
+    "whenNotToUse": "For anything that isn't a look, use a picker.",
     "notes": ""
   },
   {
     "id": "layout-tiles",
     "name": "Layout tiles",
-    "source": "",
+    "source": "src/app/shell/layoutChoice.tsx:11",
     "what": "Small previews to pick where the menu sits.",
-    "whenToUse": "",
-    "whenNotToUse": "",
+    "whenToUse": "To pick where the menu sits by seeing it.",
+    "whenNotToUse": "For choices that can't be drawn, use a segmented control.",
     "notes": ""
   },
   {
     "id": "nav-rail",
     "name": "Icon rail",
-    "source": "src/app/shell/AppShell.tsx:180",
+    "source": "src/app/shell/AppShell.tsx:177",
     "what": "The menu down the left with icons and labels.",
-    "whenToUse": "",
-    "whenNotToUse": "",
+    "whenToUse": "For an app with four or five main places.",
+    "whenNotToUse": "For more places, use a sidebar with labels.",
     "notes": ""
   },
   {
     "id": "start-tiles",
-    "name": "Record and Upload tiles",
-    "source": "",
-    "what": "Two big ways to start.",
+    "name": "Record, System audio and Upload",
+    "source": "src/app/opening/Setup.tsx:210",
+    "what": "Big pills with a picture to start a new voice.",
     "whenToUse": "For a first step with a few ways in.",
-    "whenNotToUse": "",
-    "notes": ""
-  },
-  {
-    "id": "speech-bubble",
-    "name": "Speech bubble",
-    "source": "",
-    "what": "What the tangerines say.",
-    "whenToUse": "For short mascot asides.",
-    "whenNotToUse": "Never for instructions.",
-    "notes": ""
+    "whenNotToUse": "For a normal action, use a button.",
+    "notes": "There are three now, with System audio in the middle."
   },
   {
     "id": "story-card",
     "name": "Story card",
-    "source": "",
+    "source": "src/app/onboarding/Onboarding.tsx:170",
     "what": "The big card with the script to read.",
-    "whenToUse": "",
-    "whenNotToUse": "",
-    "notes": ""
+    "whenToUse": "For a script someone reads aloud.",
+    "whenNotToUse": "For normal text, use a card.",
+    "notes": "The two tangerines sit on its top edge; the translate icon picks the script's language."
   },
   {
     "id": "recording-pill",
-    "name": "Recording pill",
-    "source": "",
-    "what": "The floating pill while the mic listens.",
-    "whenToUse": "",
+    "name": "Recording bars",
+    "source": "src/app/onboarding/Onboarding.tsx:853",
+    "what": "The tangerine bars that move while the mic listens, with Cancel and Stop recording.",
+    "whenToUse": "While recording.",
     "whenNotToUse": "",
+    "notes": "Saved pick \"Tangerine bars, seven\". Not a pill any more, so the seeded name changed."
+  },
+  {
+    "id": "text-box",
+    "name": "Script box",
+    "source": "src/app/screens/PauseEditor.tsx:95",
+    "what": "The big text box in Speak with the voice, quality, language and Make clip.",
+    "whenToUse": "For the one place people type what to say.",
+    "whenNotToUse": "For a short answer, use an input.",
+    "notes": "An editable box, not a textarea, so pauses and feelings can sit inside as pills."
+  },
+  {
+    "id": "pause-pill",
+    "name": "Pause pill",
+    "source": "src/tangi.css:1233",
+    "what": "A pause inside the text, shown as its length.",
+    "whenToUse": "To show a tag inside text as one solid piece.",
+    "whenNotToUse": "For a tag outside text, use a chip.",
+    "notes": "Click it to change the length; Backspace takes it out whole. Only Tangi Voice has this."
+  },
+  {
+    "id": "feeling-pill",
+    "name": "Feeling pill",
+    "source": "src/tangi.css:1279",
+    "what": "A laugh or sigh inside the text, with its emoji.",
+    "whenToUse": "Same as the pause pill, for feelings.",
+    "whenNotToUse": "",
+    "notes": "Saved pick \"Emoji and word\". Shares its colours with the pause pill."
+  },
+  {
+    "id": "feelings-menu",
+    "name": "Feelings menu",
+    "source": "src/app/screens/FeelingMenu.tsx:17",
+    "what": "The nine feelings with their emoji.",
+    "whenToUse": "To add or change a feeling.",
+    "whenNotToUse": "",
+    "notes": "Opened from the smiley button or by clicking a feeling pill."
+  },
+  {
+    "id": "colon-menu",
+    "name": "Colon menu",
+    "source": "src/app/screens/FeelingMenu.tsx:125",
+    "what": "Suggestions that pop up when you type a colon.",
+    "whenToUse": "For quick inserts while typing.",
+    "whenNotToUse": "Never for actions that change more than the text.",
+    "notes": "Only opens on a colon that starts a word, so Note: and 10:30 never open it."
+  },
+  {
+    "id": "quality-menu",
+    "name": "Quality menu with models",
+    "source": "src/app/QualityPicker.tsx:138",
+    "what": "Quick, Natural and Feelings, each opening the models it can use.",
+    "whenToUse": "To pick an option and, one level in, how it's made.",
+    "whenNotToUse": "For a single list, use a picker.",
+    "notes": "Each model row has three lines: name, maker and size, then what it's like."
+  },
+  {
+    "id": "personal-mark",
+    "name": "Personal use mark",
+    "source": "src/app/QualityPicker.tsx:88",
+    "what": "A warning icon on models that are free for personal use only.",
+    "whenToUse": "For a licence limit on one option in a list.",
+    "whenNotToUse": "Never for an error, use a notice.",
+    "notes": "The words are only in its tooltip."
+  },
+  {
+    "id": "language-menu",
+    "name": "Language menu",
+    "source": "src/app/LanguagePicker.tsx:22",
+    "what": "All 646 languages with search and each language's own name.",
+    "whenToUse": "For a long list people search.",
+    "whenNotToUse": "For a short list, use a picker.",
     "notes": ""
+  },
+  {
+    "id": "pill-toggle",
+    "name": "Quiet pill toggle",
+    "source": "src/app/kit.tsx:15",
+    "what": "Two or more short choices in a small soft pill.",
+    "whenToUse": "For a quiet choice inside a settings row.",
+    "whenNotToUse": "When the choice needs icons, use a segmented control.",
+    "notes": "Quieter than the system's Segmented; maybe a size of it instead of a new piece."
+  },
+  {
+    "id": "keycaps",
+    "name": "Keycaps in a tooltip",
+    "source": "src/app/kit.tsx:189",
+    "what": "Shortcut keys drawn as small caps.",
+    "whenToUse": "Next to a label in a tooltip.",
+    "whenNotToUse": "",
+    "notes": "A lone colon is drawn bigger and raised 2 px so it looks centred; the system's Keys has the low colon."
+  },
+  {
+    "id": "persian-text",
+    "name": "Persian text",
+    "source": "src/app/scriptFonts.ts:1",
+    "what": "Persian set in Shabnam, right to left, with pills.",
+    "whenToUse": "For any Persian or Arabic script text.",
+    "whenNotToUse": "",
+    "notes": "An exception to system fonts only, so it needs your call. The sample was guessed as Arabic, a detection slip on short text."
+  },
+  {
+    "id": "toast-gallery",
+    "name": "Toast gallery",
+    "source": "src/app/toasts.tsx:188",
+    "what": "Every toast drawn for real with its sample words.",
+    "whenToUse": "On a design page, to check all messages at once.",
+    "whenNotToUse": "Never inside the app.",
+    "notes": "Could be a preview mode for MessageCatalog."
+  },
+  {
+    "id": "tips-dialog",
+    "name": "Before you start",
+    "source": "src/app/onboarding/RecordTips.tsx:122",
+    "what": "Six recording tips with hand-drawn doodles.",
+    "whenToUse": "Before a first recording.",
+    "whenNotToUse": "Never for steps people must follow, use the page itself.",
+    "notes": "Saved pick \"A little drawn\" boxes."
   }
 ]

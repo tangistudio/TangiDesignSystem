@@ -1,0 +1,4 @@
+/* Pieces brought in from Tangi Voice (prefix tg-): tiles, rails, pills, menus, the script box, recording bars.
+   Plain CSS like components.css, so they work without Tailwind. */
+@layer components {
+}
