@@ -103,7 +103,7 @@ export default function Icons() {
             <button
               key={e.name}
               onClick={() => setPicked(e)}
-              className={`text-ink flex cursor-pointer flex-col items-center gap-1.5 rounded-xl p-2.5 text-[10px] ${picked === e ? "bg-app-selected" : "hover:bg-app-hover"}`}
+              className={`text-ink flex cursor-pointer flex-col items-center gap-1.5 rounded-xl p-2.5 text-tiny ${picked === e ? "bg-app-selected" : "hover:bg-app-hover"}`}
               title={e.name}
             >
               <span className="flex gap-2.5">

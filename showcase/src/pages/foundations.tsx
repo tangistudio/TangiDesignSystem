@@ -3,24 +3,29 @@ import { tokens } from "@tangi/design/tokens";
 import { Button, Panel } from "@tangi/design/react";
 import { Callout, Code, Example, Page, Section, usedBy } from "../ui";
 
+const textUse = tokens.textMeta as Record<string, string>;
+
 export function Type() {
   return (
-    <Page title="Type" intro="System fonts only, nothing bundled or downloaded. Handwriting is for mascot asides; the serif is for landing-page headlines.">
+    <Page title="Type" intro="System fonts only, nothing to download.">
       <Section title="Styles">
         <Panel className="space-y-6">
           {[
-            ["tg-page-title", "Let's clone your voice.", "Screen title · 36 px / 700 / −0.05em · one per screen"],
-            ["tg-page-subtitle", "Secondary text explains the next step.", "Subtitle · 18 px · ink-dull"],
-            ["tg-section-title", "Section heading", "20 px / 700"],
-            ["text-lg", "Hi, it's me! The real me, not my clone… yet.", "Body and scripts · 18 px"],
-            ["text-base", "Interface text, buttons and fields.", "UI · 16 px"],
-            ["text-ink-faint text-sm", "Muted text is for hints, not main instructions.", "Hints · 14 px"],
-            ["tg-label", "Section label", "12 px caps · ink-faint"],
+            ["tg-page-title", "Let's clone your voice.", "Screen title · 36 px / 700 · one per screen"],
+            ["tg-page-subtitle", "Pick a voice and type your script.", "Subtitle · 18 px · ink-dull"],
+            ["tg-section-title", "Recent projects", "Section heading · 20 px / 700"],
+            ["text-lg", "Read it out loud, the way you'd say it.", "Reading text, scripts · 18 px"],
+            ["text-base", "Dialog text and picker options.", "Dialog bodies · 16 px"],
+            ["text-sm", "Labels, descriptions, menu items and toasts.", "UI text · 15 px"],
+            ["text-md", "Tabs, table rows and compact buttons.", "Compact controls · 14 px"],
+            ["text-xs text-ink-dull", "Hints, captions, chips and counts.", "Captions and hints · 13 px"],
+            ["tg-label", "Section label", "13 px caps · ink-faint"],
+            ["text-tiny text-ink-dull", "⌘ K · keyboard keys and log levels", "11 px · nothing else this small"],
             ["tg-display", "Sound like you.", "Landing headline only · native serif"],
-            ["tg-note text-2xl", "Peel you later!", "font-note · speech bubbles, captions"],
+            ["tg-note text-2xl", "See you soon!", "font-note · speech bubbles, captions"],
             ["tg-hand text-2xl", "Help me!", "font-hand · signs and asides"],
           ].map(([cls, text, note]) => (
-            <div key={cls} className="grid items-baseline gap-2 md:grid-cols-[1fr_240px]">
+            <div key={cls} className="grid items-baseline gap-2 md:grid-cols-[1fr_340px]">
               <p className={cls}>{text}</p>
               <code className="text-ink-faint text-xs">
                 .{cls.split(" ")[0]} · {note}
@@ -29,15 +34,18 @@ export function Type() {
           ))}
         </Panel>
       </Section>
-      <Section title="Scale">
+      <Section title="Scale" intro="Only these sizes. tangi-design check flags any px font size.">
         <div className="border-app-line divide-app-line divide-y rounded-2xl border">
           {Object.entries(tokens.text).map(([n, v]) => (
-            <div key={n} className="flex items-baseline gap-4 px-4 py-2">
-              <code className="text-ink-faint w-20 text-xs">text-{n}</code>
-              <code className="text-ink-faint w-16 text-xs">{v}</code>
-              <span style={{ fontSize: v }} className="truncate">
-                Little room for your week
-              </span>
+            <div key={n} className="grid grid-cols-[88px_56px_1fr] items-baseline gap-4 px-4 py-2.5">
+              <code className="text-ink-faint text-xs">text-{n}</code>
+              <code className="text-ink-faint text-xs">{parseFloat(v) * 16} px</code>
+              <div className="min-w-0">
+                <div style={{ fontSize: v }} className="truncate">
+                  Every Tangi app
+                </div>
+                {textUse[n] && <div className="text-ink-dull text-xs">{textUse[n].replace(/^\d+ px\.\s*/, "")}</div>}
+              </div>
             </div>
           ))}
         </div>
@@ -49,7 +57,7 @@ export function Type() {
               <div style={{ fontFamily: v }} className="text-2xl">
                 Tangi {n}
               </div>
-              <code className="text-ink-faint mt-1 block text-[11px]">
+              <code className="text-ink-faint mt-1 block text-tiny">
                 font-{n} · {v}
               </code>
             </div>
@@ -73,13 +81,13 @@ export function Shape() {
                 {n} <span className="text-ink-faint font-mono text-xs">· {v}</span>
               </div>
               {radiusUse[n] && <p className="text-ink-dull text-xs">{radiusUse[n]}</p>}
-              <p className="text-ink-faint mt-1 text-[11px]">{usedBy[`radius-${n}`]?.join(", ") || "Not used by components yet"}</p>
+              <p className="text-ink-faint mt-1 text-tiny">{usedBy[`radius-${n}`]?.join(", ") || "Not used by components yet"}</p>
             </div>
           ))}
         </div>
       </Section>
       <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-[15px]">
+        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
           <li>Buttons are pills (38 px tall with the xl radius). Chips and counts use sm.</li>
           <li>Inputs, selects and segmented controls use md; board cards and day buttons use lg.</li>
           <li>Panels and dialogs use card (24 px); tiles, bubbles and the feature card use 2xl (28 px).</li>
@@ -125,13 +133,13 @@ export function Motion() {
   const [open, setOpen] = useState(false);
   const notes = tokens.motionMeta as Record<string, string>;
   return (
-    <Page title="Motion" intro="Calm and quick. Things fade up into place, colours change fast, and the tangerines do the playful moving.">
+    <Page title="Motion" intro="Calm and quick. The tangerines do the playful moving.">
       <Section title="Tokens">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(tokens.motion).map(([n, v]) => (
             <div key={n} className="border-app-line bg-app-box rounded-2xl border p-4 text-sm">
               <div className="font-medium">motion-{n}</div>
-              <code className="text-ink-dull text-[11px]">{v}</code>
+              <code className="text-ink-dull text-tiny">{v}</code>
               {notes[n] && <p className="text-ink-dull mt-1 text-xs">{notes[n]}</p>}
             </div>
           ))}
@@ -140,7 +148,7 @@ export function Motion() {
       <Section title="Easing">
         <div className="flex items-center gap-6">
           <EaseCurve />
-          <p className="text-ink-dull max-w-md text-[15px]">
+          <p className="text-ink-dull max-w-md text-sm">
             One curve for everything that moves: starts quickly, settles gently. <code>var(--tangi-motion-ease)</code>, Tailwind <code>ease-tangi</code>.
           </p>
         </div>

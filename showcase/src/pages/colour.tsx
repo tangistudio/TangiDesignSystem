@@ -8,44 +8,8 @@ const group = (g: string) => colorNames.filter((n) => meta(n)?.group === g);
 const brand = tokens.brand as Record<string, string>;
 const brandGroup = tokens.brandGroup as Record<string, string>;
 
-const TRAITS: [string, string][] = [
-  ["Warm", "Cream and coffee, one tangerine."],
-  ["Playful", "Two tangerines and a wink."],
-  ["Simple", "Short words, one next step."],
-  ["Honest", "Says what happened, and what now."],
-];
-const LINES = ["Hi! We're Tangi.", "Nothing here yet. Add a little something?", "Saved. Nice one!", "That didn't work. Try again?"];
-
-export function Overview() {
-  return (
-    <article className="mx-auto max-w-5xl px-10 py-12">
-      <div className="flex flex-wrap items-end gap-8">
-        <TangiPair height={120} />
-        <div className="pb-2">
-          <h1 className="tg-page-title">Tangi design system</h1>
-          <p className="tg-page-subtitle mt-1">Warm, a little cheeky, always calm.</p>
-        </div>
-      </div>
-      <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {TRAITS.map(([word, line]) => (
-          <div key={word} className="bg-app-box border-app-line rounded-3xl border p-5">
-            <div className="text-2xl font-bold tracking-tight">{word}</div>
-            <p className="text-ink-dull mt-1 text-sm">{line}</p>
-          </div>
-        ))}
-      </div>
-      <h2 className="tg-label mt-12 mb-4">How we sound</h2>
-      <div className="flex flex-wrap items-start gap-3">
-        {LINES.map((l) => (
-          <SpeechBubble key={l}>{l}</SpeechBubble>
-        ))}
-      </div>
-    </article>
-  );
-}
-
 function Hex({ v }: { v: string }) {
-  return <span className="font-mono text-[11px] opacity-70">{v.toUpperCase()}</span>;
+  return <span className="text-tiny font-mono opacity-70">{v.toUpperCase()}</span>;
 }
 
 export function Brand() {
@@ -78,7 +42,7 @@ export function Brand() {
               <span className="border-app-line size-9 rounded-xl border" style={{ background: `var(--tangi-${t})` }} />
               <div className="text-sm">
                 <div className="font-medium">{label}</div>
-                <code className="text-ink-faint text-[11px]">{t}</code>
+                <code className="text-ink-faint text-tiny">{t}</code>
               </div>
             </div>
           ))}
@@ -181,7 +145,7 @@ export function Palette() {
   return (
     <Page title="Palette" intro="Other colours, for illustration, marketing and charts.">
       <div className="space-y-1.5">
-        <div className="grid grid-cols-[64px_repeat(9,1fr)] gap-1.5 text-ink-faint text-[11px]">
+        <div className="grid grid-cols-[64px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
           <span />
           {steps.map((s) => (
             <span key={s} className="text-center">

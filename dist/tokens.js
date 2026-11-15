@@ -984,10 +984,10 @@ export const tokens = {
     "display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
   },
   "text": {
-    "tiny": "0.7rem",
-    "xs": "0.75rem",
-    "sm": "0.8rem",
+    "tiny": "0.6875rem",
+    "xs": "0.8125rem",
     "md": "0.875rem",
+    "sm": "0.9375rem",
     "base": "1rem",
     "lg": "1.125rem",
     "xl": "1.25rem",
@@ -1016,6 +1016,21 @@ export const tokens = {
     "card": "Panels and dialogs.",
     "pill": "Search, progress, switches, dots."
   },
+  "textMeta": {
+    "tiny": "11 px. Keyboard keys and log level tags only.",
+    "xs": "13 px. Captions, hints, meta, chips, counts, table headers.",
+    "md": "14 px. Compact controls: md and sm buttons, tabs, tree and table rows.",
+    "sm": "15 px. Everyday UI text: labels, descriptions, menu items, toasts, default buttons.",
+    "base": "16 px. Dialog bodies and picker options.",
+    "lg": "18 px. Page subtitles, reading text and scripts.",
+    "xl": "20 px. Section headings.",
+    "2xl": "24 px. Big numbers and small page titles.",
+    "3xl": "30 px.",
+    "4xl": "36 px. Page titles (bold, tight).",
+    "5xl": "48 px. Landing headlines.",
+    "6xl": "64 px. Landing headlines.",
+    "7xl": "80 px. Landing headlines."
+  },
   "icon": {
     "inline": "18px",
     "button": "18px",
@@ -1041,11 +1056,11 @@ export const tokens = {
     "spring": "420 30"
   },
   "motionMeta": {
-    "ease": "Default easing for enters and layout changes.",
+    "ease": "Default ease for things entering.",
     "fast": "Button colour changes.",
     "base": "Hovers, icon fills, overlays fading.",
     "slow": "Content entering the screen.",
-    "stagger": "Delay between items entering one after another.",
+    "stagger": "Gap between items entering in turn.",
     "spring": "Dialogs and popovers: spring stiffness 420, damping 30 (Framer Motion), or the ease below in CSS."
   },
   "contrast": {

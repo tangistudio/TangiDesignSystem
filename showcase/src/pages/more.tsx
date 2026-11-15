@@ -58,7 +58,7 @@ const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 export function Menus() {
   const [said, setSaid] = useState("Nothing yet");
   return (
-    <Page title="Menus & popovers" intro="Actions in a menu, a right-click menu, and a general popover. Arrow keys move; Esc closes.">
+    <Page title="Menus & popovers" intro="Menus, right-click menus and popovers. Arrow keys move and Esc closes.">
       <Example
         title="Menu"
         note="Rows have 16 px corners and an ink wash on hover. Destructive rows are red words. A row can open a second menu beside it."
@@ -112,7 +112,7 @@ export function Menus() {
             </div>
           </ContextMenu>
         </Example>
-        <Example title="Popover" note="A soft card for a few settings or details. For one of many use Picker; for actions use Menu." code={`<Popover label="Speed" trigger={<Button>Speed</Button>}>…</Popover>`}>
+        <Example title="Popover" note="A small card for a few settings. For one of many, use Picker." code={`<Popover label="Speed" trigger={<Button>Speed</Button>}>…</Popover>`}>
           <Popover label="Speed" width={260} trigger={<Button>Speed</Button>}>
             {(close) => (
               <div className="flex flex-col gap-3">
@@ -182,7 +182,7 @@ export function TabsPage() {
   const [quality, setQuality] = useState<"faster" | "best" | "studio">("best");
   const [script, setScript] = useState("Hi! It's me.\nThe real me, not my clone… yet.");
   return (
-    <Page title="Tabs, radios & text" intro="Tabs switch between views of one place. Radios show a few choices at once. Text boxes grow with their words.">
+    <Page title="Tabs, radios & text" intro="Tabs switch views, radios show a few choices, text boxes grow as you type.">
       <div className="grid gap-4 md:grid-cols-2">
         <Example title="Tabs: line" note="For panels and tools." code={`<Tabs label="Panel" value={tab} onChange={setTab} tabs={[{ value: "log", label: "Log", count: 3 }, …]}>…</Tabs>`}>
           <Tabs
@@ -310,7 +310,7 @@ export function ToolbarsPage() {
       >
         <div className="tg-dense">
           <Toolbar label="Editor">
-            <label className="text-ink-dull flex items-center gap-2 text-[13px]">
+            <label className="text-ink-dull flex items-center gap-2 text-xs">
               <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Enabled
             </label>
             <ToolbarSpacer />
@@ -466,7 +466,7 @@ export function Workbench({ height = 560 }: { height?: number }) {
         <Split direction="column" defaultSize={Math.round(height * 0.5)} min={120} max={height - 120}>
           <div className="flex h-full flex-col">
             <Toolbar label="Editor">
-              <label className="text-ink-dull flex items-center gap-2 text-[13px]">
+              <label className="text-ink-dull flex items-center gap-2 text-xs">
                 <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Enabled
               </label>
               <ToolbarSpacer />

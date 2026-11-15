@@ -17,6 +17,7 @@ const RULES = {
   "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)), or the Tangi palette for tags and charts (bg-green-faint, var(--tangi-blue)).",
   "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
+  "font-size": "Font size outside the Tangi type scale. Use a text token (Tailwind text-xs|sm|md|base|lg|xl…; CSS var(--tangi-text-…)). Relative sizes (em, %) are fine.",
 };
 
 function globToRegExp(glob) {
@@ -72,6 +73,13 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
   const tangiHues = new Set(Object.keys(tokens?.palette?.hues ?? {}));
   const rampSteps = new Set(tokens?.palette?.rampSteps ?? []);
   const findings = [];
+  // px → nearest text token, so findings can suggest one.
+  const sizes = Object.entries(tokens?.text ?? {}).map(([n, v]) => {
+    const raw = String(v?.value ?? v);
+    return [n, parseFloat(raw) * (raw.endsWith("rem") ? 16 : 1)];
+  });
+  const nearestText = (px) => sizes.reduce((best, s) => (!best || Math.abs(s[1] - px) < Math.abs(best[1] - px) ? s : best), null)?.[0];
+  const sizeHint = (raw, px) => (nearestText(px) ? `${raw} → text-${nearestText(px)}` : raw);
   const twPalette = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:${TW_PREFIX})-(?:${TW_PALETTE})-(?:50|[1-9]00|950)(?:\\/\\d+)?(?![\\w-])`, "g");
   const iconImport = new RegExp(`(?:from\\s+|import\\s+|require\\()\\s*["'](${OTHER_ICON_LIBS.map((l) => l.replace(/[/@-]/g, (m) => `\\${m}`)).join("|")})(?:/[^"']*)?["']`);
   const hugeImport = /from\s+["']@hugeicons\/(?:react|core-free-icons)["']/;
@@ -109,6 +117,10 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
           if (tangiHues.has(hue) && rampSteps.has(Number(step))) continue;
           findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
         }
+        const px = (n, unit) => +n * (unit === "rem" ? 16 : 1);
+        for (const m of line.matchAll(/font-size\s*:\s*(\d*\.?\d+)(px|rem)\b/gi)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
+        for (const m of line.matchAll(/fontSize\s*:\s*(?:(\d*\.?\d+)(?=\s*[,}])|["'`](\d*\.?\d+)(px|rem)["'`])/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1] ?? m[2], m[3])) });
+        for (const m of line.matchAll(/(?<![\w-])text-\[(\d*\.?\d+)(px|rem)\]/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
         if (/fonts\.googleapis|fonts\.gstatic|use\.typekit|@font-face/.test(line)) findings.push({ rule: "web-font", ...at, detail: trimmed.slice(0, 60) });
         else {
           const ff = line.match(/font-family\s*:\s*([^;]+)/i) ?? line.match(/fontFamily\s*:\s*["'`]([^"'`]+)/);

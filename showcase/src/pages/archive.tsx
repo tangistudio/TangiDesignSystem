@@ -40,7 +40,7 @@ export function Archive() {
         app="Tangi Voice"
         removed="Nov 10, 2026"
         what="A ♥ on each sentence of a clip. Loving one kept it as it was (Redo the rest skipped it) and, for your own voices, fed it back into the voice so later clips leaned towards it. Loved sentences showed as small hearts under the wave and as a ♥ pill beside the voice, which opened the list to hear or un-love them."
-        why="In a blind test (4 lines × Faster and Best quality) the clips with a loved sentence weren't clearly better (3 picked with, 4 without), and any loved sentence made every clip about twice as slow, because each sentence was made twice and the closest kept. The effect was also too subtle for people to notice it working."
+        why="In a blind test, clips with a loved sentence weren't clearly better (3 picked with, 4 without). It also made every clip about twice as slow. And the difference was too small for people to notice."
         shots={[
           { src: card, caption: "The sentence card: Play, ♥ Love it, Redo, Say it like. A loved sentence turned the ♥ orange and locked Redo." },
           { src: toast, caption: "After loving one: “Sepi will sound more like this”, with Undo." },

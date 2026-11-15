@@ -1,5 +1,6 @@
 import guidelines from "../../../GUIDELINES.md?raw";
 import { Page, Section } from "../ui";
+import { TONE_LINE } from "./docs";
 
 // The voice rules and word list come straight from GUIDELINES.md, so this page never drifts from it.
 const words = guidelines.split(/^## /m).find((s) => s.startsWith("9."))!;
@@ -17,9 +18,9 @@ const md = (s: string) => s.replace(/`([^`]+)`/g, "$1").replace(/\*\*([^*]+)\*\*
 
 export function Words() {
   return (
-    <Page title="Voice & words" intro="Tangi talks like a warm, slightly cheeky friend who keeps things short. The same words mean the same thing in every app.">
+    <Page title="Voice & words" intro={TONE_LINE}>
       <Section title="How Tangi writes">
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-3">
           {bullets.map(([head, rest]) => (
             <div key={head} className="border-app-line bg-app-box rounded-2xl border p-4">
               <div className="font-semibold">{md(head)}</div>
@@ -28,7 +29,7 @@ export function Words() {
           ))}
         </div>
       </Section>
-      <Section title="Say this, not that">
+      <Section title="Say this, not that" intro="The same words mean the same thing in every app.">
         <div className="border-app-line overflow-hidden rounded-2xl border">
           <table className="w-full text-sm">
             <thead className="bg-app-dark-box text-ink-dull text-left text-xs">

@@ -33,7 +33,7 @@ export function Mascot() {
   return (
     <Page
       title="The tangerines"
-      intro="The Tangi pair is the face of the brand: first runs, empty states, loading and celebrations. Not decoration on every screen."
+      intro="The face of Tangi on first runs, empty states and loading."
     >
       <Section title="Scenes">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -87,7 +87,7 @@ export function Mascot() {
         </div>
       </Section>
       <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-[15px]">
+        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
           <li>They talk in speech bubbles, in the handwriting font: short, one idea per bubble, taking turns.</li>
           <li>Keep their colours: the mascot is illustration, it doesn't follow the theme.</li>
           <li>They're decorative to screen readers (aria-hidden) and respect reduced motion.</li>
@@ -140,7 +140,7 @@ export function Avatars() {
         {list.map(([name, url]) => (
           <figure key={name} className="hover:bg-app-hover m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
             <img src={url} alt={name} width={64} height={64} />
-            <figcaption className="text-ink-dull w-full truncate text-center text-[11px]">{name}</figcaption>
+            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name}</figcaption>
           </figure>
         ))}
       </div>

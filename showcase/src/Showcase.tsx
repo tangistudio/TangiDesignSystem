@@ -40,7 +40,7 @@ import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
-import { GetStarted, PRINCIPLES, Principles } from "./pages/docs";
+import { GetStarted, PRINCIPLES, PRINCIPLES_LINE, Principles } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import bigFriend from "./friends/big.png";
 import smallFriend from "./friends/small.png";
@@ -60,7 +60,7 @@ const AREAS: Area[] = [
     id: "start",
     section: "Docs",
     label: "Start here",
-    blurb: "Principles, tone, and how to add Tangi to a project.",
+    blurb: "Principles, tone and how to add Tangi to a project.",
     icon: BookOpen01Icon,
     pages: [
       { id: "principles", label: "Principles & tone", page: Principles },
@@ -91,7 +91,7 @@ const AREAS: Area[] = [
       { id: "motion", label: "Motion", page: Motion },
     ],
   },
-  { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks, and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
+  { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
   {
     id: "actions",
     section: "Components",
@@ -313,7 +313,7 @@ function Header({ route, changes, onSearch }: { route: Route; changes: boolean; 
     <header className="ds-header">
       <a href="#/" className="flex items-center gap-2.5 no-underline">
         <img src={TANGI} alt="" className="size-8" />
-        <span className="text-ink text-[17px] font-bold tracking-tight">Tangi Design System</span>
+        <span className="text-ink text-lg font-bold tracking-tight">Tangi Design System</span>
         <span className="ds-version">v{tokens.version}</span>
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
@@ -392,7 +392,7 @@ function Tile({ to, name, kind, children }: { to: string; name: string; kind: st
       </div>
       <div className="ds-tile__name">
         <span className="text-ink font-semibold">{name}</span>
-        <span className="text-ink-faint text-[14px]">{kind}</span>
+        <span className="text-ink-faint text-md">{kind}</span>
         <span className="text-ink-faint ml-auto">→</span>
       </div>
     </a>
@@ -429,7 +429,7 @@ function Home() {
           {stats.map(([n, l]) => (
             <div key={l}>
               <div className="ds-stats__n">{n}</div>
-              <div className="text-ink-dull text-[15px]">{l}</div>
+              <div className="text-ink-dull text-sm">{l}</div>
             </div>
           ))}
         </div>
@@ -438,15 +438,15 @@ function Home() {
       <section className="mt-6 grid gap-3 md:grid-cols-3">
         {(
           [
-            ["Docs & foundations", "Principles, colour, type, shape and how to add Tangi to a project.", "Docs"],
-            ["Components", `${COMPONENTS} live components, from buttons to a full tool workbench.`, "Components"],
+            ["Docs & foundations", "Principles, colour, type and setup.", "Docs"],
+            ["Components", `${COMPONENTS} live components, ready to use.`, "Components"],
             ["Brand", "Icons, the tangerines and their fruit friends.", "Brand"],
           ] as [string, string, Section][]
         ).map(([title, line, s]) => (
           <a key={s} href={href(firstOf(s))} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
             <AreaMark area={firstOf(s)} />
             <span className="text-ink mt-2 text-lg font-semibold">{title}</span>
-            <span className="text-ink-dull text-[15px]">{line}</span>
+            <span className="text-ink-dull text-sm">{line}</span>
           </a>
         ))}
       </section>
@@ -455,17 +455,17 @@ function Home() {
         <div className="mb-4 flex items-end justify-between">
           <div>
             <h2 className="tg-section-title">Principles</h2>
-            <p className="text-ink-dull mt-1">What every Tangi screen is judged by.</p>
+            <p className="text-ink-dull mt-1">{PRINCIPLES_LINE}</p>
           </div>
-          <a href="#/start/principles" className="text-accent text-[15px]">
+          <a href="#/start/principles" className="text-accent text-sm">
             Principles & tone →
           </a>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <div key={p.word} className="bg-app-box rounded-card p-5">
               <div className="text-xl font-bold tracking-tight">{p.word}</div>
-              <p className="text-ink-dull mt-1 text-[15px]">{p.line}</p>
+              <p className="text-ink-dull mt-1 text-sm">{p.line}</p>
             </div>
           ))}
         </div>
@@ -477,7 +477,7 @@ function Home() {
             <h2 className="tg-section-title">Components</h2>
             <p className="text-ink-dull mt-1">Every tile is the real component, from the same CSS the apps use.</p>
           </div>
-          <a href={href(firstOf("Components"))} className="text-accent text-[15px]">
+          <a href={href(firstOf("Components"))} className="text-accent text-sm">
             View all {COMPONENTS} →
           </a>
         </div>
@@ -511,7 +511,7 @@ function Home() {
             </div>
           </Tile>
           <Tile to="#/tools/workbench" name="Workbench" kind="Tools">
-            <div className="text-ink-dull bg-app-box w-64 overflow-hidden rounded-xl font-mono text-[11px]">
+            <div className="text-ink-dull bg-app-box w-64 overflow-hidden rounded-xl font-mono text-tiny">
               <div className="border-app-line flex gap-3 border-b px-3 py-1.5 font-sans">
                 <span className="text-ink">Log</span>
                 <span>Network</span>
@@ -530,20 +530,20 @@ function Home() {
       <section className="bg-app-box rounded-card mt-16 p-8">
         <h2 className="tg-section-title">One source of truth</h2>
         <p className="text-ink-dull mt-1">Change a token once and every Tangi app updates on its next pull.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-4">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {(
             [
-              ["Tokens", "tokens.json → CSS, Tailwind, JS"],
-              ["Components", "@tangi/design/react, plain tg-* CSS"],
-              ["Rules", "GUIDELINES.md, read by people and agents"],
-              ["Apps", "Tangi Voice, Downloader, Planner, Tweak"],
+              ["Tokens", "One tokens.json, built to CSS, Tailwind and JS."],
+              ["Components", "React components and plain tg-* CSS."],
+              ["Rules", "GUIDELINES.md, read by people and agents."],
+              ["Apps", "Tangi Voice, Downloader, Planner and Tweak."],
             ] as [string, string][]
           ).map(([a, b], k) => (
             <div key={a} className="flex items-start gap-3">
               <span className="bg-row-selected text-accent grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold">{k + 1}</span>
               <div>
                 <div className="font-semibold">{a}</div>
-                <div className="text-ink-dull text-[15px]">{b}</div>
+                <div className="text-ink-dull text-sm">{b}</div>
               </div>
             </div>
           ))}

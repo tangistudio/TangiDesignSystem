@@ -151,7 +151,7 @@ export function Buttons() {
         </div>
       </Example>
       <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-[15px]">
+        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
           <li>Icon before the label; a forward arrow goes after it ("Make it →").</li>
           <li>Sentence case, a verb first: "Save task", "Start recording".</li>
           <li>Destructive actions confirm inline ("Sure?") instead of opening a modal.</li>
@@ -164,7 +164,7 @@ export function Buttons() {
 export function Tiles() {
   const [peek, setPeek] = useState("Record");
   return (
-    <Page title="Tiles" intro="A big choice between a few ways to start. A 20 px icon in a tinted well, the label, and an optional one-liner.">
+    <Page title="Tiles" intro="A big choice between a few ways to start.">
       <Example code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
         <div className="flex flex-wrap gap-3">
           {(
@@ -184,7 +184,7 @@ export function Tiles() {
 
 export function Cards() {
   return (
-    <Page title="Cards & panels" intro="Panels hold content on the page; the feature card is the big rounded card for about panels and callouts; empty states bring the tangerines.">
+    <Page title="Cards & panels" intro="Panels hold content. Empty states bring the tangerines.">
       <div className="grid gap-4 md:grid-cols-2">
         <Example title="Panel" code={`<Panel>…</Panel>`}>
           <Panel>
@@ -199,8 +199,8 @@ export function Cards() {
           </Card>
         </Example>
       </div>
-      <Example title="Page header" code={`<PageHeader title="Voices" description="The ones you made, and a few friends." actions={<Button>…</Button>} />`}>
-        <PageHeader title="Voices" description="The ones you made, and a few friends." actions={<Button variant="primary"><Plus /> New voice</Button>} />
+      <Example title="Page header" code={`<PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button>…</Button>} />`}>
+        <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
       </Example>
       <Example title="Empty state" code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>`}>
         <EmptyState title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
@@ -214,7 +214,7 @@ export function Cards() {
 export function Inputs() {
   const [on, setOn] = useState(true);
   return (
-    <Page title="Inputs & fields" intro="Fields have a label above, an optional hint or error below. Focus is a tangerine border and soft ring.">
+    <Page title="Inputs & fields" intro="A label above, a hint or error below.">
       <Example
         title="Field"
         code={`<Field label="Task"><Input /></Field>\n<Field label="A note" optional><Textarea /></Field>\n<Field label="Project"><Select>…</Select></Field>`}
@@ -401,7 +401,7 @@ export function Pickers() {
       <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted." code={`<DayPicker days={week} value={day} onChange={setDay} today={new Date()} />`}>
         <Panel>
           <div className="tg-label mb-2">October 19 – 25</div>
-          <div className="mb-1 flex justify-between text-[15px]">
+          <div className="mb-1 flex justify-between text-sm">
             <span className="text-ink-dull">
               <b className="text-accent">1</b> of 20 tasks complete
             </span>
@@ -469,7 +469,7 @@ export function Lists() {
     ["rock", "Find a rock for Heidi's play area", <span key="r">When there's room</span>],
   ];
   return (
-    <Page title="Lists" intro="Rows with an optional leading control, a label, and trailing meta. Thin app-line dividers between them.">
+    <Page title="Lists" intro="Rows with a label, an optional control and details on the right.">
       <Example code={`<List>\n  <ListRow leading={<Checkbox />} meta={<Chip>Tue</Chip>} done={…}>Marinate the chicken</ListRow>\n</List>`}>
         <Panel>
           <div className="mb-2 flex items-center gap-3">
@@ -648,7 +648,7 @@ export function Tooltips() {
     ["Delete", "mod+backspace", <Trash />],
   ];
   return (
-    <Page title="Tooltip" intro="Cosy: for icon-only buttons, shortcuts and cut-off text. Never the only place for something important.">
+    <Page title="Tooltip" intro="Short labels for icon-only buttons and cut-off text.">
       <Example
         code={`<Tooltip label="Delete" combo="mod+backspace">\n  <Button size="icon" variant="ghost" aria-label="Delete"><Trash /></Button>\n</Tooltip>\n\n// Once near the app root: every title="…" uses it too\n<TitleTips />`}
       >
@@ -694,7 +694,7 @@ function LittleNew() {
   const [level, setLevel] = useState(40);
   return (
     <div className="mb-4 grid gap-4 md:grid-cols-2">
-      <Example title="Notice" note="A standing heads-up in place. For something that just happened, use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
+      <Example title="Notice" note="A heads-up that stays in place." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
         <div className="flex flex-col items-start gap-2">
           <Notice>The voice engine is off.</Notice>
           <Notice tone="red">Couldn't reach the voice engine.</Notice>

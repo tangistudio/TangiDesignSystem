@@ -17,7 +17,7 @@ export function Section({ title, intro, children }: { title?: string; intro?: Re
   return (
     <section>
       {title && <h2 className="tg-section-title mb-1">{title}</h2>}
-      {intro && <p className="text-ink-dull mb-4 max-w-3xl text-[15px]">{intro}</p>}
+      {intro && <p className="text-ink-dull mb-4 max-w-3xl text-sm">{intro}</p>}
       <div className={title || intro ? "mt-4" : ""}>{children}</div>
     </section>
   );
@@ -47,7 +47,7 @@ export function Example({ title, note, code, children, pad = true }: { title?: s
       {(title || note) && (
         <div className="border-app-line border-b px-5 py-3">
           {title && <div className="text-sm font-semibold">{title}</div>}
-          {note && <div className="text-ink-dull text-[13px]">{note}</div>}
+          {note && <div className="text-ink-dull text-xs">{note}</div>}
         </div>
       )}
       <div className={`bg-app ${pad ? "p-6" : ""}`}>{children}</div>
@@ -76,7 +76,7 @@ export function BothThemes({ children, className = "" }: { children: ReactNode; 
 
 export function Callout({ children, tone = "accent" }: { children: ReactNode; tone?: "accent" | "blue" }) {
   return (
-    <div className={`rounded-2xl px-4 py-3 text-[14px] ${tone === "accent" ? "bg-orange-faint text-orange-ink" : "bg-blue-faint text-blue-ink"}`}>{children}</div>
+    <div className={`rounded-2xl px-4 py-3 text-md ${tone === "accent" ? "bg-orange-faint text-orange-ink" : "bg-blue-faint text-blue-ink"}`}>{children}</div>
   );
 }
 
@@ -111,7 +111,7 @@ export function Swatch({ name }: { name: ColorName | string }) {
       </span>
       <div className="min-w-0 text-sm">
         <div className="truncate font-medium">{name}</div>
-        <div className="text-ink-faint font-mono text-[11px]">
+        <div className="text-ink-faint font-mono text-tiny">
           {light?.toUpperCase()}
           {dark && dark !== light && <> · {dark.toUpperCase()}</>}
         </div>

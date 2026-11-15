@@ -4,12 +4,12 @@ The rules every Tangi project follows, for people and for AI agents. The values 
 
 ## 1. Character
 
-Warm, a little cheeky, always calm. Tangi is the brand; the two tangerines are its face.
+Calm, warm and clear. Tangi is the brand and the two tangerines are its face. These four principles are how every Tangi app should feel and how it talks (the showcase shows the same words):
 
-- **Warm.** Cream and coffee, one tangerine accent. Nothing cold, grey or corporate.
-- **Playful.** The tangerines and a wink in the words. Never at the user's expense, never in errors.
-- **Simple.** Short words, quiet screens, one clear next step. Big bold title, one short subtitle, one primary action.
-- **Honest.** Say what happened and what to do next. No dark patterns.
+- **Simple.** As few clicks and steps as possible. One main button per screen, defaults that work, short everyday words.
+- **Playful.** The tangerines bring the fun. The words stay clear: no jokes or puns in buttons, messages or errors.
+- **Warm.** Soft colours, round corners, friendly words. Cream backgrounds, coffee text and one tangerine accent.
+- **Honest.** Says what happened and what to do next. No dark patterns.
 
 How it looks: soft and flat (generous radii, pill buttons, tinted icon wells, no shadows on controls), system fonts, nothing loaded from the internet.
 
@@ -66,16 +66,19 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 ## 3. Type
 
-System fonts only (`font-sans`); nothing is bundled or downloaded.
+System fonts only (`font-sans`); nothing is bundled or downloaded. **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
 
 | Use | Style |
 | --- | --- |
 | Screen title | `.tg-page-title` / `page-title`: 36 px, 700, −0.025em tracking ("Natural"). One per screen. |
 | Subtitle under it | `.tg-page-subtitle` / `page-subtitle`: 18 px, `ink-dull`. One short sentence. |
 | Section heading | `.tg-section-title`: 20 px, 700, −0.01em. Other headings −0.015em. |
-| Body, scripts | 18 px (`text-lg`) for reading; 16 px for UI text |
-| Controls | 14–16 px, weight 500 |
-| Section labels | `.tg-label`: 12 px caps, `ink-faint` |
+| Reading text, scripts | 18 px (`text-lg`) for long reading; 16 px (`text-base`) for dialog bodies |
+| UI text | 15 px (`text-sm`): labels, descriptions, menu items, toasts, default buttons |
+| Compact controls | 14 px (`text-md`): md and sm buttons, tabs, tree and table rows. Buttons and controls are weight 500. |
+| Captions and hints | 13 px (`text-xs`): hints under fields, meta, chips, counts, table headers |
+| Section labels | `.tg-label`: 13 px caps, `ink-faint` |
+| Keyboard keys, log levels | 11 px (`text-tiny`). Nothing else this small. |
 | Mascot asides, captions | `font-note` (thin handwriting) or `font-hand` (marker). Never for instructions. |
 | Landing-page headline | `.tg-display` (native serif). Marketing pages only. |
 
@@ -97,21 +100,21 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Panel** (`tg-panel`), **Card** (`tg-card`), **PageHeader**, **EmptyState** (with the tangerines), **SpeechBubble**, **Keys** (shortcut hints like ⌘↵), **Waveform**, **ConfirmButton** (asks "Sure?" instead of a native confirm dialog).
 - **Forms:** `Field` (label, optional, hint or error) around `Input`, `Textarea`, `Select`; `SearchField`; `Checkbox`; `Switch`; `OptionCheck`. Fields get a soft tangerine border on hover (accent 16% into the card) and focus (28%), never a glow and never browser blue.
 - **Pickers:** `Segmented` for a few views of the same content (By project / By day / Board); `DayPicker` for a week of days (today in tangerine, the picked day tinted); **`Picker` for one of many** (a microphone, a filter, a voice mood). Never the browser's own select look: `Select` is only for long native lists inside forms (countries, time zones).
-- **`Picker`:** the trigger is the large secondary pill (38 px), or `variant="outline"` when it sits straight on the page (not in a toolbar or card), with the current choice (truncated) and a caret that turns over while open; its label for screen readers is "<what>: <current>". The menu is a popover 8 px below, lined up with the trigger's end, with `Option`-style rows (16 px text, hover `row-hover`, the pick `row-selected` plus `<Picked />` on the right, optional icon before the label). Picking closes it; Esc or a click outside close it; arrow keys move. One optional footer action sits under a full-bleed divider (`tg-picker__action`: accent text with one faint line of explanation).
+- **`Picker`:** the trigger is the large secondary pill (38 px) or `variant="outline"` when it sits straight on the page (not in a toolbar or card), with the current choice (truncated) and a caret that turns over while open; its label for screen readers is "<what>: <current>". The menu is a popover 8 px below, lined up with the trigger's end, with `Option`-style rows (16 px text, hover `row-hover`, the pick `row-selected` plus `<Picked />` on the right, optional icon before the label). Picking closes it; Esc or a click outside close it; arrow keys move. One optional footer action sits under a full-bleed divider (`tg-picker__action`: accent text with one faint line of explanation).
 - **Help actions go where they apply.** Don't put help actions as orange links under a field's label; put them in the picker's footer (e.g. "Show mic names" in the microphone picker).
 - **Content:** `List` + `ListRow` (leading checkbox, label, trailing meta), `Board` + `BoardColumn` + `BoardCard`, `Chip` (dates, tags, statuses; `variant="accent"` for Today, `tone` for a palette colour), `Count` ("0/7"), `Dot` (project colour), `Progress`.
 - **Choosing one thing from a list:** `Option` (`tg-option`) rows: hover `row-hover`, selected `row-selected` plus `<Picked />` (an orange dot with a white tick). Use it for voice lists, right-click menus, engine tiles, history and picture pickers.
 - **Overlays:** `Dialog` (eyebrow, title, fields, footer with a quiet destructive action on the left, Cancel and the primary on the right). Escape and clicking outside close it.
 - **Before anything that can't be undone** (delete a voice, a project, all of history): `ConfirmDialog`. The window dims warm (`scrim`) and blurs; the card has an optional picture (an avatar at 72 px), a short bold question ("Delete Pear?", "Clear all of history?"), then **two short lines max**: what goes, then what stays ("The script and its cast will be deleted." / "Recordings you already saved stay."). Buttons: **Keep it** first (`soft`, peach, focused), then the red action (`danger`: "Delete", "Clear it all"). Esc or the backdrop cancel. A choice to make before confirming (e.g. "Also remove the voice models") goes in `extra`: an `OptionCheck`, left-aligned 20 px under the message; the card widens from 24 rem to 28 rem.
-- **A choice inside a dialog or panel:** `OptionCheck`, never a bare browser checkbox. The whole soft card is the click target (`role="checkbox"`): `app-box`, `row-hover` on hover, `row-selected` when checked; a 20 px tick box that fills accent with a bold on-accent tick. A 16 px medium title, then an optional 14 px `ink-dull` line. Numbers like sizes go in that second line ("Frees 13.6 GB. They download again if you make a voice later."), never the title, so the title never wraps. `Checkbox` stays for list rows (tasks).
+- **A choice inside a dialog or panel:** `OptionCheck`, never a bare browser checkbox. The whole soft card is the click target (`role="checkbox"`): `app-box`, `row-hover` on hover, `row-selected` when checked; a 20 px tick box that fills accent with a bold on-accent tick. A 16 px medium title, then an optional 13 px `ink-dull` hint. Numbers like sizes go in that second line ("Frees 13.6 GB. They download again if you make a voice later."), never the title, so the title never wraps. `Checkbox` stays for list rows (tasks).
 - Small, in-place deletes (one line of a script) confirm inline with `ConfirmButton` ("Sure?").
-- **Toasts:** `<Toaster />` once near the root; each one is a `Toast` pill at the bottom centre, 28 px up: no outline, radius 16, padding 16×10, 15 px `ink` text, max 600 px (and the window minus 48 px). `app-box`, or `app-light-box` in dark so it lifts off the page; `shadow-toast`. Kinds: `success` (done), `info`, `heads-up` (amber) and `error` (problem). **How long they stay:** done and info 4 s (6 s when there's an action), heads-up 8 s, problems until closed. A toast that stays gets a ×; clicking the toast itself doesn't close it, so its words can be selected. One optional action pill (`action: { label: "Undo", onClick }`). A two-sentence toast breaks between the sentences. Up to 3 stack, older ones tucked behind the newest (hover spreads them and pauses the timers); they arrive with a small spring. **Icons only where they help:** done a green `CheckCircle`, heads-up an amber `Warning`, problems a red `WarningCircle`, information none, and never an icon when the words have an emoji ("Coming soon 🍊"). 18 px like every icon.
+- **Toasts:** `<Toaster />` once near the root; each one is a `Toast` pill at the bottom centre, 28 px up: no outline, radius 16, padding 16×10, 15 px `ink` text, max 600 px (and the window minus 48 px). `app-box` or `app-light-box` in dark so it lifts off the page; `shadow-toast`. Kinds: `success` (done), `info`, `heads-up` (amber) and `error` (problem). **How long they stay:** done and info 4 s (6 s when there's an action), heads-up 8 s, problems until closed. A toast that stays gets a ×; clicking the toast itself doesn't close it, so its words can be selected. One optional action pill (`action: { label: "Undo", onClick }`). A two-sentence toast breaks between the sentences. Up to 3 stack, older ones tucked behind the newest (hover spreads them and pauses the timers); they arrive with a small spring. **Icons only where they help:** done a green `CheckCircle`, heads-up an amber `Warning`, problems a red `WarningCircle`, information none and never an icon when the words have an emoji ("Coming soon 🍊"). 18 px like every icon.
 - **`Notice`:** a standing heads-up in place, a soft pill that hugs its words with a warning icon (`tone="amber"` default, `"red"` for a problem). For something that just happened, use a toast.
 - **`CopyField`:** a value people copy (a path, a key): read-only text with a Copy button; shows "Text copied".
 - **`Slider`:** a 4 px round track filled up to a 14 px knob in the theme colour.
 - **`WaveDots`:** bobbing "…" after a waiting word ("Making your voice").
-- **Every message in one catalog.** Each app keeps all its toasts in one file as data: id → `message(kind, where, words, sample)` (`words` is a function for variables). Code calls `notify("freed", "4.5 GB")` from `createNotify(MESSAGES)`, never raw `toast(…)`. The app's design page shows `<MessageCatalog messages={MESSAGES} notify={notify} />` (kind, words, where, id, a Show button) so the words can be reviewed in one place. Using Sonner instead of `<Toaster />`: `<Toaster position="bottom-center" offset={28} gap={10} visibleToasts={3} />`, render our `Toast` via `toast.custom`, make Sonner's wrapper invisible, and pass that as `createNotify`'s `show`.
-- **Tooltip ("Cosy"):** `Tooltip` around an element, or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13.5/19 px text, padding 5×11, radius 13, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. Name what happens to the user's thing, not where it goes: "Use again", "Save audio", "Delete", not "Open in Speak". Short, a verb first; "use" is the shared verb for reusing something. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
+- **Every message in one catalog.** Each app keeps all its toasts in one file as data: id → `message(kind, where, words, sample)` (`words` is a function for variables). Code calls `notify("freed", "4.5 GB")` from `createNotify(MESSAGES)`, never raw `toast(…)`. The app's design page shows `<MessageCatalog messages={MESSAGES} notify={notify} />` (kind, words, where, id, a Show button) so the words can be reviewed in one place. Using Sonner instead of `<Toaster />`: `<Toaster position="bottom-center" offset={28} gap={10} visibleToasts={3} />`, render our `Toast` via `toast.custom`, make Sonner's wrapper invisible and pass that as `createNotify`'s `show`.
+- **Tooltip ("Cosy"):** `Tooltip` around an element or `<TitleTips />` once at the app root so every `title="…"` uses it. Cream (`app-box`) with a 1 px `app-line` outline, no shadow, 13 px (`text-xs`) text, padding 5×11, radius 13, centred on the target with a small outlined tail in the middle (it only shifts sideways to stay on screen; the tail still points at the target), flat keycaps for shortcuts. Shows after 500 ms of hovering, at once on keyboard focus (and at once if another tip just closed, for scanning a toolbar); 6 px from the target, above it or below if there's no room; hides on leave, click, scroll or Esc. Name what happens to the user's thing, not where it goes: "Use again", "Save audio", "Delete", not "Open in Speak". Short, a verb first; "use" is the shared verb for reusing something. **Use it for** icon-only buttons (required: every icon-only button gets one), keyboard shortcuts and cut-off text. Not for labelled buttons unless it adds a shortcut. Never put essential information only in a tooltip.
 
 - **Menus:** `Menu` (from a trigger) and `ContextMenu` (right-click) with `MenuItem` (icon, words, optional `keys`, `danger` for red words), `MenuSub` (a second menu beside a row), `MenuSeparator`, `MenuLabel`. Rows have 16 px corners and an ink wash on hover. For one of many use `Picker`; for a few settings or details use `Popover` (a soft card from any trigger).
 - **Settings screens:** `SettingsGroup` (a title, one line of description, rows on one card) and `SettingsRow` (label, one line of hint, the control on the right). Controls on the right: `Switch`, `Segmented`, `Picker`, a button.
@@ -126,7 +129,7 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 
 One set: **[Hugeicons](https://hugeicons.com) Stroke Rounded**, the free MIT-licensed set, all of it (about 6,000 icons). Never add Hugeicons Pro icons: they can't be redistributed. Line weight 1.8. Never mix in another icon library.
 
-**Sizes** (tokens `icon-*`): **every icon is 18 px**, line 1.8 (2.2 for `weight="bold"`), everywhere: buttons with a label, icon-only buttons, menus and right-click menus, list rows, inline with text, and info icons (an ⓘ with a tooltip matches the buttons next to it). `ICON_SIZE` is 18; leave `size` off. Only three exceptions, each set with an explicit `size`:
+**Sizes** (tokens `icon-*`): **every icon is 18 px**, line 1.8 (2.2 for `weight="bold"`), everywhere: buttons with a label, icon-only buttons, menus and right-click menus, list rows, inline with text and info icons (an ⓘ with a tooltip matches the buttons next to it). `ICON_SIZE` is 18; leave `size` off. Only three exceptions, each set with an explicit `size`:
 1. **Navigation:** one size per nav, every item the same (Settings and utility icons included): **20 px** top tabs and sidebar (`icon-nav`), **22 px** icon rails and docks (`icon-rail`).
 2. **Tiny glyphs inside another shape:** keycaps, the Picked tick, a checkbox tick, a play/stop badge on an avatar, a glyph in a `Chip`: **12 px** (`icon-key`).
 3. **Big pictures** that headline a tile or a large round button (record button, "New project" tile, option tiles): **20–24 px** (`icon-tile`).
@@ -136,7 +139,7 @@ An explicit `size` means "this is an exception"; anything else stays at the defa
 - Everyday icons by name from `@tangi/design/react` (`Microphone`, `Play`, `UploadSimple`, …). Mic, play, pause, stop, sparkle and laptop fill in on hover.
 - Any other icon from `@tangi/design/icons`: `<Icon icon={Calendar03Icon} />`. Find it in the showcase's Icons page.
 - **One icon per action, everywhere.** "Use again" (reopen with the same voice and text, to tweak and make it again) and "Use this voice" use `Voice` (`VoiceIcon`); "Save audio" uses `SaveAudio` (`Download03Icon`); delete uses `Trash`.
-- Filled versions: `variant="filled"` on any icon, and named icons with a hand-picked fill turn solid on hover. **Rule: only the body fills, never small parts on top (the trash can fills its bin, not its lid). An icon only gets a filled version if it reads cleanly at 18–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), New project (`FolderAddIcon`), the zip folder (`FolderZipIcon`), History (`HistoryIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
+- Filled versions: `variant="filled"` on any icon. Named icons with a hand-picked fill turn solid on hover. **Rule: only the body fills, never small parts on top (the trash can fills its bin, not its lid). An icon only gets a filled version if it reads cleanly at 18–20 px.** If the fill would look broken (busy inner detail, open strokes), it has none and stays a line, even on hover: e.g. New voice (`AiVoiceIcon`), New project (`FolderAddIcon`), the zip folder (`FolderZipIcon`), History (`HistoryIcon`), Export (`FileExportIcon`), the music file (`FileMusicIcon`). Hand-picked fills live in `src/react/fill-overrides.ts` (`fill`: shapes that fill; `knock`: inner details that become see-through gaps; `hole`: inner shapes cut out whole, stroke included); other icons get an automatic version. Use filled for selected states, not decoration.
 
 ## 7. The tangerines
 
@@ -156,16 +159,17 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 
 ## 9. Voice and words
 
-Tangi talks like a warm, slightly cheeky friend who keeps things short.
+Casual and clear, like a helpful friend. Never cheesy.
 
 - **Short and plain.** "Type. Pick a voice. Go." Not "Enter your text, select a voice model and initiate generation."
 - **Second person, active.** "Write a line first." "Talk like you're chatting with a friend."
-- **A wink, not a stand-up set.** One light fruit pun at most per screen ("Peel you later!", "Adding a little zest…"). Never in errors or anything serious.
+- **Helpful, not cute.** Every line tells people something they need. No jokes or puns; the tangerines bring the fun.
+- **The same words everywhere.** One name for each thing, in every app. See the table below.
 - **Honest and calm about problems.** Say what happened and what to do: "The original recording for this voice wasn't kept."
-- **One sentence per line**, short enough to fit. Never an em dash; use a comma, a full stop or "and".
-- **Toasts:** plain and short. Say what happened and, if needed, the one thing to do ("Start the voice engine to hear Serena."). Problems start with "Couldn't …" plus the reason ("Couldn't save it: the disk is full").
+- **One sentence per line**, short enough to fit. No em dashes and no comma before "and" or "or".
+- **Toasts:** what happened and, if needed, one thing to do. Problems start with "Couldn't…" and the reason.
 - **Sentence case everywhere**, including buttons ("Start recording", "Make it"). Use real ellipses (…) for in-progress states: "Generating…".
-- **Privacy is a feature; say it plainly:** "No accounts, no cloud, no tracking."
+- **Say privacy plainly:** "No accounts, no cloud, no tracking."
 
 Words we use, consistently across every app:
 
@@ -189,4 +193,4 @@ Words we use, consistently across every app:
 
 ## Changing the system
 
-Something missing or wrong? Change it **here**, in the Tangi Design System repo, not in a project: edit `tokens/tokens.json` or the components, note it in `CHANGELOG.md` under *Unreleased* (with a **Migration** line if projects must change code), and release. Projects then pull it with `npx tangi-design update`.
+Something missing or wrong? Change it **here**, in the Tangi Design System repo, not in a project: edit `tokens/tokens.json` or the components, note it in `CHANGELOG.md` under *Unreleased* (with a **Migration** line if projects must change code) and release. Projects then pull it with `npx tangi-design update`.

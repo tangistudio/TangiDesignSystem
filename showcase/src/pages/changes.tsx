@@ -76,7 +76,7 @@ const settingsRow = (
   </div>
 );
 const log = (
-  <div className="bg-app-box w-52 overflow-hidden rounded-xl font-mono text-[10px]">
+  <div className="bg-app-box w-52 overflow-hidden rounded-xl font-mono text-tiny">
     <div className="text-ink-dull flex items-center gap-2 px-3 py-1.5">
       <LevelTag level="info" /> strategy active
     </div>
@@ -86,7 +86,7 @@ const log = (
   </div>
 );
 const tree = (
-  <div className="bg-sidebar w-44 rounded-xl p-2 text-[12px]">
+  <div className="bg-sidebar w-44 rounded-xl p-2 text-xs">
     <div className="text-ink font-semibold">⌄ Tangi Tweak</div>
     <div className="bg-row-selected mt-1 rounded-md px-3 py-0.5">replace.ts</div>
     <div className="px-3 py-0.5">cors.ts</div>
@@ -138,7 +138,7 @@ const P: Record<string, Peek> = {
   Toolbar: {
     to: "#/tools/toolbars",
     preview: (
-      <div className="tg-dense bg-app-box flex w-56 items-center gap-2 rounded-xl px-3 py-2 text-[12px]">
+      <div className="tg-dense bg-app-box flex w-56 items-center gap-2 rounded-xl px-3 py-2 text-xs">
         <span className="text-ink-dull">saved ✓</span>
         <span className="flex-1" />
         <Button size="sm" variant="primary">Save</Button>
@@ -246,7 +246,7 @@ export function Changes() {
           <section key={v.name} className="bg-app-box rounded-card p-6">
             <header className="flex items-baseline gap-3">
               <h2 className="text-xl font-bold">{v.name === "Unreleased" ? "Coming next" : `v${v.name}`}</h2>
-              {v.name === "Unreleased" ? <Chip variant="accent">Not released yet</Chip> : v.date && <span className="text-ink-faint text-[15px]">{v.date}</span>}
+              {v.name === "Unreleased" ? <Chip variant="accent">Not released yet</Chip> : v.date && <span className="text-ink-faint text-sm">{v.date}</span>}
             </header>
             {ADDED[v.name] && (
               <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

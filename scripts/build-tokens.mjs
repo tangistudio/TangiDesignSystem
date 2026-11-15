@@ -151,6 +151,7 @@ ${Object.keys(ramps).map((n) => `  --color-${n}: var(--tangi-${n});`).join("\n")
 ${tw("color-", "brand")}
 ${tw("font-", "font")}
 ${tw("text-", "text")}
+${Object.entries(t.text).filter(([, v]) => v.leading).map(([k, v]) => `  --text-${k}--line-height: ${v.leading};`).join("\n")}
 ${tw("radius-", "radius")}
   --shadow-card: var(--tangi-shadow-card);
   --shadow-dialog: var(--tangi-shadow-dialog);
@@ -213,6 +214,7 @@ const data = {
   text: pick("text", "value"),
   radius: pick("radius", "value"),
   radiusMeta: pick("radius", "use"),
+  textMeta: pick("text", "use"),
   icon: pick("icon", "value"),
   iconMeta: pick("icon", "use"),
   motion: pick("motion", "value"),

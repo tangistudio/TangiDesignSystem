@@ -14,7 +14,7 @@ const notify = createNotify(MESSAGES);
 
 export function Toasts() {
   return (
-    <Page title="Toasts" intro="A soft pill at the bottom centre. Done and info leave after 4 s, heads-up after 8 s; problems stay until closed.">
+    <Page title="Toasts" intro="Done and info leave after 4 s, heads-up after 8 s, problems stay.">
       <Example
         title="Kinds"
         note="An icon only where it helps: none for information, none when the words have an emoji."

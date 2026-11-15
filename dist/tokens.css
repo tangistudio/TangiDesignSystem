@@ -19,10 +19,10 @@
   --tangi-font-note: "Bradley Hand", "Segoe Print", "Ink Free", "Chalkboard SE", cursive;
   --tangi-font-hand: "Marker Felt", "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
   --tangi-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --tangi-text-tiny: 0.7rem;
-  --tangi-text-xs: 0.75rem;
-  --tangi-text-sm: 0.8rem;
+  --tangi-text-tiny: 0.6875rem;
+  --tangi-text-xs: 0.8125rem;
   --tangi-text-md: 0.875rem;
+  --tangi-text-sm: 0.9375rem;
   --tangi-text-base: 1rem;
   --tangi-text-lg: 1.125rem;
   --tangi-text-xl: 1.25rem;

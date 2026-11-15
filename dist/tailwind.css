@@ -222,8 +222,8 @@
   --font-display: var(--tangi-font-display);
   --text-tiny: var(--tangi-text-tiny);
   --text-xs: var(--tangi-text-xs);
-  --text-sm: var(--tangi-text-sm);
   --text-md: var(--tangi-text-md);
+  --text-sm: var(--tangi-text-sm);
   --text-base: var(--tangi-text-base);
   --text-lg: var(--tangi-text-lg);
   --text-xl: var(--tangi-text-xl);
@@ -233,6 +233,8 @@
   --text-5xl: var(--tangi-text-5xl);
   --text-6xl: var(--tangi-text-6xl);
   --text-7xl: var(--tangi-text-7xl);
+  --text-xs--line-height: 1.45;
+  --text-sm--line-height: 1.5;
   --radius-sm: var(--tangi-radius-sm);
   --radius-md: var(--tangi-radius-md);
   --radius-lg: var(--tangi-radius-lg);

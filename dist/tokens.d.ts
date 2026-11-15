@@ -975,8 +975,8 @@ export declare const tokens: {
   "text": {
     "tiny": string;
     "xs": string;
-    "sm": string;
     "md": string;
+    "sm": string;
     "base": string;
     "lg": string;
     "xl": string;
@@ -1004,6 +1004,21 @@ export declare const tokens: {
     "2xl": string;
     "card": string;
     "pill": string;
+  };
+  "textMeta": {
+    "tiny": string;
+    "xs": string;
+    "md": string;
+    "sm": string;
+    "base": string;
+    "lg": string;
+    "xl": string;
+    "2xl": string;
+    "3xl": string;
+    "4xl": string;
+    "5xl": string;
+    "6xl": string;
+    "7xl": string;
   };
   "icon": {
     "inline": string;
