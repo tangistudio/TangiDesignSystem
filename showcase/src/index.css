@@ -109,7 +109,7 @@
   align-items: center;
   gap: 6px;
   margin-top: -34px;
-  padding: 5px 12px 5px 6px;
+  padding: 5px 20px;
   border-radius: 999px;
   background-color: var(--tangi-app-box);
   box-shadow: 0 0 0 1px var(--tangi-app-line);
@@ -117,23 +117,19 @@
   font-family: var(--tangi-font-mono);
   font-size: 13px;
 }
-/* Two round hands gripping the chip's ends. */
-.ds-held::before,
-.ds-held::after {
-  content: "";
+/* Cartoon hands grip the chip's ends; the arms reach up behind into the body. */
+.ds-hand {
   position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: var(--hand);
-  transform: translateY(-50%);
+  bottom: 50%;
+  margin-bottom: -22px;
+  pointer-events: none;
 }
-.ds-held::before {
-  left: -7px;
+.ds-hand--left {
+  left: -13px;
 }
-.ds-held::after {
-  right: -7px;
+.ds-hand--right {
+  right: -13px;
+  transform: scaleX(-1);
 }
 .ds-held__swatch {
   width: 18px;

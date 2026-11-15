@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Button, Chip, MagnifyingGlass, TangiPair, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
@@ -397,6 +397,21 @@ function Tile({ to, name, kind, children }: { to: string; name: string; kind: st
   );
 }
 
+/** A cartoon hand gripping the end of a chip: an outlined arm reaching down from the body and four stacked fingers,
+ *  drawn like the mic-holding Tangi in Figma. Mirror it with `side="right"`. */
+function GripHand({ side, fill, line }: { side: "left" | "right"; fill: string; line: string }) {
+  const finger = (y: number, w: number) => (
+    <rect key={y} x={11} y={y} width={w} height={7} rx={3.5} fill={fill} stroke={line} strokeWidth={1.6} />
+  );
+  return (
+    <svg className={`ds-hand ds-hand--${side}`} viewBox="0 0 30 46" width={30} height={46} aria-hidden="true">
+      <path d="M6 0C3 9 4 18 13 23" fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" />
+      <path d="M6 0C3 9 4 18 13 23" fill="none" stroke={fill} strokeWidth={3} strokeLinecap="round" />
+      {[finger(16, 14), finger(22, 15), finger(28, 14), finger(34, 12)]}
+    </svg>
+  );
+}
+
 function Home() {
   const stats: [string, string][] = [
     [String(TOKENS), "design tokens"],
@@ -409,16 +424,20 @@ function Home() {
       <section className="ds-hero">
         <div className="ds-friend ds-friend--big" aria-hidden="true">
           <TangiPair only="big" height={150} />
-          <span className="ds-held" style={{ "--hand": "var(--tangi-tangerine)" } as CSSProperties}>
+          <span className="ds-held">
+            <GripHand side="left" fill="var(--tangi-tangerine)" line="#b84b00" />
             <span className="ds-held__swatch" style={{ background: "var(--tangi-accent)" }} />
             accent
+            <GripHand side="right" fill="var(--tangi-tangerine)" line="#b84b00" />
           </span>
         </div>
         <div className="ds-friend ds-friend--small" aria-hidden="true">
           <TangiPair only="small" height={150} />
-          <span className="ds-held" style={{ "--hand": "var(--tangi-tangerine-light)" } as CSSProperties}>
+          <span className="ds-held">
+            <GripHand side="left" fill="var(--tangi-tangerine-light)" line="#c85a00" />
             <span className="ds-held__swatch" style={{ background: "var(--tangi-leaf)" }} />
             leaf
+            <GripHand side="right" fill="var(--tangi-tangerine-light)" line="#c85a00" />
           </span>
         </div>
         <a href="#/changes" className="ds-pill no-underline">
