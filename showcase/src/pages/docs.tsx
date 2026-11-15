@@ -1,4 +1,3 @@
-import { Button } from "@tangi/design/react";
 import { Code, Page, Section } from "../ui";
 
 /** One line for the principles, used on the home page and the Principles page. */
@@ -34,8 +33,8 @@ export const TONE_LINE = "Casual and clear, like a helpful friend. Never cheesy.
 
 export function Principles() {
   return (
-    <Page title="Principles" intro={PRINCIPLES_LINE}>
-      <Section>
+    <Section title="Principles" intro={PRINCIPLES_LINE}>
+      <div>
         <div className="grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <div key={p.word} className="bg-app-box rounded-card p-6">
@@ -49,29 +48,33 @@ export function Principles() {
             </div>
           ))}
         </div>
-      </Section>
-    </Page>
+      </div>
+    </Section>
   );
 }
 
+const AGENT = `Set up the Tangi design system in this project.
+
+1. Install it: npm install "@tangi/design@file:../Tangi Design System"
+2. Write its rules into AGENTS.md: npx tangi-design sync
+3. Load the styles in the main CSS file, after Tailwind:
+   @import "tailwindcss";
+   @import "@tangi/design/tailwind.css";
+   (Without Tailwind: @import "@tangi/design/styles.css";)
+4. Use the components and icons from the package:
+   import { Button, Picker, Toaster } from "@tangi/design/react";
+   import { Icon } from "@tangi/design/icons";
+5. Before any UI or copy work, read node_modules/@tangi/design/GUIDELINES.md.
+
+Later:
+- To pull a new version and see what to change: npx tangi-design update
+- To find anything that drifted from the system: npx tangi-design check`;
+
 export function GetStarted() {
   return (
-    <Page title="Get started" intro="One package for every Tangi app: colours, type, components, icons and the tangerines.">
-      <Section title="1. Add it to a project">
-        <Code>{`npm install "@tangi/design@file:../Tangi Design System"\nnpx tangi-design sync   # writes the rules into AGENTS.md`}</Code>
-      </Section>
-      <Section title="2. Use it">
-        <Code>{`@import "tailwindcss";\n@import "@tangi/design/tailwind.css";   /* or @tangi/design/styles.css without Tailwind */\n\nimport { Button, Picker, Toaster } from "@tangi/design/react";\nimport { Icon, Calendar03Icon } from "@tangi/design/icons";`}</Code>
-      </Section>
-      <Section title="3. Stay in step">
-        <Code>{`npx tangi-design update   # newest version + what to change\nnpx tangi-design check    # anything drifting from the system`}</Code>
-        <p className="text-ink-dull mt-3 text-sm">Or ask the project's agent: "pull the latest Tangi design system".</p>
-      </Section>
-      <div>
-        <a href="#/actions/buttons">
-          <Button variant="primary">See the components</Button>
-        </a>
-      </div>
+    <Page title="Get started" intro="Copy this and give it to your project's agent. It sets everything up.">
+      <Code>{AGENT}</Code>
+      <Principles />
     </Page>
   );
 }

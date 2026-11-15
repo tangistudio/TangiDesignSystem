@@ -16,15 +16,27 @@
   border-bottom: 1px solid var(--tangi-app-line);
   background-color: var(--tangi-app);
 }
+/* The version pill next to the title opens the changelog. */
 .ds-version {
-  padding: 1px 8px;
-  border: 1px solid var(--tangi-app-line);
+  margin-left: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--tangi-outline-line);
   border-radius: 999px;
-  color: var(--tangi-ink-faint);
-  font-family: var(--tangi-font-mono);
+  color: var(--tangi-ink-dull);
   font-size: var(--tangi-text-xs);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ds-version:hover,
+.ds-version[aria-current="page"] {
+  background-color: var(--tangi-row-hover);
+  color: var(--tangi-ink);
 }
 .ds-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
   color: var(--tangi-ink-dull);

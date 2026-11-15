@@ -40,9 +40,8 @@ import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
-import { GetStarted, PRINCIPLES, PRINCIPLES_LINE, Principles } from "./pages/docs";
+import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
-import { Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "./friends/big.png";
@@ -62,13 +61,10 @@ const AREAS: Area[] = [
   {
     id: "start",
     section: "Docs",
-    label: "Start here",
-    blurb: "Principles, tone and how to add Tangi to a project.",
+    label: "Get started",
+    blurb: "How to add Tangi to a project, and the principles.",
     icon: BookOpen01Icon,
-    pages: [
-      { id: "principles", label: "Principles", page: Principles },
-      { id: "get-started", label: "Get started", page: GetStarted },
-    ],
+    pages: [{ id: "get-started", label: "Get started", page: GetStarted }],
   },
   {
     id: "colour",
@@ -174,7 +170,6 @@ const AREAS: Area[] = [
     ],
   },
   { id: "little", section: "Components", label: "Little things", blurb: "Notices, copy fields, sliders, keycaps.", icon: StarIcon, pages: [{ id: "little", label: "Little things", page: Little }] },
-  { id: "icons", section: "Brand", label: "Icons", blurb: "About 6,000 icons, with our filled versions.", icon: GridIcon, pages: [{ id: "icons", label: "Icons", page: Icons }] },
   {
     id: "friends",
     section: "Brand",
@@ -187,6 +182,7 @@ const AREAS: Area[] = [
       { id: "cast", label: "Cast (exploring)", page: Cast },
     ],
   },
+  { id: "icons", section: "Brand", label: "Icons", blurb: "About 6,000 icons, with our filled versions.", icon: GridIcon, pages: [{ id: "icons", label: "Icons", page: Icons }] },
   {
     id: "more",
     section: "Brand",
@@ -199,7 +195,8 @@ const AREAS: Area[] = [
     ],
   },
 ];
-const SECTIONS: Section[] = ["Docs", "Components", "Brand"];
+const SECTIONS: Section[] = ["Docs", "Brand", "Components"];
+const SECTION_ICON: Record<Section, IconData> = { Docs: BookOpen01Icon, Brand: PaintBoardIcon, Components: CursorPointer01Icon };
 const href = (a: Area, p?: Leaf) => `#/${a.id}/${(p ?? a.pages[0]).id}`;
 const firstOf = (s: Section) => AREAS.find((a) => a.section === s)!;
 
@@ -320,8 +317,8 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-type View = "changelog" | "review" | null;
-const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : null);
+type View = "changelog" | null;
+const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : null);
 
 function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
@@ -329,20 +326,17 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
       <a href="#/" className="flex items-center gap-2.5 no-underline">
         <img src={TANGI} alt="" className="size-8" />
         <span className="text-ink text-lg font-bold tracking-tight">Tangi Design System</span>
-        <span className="ds-version">v{tokens.version}</span>
+      </a>
+      <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in each version">
+        v{tokens.version} · Changelog
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
         {SECTIONS.map((s) => (
           <a key={s} href={href(firstOf(s))} className="ds-tab" aria-current={route?.area.section === s ? "page" : undefined}>
+            <Icon icon={SECTION_ICON[s]} size={18} />
             {s}
           </a>
         ))}
-        <a href="#/changelog" className="ds-tab" aria-current={view === "changelog" ? "page" : undefined}>
-          Changelog
-        </a>
-        <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined}>
-          Review
-        </a>
       </nav>
       <span className="flex-1" />
       <button type="button" className="ds-search-button" onClick={onSearch}>
@@ -433,7 +427,7 @@ function Home() {
           <span className="text-accent">Tangi</span> Design System
         </h1>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={href(AREAS[0], AREAS[0].pages[1])}>
+          <a href={href(AREAS[0])}>
             <Button variant="primary">Get started</Button>
           </a>
         </div>
@@ -447,31 +441,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="mt-6 grid gap-3 md:grid-cols-3">
-        {(
-          [
-            ["Docs & foundations", "Principles, colour, type and setup.", href(firstOf("Docs")), <AreaMark area={firstOf("Docs")} />],
-            ["Brand", "Icons, the tangerines and friends.", href(firstOf("Brand")), <AreaMark area={firstOf("Brand")} />],
-            [
-              "Changelog",
-              "Every version and what changed.",
-              "#/changelog",
-              <span className="bg-row-selected text-accent grid size-10 shrink-0 place-items-center rounded-xl">
-                <Icon icon={TaskDaily01Icon} size={22} />
-              </span>,
-            ],
-          ] as [string, string, string, ReactNode][]
-        ).map(([title, line, to, mark]) => (
-          <a key={title} href={to} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
-            {mark}
-            <span className="text-ink mt-2 flex items-center gap-2 text-lg font-semibold">
-              {title}
-              {to === "#/changelog" && <Chip>v{tokens.version}</Chip>}
-            </span>
-            <span className="text-ink-dull text-sm">{line}</span>
-          </a>
-        ))}
-      </section>
 
       <section className="mt-16">
         <div className="mb-4 flex items-end justify-between">
@@ -479,7 +448,7 @@ function Home() {
             <h2 className="tg-section-title">Principles</h2>
             <p className="text-ink-dull mt-1">{PRINCIPLES_LINE}</p>
           </div>
-          <a href="#/start/principles" className="text-accent text-sm">
+          <a href="#/start/get-started" className="text-accent text-sm">
             Principles →
           </a>
         </div>
@@ -590,7 +559,7 @@ export function Showcase() {
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${view === "review" ? "Review" : "Changelog"} · Tangi Design System` : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : view ? "Changelog · Tangi Design System" : "Tangi Design System";
     main.current?.scrollTo(0, 0);
   }, [route, view]);
   const Page = route?.page.page;
@@ -604,8 +573,6 @@ export function Showcase() {
         <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !view ? "tg-page-panel mr-3 mb-3" : ""}`}>
           {view === "changelog" ? (
             <Changes />
-          ) : view === "review" ? (
-            <Review />
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
