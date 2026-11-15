@@ -1,29 +1,63 @@
+import type { ReactNode } from "react";
+import { Button, Check, Chip, Toast } from "@tangi/design/react";
 import { Code, Page, Section } from "../ui";
 
 /** One line for the principles, used on the home page and the Principles page. */
 export const PRINCIPLES_LINE = "How every Tangi app should feel and how it talks.";
 
 /** The same words are in GUIDELINES.md ("1. Character"); change both together. */
-export const PRINCIPLES: { word: string; line: string; points: string[] }[] = [
+export const PRINCIPLES: { word: string; line: string; examples: string[]; picture: ReactNode }[] = [
   {
     word: "Simple",
     line: "As few clicks and steps as possible.",
-    points: ["One main button per screen.", "Defaults that work, so most people never open Settings.", "Short, everyday words."],
+    examples: ["One main button per screen.", "Remember people's choices, so they never look twice."],
+    picture: (
+      <div className="flex items-center gap-2">
+        <span className="bg-app text-ink-dull flex h-9 items-center gap-1.5 rounded-full px-3 text-sm">
+          <Check size={14} /> Serena, from last time
+        </span>
+        <Button variant="primary">Make clip</Button>
+      </div>
+    ),
   },
   {
     word: "Playful",
-    line: "The tangerines bring the fun. The words stay clear.",
-    points: ["The tangerines show up on first runs and while you wait.", "No jokes or puns in buttons, messages or errors.", "Errors and anything about your data stay serious."],
+    line: "Fun, casual and clear. Never corporate.",
+    examples: ["Talk like a friend who keeps it short."],
+    picture: (
+      <div className="grid gap-1.5 text-sm">
+        <span className="flex items-center gap-2">
+          <Chip tone="green">Say</Chip> Got it
+        </span>
+        <span className="flex items-center gap-2">
+          <Chip tone="red">Not</Chip> <span className="text-ink-faint line-through">Acknowledge</span>
+        </span>
+      </div>
+    ),
   },
   {
     word: "Warm",
     line: "Soft colours, round corners, friendly words.",
-    points: ["Cream pages, coffee text, one orange accent.", "No cold greys and no shadows on controls.", "Talks to people as \"you\", never \"the user\"."],
+    examples: ["No cold greys or corporate feel.", "Talk to people as \"you\"."],
+    picture: (
+      <div className="flex items-center gap-2">
+        {["app", "app-box", "accent", "ink"].map((t) => (
+          <span key={t} title={t} className="border-app-line size-9 rounded-full border" style={{ background: `var(--tangi-${t})` }} />
+        ))}
+      </div>
+    ),
   },
   {
     word: "Helpful",
-    line: "Says what happened and what to do next, in plain words.",
-    points: ["Problems start with \"Couldn't…\" and the reason.", "No tech words: \"voice\", not \"model\".", "Nothing important hidden in a tooltip."],
+    line: "Say what happened and what to do next, in plain words.",
+    examples: ["The problem, the reason and how to fix it.", "No technical words, unless the app is for developers."],
+    picture: (
+      <div className="whitespace-nowrap">
+        <Toast kind="error" action={{ label: "Free up space", onClick: () => {} }}>
+          Your Mac is full.
+        </Toast>
+      </div>
+    ),
   },
 ];
 
@@ -34,20 +68,19 @@ export const TONE_LINE = "Casual and clear, like a helpful friend. Never cheesy.
 export function Principles() {
   return (
     <Section title="Principles" intro={PRINCIPLES_LINE}>
-      <div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {PRINCIPLES.map((p) => (
-            <div key={p.word} className="bg-app-box rounded-card p-6">
-              <div className="text-2xl font-bold tracking-tight">{p.word}</div>
-              <p className="text-ink-dull mt-1">{p.line}</p>
-              <ul className="text-ink-dull mt-4 space-y-1.5 pl-5 text-sm">
-                {p.points.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {PRINCIPLES.map((p) => (
+          <div key={p.word} className="bg-app-box rounded-card flex flex-col p-6">
+            <div className="text-2xl font-bold tracking-tight">{p.word}</div>
+            <p className="text-ink mt-1">{p.line}</p>
+            {p.examples.map((x) => (
+              <p key={x} className="text-ink-dull mt-1 text-sm">
+                {x}
+              </p>
+            ))}
+            <div className="bg-app mt-5 flex min-h-24 flex-1 items-center justify-center rounded-2xl p-4">{p.picture}</div>
+          </div>
+        ))}
       </div>
     </Section>
   );

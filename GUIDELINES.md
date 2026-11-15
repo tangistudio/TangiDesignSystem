@@ -6,10 +6,10 @@ The rules every Tangi project follows, for people and for AI agents. The values 
 
 Calm, warm and clear. Tangi is the brand and the two tangerines are its face. These four principles are how every Tangi app should feel and how it talks (the showcase shows the same words):
 
-- **Simple.** As few clicks and steps as possible. One main button per screen, defaults that work, short everyday words.
-- **Playful.** The tangerines bring the fun. The words stay clear: no jokes or puns in buttons, messages or errors.
-- **Warm.** Soft colours, round corners, friendly words. Cream backgrounds, coffee text and one tangerine accent.
-- **Helpful.** Says what happened and what to do next, in plain words. No tech words and no dark patterns.
+- **Simple.** As few clicks and steps as possible. One main button per screen. Remember people's choices, so they never look twice.
+- **Playful.** Fun, casual and clear. Never corporate. Talk like a friend who keeps it short ("Got it", not "Acknowledge").
+- **Warm.** Soft colours, round corners, friendly words. No cold greys or corporate feel. Talk to people as "you".
+- **Helpful.** Say what happened and what to do next, in plain words: the problem, the reason and how to fix it. No technical words, unless the app is for developers.
 
 How it looks: soft and flat (generous radii, pill buttons, tinted icon wells, no shadows on controls), system fonts, nothing loaded from the internet.
 
