@@ -61,7 +61,7 @@ export function Menus() {
     <Page title="Menus & popovers" intro="Menus, right-click menus and popovers. Arrow keys move and Esc closes.">
       <Example
         title="Menu"
-        note="Rows have 16 px corners and an ink wash on hover. Destructive rows are red words. A row can open a second menu beside it."
+        note="40 px rows with 16 px text and an ink wash on hover. Delete rows are red. A row can open a second menu."
         code={`<Menu label="Voice actions" trigger={<Button size="icon" aria-label="More"><More /></Button>}>\n  <MenuItem icon={PencilSimple} onSelect={rename}>Rename</MenuItem>\n  <MenuSub icon={Copy} label="Use this voice in">…</MenuSub>\n  <MenuSeparator />\n  <MenuItem icon={Trash} danger onSelect={remove}>Delete</MenuItem>\n</Menu>`}
       >
         <div className="flex items-center gap-4">

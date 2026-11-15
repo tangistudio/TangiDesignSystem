@@ -26,6 +26,15 @@
     line-height: 1.5;
     color: var(--tangi-ink-dull);
   }
+  /* In a narrow page (Tangi Voice: a container under 34 rem), titles step down so they don't wrap. */
+  @container (max-width: 34rem) {
+    .tg-page-title {
+      font-size: var(--tangi-text-3xl);
+    }
+    .tg-page-subtitle {
+      font-size: var(--tangi-text-base);
+    }
+  }
   .tg-section-title {
     margin: 0;
     font-size: var(--tangi-text-xl);
@@ -864,14 +873,14 @@
     width: 100%;
     align-items: center;
     gap: 10px;
-    min-height: 36px;
-    padding: 6px 10px;
+    min-height: 40px;
+    padding: 6px 12px;
     border: 0;
     border-radius: var(--tangi-radius-lg);
     background: transparent;
     color: var(--tangi-ink);
     font: inherit;
-    font-size: var(--tangi-text-sm);
+    font-size: var(--tangi-text-base);
     text-align: left;
     cursor: pointer;
     outline: none;
@@ -2148,15 +2157,15 @@
     box-sizing: border-box;
     width: max-content;
     max-width: 260px;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border: 1px solid var(--tangi-app-line);
-    border-radius: 13px;
+    border-radius: var(--tangi-radius-md);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
     font-family: var(--tangi-font-sans);
-    font-size: var(--tangi-text-xs);
+    font-size: var(--tangi-text-md);
     font-weight: 400;
-    line-height: 19px;
+    line-height: 20px;
     letter-spacing: 0;
     pointer-events: none;
     animation: tg-fade-in var(--tangi-motion-base) ease;

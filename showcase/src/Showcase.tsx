@@ -63,7 +63,7 @@ const AREAS: Area[] = [
     blurb: "Principles, tone and how to add Tangi to a project.",
     icon: BookOpen01Icon,
     pages: [
-      { id: "principles", label: "Principles & tone", page: Principles },
+      { id: "principles", label: "Principles", page: Principles },
       { id: "get-started", label: "Get started", page: GetStarted },
     ],
   },
@@ -322,8 +322,8 @@ function Header({ route, changes, onSearch }: { route: Route; changes: boolean; 
             {s}
           </a>
         ))}
-        <a href="#/changes" className="ds-tab" aria-current={changes ? "page" : undefined}>
-          What's new
+        <a href="#/changelog" className="ds-tab" aria-current={changes ? "page" : undefined}>
+          Changelog
         </a>
       </nav>
       <span className="flex-1" />
@@ -435,9 +435,9 @@ function Home() {
             ["Docs & foundations", "Principles, colour, type and setup.", href(firstOf("Docs")), <AreaMark area={firstOf("Docs")} />],
             ["Brand", "Icons, the tangerines and their fruit friends.", href(firstOf("Brand")), <AreaMark area={firstOf("Brand")} />],
             [
-              "What's new",
-              `What changed in v${tokens.version} and before.`,
-              "#/changes",
+              "Changelog",
+              `Every version and what changed, now v${tokens.version}.`,
+              "#/changelog",
               <span className="bg-row-selected text-accent grid size-10 shrink-0 place-items-center rounded-xl">
                 <Icon icon={TaskDaily01Icon} size={22} />
               </span>,
@@ -459,7 +459,7 @@ function Home() {
             <p className="text-ink-dull mt-1">{PRINCIPLES_LINE}</p>
           </div>
           <a href="#/start/principles" className="text-accent text-sm">
-            Principles & tone →
+            Principles →
           </a>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -559,17 +559,17 @@ function Home() {
 export function Showcase() {
   const [route, setRoute] = useState(readRoute);
   const [searching, setSearching] = useState(false);
-  const [changes, setChanges] = useState(() => location.hash.startsWith("#/changes"));
+  const [changes, setChanges] = useState(() => /^#\/change/.test(location.hash));
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    const on = () => (setRoute(readRoute()), setChanges(location.hash.startsWith("#/changes")));
+    const on = () => (setRoute(readRoute()), setChanges(/^#\/change/.test(location.hash)));
     window.addEventListener("hashchange", on);
     const key = (e: KeyboardEvent) => (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && (e.preventDefault(), setSearching(true));
     window.addEventListener("keydown", key);
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "What's new · Tangi Design System" : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "Changelog · Tangi Design System" : "Tangi Design System";
     main.current?.scrollTo(0, 0);
   }, [route, changes]);
   const Page = route?.page.page;

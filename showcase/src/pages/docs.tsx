@@ -1,4 +1,4 @@
-import { Button, Chip, SpeechBubble, TangiPair } from "@tangi/design/react";
+import { Button } from "@tangi/design/react";
 import { Code, Page, Section } from "../ui";
 
 /** One line for the principles, used on the home page and the Principles page. */
@@ -31,15 +31,11 @@ export const PRINCIPLES: { word: string; line: string; points: string[] }[] = [
 /** How Tangi talks, in one line. Also opens "Voice and words" in GUIDELINES.md. */
 export const TONE_LINE = "Casual and clear, like a helpful friend. Never cheesy.";
 
-export const TONE: [string, string][] = [
-  ["Say", "Type. Pick a voice. Go."],
-  ["Not", "Enter your text, select a voice model and initiate generation."],
-];
 
 export function Principles() {
   return (
-    <Page title="Principles & tone" intro={PRINCIPLES_LINE}>
-      <Section title="Principles">
+    <Page title="Principles" intro={PRINCIPLES_LINE}>
+      <Section>
         <div className="grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <div key={p.word} className="bg-app-box rounded-card p-6">
@@ -52,25 +48,6 @@ export function Principles() {
               </ul>
             </div>
           ))}
-        </div>
-      </Section>
-      <Section title="Tone" intro={TONE_LINE}>
-        <div className="bg-app-box rounded-card grid gap-6 p-6 md:grid-cols-[1fr_auto]">
-          <div className="space-y-3">
-            {TONE.map(([k, v]) => (
-              <div key={k} className="flex items-baseline gap-3">
-                <Chip tone={k === "Say" ? "green" : "red"}>{k}</Chip>
-                <span className={k === "Not" ? "text-ink-faint line-through" : ""}>{v}</span>
-              </div>
-            ))}
-            <p className="text-ink-dull pt-2 text-sm">
-              One sentence per line. No em dashes. More in <a href="#/words/words" className="text-accent">Voice &amp; words</a>.
-            </p>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <SpeechBubble>{"Your clip is ready."}</SpeechBubble>
-            <TangiPair height={64} />
-          </div>
         </div>
       </Section>
     </Page>
