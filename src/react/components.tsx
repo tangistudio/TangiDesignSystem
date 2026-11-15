@@ -6,12 +6,24 @@ import { TangiPair } from "./mascot/TangiPair.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-export type ButtonVariant = "primary" | "secondary" | "soft" | "outline" | "ghost" | "link" | "recording" | "danger" | "danger-solid";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "link"
+  | "danger"
+  | "danger-solid"
+  /** @deprecated Use `primary`. */
+  | "recording"
+  /** @deprecated Use `secondary`. */
+  | "soft";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg";
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: ButtonSize };
 
-/** Flat pill button. One `primary` per screen for the next step; `secondary` for everything else; `outline` for a quieter
- *  bordered one; `link` for an action that reads like a link; `recording` for Stop. Sizes: lg 38 (default), md 34, sm 30,
+/** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
+ *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
+ *  delete. An icon goes before the words, except an arrow or caret that says "next" or "opens", which goes after. Sizes: lg 38 (default), md 34, sm 30,
  *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "lg", className, type = "button", ...rest }, ref) {
   return <button ref={ref} type={type} className={cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className)} {...rest} />;

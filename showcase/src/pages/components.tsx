@@ -55,106 +55,166 @@ import {
   Stop,
   Trash,
   UploadSimple,
+  Copy,
+  DownloadSimple,
+  PencilSimple,
+  Play,
 } from "@tangi/design/react";
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { Example, Page, Section, Tokens } from "../ui";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
+const KINDS: { v: "primary" | "secondary" | "outline" | "ghost" | "link" | "danger"; name: string; use: string; label: string; icon: ReactNode }[] = [
+  { v: "primary", name: "Primary", use: "The one next step on a screen. Stop recording too.", label: "Start recording", icon: <Microphone /> },
+  { v: "secondary", name: "Secondary", use: "Everything else.", label: "Go back", icon: <ArrowLeft /> },
+  { v: "outline", name: "Outline", use: "A quieter choice straight on the page.", label: "Export", icon: <DownloadSimple /> },
+  { v: "ghost", name: "Ghost", use: "Toolbars and icon buttons, where many sit together.", label: "Rename", icon: <PencilSimple /> },
+  { v: "link", name: "Link", use: "An action inside a sentence.", label: "Open settings", icon: null },
+  { v: "danger", name: "Danger", use: "Deleting, in a confirm.", label: "Delete", icon: <Trash /> },
+];
+
 export function Buttons() {
   return (
     <Page title="Buttons" intro="Flat pills. One primary per screen.">
+      <Section title="Kinds">
+        <div className="divide-app-line border-app-line divide-y rounded-3xl border">
+          {KINDS.map((k) => (
+            <div key={k.v} className="grid items-center gap-4 px-5 py-4 md:grid-cols-[200px_1fr]">
+              <div>
+                <div className="text-sm font-semibold">{k.name}</div>
+                <div className="text-ink-dull text-xs">{k.use}</div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button variant={k.v}>{k.label}</Button>
+                {k.icon && (
+                  <Button variant={k.v}>
+                    {k.icon} {k.label}
+                  </Button>
+                )}
+                <Button variant={k.v} disabled>
+                  {k.label}
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-ink-dull mt-3 text-sm">Each kind comes plain, with an icon and disabled. There are no other kinds.</p>
+      </Section>
+
       <Example
-        title="Variants"
-        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button>Go back</Button>  // secondary is the default\n<Button variant="recording"><Stop /> Stop recording</Button>\n<Button variant="outline">…</Button>  <Button variant="link">…</Button>\n<Button variant="ghost">…</Button>  <ConfirmButton onConfirm={…}>Delete</ConfirmButton>`}
+        title="Icon before or after"
+        note="Before the words by default. After only for an arrow or caret that means next or opens."
+        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button variant="primary">Make it <ArrowRight /></Button>`}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">
             <Microphone /> Start recording
           </Button>
           <Button>
-            <ArrowLeft /> Go back
+            <Copy /> Copy path
           </Button>
-          <Button variant="recording">
-            <Stop /> Stop recording
-          </Button>
-          <Button variant="primary" disabled>
-            Disabled
-          </Button>
-          <Button variant="soft">Keep it</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="link">Link</Button>
-          <ConfirmButton onConfirm={() => {}} title="Delete">
-            <Trash /> Delete
-          </ConfirmButton>
-        </div>
-      </Example>
-      <Section title="Colours">
-        <div className="divide-app-line border-app-line divide-y rounded-2xl border">
-          {(
-            [
-              ["Primary", [["", "ink"], ["hover", "ink 86%"], ["pressed", "ink 76%"], ["text", "app"]]],
-              ["Secondary", [["fill", "ink 9% into the surface"], ["hover", "ink 14%"], ["pressed", "app-selected"], ["text", "ink"]]],
-              ["Recording", [["", "recording"], ["hover", "recording-hover"], ["text", "on-recording"]]],
-              ["Soft", [["", "app-selected"], ["hover", "app-active"], ["text", "ink"]]],
-              ["Outline", [["border", "outline-line"], ["hover", "app-hover"], ["pressed", "app-selected"], ["text", "ink"]]],
-              ["Ghost", [["hover", "app-hover"], ["text", "ink-dull"]]],
-              ["Link", [["text", "accent"]]],
-              ["Danger", [["fill", "status-error 13%"], ["text", "status-error 78% black"]]],
-            ] as [string, [string, string][]][]
-          ).map(([v, items]) => (
-            <div key={v} className="flex flex-wrap items-center gap-4 px-4 py-2.5">
-              <span className="w-24 text-sm font-medium">{v}</span>
-              <Tokens items={items} />
-            </div>
-          ))}
-        </div>
-      </Section>
-      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 32, 38`}>
-        <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">
             Make it <ArrowRight />
           </Button>
+          <Button variant="outline">
+            Next <ArrowRight />
+          </Button>
+        </div>
+      </Example>
+
+      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 32, 38`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button>Large</Button>
           <Button size="md">Medium</Button>
           <Button size="sm">Small</Button>
-          <Button size="xs">Tiny</Button>
-          <Button size="icon-lg" aria-label="Sparkle">
-            <Sparkle />
+          <Button size="xs">Extra small</Button>
+          <Button size="icon-lg" aria-label="Play">
+            <Play />
           </Button>
-          <Button size="icon" aria-label="Sparkle">
-            <Sparkle />
+          <Button size="icon" aria-label="Play">
+            <Play />
           </Button>
-          <Button size="icon-sm" aria-label="Sparkle">
-            <Sparkle />
+          <Button size="icon-sm" aria-label="Play">
+            <Play />
           </Button>
-          <Button size="icon-xs" aria-label="Sparkle">
-            <Sparkle />
-          </Button>
-          <Button size="icon" variant="ghost" aria-label="Add">
-            <Plus />
+          <Button size="icon-xs" aria-label="Play">
+            <Play />
           </Button>
         </div>
       </Example>
-      <Example title="Group" note="Buttons joined in a row; only the ends are rounded." code={`<ButtonGroup>\n  <Button variant="outline">Archive</Button>\n  <Button variant="outline">Report</Button>\n  <Button variant="outline">Snooze</Button>\n</ButtonGroup>`}>
-        <div className="flex flex-wrap items-center gap-4">
-          <ButtonGroup>
-            <Button variant="outline">Archive</Button>
-            <Button variant="outline">Report</Button>
-            <Button variant="outline">Snooze</Button>
-          </ButtonGroup>
-          <ButtonGroup>
-            <Button size="md">Day</Button>
-            <Button size="md">Week</Button>
-            <Button size="md">Month</Button>
-          </ButtonGroup>
+
+      <Section title="In context">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Example title="Two buttons together" note="The main one last, on the right. The other one first." use="Dialogs, pop-ups and the end of a form." code={`<Button>Later</Button>\n<Button variant="primary">Update now</Button>`}>
+            <div className="flex min-h-40 items-end justify-end">
+              <div className="bg-app-box w-80 rounded-3xl p-5">
+                <div className="font-semibold">A new Tangi Voice is ready</div>
+                <div className="text-ink-dull mt-1 text-sm">It takes a minute and keeps your voices.</div>
+                <div className="mt-4 flex justify-end gap-2">
+                  <Button>Later</Button>
+                  <Button variant="primary">Update now</Button>
+                </div>
+              </div>
+            </div>
+          </Example>
+          <Example title="Ghost in a toolbar" use="Many small actions side by side." avoid="The main action. Use primary." code={`<Button size="icon" variant="ghost" aria-label="Copy"><Copy /></Button>`}>
+            <div className="bg-app-box flex min-h-40 flex-col justify-center rounded-3xl p-4">
+              <div className="flex items-center gap-3">
+                <Button size="icon" aria-label="Play">
+                  <Play />
+                </Button>
+                <div className="flex-1">
+                  <div className="text-sm font-medium">Welcome message</div>
+                  <div className="text-ink-dull text-xs">Serena · 0:12</div>
+                </div>
+                <Button size="icon" variant="ghost" aria-label="Rename" title="Rename">
+                  <PencilSimple />
+                </Button>
+                <Button size="icon" variant="ghost" aria-label="Copy" title="Copy">
+                  <Copy />
+                </Button>
+                <Button size="icon" variant="ghost" aria-label="Delete" title="Delete">
+                  <Trash />
+                </Button>
+              </div>
+            </div>
+          </Example>
+          <Example title="Link in a sentence" use="An action that reads like part of the text." code={`Your Mac is full. <Button variant="link">Open settings</Button>`}>
+            <p className="text-ink-dull text-sm">
+              Your Mac is almost full. <Button variant="link">Open settings</Button>
+            </p>
+          </Example>
+          <Example
+            title="Button group"
+            use="A few separate actions on the same thing."
+            avoid="Picking one of a few. Use a segmented control."
+            code={`<ButtonGroup>\n  <Button variant="outline">Archive</Button>\n  <Button variant="outline">Report</Button>\n  <Button variant="outline">Snooze</Button>\n</ButtonGroup>`}
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-ink-dull text-sm">3 clips picked</span>
+              <ButtonGroup>
+                <Button variant="outline">
+                  <DownloadSimple /> Export
+                </Button>
+                <Button variant="outline">
+                  <Copy /> Duplicate
+                </Button>
+                <Button variant="outline">
+                  <Trash /> Delete
+                </Button>
+              </ButtonGroup>
+            </div>
+          </Example>
         </div>
-      </Example>
+      </Section>
+
       <Section title="Rules">
         <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Icon before the label; a forward arrow goes after it ("Make it →").</li>
+          <li>One primary per screen.</li>
           <li>Sentence case, a verb first: "Save task", "Start recording".</li>
-          <li>Destructive actions confirm inline ("Sure?") instead of opening a modal.</li>
+          <li>Icon before the words, an arrow or caret after.</li>
+          <li>Two together: the other one first, the main one last.</li>
         </ul>
       </Section>
     </Page>
@@ -280,6 +340,34 @@ function OptionCheckExample() {
   );
 }
 
+const AV = (n: string) => new URL(`../../../assets/avatars/${n}.svg`, import.meta.url).href;
+
+function VoicePickerExample() {
+  const [voice, setVoice] = useState("serena");
+  return (
+    <Example
+      title="Picker with a title and pictures"
+      note="A title on top when the list needs one. Rows lead with an 18 px icon or a 28 px picture."
+      use="Picking a voice, a person or anything with a face."
+      code={`<Picker label="Voice" title="Your voices" value={voice} onChange={setVoice}\n  options={[{ value: "serena", label: "Serena", avatar: serenaUrl }, …]} />`}
+    >
+      <Picker
+        label="Voice"
+        title="Your voices"
+        value={voice}
+        onChange={setVoice}
+        align="start"
+        menuWidth={260}
+        options={[
+          { value: "serena", label: "Serena", avatar: AV("tangerine-cool") },
+          { value: "pear", label: "Pear", avatar: AV("pear") },
+          { value: "plum", label: "Plum", avatar: AV("plum") },
+        ]}
+      />
+    </Example>
+  );
+}
+
 function PickerExample() {
   const [mic, setMic] = useState("default");
   const [named, setNamed] = useState(false);
@@ -381,6 +469,7 @@ export function Pickers() {
   return (
     <Page title="Pickers" intro="Choosing a view, a day, or one thing from a list.">
       <PickerExample />
+      <VoicePickerExample />
       <OptionList />
       <Example
         title="Segmented control" use="Two to four short choices." avoid="More than four. Use a picker."

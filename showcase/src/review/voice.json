@@ -6,7 +6,8 @@
     "what": "Actions on a row, opened with a right click.",
     "whenToUse": "For actions on one thing, like Rename or Delete.",
     "whenNotToUse": "For picking one of many, use the picker.",
-    "notes": "Voice's own menu with a danger row at the end; the system's ContextMenu came from it but Voice still uses its copy."
+    "notes": "Voice's own menu with a danger row at the end; the system's ContextMenu came from it but Voice still uses its copy.",
+    "decision": "Voice's menu wins: edge-to-edge dividers. Icons are all or nothing."
   },
   {
     "id": "picker-popover",
@@ -15,7 +16,8 @@
     "what": "A pop-up list to choose a voice.",
     "whenToUse": "To choose one item from a list with pictures.",
     "whenNotToUse": "For actions, use a menu.",
-    "notes": "Each row has the voice's picture and the pick gets a filled tick; New voice sits at the bottom."
+    "notes": "Each row has the voice's picture and the pick gets a filled tick; New voice sits at the bottom.",
+    "decision": "Keep the system's picked row. Added a title and 28 px pictures. Voice switches."
   },
   {
     "id": "tooltip",
@@ -24,7 +26,8 @@
     "what": "A short label on hover.",
     "whenToUse": "For icon-only buttons and cut-off text.",
     "whenNotToUse": "Never for something people must read.",
-    "notes": "Voice's Cosy look with flat keycaps beside the label."
+    "notes": "Voice's Cosy look with flat keycaps beside the label.",
+    "decision": "Keep the system's. New rule: centred under the button, 6 px away."
   },
   {
     "id": "segmented",
@@ -33,7 +36,8 @@
     "what": "Two to four choices side by side.",
     "whenToUse": "For a few short options, like System, Light, Dark.",
     "whenNotToUse": "For more than four options, use a picker.",
-    "notes": "Settings' Mode switch with icons; drawn by hand in Settings, not the system's Segmented."
+    "notes": "Settings' Mode switch with icons; drawn by hand in Settings, not the system's Segmented.",
+    "decision": "System version with Voice's icon size. Voice switches and keeps its old one as a Design option."
   },
   {
     "id": "buttons",
@@ -42,7 +46,8 @@
     "what": "Every button kind and size Voice uses.",
     "whenToUse": "",
     "whenNotToUse": "",
-    "notes": "Voice uses the system's Button; this is here to compare the soft and danger looks and the 38 px large size."
+    "notes": "Voice uses the system's Button; this is here to compare the soft and danger looks and the 38 px large size.",
+    "decision": "Six kinds. Stop recording is primary, Soft is secondary."
   },
   {
     "id": "page-header",
@@ -51,7 +56,8 @@
     "what": "The title and one line under it.",
     "whenToUse": "At the top of every screen.",
     "whenNotToUse": "",
-    "notes": "The greeting changes with the time of day."
+    "notes": "The greeting changes with the time of day.",
+    "decision": "Same in both. Only Voice's narrow-window step down was missing, now added."
   },
   {
     "id": "settings-rows",
@@ -60,7 +66,8 @@
     "what": "A label, one line of hint and a control.",
     "whenToUse": "",
     "whenNotToUse": "For a long form, use fields.",
-    "notes": "Rows sit in one white card with lines between them, like the system's SettingsGroup, which Voice doesn't use yet."
+    "notes": "Rows sit in one white card with lines between them, like the system's SettingsGroup, which Voice doesn't use yet.",
+    "decision": "Voice's row: 15 px hint and the control wraps under the words when narrow."
   },
   {
     "id": "toast",
@@ -69,7 +76,8 @@
     "what": "A short message at the bottom.",
     "whenToUse": "For something that just happened.",
     "whenNotToUse": "For a problem that stays, use a notice.",
-    "notes": "Done, Problem with Try again and a Problem that stays with the close button."
+    "notes": "Done, Problem with Try again and a Problem that stays with the close button.",
+    "decision": "Voice's toasts come in, all of them, with an app filter."
   },
   {
     "id": "theme-tiles",
@@ -78,7 +86,8 @@
     "what": "Small previews to pick a colour theme.",
     "whenToUse": "To pick a colour theme with a tiny preview of each.",
     "whenNotToUse": "For anything that isn't a look, use a picker.",
-    "notes": ""
+    "notes": "",
+    "decision": "Comes in. The check on the picked tile is light."
   },
   {
     "id": "layout-tiles",
@@ -87,7 +96,8 @@
     "what": "Small previews to pick where the menu sits.",
     "whenToUse": "To pick where the menu sits by seeing it.",
     "whenNotToUse": "For choices that can't be drawn, use a segmented control.",
-    "notes": ""
+    "notes": "",
+    "decision": "Comes in. All four thumbnails now look the same."
   },
   {
     "id": "nav-rail",
@@ -96,7 +106,8 @@
     "what": "The menu down the left with icons and labels.",
     "whenToUse": "For an app with four or five main places.",
     "whenNotToUse": "For more places, use a sidebar with labels.",
-    "notes": ""
+    "notes": "",
+    "decision": "Voice's rail and its looks come in, next to the sidebar."
   },
   {
     "id": "start-tiles",
@@ -105,7 +116,8 @@
     "what": "Big pills with a picture to start a new voice.",
     "whenToUse": "For a first step with a few ways in.",
     "whenNotToUse": "For a normal action, use a button.",
-    "notes": "There are three now, with System audio in the middle."
+    "notes": "There are three now, with System audio in the middle.",
+    "decision": "Voice's pills, no subtitle."
   },
   {
     "id": "story-card",
@@ -114,7 +126,8 @@
     "what": "The big card with the script to read.",
     "whenToUse": "For a script someone reads aloud.",
     "whenNotToUse": "For normal text, use a card.",
-    "notes": "The two tangerines sit on its top edge; the translate icon picks the script's language."
+    "notes": "The two tangerines sit on its top edge; the translate icon picks the script's language.",
+    "decision": "Comes in, with the other cards."
   },
   {
     "id": "recording-pill",
@@ -123,7 +136,8 @@
     "what": "The tangerine bars that move while the mic listens, with Cancel and Stop recording.",
     "whenToUse": "While recording.",
     "whenNotToUse": "",
-    "notes": "Saved pick \"Tangerine bars, seven\". Not a pill any more, so the seeded name changed."
+    "notes": "Saved pick \"Tangerine bars, seven\". Not a pill any more, so the seeded name changed.",
+    "decision": "Comes in. Stop recording is the primary button."
   },
   {
     "id": "text-box",
@@ -132,7 +146,8 @@
     "what": "The big text box in Speak with the voice, quality, language and Make clip.",
     "whenToUse": "For the one place people type what to say.",
     "whenNotToUse": "For a short answer, use an input.",
-    "notes": "An editable box, not a textarea, so pauses and feelings can sit inside as pills."
+    "notes": "An editable box, not a textarea, so pauses and feelings can sit inside as pills.",
+    "decision": "Comes in, with the other text fields."
   },
   {
     "id": "pause-pill",
@@ -141,7 +156,8 @@
     "what": "A pause inside the text, shown as its length.",
     "whenToUse": "To show a tag inside text as one solid piece.",
     "whenNotToUse": "For a tag outside text, use a chip.",
-    "notes": "Click it to change the length; Backspace takes it out whole. Only Tangi Voice has this."
+    "notes": "Click it to change the length; Backspace takes it out whole. Only Tangi Voice has this.",
+    "decision": "Comes in, with all the pills."
   },
   {
     "id": "feeling-pill",
@@ -150,7 +166,8 @@
     "what": "A laugh or sigh inside the text, with its emoji.",
     "whenToUse": "Same as the pause pill, for feelings.",
     "whenNotToUse": "",
-    "notes": "Saved pick \"Emoji and word\". Shares its colours with the pause pill."
+    "notes": "Saved pick \"Emoji and word\". Shares its colours with the pause pill.",
+    "decision": "Comes in, with all the pills."
   },
   {
     "id": "feelings-menu",
@@ -159,7 +176,8 @@
     "what": "The nine feelings with their emoji.",
     "whenToUse": "To add or change a feeling.",
     "whenNotToUse": "",
-    "notes": "Opened from the smiley button or by clicking a feeling pill."
+    "notes": "Opened from the smiley button or by clicking a feeling pill.",
+    "decision": "Comes in as a menu, with the same picked row."
   },
   {
     "id": "colon-menu",
@@ -168,7 +186,8 @@
     "what": "Suggestions that pop up when you type a colon.",
     "whenToUse": "For quick inserts while typing.",
     "whenNotToUse": "Never for actions that change more than the text.",
-    "notes": "Only opens on a colon that starts a word, so Note: and 10:30 never open it."
+    "notes": "Only opens on a colon that starts a word, so Note: and 10:30 never open it.",
+    "decision": "Comes in as a menu, with the same picked row."
   },
   {
     "id": "quality-menu",
@@ -177,7 +196,8 @@
     "what": "Quick, Natural and Feelings, each opening the models it can use.",
     "whenToUse": "To pick an option and, one level in, how it's made.",
     "whenNotToUse": "For a single list, use a picker.",
-    "notes": "Each model row has three lines: name, maker and size, then what it's like."
+    "notes": "Each model row has three lines: name, maker and size, then what it's like.",
+    "decision": "Comes in as a menu, with the same picked row."
   },
   {
     "id": "personal-mark",
@@ -186,7 +206,8 @@
     "what": "A warning icon on models that are free for personal use only.",
     "whenToUse": "For a licence limit on one option in a list.",
     "whenNotToUse": "Never for an error, use a notice.",
-    "notes": "The words are only in its tooltip."
+    "notes": "The words are only in its tooltip.",
+    "decision": "A clearer Personal use label instead of a lone warning icon."
   },
   {
     "id": "language-menu",
@@ -195,7 +216,8 @@
     "what": "All 646 languages with search and each language's own name.",
     "whenToUse": "For a long list people search.",
     "whenNotToUse": "For a short list, use a picker.",
-    "notes": ""
+    "notes": "",
+    "decision": "Comes in. Its picked row now matches the voice picker."
   },
   {
     "id": "pill-toggle",
@@ -204,7 +226,8 @@
     "what": "Two or more short choices in a small soft pill.",
     "whenToUse": "For a quiet choice inside a settings row.",
     "whenNotToUse": "When the choice needs icons, use a segmented control.",
-    "notes": "Quieter than the system's Segmented; maybe a size of it instead of a new piece."
+    "notes": "Quieter than the system's Segmented; maybe a size of it instead of a new piece.",
+    "decision": "Same as the segmented control. Voice switches to it."
   },
   {
     "id": "keycaps",
@@ -213,7 +236,8 @@
     "what": "Shortcut keys drawn as small caps.",
     "whenToUse": "Next to a label in a tooltip.",
     "whenNotToUse": "",
-    "notes": "A lone colon is drawn bigger and raised 2 px so it looks centred; the system's Keys has the low colon."
+    "notes": "A lone colon is drawn bigger and raised 2 px so it looks centred; the system's Keys has the low colon.",
+    "decision": "Comes in, on a Shortcuts page with shared shortcuts."
   },
   {
     "id": "persian-text",
@@ -222,7 +246,8 @@
     "what": "Persian set in Shabnam, right to left, with pills.",
     "whenToUse": "For any Persian or Arabic script text.",
     "whenNotToUse": "",
-    "notes": "An exception to system fonts only, so it needs your call. The sample was guessed as Arabic, a detection slip on short text."
+    "notes": "An exception to system fonts only, so it needs your call. The sample was guessed as Arabic, a detection slip on short text.",
+    "decision": "Shabnam and right-to-left rules for every app."
   },
   {
     "id": "toast-gallery",
@@ -231,7 +256,8 @@
     "what": "Every toast drawn for real with its sample words.",
     "whenToUse": "On a design page, to check all messages at once.",
     "whenNotToUse": "Never inside the app.",
-    "notes": "Could be a preview mode for MessageCatalog."
+    "notes": "Could be a preview mode for MessageCatalog.",
+    "decision": "Becomes Toasts across apps, with an app filter."
   },
   {
     "id": "tips-dialog",
@@ -240,6 +266,7 @@
     "what": "Six recording tips with hand-drawn doodles.",
     "whenToUse": "Before a first recording.",
     "whenNotToUse": "Never for steps people must follow, use the page itself.",
-    "notes": "Saved pick \"A little drawn\" boxes."
+    "notes": "Saved pick \"A little drawn\" boxes.",
+    "decision": "Comes in, on a Walkthrough and onboarding page."
   }
 ]

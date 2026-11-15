@@ -1,4 +1,28 @@
 /* Tangi base styles: page, text, headings, focus. In @layer base so app styles and Tailwind utilities always win. */
+
+/* Persian letters: Shabnam (SIL OFL), shipped in assets/fonts. unicode-range means it only loads when Persian is on screen. */
+@font-face {
+  font-family: "Tangi Shabnam";
+  src: url("../assets/fonts/Shabnam-WOL.woff2") format("woff2");
+  font-weight: 100 450;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Tangi Shabnam";
+  src: url("../assets/fonts/Shabnam-Medium-WOL.woff2") format("woff2");
+  font-weight: 451 550;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Tangi Shabnam";
+  src: url("../assets/fonts/Shabnam-Bold-WOL.woff2") format("woff2");
+  font-weight: 551 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
 @layer base {
   html,
   body {

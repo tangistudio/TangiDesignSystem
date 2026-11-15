@@ -1,0 +1,95 @@
+import type { CSSProperties, ReactNode } from "react";
+import type { ToastKind } from "./toast.js";
+/** Every Tangi app the catalog knows. An app with nothing listed yet still shows up, so it's clear what's missing. */
+export declare const APPS: readonly ["Tangi Voice", "Tangi Downloader", "Moosh Planner", "Tangi Tweak"];
+export type TangiApp = (typeof APPS)[number];
+/** One toast an app shows, as data: draw it with <Toast kind={t.kind} action={…}>{t.words}</Toast>. */
+export type CatalogToast = {
+    app: TangiApp;
+    /** The id the app calls it by: notify("freed", …). */
+    id: string;
+    kind: ToastKind;
+    /** The part of the app's catalog it belongs to ("Saving and files"). */
+    group: string;
+    /** Where it shows up: screen → control, and when. */
+    where: string;
+    /** The words, with sample values filled in. */
+    words: string;
+    /** The one action pill it carries, if any ("Try again", "Undo"). */
+    action?: string;
+};
+/** Every toast in every Tangi app. Add an app's list here as it's catalogued. */
+export declare const TOASTS: CatalogToast[];
+/** One keyboard shortcut an app answers to. `global` works on every screen; `screen` only where `where` says. */
+export type CatalogShortcut = {
+    /** In <Keys combo> form: "mod+1", "alt+space", "escape". */
+    combo: string;
+    action: string;
+    app: TangiApp;
+    scope: "global" | "screen";
+    /** For `screen` shortcuts: the screen or place it works in. */
+    where?: string;
+    note?: string;
+};
+/** Every shortcut in every Tangi app. */
+export declare const SHORTCUTS: CatalogShortcut[];
+/** A shortcut that means the same in every Tangi app. */
+export type SharedShortcut = {
+    combo: string;
+    action: string;
+    note?: string;
+};
+/** The shared set: an app that has the thing uses this combo for it, and never uses the combo for something else. */
+export declare const SHARED_SHORTCUTS: SharedShortcut[];
+/** The family name Tangi apps give Shabnam, so it never clashes with a Shabnam installed on the computer. */
+export declare const PERSIAN_FONT_FAMILY = "Tangi Shabnam";
+/** Arabic-script letters (Persian, Arabic, Urdu …) plus ZWNJ and the direction marks: what Shabnam covers. */
+export declare const PERSIAN_UNICODE_RANGE = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
+/** Shabnam in front of the system stack: Persian letters get Shabnam, everything else the system font. */
+export declare const PERSIAN_FONT_STACK = "\"Tangi Shabnam\", var(--tangi-font-sans, system-ui, sans-serif)";
+/** Has Persian or Arabic letters. */
+export declare const hasArabicScript: (text: string) => boolean;
+/** Has any right-to-left letters (Arabic script or Hebrew). */
+export declare const hasRtl: (text: string) => boolean;
+/** Which way the text reads, from its first strong letter (what dir="auto" does). */
+export declare const textDirection: (text: string) => "rtl" | "ltr";
+/**
+ * The font for a piece of text: Shabnam first when it has Persian or Arabic letters, the system font otherwise.
+ * The @font-face's unicode-range keeps Shabnam to those letters, so Latin words in the same line stay in the system font.
+ */
+export declare const scriptFont: (text: string) => "\"Tangi Shabnam\", var(--tangi-font-sans, system-ui, sans-serif)" | "var(--tangi-font-sans, system-ui, sans-serif)";
+/**
+ * Props for an element showing text that may be Persian: dir="auto" whenever it has right-to-left letters (names and
+ * text people type are never marked), and the font. Spread them: <span {...scriptProps(name)}>{name}</span>.
+ */
+export declare function scriptProps(text: string, { lang }?: {
+    lang?: string;
+}): {
+    dir?: "auto";
+    lang?: string;
+    style?: CSSProperties;
+};
+/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
+export declare const ltrPill: CSSProperties;
+/** Text that may be Persian, with the direction and font worked out for it. */
+export declare function ScriptText({ children, lang, className, style }: {
+    children: string;
+    lang?: string;
+    className?: string;
+    style?: CSSProperties;
+}): import("react").JSX.Element;
+/** A piece inside right-to-left text that should still read left to right (a pause pill, a size, a shortcut). */
+export declare function LtrPill({ children, style, className }: {
+    children: ReactNode;
+    style?: CSSProperties;
+    className?: string;
+}): import("react").JSX.Element;
+/**
+ * The @font-face rules for Shabnam (regular, medium, bold), Without-Latin files. The package already declares them in
+ * base.css (files in assets/fonts, SIL Open Font License); use this only to point at other copies.
+ */
+export declare function persianFontFace(files: {
+    regular: string;
+    medium?: string;
+    bold?: string;
+}): string;

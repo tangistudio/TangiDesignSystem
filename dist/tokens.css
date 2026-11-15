@@ -19,6 +19,7 @@
   --tangi-font-note: "Bradley Hand", "Segoe Print", "Ink Free", "Chalkboard SE", cursive;
   --tangi-font-hand: "Marker Felt", "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
   --tangi-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --tangi-font-persian: "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --tangi-text-tiny: 0.6875rem;
   --tangi-text-xs: 0.8125rem;
   --tangi-text-md: 0.875rem;

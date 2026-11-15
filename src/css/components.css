@@ -141,20 +141,20 @@
     height: 14px;
   }
 
-  /* Primary ("Ink"): the one main button is ink, not the theme colour. Dark in light mode, light in dark mode.
+  /* Primary ("Ink"): the one main button is ink, not the theme colour. Stop recording is primary too (old name: recording). Dark in light mode, light in dark mode.
      The theme colour stays for toggles, picks, focus and links. */
-  .tg-button--primary {
+  :is(.tg-button--primary, .tg-button--recording) {
     background-color: var(--tangi-ink);
     border-color: transparent;
     color: var(--tangi-app);
   }
-  .tg-button--primary:hover:not(:disabled) {
+  :is(.tg-button--primary, .tg-button--recording):hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--tangi-ink) 86%, var(--tangi-app));
   }
-  .tg-button--primary:active:not(:disabled) {
+  :is(.tg-button--primary, .tg-button--recording):active:not(:disabled) {
     background-color: color-mix(in srgb, var(--tangi-ink) 76%, var(--tangi-app));
   }
-  .tg-button--primary:disabled {
+  :is(.tg-button--primary, .tg-button--recording):disabled {
     background-color: color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app));
     color: var(--tangi-ink-faint);
     opacity: 1;
@@ -171,25 +171,18 @@
     --tg-control: color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app));
     --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app));
   }
-  .tg-button--secondary {
+  :is(.tg-button--secondary, .tg-button--soft) {
     background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
     border-color: transparent;
     color: var(--tangi-ink);
   }
-  .tg-button--secondary:hover:not(:disabled) {
+  :is(.tg-button--secondary, .tg-button--soft):hover:not(:disabled) {
     background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
   }
-  .tg-button--secondary:active:not(:disabled) {
+  :is(.tg-button--secondary, .tg-button--soft):active:not(:disabled) {
     background-color: var(--tangi-app-selected);
   }
 
-  .tg-button--recording {
-    background-color: var(--tangi-recording);
-    color: var(--tangi-on-recording);
-  }
-  .tg-button--recording:hover:not(:disabled) {
-    background-color: var(--tangi-recording-hover);
-  }
 
   .tg-button--ghost {
     background-color: transparent;
@@ -249,14 +242,6 @@
     z-index: 1;
   }
 
-  /* Soft: the calm choice next to a red action ("Keep it"). Peach, no outline. */
-  .tg-button--soft {
-    background-color: var(--tangi-app-selected);
-    color: var(--tangi-ink);
-  }
-  .tg-button--soft:hover:not(:disabled) {
-    background-color: var(--tangi-app-active);
-  }
 
   /* Danger: soft red (a red tint with deep red text). danger-solid: white on deep red, for the rare loud case. */
   .tg-button--danger {
@@ -481,10 +466,10 @@
   }
   /* In dark the toast is the lightest surface on screen, so secondary's usual dip (the page colour) nearly vanished
      on it (1.2:1). There it's a lighter pill instead: a little ink into the toast colour, a little more on hover. */
-  :where(.tangi-dark, [data-theme="dark"]) .tg-toast .tg-button--secondary {
+  :where(.tangi-dark, [data-theme="dark"]) .tg-toast :is(.tg-button--secondary, .tg-button--soft) {
     background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
   }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-toast .tg-button--secondary:hover:not(:disabled) {
+  :where(.tangi-dark, [data-theme="dark"]) .tg-toast :is(.tg-button--secondary, .tg-button--soft):hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--tangi-ink) 20%, var(--tangi-app-light-box));
   }
   .tg-toast__icon {
@@ -907,6 +892,10 @@
     width: 18px;
     flex-shrink: 0;
   }
+  /* Icons are all or nothing: a menu with no icons doesn't keep the empty space for one. */
+  .tg-menu:not(:has(.tg-menu__item > svg)) .tg-menu__gap {
+    display: none;
+  }
   .tg-menu__label {
     min-width: 0;
     flex: 1;
@@ -921,18 +910,46 @@
   .tg-menu__caret {
     color: var(--tangi-ink-faint);
   }
+  /* Dividers run edge to edge, like Tangi Voice's right-click menu. */
   .tg-menu__separator {
     height: 1px;
-    margin: 6px 10px;
+    margin: 4px -6px;
     background-color: var(--tangi-app-line);
   }
-  .tg-menu__heading {
-    padding: 8px 10px 4px;
+  /* A small title on top of a menu or picker ("Your voices"). */
+  .tg-menu__title {
+    padding: 6px 12px 4px;
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  }
+  /* What leads a row: an icon or emoji in an 18 px box, or a 28 px round picture (avatar). */
+  .tg-menu__media {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .tg-menu__media--avatar {
+    width: 28px;
+    height: 28px;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .tg-menu__media--avatar > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* MenuLabel: the same small title as a picker's, so every menu titles its rows one way. */
+  .tg-menu__heading {
+    padding: 6px 12px 4px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-xs);
+    font-weight: 600;
   }
 
   /* Settings: titled groups of rows on one card; label and hint on the left, the control on the right. */
@@ -958,28 +975,32 @@
     --tg-control: color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box));
     --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
   }
+  /* Tangi Voice's settings row: when the card is too narrow, the control moves under the words. */
   .tg-settings__row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    gap: 12px 24px;
     min-height: 64px;
-    padding: 14px 24px;
+    padding: 14px 20px;
   }
   .tg-settings__row + .tg-settings__row {
     border-top: 1px solid var(--tangi-app-line);
   }
   .tg-settings__text {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 16rem;
   }
   .tg-settings__label {
     display: block;
+    font-size: var(--tangi-text-sm);
     font-weight: 500;
   }
   .tg-settings__hint {
     margin-top: 2px;
     color: var(--tangi-ink-dull);
-    font-size: var(--tangi-text-xs);
+    font-size: var(--tangi-text-sm);
+    text-wrap: pretty;
   }
   .tg-settings__control {
     display: flex;

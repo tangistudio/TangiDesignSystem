@@ -81,7 +81,7 @@ export function ConfirmDialog({
         )}
         {extra && <div className="tg-confirm__extra">{extra}</div>}
         <div className="tg-confirm__actions">
-          <Button ref={keep} variant="soft" onClick={onClose}>
+          <Button ref={keep} variant="secondary" onClick={onClose}>
             {cancel}
           </Button>
           <Button variant="danger" onClick={() => (onConfirm(), onClose())}>

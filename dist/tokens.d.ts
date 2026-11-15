@@ -971,6 +971,7 @@ export declare const tokens: {
     "note": string;
     "hand": string;
     "display": string;
+    "persian": string;
   };
   "text": {
     "tiny": string;

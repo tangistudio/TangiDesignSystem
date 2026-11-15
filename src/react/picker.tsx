@@ -4,7 +4,8 @@ import { Button, cx } from "./components.js";
 import { Picked } from "./controls.js";
 import { CaretDown } from "./icons.js";
 
-export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode };
+/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead. */
+export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string };
 
 const GAP = 8;
 const EDGE = 8;
@@ -24,6 +25,7 @@ export function Picker<T extends string>({
   className,
   menuWidth = 256,
   footer,
+  title,
 }: {
   value: T;
   options: PickerOption<T>[];
@@ -37,6 +39,8 @@ export function Picker<T extends string>({
   className?: string;
   /** Menu width in px. */
   menuWidth?: number;
+  /** A small title on top of the rows ("Your voices"). */
+  title?: ReactNode;
   /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
   footer?: (close: () => void) => ReactNode;
 }) {
@@ -116,6 +120,7 @@ export function Picker<T extends string>({
       {open &&
         createPortal(
           <div ref={menu} className="tg-popover tg-picker__menu" style={style} onKeyDown={move}>
+            {title && <div className="tg-menu__title">{title}</div>}
             <div id={listId} role="listbox" aria-label={label} className="tg-picker__list">
               {options.map((o) => {
                 const on = o.value === value;
@@ -131,7 +136,13 @@ export function Picker<T extends string>({
                       close();
                     }}
                   >
-                    {o.icon}
+                    {o.avatar ? (
+                      <span className="tg-menu__media tg-menu__media--avatar">
+                        <img src={o.avatar} alt="" />
+                      </span>
+                    ) : (
+                      o.icon && <span className="tg-menu__media">{o.icon}</span>
+                    )}
                     <span className="tg-option__label">{o.label}</span>
                     {on && <Picked />}
                   </button>

@@ -14,3 +14,5 @@ export { TangiPair, type Scene } from "./mascot/TangiPair.js";
 export { Tangi, type Rig, type Pose } from "./mascot/Tangi.js";
 export { VoiceBars, type VoiceLink, type VoiceFrame } from "./mascot/VoiceBars.js";
 export type { Veins } from "./mascot/look.js";
+export * from "./pieces.js";
+export * from "./catalog.js";

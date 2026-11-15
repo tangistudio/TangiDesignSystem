@@ -1,15 +1,17 @@
 import { type ReactNode } from "react";
+/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead. */
 export type PickerOption<T extends string> = {
     value: T;
     label: string;
     icon?: ReactNode;
+    avatar?: string;
 };
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `row-hover`, the
  * pick `row-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows.
  */
-export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, }: {
+export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, title, }: {
     value: T;
     options: PickerOption<T>[];
     onChange: (v: T) => void;
@@ -22,6 +24,8 @@ export declare function Picker<T extends string>({ value, options, onChange, lab
     className?: string;
     /** Menu width in px. */
     menuWidth?: number;
+    /** A small title on top of the rows ("Your voices"). */
+    title?: ReactNode;
     /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
     footer?: (close: () => void) => ReactNode;
 }): import("react").JSX.Element;

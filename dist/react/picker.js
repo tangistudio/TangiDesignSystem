@@ -11,7 +11,7 @@ const EDGE = 8;
  * pick `row-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows.
  */
-export function Picker({ value, options, onChange, label, align = "end", variant = "secondary", className, menuWidth = 256, footer, }) {
+export function Picker({ value, options, onChange, label, align = "end", variant = "secondary", className, menuWidth = 256, footer, title, }) {
     const [open, setOpen] = useState(false);
     const trigger = useRef(null);
     const menu = useRef(null);
@@ -70,11 +70,11 @@ export function Picker({ value, options, onChange, label, align = "end", variant
         rows[(to + rows.length) % rows.length]?.focus();
     };
     return (_jsxs(_Fragment, { children: [_jsxs(Button, { ref: trigger, variant: variant, className: cx("tg-picker", className), "aria-label": `${label}: ${current?.label ?? ""}`, "aria-haspopup": "listbox", "aria-expanded": open, "aria-controls": open ? listId : undefined, onClick: () => (setStyle(hidden), setOpen((o) => !o)), onKeyDown: (e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true)), children: [current?.icon, _jsx("span", { className: "tg-picker__value", children: current?.label }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": open || undefined })] }), open &&
-                createPortal(_jsxs("div", { ref: menu, className: "tg-popover tg-picker__menu", style: style, onKeyDown: move, children: [_jsx("div", { id: listId, role: "listbox", "aria-label": label, className: "tg-picker__list", children: options.map((o) => {
+                createPortal(_jsxs("div", { ref: menu, className: "tg-popover tg-picker__menu", style: style, onKeyDown: move, children: [title && _jsx("div", { className: "tg-menu__title", children: title }), _jsx("div", { id: listId, role: "listbox", "aria-label": label, className: "tg-picker__list", children: options.map((o) => {
                                 const on = o.value === value;
                                 return (_jsxs("button", { type: "button", role: "option", "aria-selected": on, className: "tg-option tg-picker__option", onClick: () => {
                                         onChange(o.value);
                                         close();
-                                    }, children: [o.icon, _jsx("span", { className: "tg-option__label", children: o.label }), on && _jsx(Picked, {})] }, o.value));
+                                    }, children: [o.avatar ? (_jsx("span", { className: "tg-menu__media tg-menu__media--avatar", children: _jsx("img", { src: o.avatar, alt: "" }) })) : (o.icon && _jsx("span", { className: "tg-menu__media", children: o.icon })), _jsx("span", { className: "tg-option__label", children: o.label }), on && _jsx(Picked, {})] }, o.value));
                             }) }), footer && _jsx("div", { className: "tg-picker__footer", children: footer(() => close()) })] }), document.body)] }));
 }

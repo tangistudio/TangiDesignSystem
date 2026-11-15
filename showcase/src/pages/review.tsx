@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from "react";
-import { Button, Microphone, UploadSimple, PageHeader, SettingsGroup, SettingsRow, Segmented, SpeechBubble, Switch, Tile, Toast, useTheme } from "@tangi/design/react";
+import { Button, Chip, Microphone, UploadSimple, PageHeader, SettingsGroup, SettingsRow, Segmented, SpeechBubble, Switch, Tile, Toast, useTheme } from "@tangi/design/react";
 import { Icon, FolderLibraryIcon, AudioWave01Icon } from "@tangi/design/icons";
+import { FeelingPill, FeelingsMenu, LayoutTile, LayoutTiles, PausePill, PersonalUse, RecordingBars, StartPill, StartPills, StoryCard, ThemeTile, ThemeTiles } from "@tangi/design/react";
 import voiceItems from "../review/voice.json";
 
 /** One Tangi Voice piece, written by the Tangi Voice session (see showcase/src/review/voice.json). */
-type VoiceItem = { id: string; name: string; source?: string; what?: string; whenToUse?: string; whenNotToUse?: string; notes?: string };
+type VoiceItem = { id: string; name: string; source?: string; what?: string; whenToUse?: string; whenNotToUse?: string; notes?: string; decision?: string };
 
 const pictures = import.meta.glob("../review/voice/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const picture = (id: string, dark: boolean) => (dark && pictures[`../review/voice/${id}-dark.png`]) || pictures[`../review/voice/${id}.png`];
@@ -108,15 +109,44 @@ const SYSTEM: Record<string, { name: string; to: string; preview: ReactNode }> =
     ),
   },
   "start-tiles": {
-    name: "Tile",
-    to: "#/actions/tiles",
+    name: "StartPill",
+    to: "#/actions/picture-tiles",
     preview: (
-      <div className="grid w-[420px] grid-cols-2 gap-3">
-        <Tile icon={Microphone} label="Record" description="Read it out loud" />
-        <Tile icon={UploadSimple} label="Upload" description="Got a clip already?" />
-      </div>
+      <StartPills>
+        <StartPill icon={Microphone} label="Record" />
+        <StartPill icon={UploadSimple} label="Upload" />
+      </StartPills>
     ),
   },
+  "theme-tiles": {
+    name: "ThemeTile",
+    to: "#/actions/picture-tiles",
+    preview: (
+      <ThemeTiles>
+        <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent)" }} selected />
+        <ThemeTile name="Blue" colors={{ strong: "var(--tangi-blue)" }} />
+        <ThemeTile name="Green" colors={{ strong: "var(--tangi-green)" }} />
+      </ThemeTiles>
+    ),
+  },
+  "layout-tiles": {
+    name: "LayoutTile",
+    to: "#/actions/picture-tiles",
+    preview: (
+      <LayoutTiles>
+        <LayoutTile kind="side" selected />
+        <LayoutTile kind="top" />
+        <LayoutTile kind="dock" />
+        <LayoutTile kind="floatie" />
+      </LayoutTiles>
+    ),
+  },
+  "story-card": { name: "StoryCard", to: "#/forms/script", preview: <StoryCard>{"Here's a little story about two tangerines.\nThey have lovely voices."}</StoryCard> },
+  "recording-pill": { name: "RecordingBars", to: "#/forms/script", preview: <RecordingBars onStop={() => {}} onCancel={() => {}} /> },
+  "pause-pill": { name: "PausePill", to: "#/content/pills", preview: <span className="text-lg">Wait <PausePill seconds={1.5} /> for it.</span> },
+  "feeling-pill": { name: "FeelingPill", to: "#/content/pills", preview: <span className="text-lg">That was fun <FeelingPill emoji="😂" word="laugh" /></span> },
+  "feelings-menu": { name: "FeelingsMenu", to: "#/overlays/rich-menus", preview: <FeelingsMenu value="laugh" onPick={() => {}} /> },
+  "personal-mark": { name: "PersonalUse", to: "#/overlays/rich-menus", preview: <span className="flex items-center gap-2">Kokoro <PersonalUse /></span> },
   "speech-bubble": { name: "SpeechBubble", to: "#/little/little", preview: <SpeechBubble>Hi! We're Tangi.</SpeechBubble> },
 };
 
@@ -137,7 +167,7 @@ export function Review() {
       <h1 className="tg-page-title">Review</h1>
       <p className="tg-page-subtitle mt-2">Tangi Voice next to the design system, one piece at a time.</p>
       <p className="text-ink-dull mt-1 text-sm">
-        {items.length} pieces: {items.length - only} look different, {only} are only in Tangi Voice.
+        {items.length} pieces: {items.length - only} look different, {only} are only in Tangi Voice. {items.filter((i) => i.decision).length} decided.
       </p>
 
       <div className="mt-10 space-y-6">
@@ -151,10 +181,16 @@ export function Review() {
                 {it.what && <span className="text-ink-dull text-sm">{it.what}</span>}
               </div>
 
+              {it.decision && (
+                <p className="text-ink mt-3 flex items-baseline gap-2 text-sm">
+                  <Chip tone="green">Decided</Chip>
+                  {it.decision}
+                </p>
+              )}
               <div className="mt-5 grid gap-4 md:grid-cols-2">
                 <div>
                   <div className="tg-label mb-2">Tangi Voice</div>
-                  <Stage empty="Waiting for a picture from Tangi Voice.">{pic && <img src={pic} alt={`${it.name} in Tangi Voice`} className="max-h-80 max-w-full rounded-xl" />}</Stage>
+                  <Stage empty="Waiting for a picture from Tangi Voice.">{pic && <img src={pic} alt={`${it.name} in Tangi Voice`} className="max-w-full rounded-xl" onLoad={(e) => (e.currentTarget.style.width = `${e.currentTarget.naturalWidth / 2}px`)} />}</Stage>
                   {it.source && <code className="text-ink-faint mt-2 block text-xs">{it.source}</code>}
                 </div>
                 <div>

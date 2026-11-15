@@ -1,1 +1,485 @@
-export {};
+import { useState, type ReactNode } from "react";
+import {
+  ArrowRight,
+  Button,
+  Chip,
+  ColonMenu,
+  Count,
+  FEELINGS,
+  FeelingPill,
+  FeelingsMenu,
+  FileAudio,
+  Folder,
+  Gear,
+  LanguageMenu,
+  LayoutTile,
+  LayoutTiles,
+  Laptop,
+  Microphone,
+  PausePill,
+  Picker,
+  QualityMenu,
+  Rail,
+  RailButton,
+  RecordingBars,
+  ScriptBox,
+  SpeakWave,
+  StartPill,
+  StartPills,
+  StoryCard,
+  TangiPair,
+  ThemeTile,
+  ThemeTiles,
+  UploadSimple,
+  VoiceSpark,
+  Walkthrough,
+  type ColonItem,
+  type LayoutKind,
+  type RailLook,
+} from "@tangi/design/react";
+import { Icon, TranslateIcon, SmileIcon, HourglassIcon, FileEditIcon, BubbleChatIcon, VolumeLowIcon, Door01Icon, Route01Icon, Timer02Icon } from "@tangi/design/icons";
+import { BothThemes, Example, Page, Section } from "../ui";
+
+const Translate = (p: { size?: number }) => <Icon icon={TranslateIcon} {...p} />;
+const Smile = (p: { size?: number }) => <Icon icon={SmileIcon} {...p} />;
+const Hourglass = (p: { size?: number }) => <Icon icon={HourglassIcon} {...p} />;
+
+// ---------- Pills ----------
+
+export function PillsPage() {
+  const [open, setOpen] = useState<string>();
+  return (
+    <Page title="Pills in text" intro="Small labels, in text and around it.">
+      <Example
+        title="Pause and feeling pills"
+        note="They sit inside the words as one solid piece, in the theme colour."
+        use="A tag inside text, like a pause or a laugh."
+        avoid="A tag outside text. Use a chip."
+        code={`<PausePill seconds={1} onClick={edit} />\n<FeelingPill emoji="😂" word="laugh" onClick={edit} />`}
+      >
+        <p className="m-0 max-w-2xl text-lg leading-relaxed">
+          Welcome back. Today we're looking at three small changes.{" "}
+          <PausePill seconds={1} open={open === "pause"} onClick={() => setOpen(open === "pause" ? undefined : "pause")} />{" "}
+          They make a big difference
+          <FeelingPill emoji="😂" word="laugh" open={open === "laugh"} onClick={() => setOpen(open === "laugh" ? undefined : "laugh")} /> honestly.
+        </p>
+        <p className="text-ink-dull mt-4 mb-0 text-sm">
+          Just the emoji: <FeelingPill emoji="😮‍💨" word="sigh" emojiOnly /> and a still one on a card: <PausePill seconds={0.5} />
+        </p>
+      </Example>
+      <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips and counts sit outside it.">
+        <BothThemes>
+          <div className="flex flex-wrap items-center gap-3">
+            <PausePill seconds={1} />
+            <FeelingPill emoji="😂" word="laugh" />
+            <Chip>Draft</Chip>
+            <Chip variant="accent">Today</Chip>
+            <Chip tone="green">Done</Chip>
+            <Chip variant="outline">Tag</Chip>
+            <Count>3/7</Count>
+          </div>
+        </BothThemes>
+      </Example>
+    </Page>
+  );
+}
+
+// ---------- Picture tiles ----------
+
+const THEMES: [string, string][] = [
+  ["Tangi", "var(--tangi-accent)"],
+  ["Blue", "var(--tangi-blue)"],
+  ["Teal", "var(--tangi-teal)"],
+  ["Green", "var(--tangi-green)"],
+  ["Amber", "var(--tangi-amber)"],
+  ["Red", "var(--tangi-red)"],
+  ["Pink", "var(--tangi-pink)"],
+  ["Purple", "var(--tangi-purple)"],
+  ["Stone", "var(--tangi-stone)"],
+];
+
+export function PickTilesPage() {
+  const [theme, setTheme] = useState("Tangi");
+  const [layout, setLayout] = useState<LayoutKind>("side");
+  const [start, setStart] = useState("");
+  return (
+    <Page title="Theme & layout tiles" intro="Choices you see before you pick.">
+      <Example
+        title="Theme tiles"
+        note="A tiny window in each theme's colours. The picked one gets the accent ring and a light tick."
+        use="Picking a colour theme."
+        avoid="Anything that isn't a look. Use a picker."
+        code={`<ThemeTiles>\n  <ThemeTile name="Blue" colors={{ strong: "var(--tangi-blue)" }} selected={theme === "blue"} onClick={() => setTheme("blue")} />\n</ThemeTiles>`}
+      >
+        <ThemeTiles className="max-w-3xl">
+          {THEMES.map(([name, strong]) => (
+            <ThemeTile key={name} name={name} colors={{ strong }} selected={theme === name} onClick={() => setTheme(name)} />
+          ))}
+        </ThemeTiles>
+      </Example>
+      <Example
+        title="Layout tiles"
+        note="Where the menu sits, drawn small. Every layout shows the same page card."
+        use="Picking where the menu sits."
+        avoid="Choices you can't draw. Use a segmented control."
+        code={`<LayoutTiles>\n  <LayoutTile kind="side" selected={layout === "side"} onClick={() => setLayout("side")} />\n</LayoutTiles>`}
+      >
+        <BothThemes>
+          <LayoutTiles>
+            {(["side", "top", "dock", "floatie"] as const).map((k) => (
+              <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
+            ))}
+          </LayoutTiles>
+        </BothThemes>
+      </Example>
+      <Example
+        title="Start pills"
+        note="A white pill with a tinted icon well and a short name."
+        use="A first step with a few ways in."
+        avoid="A normal action. Use a button."
+        code={`<StartPills>\n  <StartPill icon={Microphone} label="Record" onClick={record} />\n  <StartPill icon={Laptop} label="System audio" onClick={listen} />\n  <StartPill icon={UploadSimple} label="Upload" onClick={upload} />\n</StartPills>`}
+      >
+        <StartPills>
+          <StartPill icon={Microphone} label="Record" onClick={() => setStart("Record")} />
+          <StartPill icon={Laptop} label="System audio" onClick={() => setStart("System audio")} />
+          <StartPill icon={UploadSimple} label="Upload" onClick={() => setStart("Upload")} />
+        </StartPills>
+        <p className="text-ink-dull mt-4 mb-0 text-center text-sm">{start ? `You picked ${start}.` : "Pick one."}</p>
+      </Example>
+    </Page>
+  );
+}
+
+// ---------- Rail ----------
+
+const PLACES = [
+  { id: "speak", label: "Speak", icon: SpeakWave },
+  { id: "voices", label: "Voices", icon: VoiceSpark },
+  { id: "projects", label: "Projects", icon: Folder },
+  { id: "clips", label: "Your clips", icon: FileAudio },
+];
+const LOOKS: [RailLook, string][] = [
+  ["peach", "Peach pill"],
+  ["ink", "Ink pill"],
+  ["grey", "Soft grey"],
+  ["outline", "Outline"],
+  ["line", "Line"],
+  ["dot", "Dot"],
+  ["bold", "Bold only"],
+];
+
+function DemoRail({ look, place, setPlace, tall = true }: { look: RailLook; place: string; setPlace: (p: string) => void; tall?: boolean }) {
+  return (
+    <Rail
+      items={PLACES}
+      value={place}
+      onChange={setPlace}
+      look={look}
+      logo={<TangiPair only="big" height={40} followPointer={false} />}
+      footer={
+        <RailButton label="Settings" current={place === "settings"} onClick={() => setPlace("settings")}>
+          <Gear size={22} />
+        </RailButton>
+      }
+      style={{ minHeight: tall ? 440 : undefined }}
+    />
+  );
+}
+
+export function RailPage() {
+  const [place, setPlace] = useState("speak");
+  const [look, setLook] = useState<RailLook>("peach");
+  return (
+    <Page title="Icon rail" intro="The menu down the left, with icons and their names.">
+      <Example
+        title="Rail next to the sidebar"
+        note="The rail fits four or five places. The sidebar fits more, with longer names."
+        use="An app with four or five main places."
+        avoid="More places than that. Use the sidebar."
+        code={`<Rail\n  items={[{ id: "speak", label: "Speak", icon: SpeakWave }, …]}\n  value={place}\n  onChange={setPlace}\n  look="peach"\n  logo={<TangiPair only="big" height={40} />}\n  footer={<RailButton label="Settings" onClick={openSettings}><Gear size={22} /></RailButton>}\n/>`}
+      >
+        <div className="flex flex-wrap items-start gap-10">
+          <div className="bg-app rounded-2xl">
+            <DemoRail look={look} place={place} setPlace={setPlace} />
+          </div>
+          <nav aria-label="Sidebar" className="flex w-56 flex-col gap-1">
+            {[...PLACES, { id: "settings", label: "Settings", icon: Gear }].map(({ id, label, icon: I }) => (
+              <a key={id} className="tg-nav-item" aria-current={place === id ? "page" : undefined} onClick={() => setPlace(id)}>
+                <I />
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex flex-col gap-2">
+            <div className="tg-label">Look</div>
+            {LOOKS.map(([id, name]) => (
+              <label key={id} className="flex cursor-pointer items-center gap-2 text-sm">
+                <input type="radio" name="rail-look" checked={look === id} onChange={() => setLook(id)} />
+                {name}
+              </label>
+            ))}
+          </div>
+        </div>
+      </Example>
+      <Section title="Every look" intro="Peach is the default. The others come from Tangi Voice's design options.">
+        <div className="flex flex-wrap gap-4">
+          {LOOKS.map(([id, name]) => (
+            <div key={id} className="border-app-line flex flex-col items-center rounded-2xl border pb-3">
+              <DemoRail look={id} place={place} setPlace={setPlace} tall={false} />
+              <span className="text-ink-dull text-xs">{name}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </Page>
+  );
+}
+
+// ---------- Script ----------
+
+const STORY = `Here's a little story about two tangerines.
+They have lovely voices, but hate recording every time.
+Got your own words? Paste them in and read those.
+Nobody will be sour about it.
+
+Every week, the tangerines have a team meeting.
+They talk about what they learned and what worked.`;
+
+export function ScriptPage() {
+  const [text, setText] = useState("Welcome back. Today we're looking at three small changes.");
+  const [voice, setVoice] = useState("sepi");
+  const [quality, setQuality] = useState("natural");
+  const [lang, setLang] = useState("en");
+  const [level, setLevel] = useState<number>();
+  return (
+    <Page title="Script box & recording" intro="Where people write what to say and read it out.">
+      <Example
+        title="Script box"
+        note="A white card with 18 px text and its controls in the footer."
+        use="The one place people type what to say."
+        avoid="A short answer. Use an input."
+        code={`<ScriptBox\n  value={text}\n  onChange={(e) => setText(e.target.value)}\n  footer={<><Picker … /><Picker … /></>}\n  actions={<Button variant="primary">Make clip <ArrowRight /></Button>}\n/>`}
+      >
+        <ScriptBox
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Type what to say"
+          aria-label="What to say"
+          footer={
+            <div className="flex flex-wrap items-center gap-2">
+              <Picker label="Voice" title="Your voices" value={voice} onChange={setVoice} options={[{ value: "sepi", label: "Sepi New" }, { value: "pear", label: "Pear" }]} align="start" />
+              <Picker label="Quality" value={quality} onChange={setQuality} options={[{ value: "quick", label: "Quick" }, { value: "natural", label: "Natural" }, { value: "feelings", label: "Feelings" }]} align="start" />
+              <Picker label="Language" value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "fa", label: "Persian" }]} align="start" />
+            </div>
+          }
+          actions={
+            <>
+              <Button size="icon-lg" aria-label="Add a feeling" title="Add a feeling">
+                <Smile />
+              </Button>
+              <Button size="icon-lg" aria-label="Add a pause" title="Add a pause">
+                <Hourglass />
+              </Button>
+              <Button variant="primary">
+                Make clip <ArrowRight />
+              </Button>
+            </>
+          }
+        />
+      </Example>
+      <Example
+        title="Story card"
+        note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
+        use="A script someone reads out loud."
+        avoid="Normal text. Use a card."
+        code={`<StoryCard art={<TangiPair height={90} />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
+      >
+        <div className="mx-auto max-w-2xl pt-14">
+          <StoryCard
+            art={<TangiPair height={90} followPointer={false} />}
+            action={
+              <Button size="icon" variant="ghost" aria-label="Script language" title="Script language">
+                <Translate />
+              </Button>
+            }
+          >
+            {STORY}
+          </StoryCard>
+        </div>
+      </Example>
+      <Example
+        title="Recording bars"
+        note="Seven tangerine bars move with the mic. Stop recording is the normal primary button."
+        use="While the mic is recording."
+        avoid="Playing audio back. Use the waveform."
+        code={`<RecordingBars level={micLevel} onCancel={cancel} onStop={stop} />`}
+      >
+        <RecordingBars level={level} onCancel={() => setLevel(undefined)} onStop={() => setLevel(undefined)} />
+        <div className="mt-6 flex items-center justify-center gap-3 text-sm">
+          <span className="text-ink-dull">Level</span>
+          <input type="range" min={0} max={1} step={0.01} value={level ?? 0} onChange={(e) => setLevel(+e.target.value)} aria-label="Mic level" />
+          <Button size="sm" variant="ghost" onClick={() => setLevel(undefined)}>
+            Idle
+          </Button>
+        </div>
+      </Example>
+    </Page>
+  );
+}
+
+// ---------- Rich menus ----------
+
+const LANGUAGES = [
+  { id: "en", name: "English" },
+  { id: "zh", name: "Chinese", native: "中文" },
+  { id: "ja", name: "Japanese", native: "日本語" },
+  { id: "es", name: "Spanish", native: "Español" },
+  { id: "fr", name: "French", native: "français" },
+  { id: "de", name: "German", native: "Deutsch" },
+  { id: "fa", name: "Persian", native: "فارسی" },
+  { id: "ru", name: "Russian", native: "Русский" },
+];
+const QUALITIES = [
+  { id: "quick", title: "Quick", hint: "Smaller models. For Macs under 16 GB." },
+  { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up." },
+  { id: "feelings", title: "Feelings", hint: "For expressing emotions." },
+];
+const MODELS = {
+  quick: [{ id: "kokoro", name: "Kokoro", by: "hexgrad", size: "0.3 GB", about: "Fast and clear. English and a few more." }],
+  natural: [{ id: "qwen", name: "Qwen3 TTS", by: "Alibaba", size: "3.4 GB", about: "Very natural. 10 languages." }],
+  feelings: [
+    { id: "turbo", name: "Chatterbox Turbo", by: "Resemble AI", size: "3.0 GB", about: "Laughs, sighs and more. English only." },
+    { id: "omni", name: "OmniVoice", by: "k2-fsa", size: "1.6 GB", about: "Laughs and sighs. 646 languages.", personal: true },
+    { id: "fish", name: "Fish Audio S2 Pro", by: "Fish Audio", size: "6.7 GB", about: "Laughs and whispers. 80+ languages.", personal: true },
+  ],
+};
+const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
+const COLON: ColonItem[] = [
+  { kind: "feeling", feeling: feeling("sigh") },
+  { kind: "feeling", feeling: feeling("shush") },
+  { kind: "feeling", feeling: feeling("sniff") },
+  { kind: "pause", seconds: 0.5 },
+  { kind: "pause", seconds: 1 },
+];
+
+function Stage({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap items-start gap-6">{children}</div>;
+}
+
+export function RichMenusPage() {
+  const [feelingId, setFeelingId] = useState("laugh");
+  const [active, setActive] = useState(0);
+  const [quality, setQuality] = useState("feelings");
+  const [open, setOpen] = useState("feelings");
+  const [model, setModel] = useState("turbo");
+  const [lang, setLang] = useState("en");
+  return (
+    <Page title="Menus with pictures" intro="Menus with a title and an emoji, icon or picture on each row.">
+      <Example
+        title="Feelings menu"
+        note="An 18 px emoji on each row. The pick is the picker's tint and tick."
+        use="Adding or changing a feeling."
+        avoid="Actions. Use a normal menu."
+        code={`<FeelingsMenu value={feeling} onPick={setFeeling} />`}
+      >
+        <Stage>
+          <FeelingsMenu value={feelingId} onPick={setFeelingId} />
+        </Stage>
+      </Example>
+      <Example
+        title="Colon menu"
+        note="Opens on a colon that starts a word, so 10:30 never opens it."
+        use="Quick inserts while typing."
+        avoid="Anything that changes more than the text."
+        code={`<ColonMenu items={matches} active={active} onActive={setActive} onPick={insert} />`}
+      >
+        <Stage>
+          <ColonMenu items={COLON} active={active} onActive={setActive} onPick={() => {}} />
+        </Stage>
+      </Example>
+      <Example
+        title="Quality menu with models"
+        note="Each row opens the models it can use. Models free for personal use only carry a small chip."
+        use="Picking an option and, one level in, how it's made."
+        avoid="A single list. Use a picker."
+        code={`<QualityMenu\n  options={qualities} value={quality} open={open} onOpen={setOpen}\n  models={modelsFor(open)} model={model} onPickModel={pick}\n  modelsTitle="Models that support feelings"\n/>`}
+      >
+        <QualityMenu
+          options={QUALITIES}
+          value={quality}
+          open={open}
+          onOpen={setOpen}
+          models={MODELS[open as keyof typeof MODELS]}
+          model={quality === open ? model : undefined}
+          onPickModel={(m) => (setQuality(open), setModel(m))}
+          modelsTitle={open === "feelings" ? "Models that support feelings" : `${QUALITIES.find((q) => q.id === open)?.title} models`}
+        />
+      </Example>
+      <Example
+        title="Language menu"
+        note="Search on top and each language's own name under it."
+        use="A long list people search."
+        avoid="A short list. Use a picker."
+        code={`<LanguageMenu languages={languages} value={lang} onPick={setLang} />`}
+      >
+        <Stage>
+          <LanguageMenu languages={LANGUAGES} value={lang} onPick={setLang} placeholder="Find a language (646)" maxHeight={300} />
+        </Stage>
+      </Example>
+    </Page>
+  );
+}
+
+// ---------- Walkthrough ----------
+
+const TIPS = [
+  { art: <Icon icon={FileEditIcon} size={44} />, lines: ["Read it once first,", "or bring your own words."] },
+  { art: <Icon icon={BubbleChatIcon} size={44} />, lines: ["Talk like you're", "telling a friend."] },
+  { art: <Icon icon={VolumeLowIcon} size={44} />, lines: ["No need to be loud.", "Your normal voice is best."] },
+  { art: <Icon icon={Door01Icon} size={44} />, lines: ["Find a quiet room."] },
+  { art: <Icon icon={Route01Icon} size={44} />, lines: ["Stumble? Don't worry,", "just keep going."] },
+  { art: <Icon icon={Timer02Icon} size={44} />, lines: ["About 30 seconds", "is plenty."] },
+];
+
+export function WalkthroughPage() {
+  const [hide, setHide] = useState(false);
+  const [showing, setShowing] = useState(false);
+  const [step, setStep] = useState("");
+  return (
+    <Page title="Walkthrough & onboarding" intro="The first-run flow: a way in, a few tips, then the script.">
+      <Example
+        title="1. Pick a way in"
+        note="Start pills for the first step."
+        use="A first step with a few ways in."
+        avoid="A normal action. Use a button."
+      >
+        <StartPills>
+          <StartPill icon={Microphone} label="Record" onClick={() => (setStep("Record"), setShowing(true))} />
+          <StartPill icon={Laptop} label="System audio" onClick={() => setStep("System audio")} />
+          <StartPill icon={UploadSimple} label="Upload" onClick={() => setStep("Upload")} />
+        </StartPills>
+        <p className="text-ink-dull mt-4 mb-0 text-center text-sm">{step ? `You picked ${step}.` : "Record opens the tips."}</p>
+      </Example>
+      <Example
+        title="2. Before you start"
+        note="Six short tips in lightly drawn boxes. Break each tip's lines by hand."
+        use="Before a first recording."
+        avoid="Steps people must follow. Put those on the page itself."
+        code={`<Walkthrough tips={tips} hide={hide} onHide={setHide} onDone={start} />`}
+      >
+        <div className="flex justify-center">
+          <Walkthrough inline tips={TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(true)} />
+        </div>
+        <div className="mt-4 flex justify-center">
+          <Button onClick={() => setShowing(true)}>Open it as a dialog</Button>
+        </div>
+        {showing && <Walkthrough tips={TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(false)} />}
+      </Example>
+      <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud." avoid="Normal text. Use a card.">
+        <div className="mx-auto max-w-2xl pt-14">
+          <StoryCard art={<TangiPair height={90} followPointer={false} />}>{STORY}</StoryCard>
+        </div>
+      </Example>
+    </Page>
+  );
+}

@@ -6,8 +6,9 @@ import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
 /* Cosy, the Tangi tooltip. Timing and placement, shared by every tooltip:
    - shows after 500 ms of hovering, at once on keyboard focus; if another tip closed in the last 400 ms it shows at
      once too, so scanning a toolbar doesn't make you wait each time;
-   - centred on what it points at, 6 px away: above it, below if there's no room; it only shifts sideways to stay on
-     screen, and its tail (in the middle) still points at the target's centre;
+   - 6 px from what it points at, centred under it; above it only if there's no room below;
+   - if centred it would run off the screen, it lines up with the target's left edge (or right edge) instead, and its
+     tail still points at the target's centre;
    - rendered in a portal on <body> (position: fixed), so a container's overflow or outline can never clip it;
    - hides on pointer leave, click, scroll or Esc. */
 export const TIP_DELAY = 500;
@@ -40,8 +41,13 @@ function Floating({ target, children }) {
             return;
         const { width, height } = el.getBoundingClientRect();
         const cx = target.left + target.width / 2;
-        const down = target.top - TIP_GAP - height < EDGE;
-        const left = Math.min(Math.max(cx - width / 2, EDGE), innerWidth - width - EDGE);
+        const down = target.bottom + TIP_GAP + height <= innerHeight - EDGE || target.top - TIP_GAP - height < EDGE;
+        let left = cx - width / 2;
+        if (left < EDGE)
+            left = target.left;
+        else if (left + width > innerWidth - EDGE)
+            left = target.right - width;
+        left = Math.min(Math.max(left, EDGE), innerWidth - width - EDGE);
         setBelow(down);
         setStyle({
             position: "fixed",

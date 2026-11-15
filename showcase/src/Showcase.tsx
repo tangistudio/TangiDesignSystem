@@ -43,6 +43,8 @@ import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, Tables
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE, Principles } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { Review } from "./pages/review";
+import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
+import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "./friends/big.png";
 import smallFriend from "./friends/small.png";
 
@@ -90,6 +92,8 @@ const AREAS: Area[] = [
       { id: "type", label: "Type", page: Type },
       { id: "shape", label: "Shape", page: Shape },
       { id: "motion", label: "Motion", page: Motion },
+      { id: "persian", label: "Persian & right to left", page: PersianPage },
+      { id: "shortcuts", label: "Shortcuts", page: ShortcutsPage },
     ],
   },
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
@@ -102,6 +106,7 @@ const AREAS: Area[] = [
     pages: [
       { id: "buttons", label: "Buttons", page: Buttons },
       { id: "tiles", label: "Tiles", page: Tiles },
+      { id: "picture-tiles", label: "Theme & layout tiles", page: PickTilesPage },
     ],
   },
   {
@@ -112,6 +117,7 @@ const AREAS: Area[] = [
     icon: InputTextIcon,
     pages: [
       { id: "inputs", label: "Inputs & fields", page: Inputs },
+      { id: "script", label: "Script box & recording", page: ScriptPage },
       { id: "pickers", label: "Pickers", page: Pickers },
       { id: "tabs", label: "Tabs, radios & text", page: TabsPage },
       { id: "settings", label: "Settings", page: SettingsPage },
@@ -128,8 +134,10 @@ const AREAS: Area[] = [
       { id: "lists", label: "Lists", page: Lists },
       { id: "board", label: "Board", page: BoardPage },
       { id: "chips", label: "Chips, counts & dots", page: Chips },
+      { id: "pills", label: "Pills in text", page: PillsPage },
       { id: "progress", label: "Progress", page: ProgressPage },
       { id: "loading", label: "Loading", page: Loading },
+      { id: "walkthrough", label: "Walkthrough & onboarding", page: WalkthroughPage },
     ],
   },
   {
@@ -141,9 +149,12 @@ const AREAS: Area[] = [
     pages: [
       { id: "dialogs", label: "Dialogs", page: Dialogs },
       { id: "menus", label: "Menus & popovers", page: Menus },
+      { id: "rich-menus", label: "Menus with pictures", page: RichMenusPage },
       { id: "tooltip", label: "Tooltip", page: Tooltips },
       { id: "toasts", label: "Toasts", page: Toasts },
+      { id: "toasts-apps", label: "Toasts across apps", page: ToastsAcrossApps },
       { id: "navigation", label: "Navigation", page: Navigation },
+      { id: "rail", label: "Icon rail", page: RailPage },
     ],
   },
   {
