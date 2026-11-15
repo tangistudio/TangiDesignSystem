@@ -433,10 +433,10 @@ function Home() {
         {(
           [
             ["Docs & foundations", "Principles, colour, type and setup.", href(firstOf("Docs")), <AreaMark area={firstOf("Docs")} />],
-            ["Brand", "Icons, the tangerines and their fruit friends.", href(firstOf("Brand")), <AreaMark area={firstOf("Brand")} />],
+            ["Brand", "Icons, the tangerines and friends.", href(firstOf("Brand")), <AreaMark area={firstOf("Brand")} />],
             [
               "Changelog",
-              `Every version and what changed, now v${tokens.version}.`,
+              "Every version and what changed.",
               "#/changelog",
               <span className="bg-row-selected text-accent grid size-10 shrink-0 place-items-center rounded-xl">
                 <Icon icon={TaskDaily01Icon} size={22} />
@@ -446,7 +446,10 @@ function Home() {
         ).map(([title, line, to, mark]) => (
           <a key={title} href={to} className="ds-box bg-app-box rounded-card flex flex-col gap-2 p-6 no-underline">
             {mark}
-            <span className="text-ink mt-2 text-lg font-semibold">{title}</span>
+            <span className="text-ink mt-2 flex items-center gap-2 text-lg font-semibold">
+              {title}
+              {to === "#/changelog" && <Chip>v{tokens.version}</Chip>}
+            </span>
             <span className="text-ink-dull text-sm">{line}</span>
           </a>
         ))}
