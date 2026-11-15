@@ -327,8 +327,8 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <img src={TANGI} alt="" className="size-8" />
         <span className="text-ink text-lg font-bold tracking-tight">Tangi Design System</span>
       </a>
-      <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in each version">
-        v{tokens.version} · Changelog
+      <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
+        v{tokens.version}
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
         {SECTIONS.map((s) => (
