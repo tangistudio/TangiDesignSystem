@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, MagnifyingGlass, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { Button, Chip, MagnifyingGlass, TangiPair, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -406,23 +406,20 @@ function Home() {
   return (
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
-        <svg className="ds-hero__tangerine" viewBox="0 0 200 200" aria-hidden="true">
-          <g transform="rotate(-22 100 112)">
-            <path className="ds-t-body" d="M100 50C88 40 64 38 44 50 22 64 12 90 14 118c2 42 40 70 86 70s84-28 86-70c2-28-8-54-30-68-20-12-44-10-56 0z" />
-            <path className="ds-t-shine" d="M42 92c6-16 18-26 32-30" />
-            <g className="ds-t-dots">
-              <circle cx="62" cy="128" r="2.6" />
-              <circle cx="76" cy="150" r="2.2" />
-              <circle cx="132" cy="96" r="2.4" />
-              <circle cx="148" cy="134" r="2.6" />
-              <circle cx="120" cy="160" r="2.2" />
-              <circle cx="96" cy="82" r="2" />
-            </g>
-            <path className="ds-t-stem" d="M98 50c0-6 1-11 4-15" />
-            <path className="ds-t-leaf" d="M100 38C92 22 70 16 50 24c8 18 30 24 50 14z" />
-            <path className="ds-t-leaf2" d="M102 38c6-14 22-20 38-14-6 15-22 21-38 14z" />
-          </g>
-        </svg>
+        <div className="ds-friend ds-friend--big" aria-hidden="true">
+          <TangiPair only="big" height={150} />
+          <span className="ds-held" style={{ "--hand": "var(--tangi-tangerine)" } as CSSProperties}>
+            <span className="ds-held__swatch" style={{ background: "var(--tangi-accent)" }} />
+            accent
+          </span>
+        </div>
+        <div className="ds-friend ds-friend--small" aria-hidden="true">
+          <TangiPair only="small" height={150} />
+          <span className="ds-held" style={{ "--hand": "var(--tangi-tangerine-light)" } as CSSProperties}>
+            <span className="ds-held__swatch" style={{ background: "var(--tangi-leaf)" }} />
+            leaf
+          </span>
+        </div>
         <a href="#/changes" className="ds-pill no-underline">
           <Sparkle weight="bold" /> What's new in v{tokens.version} <span aria-hidden>›</span>
         </a>

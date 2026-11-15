@@ -88,42 +88,62 @@
   background-color: var(--tangi-app-box);
   text-align: center;
 }
-/* A quiet tangerine peeking in at the top right: a soft circle and a small leaf. */
-.ds-hero__tangerine {
+/* The Tangi pair sits on either side of the title, each holding a token. */
+.ds-friend {
   position: absolute;
-  top: -14px;
-  right: -60px;
-  width: 240px;
-  height: 240px;
-  pointer-events: none;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.ds-hero__tangerine .ds-t-body {
-  fill: color-mix(in srgb, var(--tangi-accent) 26%, var(--tangi-app-box));
+.ds-friend--big {
+  left: 48px;
 }
-.ds-hero__tangerine .ds-t-shine {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 7;
-  stroke-linecap: round;
-  opacity: 0.55;
+.ds-friend--small {
+  right: 56px;
+  top: 126px;
 }
-:where(.tangi-dark, [data-theme="dark"]) .ds-hero__tangerine .ds-t-shine {
-  opacity: 0.12;
+.ds-held {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -34px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background-color: var(--tangi-app-box);
+  box-shadow: 0 0 0 1px var(--tangi-app-line);
+  color: var(--tangi-ink);
+  font-family: var(--tangi-font-mono);
+  font-size: 13px;
 }
-.ds-hero__tangerine .ds-t-dots {
-  fill: color-mix(in srgb, var(--tangi-accent) 40%, var(--tangi-app-box));
+/* Two round hands gripping the chip's ends. */
+.ds-held::before,
+.ds-held::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--hand);
+  transform: translateY(-50%);
 }
-.ds-hero__tangerine .ds-t-stem {
-  fill: none;
-  stroke: color-mix(in srgb, var(--tangi-leaf-dark) 45%, var(--tangi-app-box));
-  stroke-width: 4;
-  stroke-linecap: round;
+.ds-held::before {
+  left: -7px;
 }
-.ds-hero__tangerine .ds-t-leaf {
-  fill: color-mix(in srgb, var(--tangi-leaf) 40%, var(--tangi-app-box));
+.ds-held::after {
+  right: -7px;
 }
-.ds-hero__tangerine .ds-t-leaf2 {
-  fill: color-mix(in srgb, var(--tangi-leaf) 28%, var(--tangi-app-box));
+.ds-held__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+@media (max-width: 1080px) {
+  .ds-friend {
+    display: none;
+  }
 }
 .ds-pill {
   position: relative;
