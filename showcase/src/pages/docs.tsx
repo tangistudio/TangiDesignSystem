@@ -6,11 +6,10 @@ import { Code, Page, Section } from "../ui";
 export const PRINCIPLES_LINE = "How every Tangi app should feel and how it talks.";
 
 /** The same words are in GUIDELINES.md ("1. Character"); change both together. */
-export const PRINCIPLES: { word: string; line: string; examples: string[]; picture: ReactNode }[] = [
+export const PRINCIPLES: { word: string; lines: [string, string]; picture: ReactNode }[] = [
   {
     word: "Simple",
-    line: "As few clicks and steps as possible.",
-    examples: ["One main button per screen.", "Remember people's choices, so they never look twice."],
+    lines: ["Fewer clicks, fewer steps, less to think about.", "Remember people's choices and show less."],
     picture: (
       <div className="flex items-center gap-2">
         <span className="bg-app text-ink-dull flex h-9 items-center gap-1.5 rounded-full px-3 text-sm">
@@ -22,8 +21,7 @@ export const PRINCIPLES: { word: string; line: string; examples: string[]; pictu
   },
   {
     word: "Playful",
-    line: "Fun, casual and clear. Never corporate.",
-    examples: ["Talk like a friend who keeps it short."],
+    lines: ["Fun, casual and clear. Not corporate.", "Talk like a friend: say \"you\" and keep it short."],
     picture: (
       <div className="grid gap-1.5 text-sm">
         <span className="flex items-center gap-2">
@@ -37,8 +35,7 @@ export const PRINCIPLES: { word: string; line: string; examples: string[]; pictu
   },
   {
     word: "Warm",
-    line: "Soft colours, round corners, friendly words.",
-    examples: ["No cold greys or corporate feel.", "Talk to people as \"you\"."],
+    lines: ["Soft colours, round corners, friendly words.", "No cold greys and no corporate feel."],
     picture: (
       <div className="flex items-center gap-2">
         {["app", "app-box", "accent", "ink"].map((t) => (
@@ -49,8 +46,7 @@ export const PRINCIPLES: { word: string; line: string; examples: string[]; pictu
   },
   {
     word: "Helpful",
-    line: "Say what happened and what to do next, in plain words.",
-    examples: ["The problem, the reason and how to fix it.", "No technical words, unless the app is for developers."],
+    lines: ["Say what happened and how to fix it.", "Plain words. Tech words only when they help."],
     picture: (
       <div className="whitespace-nowrap">
         <Toast kind="error" action={{ label: "Free up space", onClick: () => {} }}>
@@ -71,9 +67,8 @@ export function Principles() {
       <div className="grid gap-3 sm:grid-cols-2">
         {PRINCIPLES.map((p) => (
           <div key={p.word} className="bg-app-box rounded-card flex flex-col p-6">
-            <div className="text-2xl font-bold tracking-tight">{p.word}</div>
-            <p className="text-ink mt-1">{p.line}</p>
-            {p.examples.map((x) => (
+            <h3 className="tg-section-title">{p.word}</h3>
+            {p.lines.map((x) => (
               <p key={x} className="text-ink-dull mt-1 text-sm">
                 {x}
               </p>

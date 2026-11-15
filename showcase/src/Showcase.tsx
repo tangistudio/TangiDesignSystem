@@ -461,8 +461,8 @@ function Home() {
         <div className="grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
             <div key={p.word} className="bg-app-box rounded-card p-5">
-              <div className="text-xl font-bold tracking-tight">{p.word}</div>
-              <p className="text-ink-dull mt-1 text-sm">{p.line}</p>
+              <h3 className="tg-section-title">{p.word}</h3>
+              <p className="text-ink-dull mt-1 text-sm">{p.lines[0]}</p>
             </div>
           ))}
         </div>
