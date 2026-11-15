@@ -165,7 +165,7 @@ export function Tiles() {
   const [peek, setPeek] = useState("Record");
   return (
     <Page title="Tiles" intro="A big choice between a few ways to start.">
-      <Example code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
+      <Example use="A first step with a few ways in." avoid="Everyday actions. Use buttons." code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
         <div className="flex flex-wrap gap-3">
           {(
             [
@@ -202,7 +202,7 @@ export function Cards() {
       <Example title="Page header" code={`<PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button>…</Button>} />`}>
         <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
       </Example>
-      <Example title="Empty state" code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>`}>
+      <Example title="Empty state" use="A screen with nothing in it yet." avoid="Errors." code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>`}>
         <EmptyState title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
           Make your first voice and it shows up here.
         </EmptyState>
@@ -246,7 +246,7 @@ export function Inputs() {
         <Example title="Search" code={`<SearchField placeholder="Find a task…" />`}>
           <SearchField placeholder="Find a task…" />
         </Example>
-        <Example title="Checkbox & switch" code={`<Checkbox />  <Switch />`}>
+        <Example title="Checkbox & switch" use="Switch for settings, checkbox for list items." avoid="A choice that needs a hint. Use an option check." code={`<Checkbox />  <Switch />`}>
           <div className="flex flex-col gap-3 text-sm">
             <label className="flex items-center gap-2">
               <Checkbox defaultChecked /> Give Heidi a shower
@@ -269,7 +269,7 @@ function OptionCheckExample() {
   const [models, setModels] = useState(false);
   return (
     <Example
-      title="Option check"
+      title="Option check" use="A choice inside a dialog or panel." avoid="A list of settings. Use a switch."
       note="A choice inside a dialog or panel. Sizes go in the second line, so the title never wraps."
       code={`<OptionCheck checked={models} onChange={setModels}\n  title="Also remove the voice models"\n  hint="Frees 13.6 GB. They download again if you make a voice later." />`}
     >
@@ -287,7 +287,7 @@ function PickerExample() {
   const mics = named ? ["MacBook Pro Microphone", "AirPods Pro"] : ["Microphone 1", "Microphone 2"];
   return (
     <Example
-      title="Picker"
+      title="Picker" use="Choosing one of many." avoid="Two or three choices. Use segmented."
       note="Choose one of many. Use it instead of the browser's select. Outline when it sits straight on the page."
       code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]}\n  footer={(close) => (\n    <button className="tg-picker__action" onClick={() => reveal().then(close)}>\n      Show mic names<small>Asks your Mac to let Tangi use the mic once.</small>\n    </button>\n  )} />`}
     >
@@ -383,7 +383,7 @@ export function Pickers() {
       <PickerExample />
       <OptionList />
       <Example
-        title="Segmented control"
+        title="Segmented control" use="Two to four short choices." avoid="More than four. Use a picker."
         note="A few views of the same content."
         code={`<Segmented label="View" value={view} onChange={setView} options={[\n  { value: "project", label: "By project", icon: Projects },\n  { value: "day", label: "By day", icon: List },\n  { value: "board", label: "Board", icon: Kanban },\n]} />`}
       >
@@ -548,7 +548,7 @@ function Confirms() {
   const close = () => setAsking(null);
   return (
     <Example
-      title="Confirm"
+      title="Confirm" use="Before anything that can't be undone." avoid="Things you can undo."
       note="Before anything that can't be undone. Two short lines max: what goes, what stays."
       code={`<ConfirmDialog open={open} title="Delete Pear?" art={<img src={avatar} width={72} />}\n  onConfirm={remove} onClose={close}>\n  <span>This voice and its recording will be deleted.</span>\n  <span>Clips you already made stay in History.</span>\n</ConfirmDialog>`}
     >
@@ -588,7 +588,7 @@ export function Dialogs() {
     <Page title="Dialogs" intro="Confirm before anything that can't be undone. A task dialog for a focused edit.">
       <Confirms />
       <Example
-        title="Edit"
+        title="Edit" use="A focused edit of one thing." avoid="Quick questions. Use confirm."
         code={`<Dialog open={open} onClose={close} eyebrow="Make a little space" title="A little detail."\n  footer={<>\n    <ConfirmButton className="tg-dialog__start" onConfirm={remove}><Trash /> Delete</ConfirmButton>\n    <Button variant="ghost" onClick={close}>Cancel</Button>\n    <Button variant="primary"><Check /> Save task</Button>\n  </>}>…fields…</Dialog>`}
       >
         <Button variant="primary" onClick={() => setOpen(true)}>
@@ -650,6 +650,8 @@ export function Tooltips() {
   return (
     <Page title="Tooltip" intro="Short labels for icon-only buttons and cut-off text.">
       <Example
+        use="Icon-only buttons, shortcuts and cut-off text."
+        avoid="Anything people must read."
         code={`<Tooltip label="Delete" combo="mod+backspace">\n  <Button size="icon" variant="ghost" aria-label="Delete"><Trash /></Button>\n</Tooltip>\n\n// Once near the app root: every title="…" uses it too\n<TitleTips />`}
       >
         <div className="flex gap-1">
@@ -694,7 +696,7 @@ function LittleNew() {
   const [level, setLevel] = useState(40);
   return (
     <div className="mb-4 grid gap-4 md:grid-cols-2">
-      <Example title="Notice" note="A heads-up that stays in place." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
+      <Example title="Notice" use="A heads-up that stays in place." avoid="Something that just happened. Use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
         <div className="flex flex-col items-start gap-2">
           <Notice>The voice engine is off.</Notice>
           <Notice tone="red">Couldn't reach the voice engine.</Notice>
@@ -724,7 +726,7 @@ export function Little() {
     <Page title="Little things" intro="Notices, copy fields, sliders, speech bubbles, key hints and the voice waveform.">
       <LittleNew />
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Speech bubble" code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
+        <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
           <div className="flex flex-col items-center gap-2">
             <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
             <TangiPair height={60} only="small" followPointer={false} />

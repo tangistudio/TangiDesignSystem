@@ -41,13 +41,29 @@ export function Code({ children }: { children: string }) {
 }
 
 /** A live example: the preview on the page background, then the code. */
-export function Example({ title, note, code, children, pad = true }: { title?: string; note?: ReactNode; code?: string; children: ReactNode; pad?: boolean }) {
+export function Example({ title, note, use, avoid, code, children, pad = true }: { title?: string; note?: ReactNode; use?: string; avoid?: string; code?: string; children: ReactNode; pad?: boolean }) {
   return (
     <div className="border-app-line overflow-hidden rounded-3xl border">
-      {(title || note) && (
+      {(title || note || use || avoid) && (
         <div className="border-app-line border-b px-5 py-3">
           {title && <div className="text-sm font-semibold">{title}</div>}
           {note && <div className="text-ink-dull text-xs">{note}</div>}
+          {(use || avoid) && (
+            <dl className="mt-1.5 grid grid-cols-[max-content_1fr] gap-x-3 text-xs">
+              {use && (
+                <>
+                  <dt className="text-ink-faint">Use for</dt>
+                  <dd className="text-ink-dull">{use}</dd>
+                </>
+              )}
+              {avoid && (
+                <>
+                  <dt className="text-ink-faint">Not for</dt>
+                  <dd className="text-ink-dull">{avoid}</dd>
+                </>
+              )}
+            </dl>
+          )}
         </div>
       )}
       <div className={`bg-app ${pad ? "p-6" : ""}`}>{children}</div>

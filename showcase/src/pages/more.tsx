@@ -60,7 +60,7 @@ export function Menus() {
   return (
     <Page title="Menus & popovers" intro="Menus, right-click menus and popovers. Arrow keys move and Esc closes.">
       <Example
-        title="Menu"
+        title="Menu" use="Actions on one thing, opened from a button." avoid="Picking one of many. Use a picker."
         note="40 px rows with 16 px text and an ink wash on hover. Delete rows are red. A row can open a second menu."
         code={`<Menu label="Voice actions" trigger={<Button size="icon" aria-label="More"><More /></Button>}>\n  <MenuItem icon={PencilSimple} onSelect={rename}>Rename</MenuItem>\n  <MenuSub icon={Copy} label="Use this voice in">…</MenuSub>\n  <MenuSeparator />\n  <MenuItem icon={Trash} danger onSelect={remove}>Delete</MenuItem>\n</Menu>`}
       >
@@ -89,7 +89,7 @@ export function Menus() {
         </div>
       </Example>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Example title="Right-click menu" code={`<ContextMenu label="Clip" menu={<>…MenuItems…</>}>\n  <div>…</div>\n</ContextMenu>`}>
+        <Example title="Right-click menu" use="The same actions on right click." avoid="The only way to reach an action." code={`<ContextMenu label="Clip" menu={<>…MenuItems…</>}>\n  <div>…</div>\n</ContextMenu>`}>
           <ContextMenu
             label="Clip actions"
             menu={
@@ -112,7 +112,7 @@ export function Menus() {
             </div>
           </ContextMenu>
         </Example>
-        <Example title="Popover" note="A small card for a few settings. For one of many, use Picker." code={`<Popover label="Speed" trigger={<Button>Speed</Button>}>…</Popover>`}>
+        <Example title="Popover" use="A few settings or details." avoid="Actions or a list to pick from." code={`<Popover label="Speed" trigger={<Button>Speed</Button>}>…</Popover>`}>
           <Popover label="Speed" width={260} trigger={<Button>Speed</Button>}>
             {(close) => (
               <div className="flex flex-col gap-3">
@@ -184,7 +184,7 @@ export function TabsPage() {
   return (
     <Page title="Tabs, radios & text" intro="Tabs switch views, radios show a few choices, text boxes grow as you type.">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Tabs: line" note="For panels and tools." code={`<Tabs label="Panel" value={tab} onChange={setTab} tabs={[{ value: "log", label: "Log", count: 3 }, …]}>…</Tabs>`}>
+        <Example title="Tabs: line" use="Switching views in a panel or tool." avoid="Choices that change a setting." note="For panels and tools." code={`<Tabs label="Panel" value={tab} onChange={setTab} tabs={[{ value: "log", label: "Log", count: 3 }, …]}>…</Tabs>`}>
           <Tabs
             label="Panel"
             value={tab}
@@ -199,7 +199,7 @@ export function TabsPage() {
             <p className="text-ink-dull m-0 text-sm">The {tab} panel.</p>
           </Tabs>
         </Example>
-        <Example title="Tabs: pill" note="For a page section." code={`<Tabs variant="pill" …/>`}>
+        <Example title="Tabs: pill" use="Switching sections of a page." avoid="More than five sections." note="For a page section." code={`<Tabs variant="pill" …/>`}>
           <Tabs
             label="Voices"
             variant="pill"
@@ -213,7 +213,7 @@ export function TabsPage() {
             <p className="text-ink-dull m-0 text-sm">{tab2 === "all" ? "Every voice." : "Only yours."}</p>
           </Tabs>
         </Example>
-        <Example title="Radio group" note="2 to 5 choices, all visible, each with one line of hint. Arrow keys move." code={`<RadioGroup label="Quality" value={q} onChange={setQ} options={[{ value: "best", label: "Best", hint: "…" }]} />`}>
+        <Example title="Radio group" use="Two to five choices that need a hint." avoid="Long lists. Use a picker." note="2 to 5 choices, all visible, each with one line of hint. Arrow keys move." code={`<RadioGroup label="Quality" value={q} onChange={setQ} options={[{ value: "best", label: "Best", hint: "…" }]} />`}>
           <RadioGroup
             label="Quality"
             value={quality}
@@ -237,7 +237,7 @@ export function Loading() {
   return (
     <Page title="Loading" intro="A spinner for short waits, with words. Skeletons where content is about to appear.">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Spinner" code={`<Button disabled><Spinner /> Saving…</Button>`}>
+        <Example title="Spinner" use="Short waits, with words." avoid="Content that is about to appear. Use a skeleton." code={`<Button disabled><Spinner /> Saving…</Button>`}>
           <div className="flex flex-wrap items-center gap-4">
             <Button disabled>
               <Spinner size={16} /> Saving…
@@ -247,7 +247,7 @@ export function Loading() {
             </span>
           </div>
         </Example>
-        <Example title="Skeleton" note="Match the real layout's sizes." code={`<Skeleton width={40} height={40} round />  <Skeleton width="60%" />`}>
+        <Example title="Skeleton" use="Content that is about to appear." avoid="Waits with no layout yet." note="Match the real layout's sizes." code={`<Skeleton width={40} height={40} round />  <Skeleton width="60%" />`}>
           <div className="flex flex-col gap-4">
             {[0, 1].map((i) => (
               <div key={i} className="flex items-center gap-3">

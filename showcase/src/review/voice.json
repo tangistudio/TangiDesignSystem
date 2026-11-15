@@ -1,0 +1,137 @@
+[
+  {
+    "id": "context-menu",
+    "name": "Right-click menu",
+    "source": "src/tangi.css:491",
+    "what": "Actions on a row, opened with a right click.",
+    "whenToUse": "For actions on one thing, like Rename or Delete.",
+    "whenNotToUse": "For picking one of many, use the picker.",
+    "notes": ""
+  },
+  {
+    "id": "picker-popover",
+    "name": "Voice picker",
+    "source": "src/tangi.css:531",
+    "what": "A pop-up list to choose a voice.",
+    "whenToUse": "To choose one item from a list with pictures.",
+    "whenNotToUse": "For actions, use a menu.",
+    "notes": ""
+  },
+  {
+    "id": "tooltip",
+    "name": "Tooltip",
+    "source": "src/tangi.css:561",
+    "what": "A short label on hover.",
+    "whenToUse": "For icon-only buttons and cut-off text.",
+    "whenNotToUse": "Never for something people must read.",
+    "notes": ""
+  },
+  {
+    "id": "segmented",
+    "name": "Segmented control",
+    "source": "src/index.css:563",
+    "what": "Two to four choices side by side.",
+    "whenToUse": "For a few short options, like System, Light, Dark.",
+    "whenNotToUse": "For more than four options, use a picker.",
+    "notes": ""
+  },
+  {
+    "id": "buttons",
+    "name": "Buttons",
+    "source": "src/index.css:490",
+    "what": "Text and icon buttons.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "page-header",
+    "name": "Page title",
+    "source": "src/tangi.css:336",
+    "what": "The title and one line under it.",
+    "whenToUse": "At the top of every screen.",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "settings-rows",
+    "name": "Settings rows",
+    "source": "",
+    "what": "A label, one line of hint and a control.",
+    "whenToUse": "For settings screens.",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "source": "src/tangi.css:1025",
+    "what": "A short message at the bottom.",
+    "whenToUse": "For something that just happened.",
+    "whenNotToUse": "For a problem that stays, use a notice.",
+    "notes": ""
+  },
+  {
+    "id": "theme-tiles",
+    "name": "Theme tiles",
+    "source": "",
+    "what": "Small previews to pick a colour theme.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "layout-tiles",
+    "name": "Layout tiles",
+    "source": "",
+    "what": "Small previews to pick where the menu sits.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "nav-rail",
+    "name": "Icon rail",
+    "source": "src/app/shell/AppShell.tsx:180",
+    "what": "The menu down the left with icons and labels.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "start-tiles",
+    "name": "Record and Upload tiles",
+    "source": "",
+    "what": "Two big ways to start.",
+    "whenToUse": "For a first step with a few ways in.",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "speech-bubble",
+    "name": "Speech bubble",
+    "source": "",
+    "what": "What the tangerines say.",
+    "whenToUse": "For short mascot asides.",
+    "whenNotToUse": "Never for instructions.",
+    "notes": ""
+  },
+  {
+    "id": "story-card",
+    "name": "Story card",
+    "source": "",
+    "what": "The big card with the script to read.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  },
+  {
+    "id": "recording-pill",
+    "name": "Recording pill",
+    "source": "",
+    "what": "The floating pill while the mic listens.",
+    "whenToUse": "",
+    "whenNotToUse": "",
+    "notes": ""
+  }
+]

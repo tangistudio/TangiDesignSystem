@@ -42,6 +42,7 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE, Principles } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import { Review } from "./pages/review";
 import bigFriend from "./friends/big.png";
 import smallFriend from "./friends/small.png";
 
@@ -308,7 +309,10 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Header({ route, changes, onSearch }: { route: Route; changes: boolean; onSearch: () => void }) {
+type View = "changelog" | "review" | null;
+const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : null);
+
+function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
       <a href="#/" className="flex items-center gap-2.5 no-underline">
@@ -322,8 +326,11 @@ function Header({ route, changes, onSearch }: { route: Route; changes: boolean; 
             {s}
           </a>
         ))}
-        <a href="#/changelog" className="ds-tab" aria-current={changes ? "page" : undefined}>
+        <a href="#/changelog" className="ds-tab" aria-current={view === "changelog" ? "page" : undefined}>
           Changelog
+        </a>
+        <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined}>
+          Review
         </a>
       </nav>
       <span className="flex-1" />
@@ -562,30 +569,32 @@ function Home() {
 export function Showcase() {
   const [route, setRoute] = useState(readRoute);
   const [searching, setSearching] = useState(false);
-  const [changes, setChanges] = useState(() => /^#\/change/.test(location.hash));
+  const [view, setView] = useState(readView);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    const on = () => (setRoute(readRoute()), setChanges(/^#\/change/.test(location.hash)));
+    const on = () => (setRoute(readRoute()), setView(readView()));
     window.addEventListener("hashchange", on);
     const key = (e: KeyboardEvent) => (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && (e.preventDefault(), setSearching(true));
     window.addEventListener("keydown", key);
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : changes ? "Changelog · Tangi Design System" : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${view === "review" ? "Review" : "Changelog"} · Tangi Design System` : "Tangi Design System";
     main.current?.scrollTo(0, 0);
-  }, [route, changes]);
+  }, [route, view]);
   const Page = route?.page.page;
   return (
     <div className="tg-frame flex h-screen flex-col">
       <TitleTips />
       <Toaster />
-      <Header route={changes ? null : route} changes={changes} onSearch={() => setSearching(true)} />
+      <Header route={view ? null : route} view={view} onSearch={() => setSearching(true)} />
       <div className="flex min-h-0 flex-1">
-        {route && !changes && <Sidebar route={route} />}
-        <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !changes ? "tg-page-panel mr-3 mb-3" : ""}`}>
-          {changes ? (
+        {route && !view && <Sidebar route={route} />}
+        <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !view ? "tg-page-panel mr-3 mb-3" : ""}`}>
+          {view === "changelog" ? (
             <Changes />
+          ) : view === "review" ? (
+            <Review />
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>

@@ -361,3 +361,27 @@
   font-family: var(--tangi-font-mono);
   font-size: 0.88em;
 }
+
+/* Review: Tangi Voice next to the design system. */
+.ds-review__stage {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--tangi-app);
+}
+.ds-review__use {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  font-size: var(--tangi-text-sm);
+}
+.ds-review__use dt {
+  color: var(--tangi-ink-faint);
+}
+.ds-review__use dd {
+  margin: 0;
+  color: var(--tangi-ink-dull);
+}
