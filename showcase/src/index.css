@@ -127,7 +127,7 @@
   position: relative;
   max-width: 860px;
   margin: 0 auto;
-  margin-bottom: 32px;
+  margin-bottom: 104px;
   font-size: clamp(var(--tangi-text-4xl), 5.5vw, var(--tangi-text-6xl));
   font-weight: 700;
   line-height: 1.08;

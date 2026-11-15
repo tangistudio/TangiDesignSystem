@@ -1,25 +1,28 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState } from "react";
-import { Check, Chip, Copy, SpeechBubble, TangiPair, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, Segmented, TangiPair, Tooltip, type Tone } from "@tangi/design/react";
+import { ACCENT_TRIALS, applyAccentTrial, readAccentTrial, type AccentTrial } from "../accentTrial";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
 const group = (g: string) => colorNames.filter((n) => meta(n)?.group === g);
 const brand = tokens.brand as Record<string, string>;
-const brandGroup = tokens.brandGroup as Record<string, string>;
 
 function Hex({ v }: { v: string }) {
   return <span className="text-tiny font-mono opacity-70">{v.toUpperCase()}</span>;
 }
 
+const MASCOT: [string, string][] = [
+  ["tangerine", "Big tangerine"],
+  ["tangerine-light", "Small tangerine"],
+  ["leaf", "Leaf"],
+  ["leaf-dark", "Leaf lines"],
+  ["mascot-ink", "Face"],
+];
+
 export function Brand() {
-  const neutrals: [string, string][] = [
-    ["Apricot", tokens.color.light.app],
-    ["Mocha", tokens.color.dark.app],
-    ["Cream", brand.paper],
-    ["Espresso", brand.espresso],
-    ["Burnt", brand.burnt],
-  ];
+  const [trial, setTrial] = useState<AccentTrial>(readAccentTrial);
+  const pick = (t: AccentTrial) => (setTrial(t), applyAccentTrial(t));
   return (
     <Page title="Brand">
       <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
@@ -27,15 +30,36 @@ export function Brand() {
           <div className="text-sm font-medium opacity-80">Accent</div>
           <div>
             <div className="text-4xl font-bold tracking-tight">Tangerine</div>
-            <Hex v={tokens.color.light.accent} />
+            <Hex v={ACCENT_TRIALS[trial].vars?.accent ?? tokens.color.light.accent} />
           </div>
         </div>
-        <div className="grid grid-rows-3 gap-2">
+        <div className="bg-app-box rounded-card flex flex-col justify-center gap-4 p-6">
+          <div className="text-ink-dull text-sm">Words and ticks on the orange</div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="tg-button" style={{ background: "var(--tangi-accent)", color: "var(--tangi-on-accent)" }}>
+              Make clip
+            </button>
+            <Chip variant="accent">Today</Chip>
+            <Checkbox defaultChecked aria-label="Picked" />
+          </div>
+          <div className="text-ink-dull text-xs">The main button is ink, not orange. This one shows text on the orange.</div>
+        </div>
+      </div>
+
+      <Section title="Try another accent" intro="Changes the orange across this whole site, so you can compare.">
+        <div className="flex flex-wrap items-center gap-4">
+          <Segmented label="Accent" value={trial} onChange={pick} options={(Object.keys(ACCENT_TRIALS) as AccentTrial[]).map((k) => ({ value: k, label: ACCENT_TRIALS[k].label }))} />
+          <span className="text-ink-dull text-sm">{ACCENT_TRIALS[trial].note}</span>
+        </div>
+      </Section>
+
+      <Section title="States">
+        <div className="grid gap-2 sm:grid-cols-3">
           {(
             [
               ["Hover", "accent-faint"],
               ["Pressed", "accent-deep"],
-              ["On accent", "on-accent"],
+              ["Text on it", "on-accent"],
             ] as const
           ).map(([label, t]) => (
             <div key={t} className="border-app-line flex items-center gap-3 rounded-2xl border p-3" title={meta(t)?.use}>
@@ -47,31 +71,16 @@ export function Brand() {
             </div>
           ))}
         </div>
-      </div>
-
-      <Section title="The tangerines">
-        <div className="bg-app-box border-app-line flex flex-wrap items-center gap-10 rounded-3xl border p-6">
-          <TangiPair height={100} />
-          <div className="flex flex-wrap gap-4">
-            {Object.keys(brand)
-              .filter((n) => brandGroup[n] === "Mascot")
-              .map((n) => (
-                <div key={n} className="flex items-center gap-2 text-sm" title={(tokens.brandMeta as Record<string, string>)[n]}>
-                  <span className="size-6 rounded-full" style={{ background: brand[n] }} />
-                  <span>
-                    {n}
-                    <br />
-                    <Hex v={brand[n]} />
-                  </span>
-                </div>
-              ))}
-          </div>
-        </div>
       </Section>
 
-      <Section title="Brand colours">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {neutrals.map(([name, v]) => (
+      <Section title="Pages" intro="The page colour in light and dark. Landing pages use these too.">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {(
+            [
+              ["Light", tokens.color.light.app],
+              ["Dark", tokens.color.dark.app],
+            ] as const
+          ).map(([name, v]) => (
             <div key={name} className="border-app-line overflow-hidden rounded-2xl border">
               <div className="h-20" style={{ background: v }} />
               <div className="bg-app-box px-3 py-2 text-sm">
@@ -80,6 +89,24 @@ export function Brand() {
               </div>
             </div>
           ))}
+        </div>
+      </Section>
+
+      <Section title="The tangerines" intro="Only for drawing the mascot.">
+        <div className="bg-app-box flex flex-wrap items-center gap-10 rounded-3xl p-6">
+          <TangiPair height={100} />
+          <div className="flex flex-wrap gap-5">
+            {MASCOT.map(([n, label]) => (
+              <div key={n} className="flex items-center gap-2 text-sm">
+                <span className="size-6 rounded-full" style={{ background: brand[n] }} />
+                <span>
+                  {label}
+                  <br />
+                  <code className="text-ink-faint text-tiny">{n}</code>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
     </Page>

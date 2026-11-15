@@ -962,9 +962,9 @@ export const tokens = {
     "leaf": "Mascot leaf.",
     "leaf-dark": "Mascot leaf veins.",
     "mascot-ink": "Mascot eyes and mouth.",
-    "paper": "Cream paper for landing pages and print.",
-    "espresso": "Deepest brown: big headlines and dark marketing panels.",
-    "burnt": "Landing-page copy and buttons."
+    "paper": "Old marketing colour, kept so nothing breaks. Landing pages use the app colours now (try app-box).",
+    "espresso": "Old marketing colour, kept so nothing breaks. Landing pages use the app colours now (try ink).",
+    "burnt": "Old marketing colour, kept so nothing breaks. Landing pages use the app colours now (try accent, or .tg-accent-ink for small text)."
   },
   "brandGroup": {
     "tangerine": "Mascot",

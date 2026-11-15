@@ -42,6 +42,9 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import { applyAccentTrial, readAccentTrial } from "./accentTrial";
+
+applyAccentTrial(readAccentTrial());
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
@@ -432,11 +435,6 @@ function Home() {
         <h1 className="ds-hero__title">
           <span className="text-accent">Tangi</span> Design System
         </h1>
-        <div className="flex flex-wrap justify-center gap-3">
-          <a href={href(AREAS[0])}>
-            <Button variant="primary">Get started</Button>
-          </a>
-        </div>
         <div className="ds-stats">
           {stats.map(([n, l]) => (
             <div key={l}>

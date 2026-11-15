@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Landing pages use the app design.** Same colours, type and components as the apps. `paper`, `espresso` and `burnt` stay so nothing breaks, but they're no longer for new work. **Migration:** Tangi Voice's landing page (`src/landing/*.css`) and Tangi Downloader (`src/App.tsx`, `src/style.css`) move from `paper`/`espresso`/`burnt` to `app-box`/`ink`/`accent` and the system components.
+
 - **New pieces go to the design system by themselves.** `npx tangi-design propose <id> --name … --what … --picture shot.png` sends a piece the app built (or draws differently) to the design system's `proposals/` folder, where the showcase lists it under Review. The AGENTS.md block now tells every project's agent to do this without being asked. **Migration:** run `npx tangi-design sync` so the project's AGENTS.md has the new rule.
 
 - **Tangi Voice's pieces are now in the system.** `ThemeTile`/`ThemeTiles` (light tick on the pick), `LayoutTile`/`LayoutTiles` (all four drawings show the same page card), `StartPill`, `Rail` (with `look`), `ScriptBox`, `StoryCard`, `RecordingBars` (Stop is primary), `PausePill`, `FeelingPill`, `MenuPanel`/`MenuRow`, `FeelingsMenu`, `ColonMenu`, `QualityMenu`, `LanguageMenu`, `PersonalUse` and `Walkthrough`. Their styles are in the new `pieces.css`, included in `styles.css` and `tailwind.css`. **Migration:** Tangi Voice replaces its local copies with these, one at a time; other apps use them where they need the same thing.
