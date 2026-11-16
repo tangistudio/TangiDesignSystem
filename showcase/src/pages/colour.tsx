@@ -14,24 +14,23 @@ export function Brand() {
   return (
     <Page title="Brand">
       <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-        <div className="bg-accent text-on-accent flex min-h-56 flex-col justify-between rounded-[32px] p-7">
-          <div className="text-sm font-medium opacity-80">Accent</div>
+        <div className="bg-accent text-on-accent rounded-card flex flex-col justify-between p-6">
+          <div className="text-sm font-medium">Accent</div>
           <div>
-            <div className="text-4xl font-bold tracking-tight">Tangerine</div>
+            <div className="text-3xl font-bold tracking-tight">Tangerine</div>
             <Hex v={tokens.color.light.accent} />
           </div>
         </div>
-        <div className="bg-app-box rounded-card flex flex-col justify-center gap-4 p-6">
-          <div className="text-ink-dull text-sm">Where the orange shows up</div>
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="bg-app-box rounded-card flex flex-col justify-center gap-5 p-6">
+          <div className="text-ink text-base font-medium">Where the tangerine shows up</div>
+          <div className="flex flex-wrap items-center gap-5">
             <Checkbox defaultChecked aria-label="Picked" />
             <Picked />
             <Switch defaultChecked aria-label="On" />
-            <div className="w-28">
+            <div className="w-32">
               <Progress value={0.6} label="Progress" text={null} />
             </div>
           </div>
-          <div className="text-ink-dull text-xs">No words sit on the orange, only ticks.</div>
         </div>
       </div>
 
