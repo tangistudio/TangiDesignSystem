@@ -1,0 +1,9 @@
+{
+  "id": "api-names",
+  "app": "Tangi Design System",
+  "name": "Props named differently for the same idea",
+  "what": "value/onChange, value/onPick, selected/onSelect; label vs title vs name; icons as a component or as an element.",
+  "source": "src/react/controls.tsx:96,322; src/react/pieces.tsx:457; src/react/more.tsx:60",
+  "notes": "Settle on value/onChange, label and icon-as-component for all new and changed parts (breaking, so in a major release).",
+  "proposed": "2026-11-16"
+}

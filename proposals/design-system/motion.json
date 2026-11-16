@@ -1,0 +1,9 @@
+{
+  "id": "motion",
+  "app": "Tangi Design System",
+  "name": "Timings outside the motion tokens",
+  "what": "A few animations use 90 ms, 200 ms and 1.6 s instead of the motion tokens.",
+  "source": "src/css/components.css:568; src/css/pieces.css:385,388",
+  "notes": "Use the motion tokens; add one slow token for loops.",
+  "proposed": "2026-11-16"
+}

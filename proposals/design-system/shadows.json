@@ -1,0 +1,10 @@
+{
+  "id": "shadows",
+  "app": "Tangi Design System",
+  "name": "Shadows on cards, dialogs, toasts and menus",
+  "what": "Cards, dialogs, toasts, popovers and the confirm card still have soft drop shadows; you prefer none.",
+  "source": "src/css/components.css:330,340,461,836,2174,2315",
+  "notes": "Remove all of them and use a 1 px line (app-line) instead. Menus and toasts float over the page, so give them the line and keep a very faint one only if they get lost in dark mode.",
+  "proposed": "2026-11-16",
+  "similar": "Card"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "segmented-tabs",
+  "app": "Tangi Design System",
+  "name": "Segmented control and pill tabs look alike",
+  "what": "Segmented and Tabs (pill) are both a row of choices on a grey track, with separate styles.",
+  "source": "src/css/components.css:1013,1870",
+  "notes": "Keep Segmented for choices and line Tabs for views. Retire pill tabs.",
+  "proposed": "2026-11-16",
+  "similar": "Segmented"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "nav-duplicates",
+  "app": "Tangi Design System",
+  "name": "Showcase pages that overlap",
+  "what": "Tiles vs Theme & layout tiles, Menus vs Menus with pictures, Toasts vs Toasts across apps, Navigation vs Icon rail.",
+  "source": "showcase/src/Showcase.tsx",
+  "notes": "Merge each pair into one page with two sections.",
+  "proposed": "2026-11-16"
+}

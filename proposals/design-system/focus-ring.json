@@ -1,0 +1,9 @@
+{
+  "id": "focus-ring",
+  "app": "Tangi Design System",
+  "name": "Four different focus rings",
+  "what": "Keyboard focus shows as an outline, a 2 px ring, a 3 px see-through ring or a 4 px ring, depending on the component.",
+  "source": "src/css/base.css:55; src/css/components.css:763,1922,2284",
+  "notes": "One ring everywhere: 2 px accent, 2 px away from the edge.",
+  "proposed": "2026-11-16"
+}

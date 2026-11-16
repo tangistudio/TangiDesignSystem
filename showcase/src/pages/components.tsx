@@ -123,7 +123,7 @@ export function Buttons() {
         </div>
       </Example>
 
-      <Example title="Sizes" code={`<Button size="lg" />  // default, 38 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 32, 38`}>
+      <Example title="Sizes" code={`<Button size="lg" />  // default, 36 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 30, 38`}>
         <div className="flex flex-wrap items-center gap-3">
           <Button>Large</Button>
           <Button size="md">Medium</Button>

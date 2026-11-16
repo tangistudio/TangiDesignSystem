@@ -1,0 +1,10 @@
+{
+  "id": "speech-bubble",
+  "app": "Tangi Design System",
+  "name": "Speech bubble",
+  "what": "You said the apps dropped it, but Voice still uses it in MemoryRow.",
+  "source": "src/react/components.tsx:89; Tangi Voice src/app/screens/MemoryRow.tsx:65",
+  "notes": "Decide: keep it (it's used once) or remove it from Voice and the system.",
+  "proposed": "2026-11-16",
+  "similar": "SpeechBubble"
+}

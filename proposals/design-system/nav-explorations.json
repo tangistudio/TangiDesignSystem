@@ -1,0 +1,9 @@
+{
+  "id": "nav-explorations",
+  "app": "Tangi Design System",
+  "name": "Exploration pages in the main menu",
+  "what": "Compare with shadcn, Archive and Cast (exploring) sit in Brand next to finished pages.",
+  "source": "showcase/src/Showcase.tsx:175,194,205",
+  "notes": "Remove Compare (you've decided), move Archive and Cast to a small 'Explorations' link at the bottom, or delete them.",
+  "proposed": "2026-11-16"
+}

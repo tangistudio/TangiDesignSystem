@@ -1,0 +1,10 @@
+{
+  "id": "selected-rows",
+  "app": "Tangi Design System",
+  "name": "Selected rows look three different ways",
+  "what": "Menus and pickers fill the row (row-selected); tree and table rows draw an orange inset line; options use app-selected.",
+  "source": "src/css/components.css:819,1246,1434; src/css/pieces.css:516",
+  "notes": "Fill everywhere (row-selected), like the picker you chose. Keep the orange line only for keyboard focus.",
+  "proposed": "2026-11-16",
+  "similar": "Picker"
+}

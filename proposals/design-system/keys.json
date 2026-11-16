@@ -1,0 +1,10 @@
+{
+  "id": "keys",
+  "app": "Tangi Design System",
+  "name": "Two keycap components",
+  "what": "Keys draws shortcut keys on the page; TipKeys draws them inside a tooltip, separately.",
+  "source": "src/react/components.tsx:117; src/react/tooltip.tsx:27",
+  "notes": "One Keys component with a small size for tooltips.",
+  "proposed": "2026-11-16",
+  "similar": "Keys"
+}

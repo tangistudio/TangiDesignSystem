@@ -1,0 +1,9 @@
+{
+  "id": "recording-tokens",
+  "app": "Tangi Design System",
+  "name": "Leftover recording colours",
+  "what": "recording, recording-hover and on-recording tokens remain although Stop is now a primary button.",
+  "source": "tokens/tokens.json:34-45; scripts/build-tokens.mjs:149",
+  "notes": "Remove them after Voice ships the change.",
+  "proposed": "2026-11-16"
+}

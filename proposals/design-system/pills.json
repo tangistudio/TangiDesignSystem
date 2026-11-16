@@ -1,0 +1,10 @@
+{
+  "id": "pills",
+  "app": "Tangi Design System",
+  "name": "Many pill-shaped things",
+  "what": "Chip, PausePill, FeelingPill, PersonalUse and the rail pill each define their own pill.",
+  "source": "src/css/components.css:1814; src/css/pieces.css:189,284,465",
+  "notes": "Build PausePill, FeelingPill and PersonalUse on top of Chip, so there's one pill shape and size.",
+  "proposed": "2026-11-16",
+  "similar": "Chip"
+}

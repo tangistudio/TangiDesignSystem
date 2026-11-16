@@ -33,8 +33,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Borders / strong lines and dividers | `app-line` / `app-divider` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
 | Warning text | `ink-warning` |
-| Primary action, focus ring, selection | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent` |
-| Stop / live recording (the recording button only) | `recording`, hover `recording-hover` |
+| Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Icon wells and soft highlights | `accent` at 15% (`bg-accent/15 text-accent`) |
 | Big feature card | `brown` (`<Card>` / `brown-card`) |
 | Success / warning / error / info | `status-*` (the palette's green / amber / red / blue), only to signal meaning |
@@ -87,7 +86,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 
 ## 4. Shape, space and layout
 
-- Radii: `rounded-sm` 4 px for chips, counts and checkboxes; `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 38 px button becomes a pill); `rounded-card` 24 px for panels and dialogs; `rounded-2xl` 28 px for tiles, bubbles and the feature card.
+- Radii: `rounded-sm` 4 px for chips, counts and checkboxes; `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 36 px button becomes a pill); `rounded-card` 24 px for panels and dialogs; `rounded-2xl` 28 px for tiles, bubbles and the feature card.
 - Spacing follows Tailwind's 4 px scale. Panels pad 20 px; dialogs 24 px; screens 24–32 px.
 - Centre focused flows (onboarding, empty states) in a column of `max-w-2xl`–`max-w-3xl`. Lists and settings can use `max-w-5xl`.
 - Buttons are flat. Only floating layers (dialogs, menus, a card being dragged) get a shadow (`shadow-dialog`).
@@ -101,7 +100,7 @@ Use `@tangi/design/react` before building anything. Without React, the same look
 - **Panel** (`tg-panel`), **Card** (`tg-card`), **PageHeader**, **EmptyState** (with the tangerines), **SpeechBubble**, **Keys** (shortcut hints like ⌘↵), **Waveform**, **ConfirmButton** (asks "Sure?" instead of a native confirm dialog).
 - **Forms:** `Field` (label, optional, hint or error) around `Input`, `Textarea`, `Select`; `SearchField`; `Checkbox`; `Switch`; `OptionCheck`. Fields get a soft tangerine border on hover (accent 16% into the card) and focus (28%), never a glow and never browser blue.
 - **Pickers:** `Segmented` for a few views of the same content (By project / By day / Board); `DayPicker` for a week of days (today in tangerine, the picked day tinted); **`Picker` for one of many** (a microphone, a filter, a voice mood). Never the browser's own select look: `Select` is only for long native lists inside forms (countries, time zones).
-- **`Picker`:** the trigger is the large secondary pill (38 px) or `variant="outline"` when it sits straight on the page (not in a toolbar or card), with the current choice (truncated) and a caret that turns over while open; its label for screen readers is "<what>: <current>". The menu is a popover 8 px below, lined up with the trigger's end, with `Option`-style rows (16 px text, hover `row-hover`, the pick `row-selected` plus `<Picked />` on the right, optional icon before the label). Picking closes it; Esc or a click outside close it; arrow keys move. One optional footer action sits under a full-bleed divider (`tg-picker__action`: accent text with one faint line of explanation).
+- **`Picker`:** the trigger is the large secondary pill (36 px, like a default button) or `variant="outline"` when it sits straight on the page (not in a toolbar or card), with the current choice (truncated) and a caret that turns over while open; its label for screen readers is "<what>: <current>". The menu is a popover 8 px below, lined up with the trigger's end, with `Option`-style rows (16 px text, hover `row-hover`, the pick `row-selected` plus `<Picked />` on the right, optional icon before the label). Picking closes it; Esc or a click outside close it; arrow keys move. One optional footer action sits under a full-bleed divider (`tg-picker__action`: accent text with one faint line of explanation).
 - **Help actions go where they apply.** Don't put help actions as orange links under a field's label; put them in the picker's footer (e.g. "Show mic names" in the microphone picker).
 - **Content:** `List` + `ListRow` (leading checkbox, label, trailing meta), `Board` + `BoardColumn` + `BoardCard`, `Chip` (dates, tags, statuses; `variant="accent"` for Today, `tone` for a palette colour), `Count` ("0/7"), `Dot` (project colour), `Progress`.
 - **Choosing one thing from a list:** `Option` (`tg-option`) rows: hover `row-hover`, selected `row-selected` plus `<Picked />` (an orange dot with a white tick). Use it for voice lists, right-click menus, engine tiles, history and picture pickers.
@@ -177,7 +176,7 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **Second person, active.** "Write a line first." "Talk like you're chatting with a friend."
 - **Helpful, not cute.** Every line tells people something they need. No jokes or puns; the tangerines bring the fun.
 - **The same words everywhere.** One name for each thing, in every app. See the table below.
-- **Honest and calm about problems.** Say what happened and what to do: "The original recording for this voice wasn't kept."
+- **Calm and helpful about problems.** Say what happened and what to do: "The original recording for this voice wasn't kept."
 - **One sentence per line**, short enough to fit. No em dashes and no comma before "and" or "or".
 - **Toasts:** what happened and, if needed, one thing to do. Problems start with "Couldn't…" and the reason.
 - **Sentence case everywhere**, including buttons ("Start recording", "Make it"). Use real ellipses (…) for in-progress states: "Generating…".
@@ -201,7 +200,7 @@ Words we use, consistently across every app:
 - Text on `app`/`app-box` uses `ink` or `ink-dull`; `ink-faint` only for non-essential hints.
 - Every icon-only button has an `aria-label`. Decorative mascots are `aria-hidden` (they are by default).
 - Visible focus everywhere (`:focus-visible` is a 2 px tangerine ring by default; don't remove it).
-- Hit targets at least 32 px; primary actions 38 px+.
+- Hit targets at least 32 px; primary actions 36 px+.
 
 ## New pieces from the apps
 
