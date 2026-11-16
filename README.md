@@ -101,7 +101,7 @@ Tokens in JS (canvas, charts, native shells): `import { tokens, cssVar } from "@
 
 ### 4. Theme
 
-Light ("Apricot") is the default. Dark ("Mocha") is `class="tangi-dark"` (or `data-theme="dark"`) on `<html>`. The `useTheme()` hook handles light, dark and system, and remembers the choice. To avoid a flash on load, inline `themeScript` (exported from `@tangi/design/react`) in `<head>`.
+Light is the default. Dark is `class="tangi-dark"` (or `data-theme="dark"`) on `<html>`. The `useTheme()` hook handles light, dark and system, and remembers the choice. To avoid a flash on load, inline `themeScript` (exported from `@tangi/design/react`) in `<head>`.
 
 ### 5. Hook up the agents
 

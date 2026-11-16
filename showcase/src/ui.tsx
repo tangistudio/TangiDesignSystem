@@ -82,7 +82,7 @@ export function BothThemes({ children, className = "" }: { children: ReactNode; 
     <div className={`grid gap-3 md:grid-cols-2 ${className}`}>
       {(["tangi-light", "tangi-dark"] as const).map((cls) => (
         <div key={cls} className={`${cls} bg-app text-ink rounded-3xl p-5`}>
-          <div className="tg-label mb-3">{cls === "tangi-light" ? "Light · Apricot" : "Dark · Mocha"}</div>
+          <div className="tg-label mb-3">{cls === "tangi-light" ? "Light" : "Dark"}</div>
           {children}
         </div>
       ))}

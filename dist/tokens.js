@@ -274,12 +274,12 @@ export const tokens = {
     "ink-warning": {
       "group": "Text",
       "kind": "core",
-      "use": "Warning text (darker orange, AA on Apricot). For warning fills use status-warning."
+      "use": "Warning text (darker orange, AA on the light page). For warning fills use status-warning."
     },
     "app": {
       "group": "Surfaces",
       "kind": "core",
-      "use": "Page background (Apricot / Mocha)."
+      "use": "Page background."
     },
     "app-box": {
       "group": "Surfaces",
