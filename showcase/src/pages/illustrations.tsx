@@ -1,9 +1,14 @@
 import { Page, Section } from "../ui";
 
-const files = import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const files = import.meta.glob(["../../../assets/illustrations/**/*.{png,webp,svg}", "../../../assets/avatars/*.svg", "../../../assets/*.svg", "../cast/*.svg"], { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 
 const GROUPS: [string, string, string][] = [
-  ["The tangerines", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair"],
+  ["The tangerines · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair"],
+  ["The tangerines · painted", "The hand-painted pair on the showcase home page.", "illustrations/tangi-painted"],
+  ["The tangerines · logo", "The flat drawing the apps use as their logo.", "assets/logo"],
+  ["The tangerines · small logo", "", "assets/tangi-small"],
+  ["Fruit friends", "Voice avatars, in the tangerines' flat style.", "assets/avatars/"],
+  ["Cast (exploring)", "Fruit friends with legs, from the character builder.", "/cast/"],
   ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/"],
   ["Tangi Voice · how it works", "", "tangi-voice/how/"],
   ["Tangi Voice · faces", "", "tangi-voice/faces/"],

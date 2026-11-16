@@ -47,8 +47,8 @@ import { Illustrations } from "./pages/illustrations";
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
-import bigFriend from "./friends/big.png";
-import smallFriend from "./friends/small.png";
+import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
+import smallFriend from "../../assets/illustrations/tangi-painted-small.png";
 
 const Icons = lazy(() => import("./pages/icons"));
 // shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
