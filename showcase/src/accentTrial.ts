@@ -5,17 +5,17 @@ export const ACCENT_TRIALS: Record<AccentTrial, { label: string; note: string; v
   today: { label: "Today", note: "Soft orange, dark text." },
   middle: {
     label: "Middle",
-    note: "Today's orange, a step deeper. White ticks and icons pass (3:1). Not for small words.",
+    note: "Today's orange, a step deeper. White ticks pass (3:1).",
     vars: { accent: "#de7a43", "accent-faint": "#d47139", "accent-deep": "#ca682e", "on-accent": "#ffffff" },
   },
   deeper: {
     label: "Deeper",
-    note: "Light text passes only on big bold words (3.2:1).",
+    note: "Redder and deeper. White ticks pass (3.2:1).",
     vars: { accent: "#e0702f", "accent-faint": "#d4652a", "accent-deep": "#c75d25", "on-accent": "#ffffff" },
   },
   burnt: {
     label: "Burnt",
-    note: "Light text passes on all text (4.6:1). Browner.",
+    note: "Brown. White ticks pass easily (4.6:1).",
     vars: { accent: "#bf571d", "accent-faint": "#b0501b", "accent-deep": "#a24918", "on-accent": "#ffffff" },
   },
 };

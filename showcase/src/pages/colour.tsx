@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState } from "react";
-import { Check, Checkbox, Chip, Copy, Segmented, TangiPair, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, Picked, Progress, Segmented, Switch, TangiPair, Tooltip, type Tone } from "@tangi/design/react";
 import { ACCENT_TRIALS, applyAccentTrial, readAccentTrial, type AccentTrial } from "../accentTrial";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
@@ -34,15 +34,16 @@ export function Brand() {
           </div>
         </div>
         <div className="bg-app-box rounded-card flex flex-col justify-center gap-4 p-6">
-          <div className="text-ink-dull text-sm">Words and ticks on the orange</div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="tg-button" style={{ background: "var(--tangi-accent)", color: "var(--tangi-on-accent)" }}>
-              Make clip
-            </button>
-            <Chip variant="accent">Today</Chip>
+          <div className="text-ink-dull text-sm">Where the orange shows up</div>
+          <div className="flex flex-wrap items-center gap-4">
             <Checkbox defaultChecked aria-label="Picked" />
+            <Picked />
+            <Switch defaultChecked aria-label="On" />
+            <div className="w-28">
+              <Progress value={0.6} label="Progress" />
+            </div>
           </div>
-          <div className="text-ink-dull text-xs">The main button is ink, not orange. This one shows text on the orange.</div>
+          <div className="text-ink-dull text-xs">No words sit on the orange, only ticks.</div>
         </div>
       </div>
 
