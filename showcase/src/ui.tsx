@@ -113,13 +113,43 @@ export const usedBy: Record<string, string[]> = (() => {
 })();
 
 /** A colour: name and value. What it's for and which components use it show on hover. */
+/** One real place each colour is used, shown as a tiny example and named under it. */
+const EXAMPLE: Record<string, { show: string; where: string }> = {
+  ink: { show: "Settings", where: "Titles, labels and anything people read first." },
+  "ink-dull": { show: "A short hint", where: "The line under a title, hints, descriptions." },
+  "ink-faint": { show: "2 min ago", where: "Times, counts and small labels." },
+  "ink-warning": { show: "Almost full", where: "A warning in words, like in a notice." },
+  app: { show: "", where: "The page behind everything, and the menu beside it." },
+  "app-box": { show: "", where: "Cards, settings groups, menus and dialogs." },
+  "app-dark-box": { show: "", where: "Slider tracks, the progress bar's track." },
+  sidebar: { show: "", where: "Only a classic full-height sidebar. The apps don't use one." },
+  brown: { show: "", where: "The big feature card." },
+  sky: { show: "", where: "Illustrations only." },
+  scrim: { show: "", where: "Dims the window behind a confirm dialog." },
+  "app-hover": { show: "Rename", where: "Hover on a button or a menu row." },
+  "app-selected": { show: "Speak", where: "The current page in the menu." },
+  "app-active": { show: "Make clip", where: "While a button is pressed." },
+  "row-hover": { show: "Serena", where: "Hover on a row you can pick, like a voice." },
+  "row-selected": { show: "Pear", where: "The picked row, with a tick." },
+  "app-line": { show: "", where: "The edge of cards and inputs, lines between rows." },
+  "outline-line": { show: "", where: "The ring around outline buttons." },
+  "app-divider": { show: "", where: "Stronger lines: scrollbars, slider handles." },
+  "sidebar-line": { show: "", where: "Lines on a classic sidebar." },
+  "app-shade": { show: "", where: "Shadows, which we hardly use." },
+  "status-success": { show: "Saved", where: "Done: the tick in a success toast." },
+  "status-warning": { show: "Getting ready", where: "Careful: a heads-up toast or notice." },
+  "status-error": { show: "Couldn't save", where: "A problem, and Delete buttons." },
+  "status-info": { show: "New version", where: "Information." },
+};
+
 /** What a colour looks like in use, drawn once in each theme. */
 function Sample({ name, kind }: { name: string; kind?: string }) {
   const c = `var(--tangi-${name})`;
-  if (kind === "Text") return <span style={{ color: c }} className="text-lg font-semibold">Aa</span>;
-  if (kind === "Lines") return <span className="block w-full" style={{ height: 2, background: c }} />;
-  if (kind === "States") return <span className="text-ink w-full rounded-lg px-2 py-1 text-xs" style={{ background: c }}>Row</span>;
-  if (kind === "Status") return <span className="flex items-center gap-1.5 text-xs" style={{ color: c }}><span className="size-2.5 rounded-full" style={{ background: c }} />Saved</span>;
+  const show = EXAMPLE[name]?.show;
+  if (kind === "Text") return <span style={{ color: c }} className="truncate text-sm font-medium">{show || "Aa"}</span>;
+  if (kind === "Lines") return <span className="bg-app-box block h-8 w-full rounded-lg" style={{ boxShadow: `0 0 0 1.5px ${c}` }} />;
+  if (kind === "States") return <span className="text-ink w-full truncate rounded-lg px-2 py-1 text-xs" style={{ background: c }}>{show || "Row"}</span>;
+  if (kind === "Status") return <span className="flex items-center gap-1.5 truncate text-xs" style={{ color: c }}><span className="size-2.5 shrink-0 rounded-full" style={{ background: c }} />{show || "Saved"}</span>;
   return <span className="border-app-line block h-8 w-full rounded-lg border" style={{ background: c }} />;
 }
 
@@ -148,7 +178,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
           {light?.toUpperCase()}
           {dark && dark !== light && <> · {dark.toUpperCase()}</>}
         </div>
-        {m?.use && <div className="text-ink-dull mt-1 text-xs">{m.use}</div>}
+        {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
       </div>
     </div>
   );

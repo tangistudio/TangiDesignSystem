@@ -126,21 +126,23 @@ export function Interface() {
   return (
     <Page title="Interface">
       <BothThemes>
-        <div className="bg-app border-app-line flex overflow-hidden rounded-2xl border text-sm">
-          <div className="bg-sidebar border-sidebar-line w-28 border-r p-2">
-            <div className="bg-app-selected rounded-lg px-2 py-1.5">selected</div>
-            <div className="bg-app-hover mt-1 rounded-lg px-2 py-1.5">hover</div>
-            <div className="text-ink-dull px-2 py-1.5">sidebar</div>
+        <div className="bg-app flex text-sm">
+          <div className="w-28 space-y-1 py-1 pr-3">
+            <div className="bg-app-selected rounded-lg px-2 py-1.5">Speak</div>
+            <div className="bg-app-hover rounded-lg px-2 py-1.5">Voices</div>
+            <div className="text-ink-dull px-2 py-1.5">Projects</div>
           </div>
-          <div className="flex-1 space-y-2 p-3">
-            <div className="bg-app-box border-app-line rounded-xl border p-3">
-              app-box
-              <div className="bg-app-dark-box text-ink-dull mt-2 rounded-lg p-2 text-xs">app-dark-box</div>
+          <div className="tg-page-panel flex-1 space-y-2 p-3">
+            <div className="font-semibold">Settings</div>
+            <div className="text-ink-dull text-xs">How Tangi looks and listens.</div>
+            <div className="bg-app-box rounded-xl p-3">
+              Ready sound
+              <div className="bg-app-dark-box mt-2 h-2 rounded-full" />
             </div>
-            <div className="text-ink-faint text-xs">app</div>
           </div>
         </div>
       </BothThemes>
+      <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with a faint edge, and cards sit on it.</p>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
         <Section key={g} title={g} intro={INTRO[g]}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
