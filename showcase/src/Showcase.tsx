@@ -42,9 +42,7 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
-import { applyAccentTrial, readAccentTrial } from "./accentTrial";
 
-applyAccentTrial(readAccentTrial());
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
