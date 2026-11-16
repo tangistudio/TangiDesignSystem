@@ -59,9 +59,13 @@ function FieldControl({ id, children }) {
 export const SearchField = forwardRef(function SearchField({ className, placeholder = "Find…", ...rest }, ref) {
     return (_jsxs("span", { className: cx("tg-search", className), children: [_jsx(MagnifyingGlass, {}), _jsx("input", { ref: ref, type: "search", placeholder: placeholder, "aria-label": rest["aria-label"] ?? placeholder, ...rest })] }));
 });
-export function Progress({ value, max = 1, tone, label, className }) {
+/** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
+export function Progress({ value, max = 1, tone, label, text, className }) {
     const pct = Math.max(0, Math.min(100, (value / max) * 100));
-    return (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, className: cx("tg-progress", className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
+    const words = text === undefined ? `${Math.round(pct)}%` : text;
+    const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, className: cx("tg-progress", words === null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
+    return words === null ? (bar) : (_jsxs("div", { className: cx("tg-progress-row", className), children: [bar, _jsx("span", { className: "tg-progress-row__text", children: words })] }));
 }
 /** A week (or any run) of days to pick from, e.g. the planner's week strip. */
 export function DayPicker({ days, value, onChange, today = new Date(), locale, className, }) {

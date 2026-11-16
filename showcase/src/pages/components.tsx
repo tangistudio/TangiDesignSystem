@@ -496,7 +496,7 @@ export function Pickers() {
             </span>
             <span className="text-ink-dull">5%</span>
           </div>
-          <Progress value={0.05} label="Week progress" />
+          <Progress value={0.05} label="Week progress" text={null} />
           <DayPicker className="mt-4" days={days} value={day} onChange={setDay} today={start} />
         </Panel>
       </Example>
@@ -537,14 +537,19 @@ export function Chips() {
 
 export function ProgressPage() {
   return (
-    <Page title="Progress" intro="A thin pill. Tangerine by default; a palette tone when it belongs to something coloured.">
-      <Example code={`<Progress value={0.35} label="Week progress" />\n<Progress value={3} max={6} tone="green" />`}>
+    <Page title="Progress" intro="A thin bar that always says how far along it is.">
+      <Example
+        use="Anything that takes a while: downloads, making a voice, a week of tasks."
+        avoid="A short wait with no clear end. Use a spinner."
+        code={`<Progress value={0.35} label="Downloading" />            // 35%\n<Progress value={0.6} label="Making your voice" text="About 2 min left" />\n<Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />`}
+      >
         <div className="max-w-md space-y-4">
-          <Progress value={0.35} label="Week" />
-          <Progress value={3} max={6} tone="green" label="Home" />
-          <Progress value={0.8} tone="purple" label="Design" />
+          <Progress value={0.35} label="Downloading" />
+          <Progress value={0.6} label="Making your voice" text="About 2 min left" />
+          <Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />
         </div>
       </Example>
+      <p className="text-ink-dull text-sm">The words are needed: the bar's fill is too close to its track to read on its own. Only drop them (text=&#123;null&#125;) when the same number is shown right next to it.</p>
     </Page>
   );
 }

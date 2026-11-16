@@ -58,11 +58,14 @@ export declare function Field({ label, optional, hint, error, children, classNam
     className?: string;
 }): import("react").JSX.Element;
 export declare const SearchField: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & import("react").RefAttributes<HTMLInputElement>>;
-export declare function Progress({ value, max, tone, label, className }: {
+/** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
+export declare function Progress({ value, max, tone, label, text, className }: {
     value: number;
     max?: number;
     tone?: Tone;
     label?: string;
+    text?: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
 export type Day = {

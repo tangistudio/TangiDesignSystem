@@ -156,11 +156,22 @@ export const SearchField = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes
   );
 });
 
-export function Progress({ value, max = 1, tone, label, className }: { value: number; max?: number; tone?: Tone; label?: string; className?: string }) {
+/** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
+export function Progress({ value, max = 1, tone, label, text, className }: { value: number; max?: number; tone?: Tone; label?: string; text?: ReactNode; className?: string }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
-  return (
-    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} className={cx("tg-progress", className)}>
+  const words = text === undefined ? `${Math.round(pct)}%` : text;
+  const bar = (
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={typeof words === "string" ? words : undefined} className={cx("tg-progress", words === null && className)}>
       <span style={{ width: `${pct}%`, ...(tone && ({ "--tg-progress": `var(--tangi-${tone})` } as CSSProperties)) }} />
+    </div>
+  );
+  return words === null ? (
+    bar
+  ) : (
+    <div className={cx("tg-progress-row", className)}>
+      {bar}
+      <span className="tg-progress-row__text">{words}</span>
     </div>
   );
 }

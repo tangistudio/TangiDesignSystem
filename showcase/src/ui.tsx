@@ -81,7 +81,7 @@ export function BothThemes({ children, className = "" }: { children: ReactNode; 
   return (
     <div className={`grid gap-3 md:grid-cols-2 ${className}`}>
       {(["tangi-light", "tangi-dark"] as const).map((cls) => (
-        <div key={cls} className={`${cls} bg-app text-ink rounded-3xl p-5`}>
+        <div key={cls} className={`${cls} bg-app text-ink border-app-line rounded-3xl border p-5`}>
           <div className="tg-label mb-3">{cls === "tangi-light" ? "Light" : "Dark"}</div>
           {children}
         </div>
@@ -113,24 +113,42 @@ export const usedBy: Record<string, string[]> = (() => {
 })();
 
 /** A colour: name and value. What it's for and which components use it show on hover. */
-export function Swatch({ name }: { name: ColorName | string }) {
+/** What a colour looks like in use, drawn once in each theme. */
+function Sample({ name, kind }: { name: string; kind?: string }) {
+  const c = `var(--tangi-${name})`;
+  if (kind === "Text") return <span style={{ color: c }} className="text-lg font-semibold">Aa</span>;
+  if (kind === "Lines") return <span className="block w-full" style={{ height: 2, background: c }} />;
+  if (kind === "States") return <span className="text-ink w-full rounded-lg px-2 py-1 text-xs" style={{ background: c }}>Row</span>;
+  if (kind === "Status") return <span className="flex items-center gap-1.5 text-xs" style={{ color: c }}><span className="size-2.5 rounded-full" style={{ background: c }} />Saved</span>;
+  return <span className="border-app-line block h-8 w-full rounded-lg border" style={{ background: c }} />;
+}
+
+export function Swatch({ name, kind }: { name: ColorName | string; kind?: string }) {
   const m = meta(name);
   const light = hex(name, "light");
   const dark = hex(name, "dark");
   const users = [...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])];
-  const tip = [m?.use, users.length ? `Used by ${[...new Set(users)].join(", ")}` : ""].filter(Boolean).join("\n");
+  const tip = users.length ? `Used by ${[...new Set(users)].join(", ")}` : undefined;
+  const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
   return (
-    <div className="border-app-line bg-app-box flex items-center gap-3 rounded-2xl border p-2.5" title={tip}>
-      <span className="border-app-line flex size-10 shrink-0 overflow-hidden rounded-xl border">
-        <span className="tangi-light flex-1" style={{ background: `var(--tangi-${name})` }} />
-        <span className="tangi-dark flex-1" style={{ background: `var(--tangi-${name})` }} />
-      </span>
-      <div className="min-w-0 text-sm">
-        <div className="truncate font-medium">{name}</div>
+    <div className="border-app-line bg-app-box overflow-hidden rounded-2xl border" title={tip}>
+      <div className="grid grid-cols-2">
+        {(["tangi-light", "tangi-dark"] as const).map((t) => (
+          <div key={t} className={`${t} ${page} flex h-20 flex-col justify-between p-2.5`}>
+            <span className="text-ink-faint text-tiny">{t === "tangi-light" ? "Light" : "Dark"}</span>
+            <div className="flex items-center">
+              <Sample name={name} kind={kind} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="px-3 py-2.5 text-sm">
+        <div className="font-medium">{name}</div>
         <div className="text-ink-faint font-mono text-tiny">
           {light?.toUpperCase()}
           {dark && dark !== light && <> · {dark.toUpperCase()}</>}
         </div>
+        {m?.use && <div className="text-ink-dull mt-1 text-xs">{m.use}</div>}
       </div>
     </div>
   );

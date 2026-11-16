@@ -40,7 +40,7 @@ export function Brand() {
             <Picked />
             <Switch defaultChecked aria-label="On" />
             <div className="w-28">
-              <Progress value={0.6} label="Progress" />
+              <Progress value={0.6} label="Progress" text={null} />
             </div>
           </div>
           <div className="text-ink-dull text-xs">No words sit on the orange, only ticks.</div>
@@ -114,6 +114,14 @@ export function Brand() {
   );
 }
 
+const INTRO: Record<string, string> = {
+  Text: "Each colour has a light and a dark version. The app swaps them with the theme.",
+  Surfaces: "The page, the cards on it and the sunken spots inside them.",
+  States: "Hover, selected and pressed.",
+  Lines: "Borders and dividers.",
+  Status: "Saved, careful, problem and info.",
+};
+
 export function Interface() {
   return (
     <Page title="Interface">
@@ -134,10 +142,10 @@ export function Interface() {
         </div>
       </BothThemes>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
-        <Section key={g} title={g}>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <Section key={g} title={g} intro={INTRO[g]}>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group(g).map((n) => (
-              <Swatch key={n} name={n} />
+              <Swatch key={n} name={n} kind={g} />
             ))}
           </div>
         </Section>

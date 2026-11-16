@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Progress always says how far along it is.** `Progress` shows the percent next to the bar, or your own words with `text` ("About 2 min left", "3 of 6"). The bar alone is too faint to read (its fill is close to its track). `text={null}` hides the words when the same number is shown right next to it. **Migration:** where an app already prints the number beside a `Progress`, pass `text={null}`; elsewhere, pass `text` with the best words (time left or "3 of 6") if the percent isn't the most useful.
+
 - **Dark is less brown, and the themes are just Light and Dark.** No more Apricot, Linen or Mocha. Every dark surface, line, text and menu colour keeps its lightness with a quarter of the old brown, and the surfaces are a little lighter (page #1E1B1A, cards #292625, ink #F2EFEC, faint text #96908C). The accent stays the same (#F59A68). Code colours follow: the neutral ones go grey too. All 46 text pairs still pass AA. Chosen in Tangi Voice ("Charcoal, lighter"). **Migration:** Tangi Voice drops its own dark values in `src/tangi.css` (the `.tangi-dark` block) and `src/app/theme/darks.ts`, keeping the old browns only as a Design option if wanted. Other apps need no change.
 
 - **Landing pages use the app design.** Same colours, type and components as the apps. `paper`, `espresso` and `burnt` stay so nothing breaks, but they're no longer for new work. **Migration:** Tangi Voice's landing page (`src/landing/*.css`) and Tangi Downloader (`src/App.tsx`, `src/style.css`) move from `paper`/`espresso`/`burnt` to `app-box`/`ink`/`accent` and the system components.
