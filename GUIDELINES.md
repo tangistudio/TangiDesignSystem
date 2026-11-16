@@ -161,6 +161,8 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 - Avatars are fruit and vegetable friends drawn in the same style (`@tangi/design/assets/avatars/`). Don't draw new characters in another style.
 - `Avatar` shows a voice's picture: generated AI covers (`kind="cover"`) sit in a circle with no outline; uploaded photos (`kind="photo"`) keep a thin 10% black ring; fruit friends (`kind="fruit"`) aren't cropped. While a voice plays (`playing`), covers and fruit glow softly in the accent, photos get a soft accent ring.
 
+**Illustrations** (`assets/illustrations/`, shown on the showcase's Illustrations page): soft 3D, like clay, with fine peel texture and gentle light. Always on a clear background with no ground shadow, as PNG or WebP at the largest size available, so one picture works on any page in light and dark. New pictures go into this folder, grouped by app.
+
 ## 8. Motion
 
 - Ease `--tangi-motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); 100 ms for colour changes, 150 ms for hovers, 350 ms for things entering, staggered by 70 ms.

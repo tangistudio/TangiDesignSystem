@@ -42,6 +42,7 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import { Illustrations } from "./pages/illustrations";
 
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
@@ -181,6 +182,7 @@ const AREAS: Area[] = [
     pages: [
       { id: "mascot", label: "The tangerines", page: Mascot },
       { id: "avatars", label: "Fruit friends", page: Avatars },
+      { id: "illustrations", label: "Illustrations", page: Illustrations },
       { id: "cast", label: "Cast (exploring)", page: Cast },
     ],
   },

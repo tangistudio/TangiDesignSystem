@@ -397,3 +397,10 @@
   margin: 0;
   color: var(--tangi-ink-dull);
 }
+
+/* A soft checkerboard behind pictures, so a clear background shows as clear. */
+.ds-checker {
+  background-color: var(--tangi-app);
+  background-image: conic-gradient(var(--tangi-app-hover) 25%, transparent 0 50%, var(--tangi-app-hover) 0 75%, transparent 0);
+  background-size: 16px 16px;
+}

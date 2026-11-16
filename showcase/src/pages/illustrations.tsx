@@ -1,0 +1,54 @@
+import { Page, Section } from "../ui";
+
+const files = import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+
+const GROUPS: [string, string, string][] = [
+  ["The tangerines", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair"],
+  ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/"],
+  ["Tangi Voice · how it works", "", "tangi-voice/how/"],
+  ["Tangi Voice · faces", "", "tangi-voice/faces/"],
+  ["Tangi Voice · sketches", "", "tangi-voice/sketches/"],
+  ["Tangi Voice · doodles", "", "tangi-voice/doodles/"],
+  ["Tangi Voice · more", "", "tangi-voice/"],
+];
+
+const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");
+
+export function Illustrations() {
+  const used = new Set<string>();
+  return (
+    <Page title="Illustrations" intro="Every picture the apps use, in one place.">
+      <Section title="Style">
+        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
+          <li>Soft 3D, like clay: fine peel texture and gentle light.</li>
+          <li>Clear background and no ground shadow, so it sits on any page.</li>
+          <li>PNG or WebP at the largest size you have.</li>
+          <li>Warm and simple. The tangerines are the stars.</li>
+        </ul>
+      </Section>
+      {GROUPS.map(([title, intro, key]) => {
+        const list = Object.entries(files).filter(([p]) => {
+          if (used.has(p)) return false;
+          const hit = p.includes(key) && (key !== "tangi-voice/" || p.split("tangi-voice/")[1].indexOf("/") === -1);
+          if (hit) used.add(p);
+          return hit;
+        });
+        if (!list.length) return null;
+        return (
+          <Section key={title} title={title} intro={intro || undefined}>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {list.map(([p, url]) => (
+                <a key={p} href={url} target="_blank" rel="noreferrer" className="bg-app-box rounded-2xl p-3 no-underline">
+                  <div className="ds-checker h-36 rounded-xl p-2">
+                    <img src={url} alt={name(p)} className="h-full w-full object-contain" loading="lazy" />
+                  </div>
+                  <div className="text-ink-dull mt-2 truncate text-xs">{name(p)}</div>
+                </a>
+              ))}
+            </div>
+          </Section>
+        );
+      })}
+    </Page>
+  );
+}

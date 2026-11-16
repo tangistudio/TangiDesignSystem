@@ -1,0 +1,11 @@
+{
+  "id": "copy-lines",
+  "app": "dada",
+  "name": "Lines to copy",
+  "what": "A few lines of code or settings on a soft box, with a Copy button in the corner.",
+  "source": "src/app/screens/OtherApps.tsx:175",
+  "whenToUse": "Settings someone pastes into another app, like ChatGPT's config lines.",
+  "whenNotToUse": "A single address; use an Input with a Copy button beside it.",
+  "notes": "app-dark-box fill, 12 px corners, mono 14 px, ghost icon button with a Copy tooltip.",
+  "proposed": "2026-11-16"
+}

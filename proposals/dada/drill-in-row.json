@@ -1,0 +1,12 @@
+{
+  "id": "drill-in-row",
+  "app": "dada",
+  "name": "Row that opens a page",
+  "what": "A clickable row with a name, a short line under it and a chevron, that opens its own page.",
+  "source": "src/app/screens/OtherApps.tsx:191",
+  "whenToUse": "A list of things where each one has its own page, like the apps in Use your voices in other apps.",
+  "whenNotToUse": "Picking one of many in place; use Picker or Option.",
+  "similar": "ListRow",
+  "notes": "Still a Design option in Voice (Other apps setup, Pick your app). Hover is row-hover, 16 px corners, status line in ink-dull.",
+  "proposed": "2026-11-16"
+}
