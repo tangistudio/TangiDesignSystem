@@ -41,7 +41,7 @@
     box-shadow: 0 0 0 2px var(--tangi-app-divider);
   }
   .tg-pick-tile[aria-checked="true"] .tg-pick-tile__preview {
-    box-shadow: 0 0 0 2px var(--tangi-accent-ring);
+    box-shadow: 0 0 0 2px var(--tangi-accent);
   }
   .tg-pick-tile__preview > svg {
     position: absolute;

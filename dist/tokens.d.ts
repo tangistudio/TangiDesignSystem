@@ -5,7 +5,6 @@ export declare const tokens: {
       "accent": string;
       "accent-faint": string;
       "accent-deep": string;
-      "accent-ring": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -112,7 +111,6 @@ export declare const tokens: {
       "accent": string;
       "accent-faint": string;
       "accent-deep": string;
-      "accent-ring": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -228,11 +226,6 @@ export declare const tokens: {
       "use": string;
     };
     "accent-deep": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
-    "accent-ring": {
       "group": string;
       "kind": string;
       "use": string;

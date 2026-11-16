@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- **The orange is a step deeper in light: `accent` #E0702F** (hover #D4652A, pressed #C75D25; `row-selected` follows). White ticks on it now pass 3:1 (they were 2.4:1). Dark stays #F59A68. The orange carries ticks, toggles, picks, focus and progress, never words. A picked tile's ring uses the new `accent-ring` (#E97E42, one step lighter); the tile name is bold too, so the pick doesn't rest on colour alone. The checkbox tick is now the same tick icon as `Picked` and `OptionCheck`. **Migration:** none, unless an app hard-codes #F28C55; replace it with `var(--tangi-accent)`.
+- **The orange is a step deeper in light: `accent` #E0702F** (hover #D4652A, pressed #C75D25; `row-selected` follows). White ticks on it now pass 3:1 (they were 2.4:1). Dark stays #F59A68. The orange carries ticks, toggles, picks, focus and progress, never words. The checkbox tick is now the same tick icon as `Picked` and `OptionCheck`. **Migration:** none, unless an app hard-codes #F28C55; replace it with `var(--tangi-accent)`.
 
 - **Progress always says how far along it is.** `Progress` shows the percent next to the bar, or your own words with `text` ("About 2 min left", "3 of 6"). The bar alone is too faint to read (its fill is close to its track). `text={null}` hides the words when the same number is shown right next to it. **Migration:** where an app already prints the number beside a `Progress`, pass `text={null}`; elsewhere, pass `text` with the best words (time left or "3 of 6") if the percent isn't the most useful.
 
