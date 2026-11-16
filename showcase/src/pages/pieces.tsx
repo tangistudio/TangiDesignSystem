@@ -95,6 +95,7 @@ const THEMES: [string, string][] = [
   ["Red", "var(--tangi-red)"],
   ["Pink", "var(--tangi-pink)"],
   ["Purple", "var(--tangi-purple)"],
+  ["Cocoa", "var(--tangi-cocoa)"],
   ["Stone", "var(--tangi-stone)"],
 ];
 
