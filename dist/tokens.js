@@ -3,9 +3,9 @@ export const tokens = {
   "version": "0.18.0",
   "color": {
     "light": {
-      "accent": "#f28c55",
-      "accent-faint": "#ea7c42",
-      "accent-deep": "#dd6e34",
+      "accent": "#e0702f",
+      "accent-faint": "#d4652a",
+      "accent-deep": "#c75d25",
       "on-accent": "#2a160b",
       "on-pick": "#ffffff",
       "recording": "#722f00",
@@ -26,7 +26,7 @@ export const tokens = {
       "app-selected": "#fbe4cf",
       "app-active": "#f2cca8",
       "row-hover": "#2b211a0f",
-      "row-selected": "#f28c5521",
+      "row-selected": "#e0702f21",
       "app-line": "#efe8dd",
       "outline-line": "#eadfce",
       "app-divider": "#d9c5a6",
@@ -1132,7 +1132,7 @@ export const tokens = {
         "theme": "light",
         "text": "ink",
         "on": "row-selected",
-        "ratio": 13.41
+        "ratio": 12.97
       },
       {
         "theme": "light",
@@ -1144,7 +1144,7 @@ export const tokens = {
         "theme": "light",
         "text": "on-accent",
         "on": "accent",
-        "ratio": 7.11
+        "ratio": 5.36
       },
       {
         "theme": "light",
