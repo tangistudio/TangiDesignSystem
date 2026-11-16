@@ -41,5 +41,5 @@ export function applyAccentTrial(t: AccentTrial) {
     document.head.append(el);
   }
   const vars = ACCENT_TRIALS[t].vars;
-  el.textContent = vars ? `:root, .tangi-light { ${Object.entries(vars).map(([k, v]) => `--tangi-${k}: ${v} !important;`).join(" ")} }` : "";
+  el.textContent = vars ? `:root:not(.tangi-dark), .tangi-light { ${Object.entries(vars).map(([k, v]) => `--tangi-${k}: ${v} !important;`).join(" ")} }` : "";
 }
