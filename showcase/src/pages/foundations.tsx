@@ -53,11 +53,11 @@ export function Type() {
       <Section title="Fonts">
         <div className="grid gap-3 md:grid-cols-2">
           {Object.entries(tokens.font).map(([n, v]) => (
-            <div key={n} className="border-app-line bg-app-box rounded-2xl border p-4">
-              <div style={{ fontFamily: v }} className="text-2xl">
+            <div key={n} className="ds-card">
+              <div style={{ fontFamily: v }} className="ds-card__stage h-20 place-items-center text-2xl">
                 Tangi {n}
               </div>
-              <code className="text-ink-faint mt-1 block text-tiny">
+              <code className="ds-card__body text-ink-faint block text-tiny">
                 font-{n} · {v}
               </code>
             </div>
@@ -75,9 +75,11 @@ export function Shape() {
       <Section title="Radii">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Object.entries(tokens.radius).map(([n, v]) => (
-            <div key={n} className="border-app-line bg-app-box rounded-2xl border p-4">
-              <div className="bg-accent/15 border-accent/40 h-16 w-full border" style={{ borderRadius: v }} />
-              <div className="mt-3 text-sm font-medium">
+            <div key={n} className="ds-card">
+              <div className="ds-card__stage p-4">
+                <div className="bg-accent/15 border-accent/40 h-16 w-full border" style={{ borderRadius: v }} />
+              </div>
+              <div className="ds-card__body text-sm font-medium">
                 {n} <span className="text-ink-faint font-mono text-xs">· {v}</span>
               </div>
               {radiusUse[n] && <p className="text-ink-dull text-xs">{radiusUse[n]}</p>}
@@ -88,7 +90,7 @@ export function Shape() {
       </Section>
       <Section title="Rules">
         <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Buttons are pills (38 px tall with the xl radius). Chips and counts use sm.</li>
+          <li>Buttons are pills (36 px tall with the xl radius). Chips and counts use sm.</li>
           <li>Inputs, selects and segmented controls use md; board cards and day buttons use lg.</li>
           <li>Panels and dialogs use card (24 px); tiles, bubbles and the feature card use 2xl (28 px).</li>
           <li>Flat by default: only floating layers (dialogs, menus, a dragged card) get a shadow.</li>
@@ -137,7 +139,7 @@ export function Motion() {
       <Section title="Tokens">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(tokens.motion).map(([n, v]) => (
-            <div key={n} className="border-app-line bg-app-box rounded-2xl border p-4 text-sm">
+            <div key={n} className="ds-card text-sm">
               <div className="font-medium">motion-{n}</div>
               <code className="text-ink-dull text-tiny">{v}</code>
               {notes[n] && <p className="text-ink-dull mt-1 text-xs">{notes[n]}</p>}

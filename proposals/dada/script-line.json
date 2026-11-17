@@ -1,0 +1,12 @@
+{
+  "id": "script-line",
+  "app": "dada",
+  "name": "Script line you can drag",
+  "what": "One line of a script: a drag handle, the speaker, the text with feeling and pause pills, a few actions and Play.",
+  "source": "src/app/screens/ProjectLines.tsx:40",
+  "whenToUse": "Lists the user orders and edits in place, like a project's lines.",
+  "whenNotToUse": "Read-only lists; use ListRow.",
+  "similar": "ListRow",
+  "notes": "Still a Design option in Voice (Project lines: Icons or One menu). Drags with framer-motion Reorder by the handle only; arrow keys on the handle and Alt+arrows in the text move it too. The menu is the system Menu with MenuSub.",
+  "proposed": "2026-11-16"
+}

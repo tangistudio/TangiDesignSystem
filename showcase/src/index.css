@@ -179,7 +179,7 @@
   height: 150px;
   padding: 16px;
   background-color: var(--tangi-app);
-  margin: 8px 8px 0;
+  margin: 12px 12px 0;
   border-radius: var(--tangi-radius-lg);
   pointer-events: none;
 }
@@ -269,8 +269,9 @@
 /* Changes page. */
 .ds-added {
   display: block;
-  padding: 6px;
-  border-radius: var(--tangi-radius-xl);
+  padding: 12px;
+  border-radius: var(--tangi-radius-card);
+  background-color: var(--tangi-app-box);
   transition: background-color var(--tangi-motion-base) ease;
 }
 .ds-added:hover {
@@ -403,4 +404,25 @@
   background-color: var(--tangi-app);
   background-image: conic-gradient(var(--tangi-app-hover) 25%, transparent 0 50%, var(--tangi-app-hover) 0 75%, transparent 0);
   background-size: 16px 16px;
+}
+
+/* One preview card everywhere: a card with 12 px padding and a rounded picture area inside it, then the name. */
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: var(--tangi-radius-card);
+  background-color: var(--tangi-app-box);
+  color: inherit;
+  text-decoration: none;
+}
+.ds-card__stage {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--tangi-radius-lg);
+  background-color: var(--tangi-app);
+  box-shadow: inset 0 0 0 1px var(--tangi-app-line);
+}
+.ds-card__body {
+  padding: 10px 4px 2px;
 }

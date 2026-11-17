@@ -43,11 +43,11 @@ export function Illustrations() {
           <Section key={title} title={title} intro={intro || undefined}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {list.map(([p, url]) => (
-                <a key={p} href={url} target="_blank" rel="noreferrer" className="bg-app-box rounded-2xl p-3 no-underline">
-                  <div className="ds-checker h-36 rounded-xl p-2">
+                <a key={p} href={url} target="_blank" rel="noreferrer" className="ds-card">
+                  <div className="ds-card__stage ds-checker h-36 p-2">
                     <img src={url} alt={name(p)} className="h-full w-full object-contain" loading="lazy" />
                   </div>
-                  <div className="text-ink-dull mt-2 truncate text-xs">{name(p)}</div>
+                  <div className="ds-card__body text-ink-dull truncate text-xs">{name(p)}</div>
                 </a>
               ))}
             </div>

@@ -62,9 +62,9 @@ export function Brand() {
               ["Dark", tokens.color.dark.app],
             ] as const
           ).map(([name, v]) => (
-            <div key={name} className="border-app-line overflow-hidden rounded-2xl border">
-              <div className="h-20" style={{ background: v }} />
-              <div className="bg-app-box px-3 py-2 text-sm">
+            <div key={name} className="ds-card">
+              <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-24`} />
+              <div className="ds-card__body text-sm">
                 <div className="font-medium">{name}</div>
                 <Hex v={v} />
               </div>

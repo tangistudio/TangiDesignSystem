@@ -16,11 +16,11 @@ const SCENES: [Scene, string][] = [
 function Scene({ scene, note }: { scene: Scene; note: string }) {
   const t0 = useRef(performance.now());
   return (
-    <div className="border-app-line bg-app-box flex flex-col items-center gap-3 rounded-3xl border p-5 text-center">
-      <div className="flex h-32 items-end">
+    <div className="ds-card text-center">
+      <div className="ds-card__stage h-36 place-items-center">
         <TangiPair scene={scene} height={88} getLevel={() => 0.5 + 0.5 * Math.sin((performance.now() - t0.current) / 180)} />
       </div>
-      <code className="text-sm font-medium">scene="{scene}"</code>
+      <code className="ds-card__body text-sm font-medium">scene="{scene}"</code>
       <p className="text-ink-dull text-xs">{note}</p>
     </div>
   );

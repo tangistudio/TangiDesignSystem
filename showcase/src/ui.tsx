@@ -161,8 +161,8 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   const tip = users.length ? `Used by ${[...new Set(users)].join(", ")}` : undefined;
   const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
   return (
-    <div className="border-app-line bg-app-box overflow-hidden rounded-2xl border" title={tip}>
-      <div className="grid grid-cols-2">
+    <div className="ds-card" title={tip}>
+      <div className="ds-card__stage grid-cols-2">
         {(["tangi-light", "tangi-dark"] as const).map((t) => (
           <div key={t} className={`${t} ${page} flex h-20 flex-col justify-between p-2.5`}>
             <span className="text-ink-faint text-tiny">{t === "tangi-light" ? "Light" : "Dark"}</span>
@@ -172,7 +172,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
           </div>
         ))}
       </div>
-      <div className="px-3 py-2.5 text-sm">
+      <div className="ds-card__body text-sm">
         <div className="font-medium">{name}</div>
         <div className="text-ink-faint font-mono text-tiny">
           {light?.toUpperCase()}
