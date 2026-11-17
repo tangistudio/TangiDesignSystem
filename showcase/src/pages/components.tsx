@@ -224,7 +224,7 @@ export function Buttons() {
 export function Tiles() {
   const [peek, setPeek] = useState("Record");
   return (
-    <Page title="Tiles" intro="A big choice between a few ways to start.">
+    <Page title="Big choices" intro="A big choice between a few ways to start.">
       <Example use="A first step with a few ways in." avoid="Everyday actions. Use buttons." code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
         <div className="flex flex-wrap gap-3">
           {(
@@ -244,7 +244,7 @@ export function Tiles() {
 
 export function Cards() {
   return (
-    <Page title="Cards & panels" intro="Panels hold content. Empty states bring the tangerines.">
+    <Page title="Cards" intro="Panels hold content. Empty states bring the tangerines.">
       <div className="grid gap-4 md:grid-cols-2">
         <Example title="Panel" code={`<Panel>…</Panel>`}>
           <Panel>
@@ -274,7 +274,7 @@ export function Cards() {
 export function Inputs() {
   const [on, setOn] = useState(true);
   return (
-    <Page title="Inputs & fields" intro="A label above, a hint or error below.">
+    <Page title="Text fields" intro="A label above, a hint or error below.">
       <Example
         title="Field"
         code={`<Field label="Task"><Input /></Field>\n<Field label="A note" optional><Textarea /></Field>\n<Field label="Project"><Select>…</Select></Field>`}
@@ -467,7 +467,7 @@ export function Pickers() {
   });
   const [day, setDay] = useState<Date>(start);
   return (
-    <Page title="Pickers" intro="Choosing a view, a day, or one thing from a list.">
+    <Page title="Choices" intro="Choosing a view, a day, or one thing from a list.">
       <PickerExample />
       <VoicePickerExample />
       <OptionList />
@@ -512,7 +512,7 @@ export function Pickers() {
 
 export function Chips() {
   return (
-    <Page title="Chips, counts & dots" intro="Small labels: dates, tags and statuses; counts next to titles; dots for project colours.">
+    <Page title="Chips & pills" intro="Small labels: dates, tags and statuses; counts next to titles; dots for project colours.">
       <Example code={`<Chip icon={Cal} variant="accent">Today</Chip>\n<Chip icon={Cal}>Wed</Chip>\n<Chip tone="purple">Design</Chip>\n<Count>0/7</Count>  <Dot tone="blue" />`}>
         <div className="flex flex-wrap items-center gap-3">
           <Chip icon={Cal} variant="accent">
@@ -537,7 +537,7 @@ export function Chips() {
 
 export function ProgressPage() {
   return (
-    <Page title="Progress" intro="A thin bar that always says how far along it is.">
+    <Page title="Progress & sound" intro="A thin bar that always says how far along it is.">
       <Example
         use="Anything that takes a while: downloads, making a voice, a week of tasks."
         avoid="A short wait with no clear end. Use a spinner."
@@ -742,7 +742,7 @@ export function Tooltips() {
     ["Delete", "mod+backspace", <Trash />],
   ];
   return (
-    <Page title="Tooltip" intro="Short labels for icon-only buttons and cut-off text.">
+    <Page title="Tooltips" intro="Short labels for icon-only buttons and cut-off text.">
       <Example
         use="Icon-only buttons, shortcuts and cut-off text."
         avoid="Anything people must read."
@@ -767,7 +767,7 @@ export function Tooltips() {
 
 export function Navigation() {
   return (
-    <Page title="Navigation" intro="Sidebar items: ink-dull at rest, hover and selected from the shared states.">
+    <Page title="Sidebar & rail" intro="Sidebar items: ink-dull at rest, hover and selected from the shared states.">
       <Example code={`<a className="tg-nav-item" aria-current="page">Speak</a>`}>
         <nav className="bg-sidebar border-sidebar-line w-60 rounded-3xl border p-3">
           <p className="tg-label px-3 pb-2">Tangi Voice</p>
@@ -786,63 +786,78 @@ export function Navigation() {
   );
 }
 
-function LittleNew() {
+export function NoticeExample() {
+  return (
+    <Example title="Notice" use="A heads-up that stays in place." avoid="Something that just happened. Use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
+      <div className="flex flex-col items-start gap-2">
+        <Notice>The voice engine is off.</Notice>
+        <Notice tone="red">Couldn't reach the voice engine.</Notice>
+      </div>
+    </Example>
+  );
+}
+
+export function CopyFieldExample() {
+  return (
+    <Example title="Copy field" code={`<CopyField label="path" value="~/Library/Application Support/Tangi Voice" />`}>
+      <CopyField label="path" value="~/Library/Application Support/Tangi Voice" />
+    </Example>
+  );
+}
+
+export function SliderExample() {
   const [level, setLevel] = useState(40);
   return (
-    <div className="mb-4 grid gap-4 md:grid-cols-2">
-      <Example title="Notice" use="A heads-up that stays in place." avoid="Something that just happened. Use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
-        <div className="flex flex-col items-start gap-2">
-          <Notice>The voice engine is off.</Notice>
-          <Notice tone="red">Couldn't reach the voice engine.</Notice>
-        </div>
-      </Example>
-      <Example title="Copy field" code={`<CopyField label="path" value="~/Library/Application Support/Tangi Voice" />`}>
-        <CopyField label="path" value="~/Library/Application Support/Tangi Voice" />
-      </Example>
-      <Example title="Slider" code={`<Slider value={v} onChange={(e) => setV(+e.target.value)} aria-label="Outline" />`}>
-        <div className="flex items-center gap-3">
-          <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
-          <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>
-        </div>
-      </Example>
+    <Example title="Slider" code={`<Slider value={v} onChange={(e) => setV(+e.target.value)} aria-label="Outline" />`}>
+      <div className="flex items-center gap-3">
+        <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
+        <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>
+      </div>
+    </Example>
+  );
+}
+
+export function SoundExamples() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
       <Example title="Waiting dots" code={`Making your voice<WaveDots />`}>
         <span className="text-ink-dull">
           Making your voice
           <WaveDots />
         </span>
       </Example>
+      <Example title="Waveform" code={`<Waveform playing />`}>
+        <Waveform playing />
+      </Example>
     </div>
   );
 }
 
-export function Little() {
+export function SpeechBubbleExample() {
   return (
-    <Page title="Little things" intro="Notices, copy fields, sliders, speech bubbles, key hints and the voice waveform.">
-      <LittleNew />
-      <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
-          <div className="flex flex-col items-center gap-2">
-            <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
-            <TangiPair height={60} only="small" followPointer={false} />
-          </div>
-        </Example>
-        <Example title="Key hints" code={`<Keys combo="mod+enter" />`}>
-          <div className="space-y-2 text-sm">
-            {[
-              ["Generate", "mod+enter"],
-              ["Close", "escape"],
-              ["Shortcuts", "shift+/"],
-            ].map(([l, k]) => (
-              <div key={k} className="flex max-w-52 items-center justify-between">
-                {l} <Keys combo={k} />
-              </div>
-            ))}
-          </div>
-        </Example>
+    <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
+      <div className="flex flex-col items-center gap-2">
+        <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
+        <TangiPair height={60} only="small" followPointer={false} />
       </div>
-      <Example title="Waveform" code={`<Waveform playing />`}>
-        <Waveform playing />
-      </Example>
-    </Page>
+    </Example>
+  );
+}
+
+export function KeysExample() {
+  return (
+    <Example title="Key hints" code={`<Keys combo="mod+enter" />`}>
+      <div className="space-y-2 text-sm">
+        {[
+          ["Generate", "mod+enter"],
+          ["Close", "escape"],
+          ["Shortcuts", "shift+/"],
+        ].map(([l, k]) => (
+          <div key={k} className="flex max-w-52 items-center justify-between">
+            {l} <Keys combo={k} />
+          </div>
+        ))}
+      </div>
+    </Example>
   );
 }

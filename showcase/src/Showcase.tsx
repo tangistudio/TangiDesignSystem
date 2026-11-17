@@ -9,11 +9,13 @@ import {
   DashboardSquare01Icon,
   GridIcon,
   InputTextIcon,
-  Layers01Icon,
+  Menu01Icon,
+  Notification02Icon,
+  Compass01Icon,
+  Loading03Icon,
   Message01Icon,
   PaintBoardIcon,
   ShapesIcon,
-  StarIcon,
   BookOpen01Icon,
   TaskDaily01Icon,
   type IconData,
@@ -31,7 +33,8 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Brand, Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, Dialogs, Inputs, Little, Lists, Navigation, Pickers, ProgressPage, Tiles, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tiles, Tooltips } from "./pages/components";
+import { Page as DocPage } from "./ui";
 import { Avatars, Mascot } from "./pages/mascot";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
@@ -56,6 +59,30 @@ type Area = { id: string; label: string; blurb: string; icon?: IconData; art?: s
 type Section = "Docs" | "Components" | "Brand";
 
 const TANGI = "/tangi-small.svg";
+/** Several pages shown one after another, as one page. */
+const both = (...parts: ComponentType[]): ComponentType => () => (
+  <div className="ds-merged">
+    {parts.map((P, i) => (
+      <P key={i} />
+    ))}
+  </div>
+);
+/** A page made of loose examples. */
+const page = (title: string, ...parts: ComponentType[]): ComponentType => () => (
+  <DocPage title={title}>
+    <div className="grid gap-4">
+      {parts.map((P, i) => (
+        <P key={i} />
+      ))}
+    </div>
+  </DocPage>
+);
+/** Old addresses that now live on a merged page. */
+const MOVED: Record<string, string> = {
+  "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus",
+  "toasts-apps": "messages/toasts", rail: "navigation/navigation", pills: "content/chips", little: "messages/notices",
+};
+
 const AREAS: Area[] = [
   {
     id: "start",
@@ -93,63 +120,80 @@ const AREAS: Area[] = [
   },
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
   {
-    id: "actions",
+    id: "buttons",
     section: "Components",
-    label: "Actions",
-    blurb: "Buttons and big option tiles.",
+    label: "Buttons",
+    blurb: "Buttons and big choices.",
     icon: CursorPointer01Icon,
     pages: [
       { id: "buttons", label: "Buttons", page: Buttons },
-      { id: "tiles", label: "Tiles", page: Tiles },
-      { id: "picture-tiles", label: "Theme & layout tiles", page: PickTilesPage },
+      { id: "tiles", label: "Big choices", page: both(Tiles, PickTilesPage) },
     ],
   },
   {
-    id: "forms",
+    id: "inputs",
     section: "Components",
-    label: "Forms & pickers",
-    blurb: "Fields, checks, tabs, radios, settings rows and pickers.",
+    label: "Inputs",
+    blurb: "Text fields, choices and settings.",
     icon: InputTextIcon,
     pages: [
-      { id: "inputs", label: "Inputs & fields", page: Inputs },
-      { id: "script", label: "Script box & recording", page: ScriptPage },
-      { id: "pickers", label: "Pickers", page: Pickers },
-      { id: "tabs", label: "Tabs, radios & text", page: TabsPage },
+      { id: "inputs", label: "Text fields", page: both(Inputs, ScriptPage, page("Copy field and slider", CopyFieldExample, SliderExample)) },
+      { id: "pickers", label: "Choices", page: both(Pickers, TabsPage) },
       { id: "settings", label: "Settings", page: SettingsPage },
     ],
+  },
+  {
+    id: "menus",
+    section: "Components",
+    label: "Menus",
+    blurb: "Menus, menus with pictures and popovers.",
+    icon: Menu01Icon,
+    pages: [{ id: "menus", label: "Menus & popovers", page: both(Menus, RichMenusPage) }],
+  },
+  {
+    id: "messages",
+    section: "Components",
+    label: "Messages",
+    blurb: "Toasts, notices, dialogs, tooltips and the walkthrough.",
+    icon: Notification02Icon,
+    pages: [
+      { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
+      { id: "notices", label: "Notices", page: page("Notices", NoticeExample, SpeechBubbleExample) },
+      { id: "dialogs", label: "Dialogs", page: Dialogs },
+      { id: "tooltip", label: "Tooltips", page: both(Tooltips, page("Key hints", KeysExample)) },
+      { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
+    ],
+  },
+  {
+    id: "navigation",
+    section: "Components",
+    label: "Navigation",
+    blurb: "The sidebar and the icon rail.",
+    icon: Compass01Icon,
+    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage) }],
   },
   {
     id: "content",
     section: "Components",
     label: "Content",
-    blurb: "Cards, lists, boards, chips, progress and loading.",
+    blurb: "Cards, lists, chips and the board.",
     icon: DashboardSquare01Icon,
     pages: [
-      { id: "cards", label: "Cards & panels", page: Cards },
+      { id: "cards", label: "Cards", page: Cards },
       { id: "lists", label: "Lists", page: Lists },
+      { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
       { id: "board", label: "Board", page: BoardPage },
-      { id: "chips", label: "Chips, counts & dots", page: Chips },
-      { id: "pills", label: "Pills in text", page: PillsPage },
-      { id: "progress", label: "Progress", page: ProgressPage },
-      { id: "loading", label: "Loading", page: Loading },
-      { id: "walkthrough", label: "Walkthrough & onboarding", page: WalkthroughPage },
     ],
   },
   {
-    id: "overlays",
+    id: "progress",
     section: "Components",
-    label: "Overlays & navigation",
-    blurb: "Dialogs, menus, popovers, tooltips and toasts.",
-    icon: Layers01Icon,
+    label: "Progress",
+    blurb: "Progress, sound and loading.",
+    icon: Loading03Icon,
     pages: [
-      { id: "dialogs", label: "Dialogs", page: Dialogs },
-      { id: "menus", label: "Menus & popovers", page: Menus },
-      { id: "rich-menus", label: "Menus with pictures", page: RichMenusPage },
-      { id: "tooltip", label: "Tooltip", page: Tooltips },
-      { id: "toasts", label: "Toasts", page: Toasts },
-      { id: "toasts-apps", label: "Toasts across apps", page: ToastsAcrossApps },
-      { id: "navigation", label: "Navigation", page: Navigation },
-      { id: "rail", label: "Icon rail", page: RailPage },
+      { id: "progress", label: "Progress & sound", page: both(ProgressPage, page("Sound", SoundExamples)) },
+      { id: "loading", label: "Loading", page: Loading },
     ],
   },
   {
@@ -168,7 +212,6 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
-  { id: "little", section: "Components", label: "Little things", blurb: "Notices, copy fields, sliders, keycaps.", icon: StarIcon, pages: [{ id: "little", label: "Little things", page: Little }] },
   {
     id: "friends",
     section: "Brand",
@@ -193,8 +236,10 @@ const firstOf = (s: Section) => AREAS.find((a) => a.section === s)!;
 type Route = { area: Area; page: Leaf } | null;
 /** `#/` is home; `#/colour/palette` opens a page. Old one-part links (`#/palette`, `#/cast`) still work. */
 const readRoute = (): Route => {
-  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  let parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (!parts.length) return null;
+  const moved = MOVED[parts[parts.length - 1]];
+  if (moved) parts = moved.split("/");
   const area = AREAS.find((a) => a.id === parts[0]);
   if (area) return { area, page: area.pages.find((p) => p.id === parts[1]) ?? area.pages[0] };
   const id = parts[parts.length - 1];
@@ -514,16 +559,16 @@ function Home() {
           </a>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Tile to="#/actions/buttons" name="Button" kind="Actions">
+          <Tile to="#/buttons/buttons" name="Button" kind="Buttons">
             <div className="flex gap-2">
               <Button variant="primary">Make clip</Button>
               <Button>Go back</Button>
             </div>
           </Tile>
-          <Tile to="#/overlays/toasts" name="Toast" kind="Overlays">
+          <Tile to="#/messages/toasts" name="Toast" kind="Messages">
             <Toast kind="success">Freed 4.5 GB</Toast>
           </Tile>
-          <Tile to="#/forms/settings" name="Settings row" kind="Forms">
+          <Tile to="#/inputs/settings" name="Settings row" kind="Inputs">
             <div className="bg-app-box flex w-64 items-center gap-3 rounded-2xl px-4 py-3">
               <div className="flex-1">
                 <div className="text-sm font-medium">Ready sound</div>
@@ -532,7 +577,7 @@ function Home() {
               <Switch defaultChecked readOnly />
             </div>
           </Tile>
-          <Tile to="#/little/little" name="Notice" kind="Little things">
+          <Tile to="#/messages/notices" name="Notice" kind="Messages">
             <Notice>The voice engine is off.</Notice>
           </Tile>
           <Tile to="#/content/chips" name="Chip" kind="Content">

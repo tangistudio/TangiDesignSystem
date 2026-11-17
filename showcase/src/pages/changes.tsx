@@ -95,16 +95,16 @@ const tree = (
 
 type Peek = { to: string; preview: ReactNode };
 const P: Record<string, Peek> = {
-  Notice: { to: "#/little/little", preview: <Notice>Voice engine is off.</Notice> },
-  CopyField: { to: "#/little/little", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
-  Slider: { to: "#/little/little", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
-  WaveDots: { to: "#/little/little", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
-  Menu: { to: "#/overlays/menus", preview: menu },
-  ContextMenu: { to: "#/overlays/menus", preview: menu },
-  MenuItem: { to: "#/overlays/menus", preview: menu },
-  MenuSub: { to: "#/overlays/menus", preview: menu },
+  Notice: { to: "#/messages/notices", preview: <Notice>Voice engine is off.</Notice> },
+  CopyField: { to: "#/messages/notices", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
+  Slider: { to: "#/messages/notices", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
+  WaveDots: { to: "#/messages/notices", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
+  Menu: { to: "#/menus/menus", preview: menu },
+  ContextMenu: { to: "#/menus/menus", preview: menu },
+  MenuItem: { to: "#/menus/menus", preview: menu },
+  MenuSub: { to: "#/menus/menus", preview: menu },
   Popover: {
-    to: "#/overlays/menus",
+    to: "#/menus/menus",
     preview: (
       <div className="tg-popover tg-popover--card" style={{ position: "static", width: 180 }}>
         <div className="font-semibold">Speed</div>
@@ -112,11 +112,11 @@ const P: Record<string, Peek> = {
       </div>
     ),
   },
-  SettingsGroup: { to: "#/forms/settings", preview: settingsRow },
-  SettingsRow: { to: "#/forms/settings", preview: settingsRow },
-  Tabs: { to: "#/forms/tabs", preview: tabs },
+  SettingsGroup: { to: "#/inputs/settings", preview: settingsRow },
+  SettingsRow: { to: "#/inputs/settings", preview: settingsRow },
+  Tabs: { to: "#/inputs/pickers", preview: tabs },
   RadioGroup: {
-    to: "#/forms/tabs",
+    to: "#/inputs/pickers",
     preview: (
       <RadioGroup
         label="Quality"
@@ -129,12 +129,12 @@ const P: Record<string, Peek> = {
       />
     ),
   },
-  GrowTextarea: { to: "#/forms/tabs", preview: <div className="tg-input" style={{ width: 200, height: 56 }}>Hi! It's me.</div> },
-  Spinner: { to: "#/content/loading", preview: <span className="flex items-center gap-2 text-sm"><Spinner /> Saving…</span> },
-  Skeleton: { to: "#/content/loading", preview: <span className="flex w-44 flex-col gap-2"><span className="tg-skeleton" style={{ height: 12 }} /><span className="tg-skeleton" style={{ height: 12, width: "70%" }} /></span> },
-  ToastGallery: { to: "#/overlays/toasts", preview: <Toast kind="success">Saved</Toast> },
-  Toast: { to: "#/overlays/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
-  Toaster: { to: "#/overlays/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
+  GrowTextarea: { to: "#/inputs/pickers", preview: <div className="tg-input" style={{ width: 200, height: 56 }}>Hi! It's me.</div> },
+  Spinner: { to: "#/progress/loading", preview: <span className="flex items-center gap-2 text-sm"><Spinner /> Saving…</span> },
+  Skeleton: { to: "#/progress/loading", preview: <span className="flex w-44 flex-col gap-2"><span className="tg-skeleton" style={{ height: 12 }} /><span className="tg-skeleton" style={{ height: 12, width: "70%" }} /></span> },
+  ToastGallery: { to: "#/messages/toasts", preview: <Toast kind="success">Saved</Toast> },
+  Toast: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
+  Toaster: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
   Toolbar: {
     to: "#/tools/toolbars",
     preview: (
@@ -153,15 +153,15 @@ const P: Record<string, Peek> = {
   LevelTag: { to: "#/tools/tables", preview: <span className="flex gap-1"><LevelTag level="info" /><LevelTag level="warn" /><LevelTag level="error" /></span> },
   FilterBar: { to: "#/tools/tables", preview: log },
   CodeBlock: { to: "#/tools/code", preview: <div style={{ width: 220 }}><CodeBlock code={'const voice = "Pear";'} /></div> },
-  Picker: { to: "#/forms/pickers", preview: <Picker label="Mic" value="a" onChange={() => {}} options={[{ value: "a", label: "System default" }]} /> },
-  OptionCheck: { to: "#/forms/inputs", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },
-  ButtonGroup: { to: "#/actions/buttons", preview: <ButtonGroup><Button variant="outline">Day</Button><Button variant="outline">Week</Button></ButtonGroup> },
-  primary: { to: "#/actions/buttons", preview: <Button variant="primary">Make clip</Button> },
-  danger: { to: "#/actions/buttons", preview: <Button variant="danger">Delete</Button> },
-  "danger-solid": { to: "#/actions/buttons", preview: <Button variant="danger-solid">Delete</Button> },
-  outline: { to: "#/actions/buttons", preview: <Button variant="outline">Outline</Button> },
-  link: { to: "#/actions/buttons", preview: <Button variant="link">Link</Button> },
-  "heads-up": { to: "#/overlays/toasts", preview: <Toast kind="heads-up">Your mic is quiet.</Toast> },
+  Picker: { to: "#/inputs/pickers", preview: <Picker label="Mic" value="a" onChange={() => {}} options={[{ value: "a", label: "System default" }]} /> },
+  OptionCheck: { to: "#/inputs/inputs", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },
+  ButtonGroup: { to: "#/buttons/buttons", preview: <ButtonGroup><Button variant="outline">Day</Button><Button variant="outline">Week</Button></ButtonGroup> },
+  primary: { to: "#/buttons/buttons", preview: <Button variant="primary">Make clip</Button> },
+  danger: { to: "#/buttons/buttons", preview: <Button variant="danger">Delete</Button> },
+  "danger-solid": { to: "#/buttons/buttons", preview: <Button variant="danger-solid">Delete</Button> },
+  outline: { to: "#/buttons/buttons", preview: <Button variant="outline">Outline</Button> },
+  link: { to: "#/buttons/buttons", preview: <Button variant="link">Link</Button> },
+  "heads-up": { to: "#/messages/toasts", preview: <Toast kind="heads-up">Your mic is quiet.</Toast> },
 };
 
 const COLORS = (tokens as unknown as { color: { light: Record<string, string> } }).color.light;

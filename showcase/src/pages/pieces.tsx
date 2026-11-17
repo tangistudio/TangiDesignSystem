@@ -447,7 +447,7 @@ export function WalkthroughPage() {
   const [showing, setShowing] = useState(false);
   const [step, setStep] = useState("");
   return (
-    <Page title="Walkthrough & onboarding" intro="The first-run flow: a way in, a few tips, then the script.">
+    <Page title="Walkthrough" intro="The first-run flow: a way in, a few tips, then the script.">
       <Example
         title="1. Pick a way in"
         note="Start pills for the first step."
