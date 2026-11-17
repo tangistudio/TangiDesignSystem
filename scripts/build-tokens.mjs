@@ -176,7 +176,7 @@ const TEXT_PAIRS = [
   ["ink", "row-hover"],
   ["on-accent", "accent"],
   ["on-recording", "recording"],
-  ["card-ink", "brown"],
+  ["card-ink", "app-box"],
   ...["code-ink", "code-comment", "code-keyword", "code-string", "code-number", "code-function", "code-property", "code-punct"].map((f) => [f, "code-bg"]),
 ];
 const contrastChecks = [];

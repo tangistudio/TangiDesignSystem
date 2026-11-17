@@ -155,7 +155,7 @@ export function PersianPage() {
     return () => style.remove();
   }, []);
   return (
-    <Page title="Persian & right to left" intro="Persian letters get Shabnam. Everything else stays in the system font.">
+    <Page title="Right-to-left languages" intro="Persian, Arabic and Urdu, in the Shabnam font.">
       <Example title="A Persian paragraph" note={`lang="fa" dir="rtl", Shabnam for the letters.`} code={`<p lang="fa" dir="rtl" style={{ fontFamily: scriptFont(text) }}>{text}</p>`}>
         <p lang="fa" {...scriptProps(PARAGRAPH)} dir="rtl" className="text-base leading-loose">
           {PARAGRAPH}

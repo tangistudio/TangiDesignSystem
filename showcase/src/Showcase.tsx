@@ -4,11 +4,9 @@ import {
   Icon,
   ArrowDown01Icon,
   ArrowRight01Icon,
-  Archive02Icon,
   ComputerTerminal01Icon,
   CursorPointer01Icon,
   DashboardSquare01Icon,
-  GitCompareIcon,
   GridIcon,
   InputTextIcon,
   Layers01Icon,
@@ -38,7 +36,6 @@ import { Avatars, Mascot } from "./pages/mascot";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
@@ -52,8 +49,6 @@ import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
 import smallFriend from "../../assets/illustrations/tangi-painted-small.png";
 
 const Icons = lazy(() => import("./pages/icons"));
-// shadcn/ui copies, for deciding what to adopt. Loaded only when opened.
-const Compare = lazy(() => import("./pages/compare").then((m) => ({ default: m.Compare })));
 
 type Leaf = { id: string; label: string; page: ComponentType };
 /** A category in the menu (and a box on the home page). Opening one shows its pages. */
@@ -92,7 +87,7 @@ const AREAS: Area[] = [
       { id: "type", label: "Type", page: Type },
       { id: "shape", label: "Shape", page: Shape },
       { id: "motion", label: "Motion", page: Motion },
-      { id: "persian", label: "Persian & right to left", page: PersianPage },
+      { id: "rtl", label: "Right-to-left languages", page: PersianPage },
       { id: "shortcuts", label: "Shortcuts", page: ShortcutsPage },
     ],
   },
@@ -188,17 +183,7 @@ const AREAS: Area[] = [
     ],
   },
   { id: "icons", section: "Brand", label: "Icons", blurb: "About 6,000 icons, with our filled versions.", icon: GridIcon, pages: [{ id: "icons", label: "Icons", page: Icons }] },
-  {
-    id: "more",
-    section: "Brand",
-    label: "More",
-    blurb: "Ours next to shadcn/ui, and older looks.",
-    icon: Archive02Icon,
-    pages: [
-      { id: "compare", label: "Compare with shadcn", page: Compare },
-      { id: "archive", label: "Archive", page: Archive },
-    ],
-  },
+
 ];
 const SECTIONS: Section[] = ["Docs", "Brand", "Components"];
 const SECTION_ICON: Record<Section, IconData> = { Docs: BookOpen01Icon, Brand: PaintBoardIcon, Components: CursorPointer01Icon };
@@ -395,6 +380,11 @@ function AuditStrip({ id }: { id: string }) {
           <AuditBadge tag={f.tag} />
           <span className="font-medium">{name}</span>
           <span className="text-ink-dull">{f.note}</span>
+          {f.see && (
+            <a href={f.see[1]} className="text-accent whitespace-nowrap">
+              See {f.see[0]} →
+            </a>
+          )}
         </div>
       ))}
       </div>

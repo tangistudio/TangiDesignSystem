@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "../../dist/tailwind.css";
-@import "./shadcn/theme.css";
 
 /* Showcase shell. Flat: no shadows, no gradients. Follows light/dark through the tokens. */
 .ds-header--flat {

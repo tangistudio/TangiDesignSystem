@@ -13,13 +13,11 @@ export declare const tokens: {
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
-      "ink-warning": string;
       "app": string;
       "app-box": string;
       "app-dark-box": string;
       "sidebar": string;
       "brown": string;
-      "sky": string;
       "scrim": string;
       "app-hover": string;
       "app-selected": string;
@@ -30,7 +28,6 @@ export declare const tokens: {
       "outline-line": string;
       "app-divider": string;
       "sidebar-line": string;
-      "app-shade": string;
       "app-light-box": string;
       "app-overlay": string;
       "app-input": string;
@@ -119,13 +116,11 @@ export declare const tokens: {
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
-      "ink-warning": string;
       "app": string;
       "app-box": string;
       "app-dark-box": string;
       "sidebar": string;
       "brown": string;
-      "sky": string;
       "scrim": string;
       "app-hover": string;
       "app-selected": string;
@@ -136,7 +131,6 @@ export declare const tokens: {
       "outline-line": string;
       "app-divider": string;
       "sidebar-line": string;
-      "app-shade": string;
       "app-light-box": string;
       "app-overlay": string;
       "app-input": string;
@@ -270,11 +264,6 @@ export declare const tokens: {
       "kind": string;
       "use": string;
     };
-    "ink-warning": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
     "app": {
       "group": string;
       "kind": string;
@@ -293,16 +282,13 @@ export declare const tokens: {
     "sidebar": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "brown": {
       "group": string;
       "kind": string;
-      "use": string;
-    };
-    "sky": {
-      "group": string;
-      "kind": string;
+      "alias": string;
       "use": string;
     };
     "scrim": {
@@ -353,11 +339,7 @@ export declare const tokens: {
     "sidebar-line": {
       "group": string;
       "kind": string;
-      "use": string;
-    };
-    "app-shade": {
-      "group": string;
-      "kind": string;
+      "alias": string;
       "use": string;
     };
     "app-light-box": {

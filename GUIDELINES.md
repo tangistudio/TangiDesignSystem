@@ -32,7 +32,6 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Controls ("Even"): secondary buttons, pickers, segmented tracks, the off switch | one shared fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Automatic; see Button. |
 | Borders / strong lines and dividers | `app-line` / `app-divider` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
-| Warning text | `ink-warning` |
 | Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Icon wells and soft highlights | `accent` at 15% (`bg-accent/15 text-accent`) |
 | Big feature card | `brown` (`<Card>` / `brown-card`) |
@@ -52,7 +51,6 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | `sidebar-line` | `sidebar-divider` |
 | `app-hover` | `sidebar-button`, `menu-hover` |
 | `app-line` | `menu-line` |
-| `app-shade` | `menu-shade` |
 | `brown` | `brown-soft` |
 
 **Palette ramps** for illustration, marketing and charts: each hue below from `100` to `900`, the same in both themes (`bg-blue-300`, `var(--tangi-blue-300)`). Tailwind's default palette is switched off, so these and the tokens above are the only colours.
