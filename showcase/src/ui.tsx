@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { tokens } from "@tangi/design/tokens";
 import { Check, Copy } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
@@ -153,6 +154,12 @@ function Sample({ name, kind }: { name: string; kind?: string }) {
   return <span className="border-app-line block h-8 w-full rounded-lg border" style={{ background: c }} />;
 }
 
+function SwatchAudit({ name }: { name: string }) {
+  const [on] = useAudit();
+  const f = TOKENS[name];
+  return on && f ? <AuditBadge tag={f.tag} title={f.note} /> : null;
+}
+
 export function Swatch({ name, kind }: { name: ColorName | string; kind?: string }) {
   const m = meta(name);
   const light = hex(name, "light");
@@ -173,7 +180,10 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
         ))}
       </div>
       <div className="ds-card__body text-sm">
-        <div className="font-medium">{name}</div>
+        <div className="flex items-center gap-2 font-medium">
+          {name}
+          <SwatchAudit name={name} />
+        </div>
         <div className="text-ink-faint font-mono text-tiny">
           {light?.toUpperCase()}
           {dark && dark !== light && <> · {dark.toUpperCase()}</>}

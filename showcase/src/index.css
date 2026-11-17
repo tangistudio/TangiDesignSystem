@@ -426,3 +426,79 @@
 .ds-card__body {
   padding: 10px 4px 2px;
 }
+
+/* Audit badges (showcase only): Not in Voice, Duplicate, Leftover. */
+.ds-audit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--tangi-radius-pill);
+  font-size: var(--tangi-text-tiny);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.ds-audit--unused {
+  background-color: var(--tangi-blue-faint);
+  color: var(--tangi-blue-ink);
+}
+.ds-audit--dupe {
+  background-color: var(--tangi-purple-faint);
+  color: var(--tangi-purple-ink);
+}
+.ds-audit--stale {
+  background-color: var(--tangi-stone-faint);
+  color: var(--tangi-stone-ink);
+}
+.ds-audit-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+}
+.ds-audit-dot.ds-audit--unused {
+  background-color: var(--tangi-blue);
+}
+.ds-audit-dot.ds-audit--dupe {
+  background-color: var(--tangi-purple);
+}
+.ds-audit-dot.ds-audit--stale {
+  background-color: var(--tangi-stone);
+}
+.ds-audit-strip {
+  display: grid;
+  gap: 6px;
+  padding: 14px 18px;
+  border-radius: var(--tangi-radius-lg);
+  background-color: var(--tangi-app-box);
+  font-size: var(--tangi-text-sm);
+}
+.ds-audit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-right: 4px;
+  padding: 0 14px;
+  border: 1px solid var(--tangi-app-line);
+  border-radius: var(--tangi-radius-pill);
+  background-color: var(--tangi-app-box);
+  color: var(--tangi-ink-dull);
+  font: inherit;
+  font-size: var(--tangi-text-md);
+  cursor: pointer;
+}
+.ds-audit-toggle[aria-pressed="true"] {
+  color: var(--tangi-ink);
+  border-color: var(--tangi-outline-line);
+}
+.ds-audit-toggle__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--tangi-app-divider);
+}
+.ds-audit-toggle[aria-pressed="true"] .ds-audit-toggle__dot {
+  background-color: var(--tangi-accent);
+}

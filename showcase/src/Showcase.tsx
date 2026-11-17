@@ -42,6 +42,7 @@ import { Archive } from "./pages/archive";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
+import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
 import { Illustrations } from "./pages/illustrations";
 
 import { PENDING, Review } from "./pages/review";
@@ -353,8 +354,51 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <span>Search docs…</span>
         <kbd>⌘K</kbd>
       </button>
+      <AuditButton />
       <ThemeButton />
     </header>
+  );
+}
+
+function AuditButton() {
+  const [on, toggle] = useAudit();
+  return (
+    <button type="button" className="ds-audit-toggle" aria-pressed={on} onClick={toggle} title="Show what Tangi Voice doesn't use, duplicates and leftovers">
+      <span className="ds-audit-toggle__dot" />
+      Audit
+    </button>
+  );
+}
+
+function NavTags({ ids }: { ids: string[] }) {
+  const [on] = useAudit();
+  const tags = [...new Set(ids.flatMap(pageTags))] as Tag[];
+  if (!on || !tags.length) return null;
+  return (
+    <span className="ml-auto flex gap-1">
+      {tags.map((t) => (
+        <span key={t} className={`ds-audit-dot ds-audit--${t}`} title={TAG_LABEL[t]} />
+      ))}
+    </span>
+  );
+}
+
+function AuditStrip({ id }: { id: string }) {
+  const [on] = useAudit();
+  const list = pageFindings(id);
+  if (!on || !list.length) return null;
+  return (
+    <div className="mx-auto max-w-5xl px-10 pt-8">
+      <div className="ds-audit-strip">
+      {list.map(([name, f]) => (
+        <div key={name} className="flex items-baseline gap-2">
+          <AuditBadge tag={f.tag} />
+          <span className="font-medium">{name}</span>
+          <span className="text-ink-dull">{f.note}</span>
+        </div>
+      ))}
+      </div>
+    </div>
   );
 }
 
@@ -372,6 +416,7 @@ function Sidebar({ route }: { route: NonNullable<Route> }) {
                 <a key={a.id} href={href(a)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id ? "page" : undefined}>
                   <span className="ds-chev" />
                   {a.label}
+                  <NavTags ids={a.pages.map((p) => p.id)} />
                 </a>
               ) : (
                 <div key={a.id}>
@@ -383,12 +428,14 @@ function Sidebar({ route }: { route: NonNullable<Route> }) {
                   >
                     <Icon icon={open[a.id] ? ArrowDown01Icon : ArrowRight01Icon} size={16} className="ds-chev" />
                     {a.label}
+                    {!open[a.id] && <NavTags ids={a.pages.map((p) => p.id)} />}
                   </button>
                   {open[a.id] && (
                     <div className="border-sidebar-line ml-5 border-l pl-2">
                       {a.pages.map((p) => (
                         <a key={p.id} href={href(a, p)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id && p.id === route.page.id ? "page" : undefined}>
                           {p.label}
+                          <NavTags ids={[p.id]} />
                         </a>
                       ))}
                     </div>
@@ -582,6 +629,7 @@ export function Showcase() {
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
+                <AuditStrip id={route.page.id} />
                 <Page />
               </Suspense>
             </div>
