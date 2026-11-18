@@ -38,7 +38,7 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     preview: (
       <div>
         <div className="tg-page-title">Voices</div>
-        <div className="tg-page-subtitle">Yours, plus a few robot friends.</div>
+        <div className="tg-page-subtitle">Yours, plus a few friends.</div>
       </div>
     ),
   },
@@ -150,7 +150,7 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     kind: "Content",
     classes: ["card", "panel", "on-box", "on-page"],
     preview: (
-      <Card className="w-52">
+      <Card className="w-52" style={{ padding: 16 }}>
         <div className="font-medium">Morning notes</div>
         <div className="text-ink-dull text-xs">2 clips</div>
       </Card>
