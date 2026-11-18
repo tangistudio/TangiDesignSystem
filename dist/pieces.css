@@ -657,3 +657,107 @@
     }
   }
 }
+
+@layer components {
+  /* ---------- Script line (Tangi Voice's project lines, One menu look) ---------- */
+  /* One tight card: voice, text, ⋯ and Play. The handle sits outside on the left and shows on hover or focus. */
+  .tg-script-lines {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 0 40px;
+    list-style: none;
+  }
+  .tg-script-line {
+    position: relative;
+    display: flex;
+    min-height: 56px;
+    box-sizing: border-box;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--tangi-radius-2xl);
+    background-color: var(--tangi-app-box);
+    transition: border-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
+  }
+  .tg-script-line:hover {
+    border-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
+  }
+  .tg-script-line:focus-within {
+    border-color: color-mix(in srgb, var(--tangi-accent) 40%, var(--tangi-app-box));
+  }
+  .tg-script-line[data-playing] {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tangi-accent) 50%, transparent);
+  }
+  /* The strip spans the card's height so moving from the card to the handle doesn't hide it. */
+  .tg-script-line__grip {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: 40px;
+    padding: 10px 4px 0 0;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity var(--tangi-motion-fast) ease;
+  }
+  .tg-script-line:is(:hover, :focus-within) .tg-script-line__grip,
+  .tg-script-line__grip:has(:focus-visible) {
+    opacity: 1;
+  }
+  .tg-script-line__handle,
+  .tg-script-line__more {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-faint);
+    cursor: grab;
+  }
+  .tg-script-line__handle:hover {
+    color: var(--tangi-ink-dull);
+  }
+  .tg-script-line__more {
+    color: var(--tangi-ink-dull);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--tangi-motion-fast) ease, background-color var(--tangi-motion-fast) ease;
+  }
+  .tg-script-line__more:hover {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-script-line:is(:hover, :focus-within) .tg-script-line__more,
+  .tg-script-line__more[aria-expanded="true"] {
+    opacity: 1;
+  }
+  .tg-script-line__voice {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  /* The voice picker inside a line: no fill, 32 px, a wash on hover (Voice's VoicePicker size sm). */
+  .tg-script-line__voice .tg-picker {
+    min-height: 32px;
+    padding: 0 10px 0 2px;
+    background-color: transparent;
+  }
+  .tg-script-line__voice .tg-picker:hover {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-script-line__text {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 4px 0;
+    font-size: var(--tangi-text-base);
+    line-height: 1.625;
+  }
+  .tg-script-line__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+}

@@ -113,7 +113,7 @@ export function Picker<T extends string>({
         onClick={() => (setStyle(hidden), setOpen((o) => !o))}
         onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
       >
-        {current?.icon}
+        {current?.avatar ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : current?.icon}
         <span className="tg-picker__value">{current?.label}</span>
         <CaretDown className="tg-picker__caret" data-open={open || undefined} />
       </Button>

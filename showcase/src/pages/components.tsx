@@ -42,6 +42,8 @@ import {
   Sun,
   Moon,
   Picker,
+  ScriptLine,
+  ScriptLines,
   Tooltip,
   Voice,
   SaveAudio,
@@ -601,7 +603,56 @@ export function Lists() {
           </List>
         </Panel>
       </Example>
+      <ScriptLinesExample />
     </Page>
+  );
+}
+
+/** Project lines from Tangi Voice (One menu): drag by the handle on the left, everything else in ⋯. */
+function ScriptLinesExample() {
+  const voices = [
+    { value: "ryan", label: "Ryan", avatar: AV("pear") },
+    { value: "aiden", label: "Aiden", avatar: AV("apple") },
+  ];
+  const [lines, setLines] = useState([
+    { id: "a", voice: "ryan", text: <>Good morning and welcome back to the show. <FeelingPill emoji="😂" word="laugh" /> It's been quite a week.</> },
+    { id: "b", voice: "aiden", text: <>It really has. Let's get straight into it.</> },
+  ]);
+  const [playing, setPlaying] = useState<string>();
+  const move = (i: number, by: number) => setLines((l) => { const n = [...l]; [n[i], n[i + by]] = [n[i + by], n[i]]; return n; });
+  return (
+    <Example
+      title="Script lines"
+      note="A project's lines, one tight row each. The handle shows on hover; everything else is in ⋯."
+      use="Lines someone writes, orders and plays, like a project's script."
+      avoid="Read-only lists. Use a list row."
+      code={`<ScriptLines>
+  <ScriptLine voice={<Picker …/>} onPlay={play} onFeeling={add} onPause={add}
+    onMoveUp={…} onMoveDown={…} onDuplicate={…} onDelete={…}>
+    …text with pills…
+  </ScriptLine>
+</ScriptLines>`}
+    >
+      <ScriptLines>
+        {lines.map((l, i) => (
+          <ScriptLine
+            key={l.id}
+            voice={<Picker label="Voice" value={l.voice} options={voices} onChange={(v) => setLines((ls) => ls.map((x) => (x.id === l.id ? { ...x, voice: v } : x)))} align="start" />}
+            playing={playing === l.id}
+            onPlay={() => setPlaying((p) => (p === l.id ? undefined : l.id))}
+            onFeeling={() => {}}
+            onPause={() => {}}
+            onSave={() => {}}
+            onDuplicate={() => {}}
+            onMoveUp={i > 0 ? () => move(i, -1) : undefined}
+            onMoveDown={i < lines.length - 1 ? () => move(i, 1) : undefined}
+            onDelete={() => setLines((ls) => ls.filter((x) => x.id !== l.id))}
+          >
+            {l.text}
+          </ScriptLine>
+        ))}
+      </ScriptLines>
+    </Example>
   );
 }
 

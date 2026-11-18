@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New: `ScriptLine` and `ScriptLines`**, from Tangi Voice's project lines (the One menu look, decided Nov 17). One tight card with the voice, the text and Play; everything else in ⋯ with Add a feeling / Add a pause sub-menus; a drag handle outside the card that shows on hover; ⌥↑ ⌥↓ to move. **`Picker` shows the picked option's avatar** in its button. **Migration:** Voice can swap its ProjectLines card for `ScriptLine`, passing its VoicePicker or a `Picker` as `voice` and its drag library's handlers as `handleProps`.
+
 - **Walkthroughs use the brand tangerine.** `Walkthrough`'s pictures and doodled tile outlines are now `accent-bright`. Rule for every walkthrough (setup steps, record tips): pictures, outlines and step dots are `accent-bright`; icons, focus rings, recording bars and buttons stay `accent`. **Migration:** a project's own walkthroughs should follow the same split.
 
 - **Splash colours.** New `splash` (the brand tangerine, #FF9043), `splash-pith` (tangi-200 #FEDEC4) and `splash-juice` (tangi-300 #FEC396); green drops use `leaf`. Splash screens should be the happy tangerine, not the deeper accent. **Migration:** a project's splash should fill with `var(--tangi-splash)` and use these instead of its own colours (Tangi Voice: `bg-accent` and `--splash-pith/-drop-*` in tangi.css).

@@ -9,5 +9,5 @@
   "similar": "ListRow",
   "notes": "Still a Design option in Voice (Project lines: Icons or One menu). Drags with framer-motion Reorder by the handle only; arrow keys on the handle and Alt+arrows in the text move it too. The menu is the system Menu with MenuSub.",
   "proposed": "2026-11-16",
-  "decision": "Keep (Nov 18): Sepideh likes it. Take Voice's current look (One menu, decided Nov 17), not the older picture."
+  "decision": "Added (Nov 18) as ScriptLine / ScriptLines, Voice's One menu look. Components → Lists → Script lines."
 }

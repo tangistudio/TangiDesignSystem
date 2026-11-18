@@ -14,4 +14,5 @@ export { TangiPair } from "./mascot/TangiPair.js";
 export { Tangi } from "./mascot/Tangi.js";
 export { VoiceBars } from "./mascot/VoiceBars.js";
 export * from "./pieces.js";
+export * from "./scriptLine.js";
 export * from "./catalog.js";

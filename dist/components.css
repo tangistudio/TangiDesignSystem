@@ -1644,6 +1644,14 @@
     max-width: 100%;
     min-width: 0;
   }
+  /* The picked option's avatar leads the trigger, like the voice picker. */
+  .tg-picker__avatar {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
   .tg-picker__value {
     min-width: 0;
     overflow: hidden;
