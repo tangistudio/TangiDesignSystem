@@ -3,63 +3,73 @@ import { tokens } from "@tangi/design/tokens";
 import { Button, Panel } from "@tangi/design/react";
 import { Callout, Code, Example, Page, Section, usedBy } from "../ui";
 
-const textUse = tokens.textMeta as Record<string, string>;
+
+/** Every size in the scale, with the weight it's used at and real examples. Styles are just a size and a weight. */
+const SCALE: { n: string; weight: number; sample: string; where: string; caps?: boolean }[] = [
+  { n: "4xl", weight: 700, sample: "Let's clone your voice.", where: "Page titles. One per screen." },
+  { n: "3xl", weight: 700, sample: "Pick your theme.", where: "Titles on narrow screens." },
+  { n: "2xl", weight: 700, sample: "4.5 GB", where: "Big numbers, small page titles." },
+  { n: "xl", weight: 700, sample: "Recent projects", where: "Section headings." },
+  { n: "lg", weight: 400, sample: "Pick a voice and type your script.", where: "Page subtitles, scripts." },
+  { n: "base", weight: 400, sample: "Dialog text and picker options.", where: "Dialogs, picker options." },
+  { n: "sm", weight: 500, sample: "Ready sound", where: "Labels, menu items, toasts, buttons." },
+  { n: "md", weight: 500, sample: "Tabs and table rows", where: "Compact controls." },
+  { n: "xs", weight: 400, sample: "A little chime when your clip is ready.", where: "Hints, captions, tags." },
+  { n: "xs", weight: 600, sample: "Microphone", where: "Section labels, in capitals.", caps: true },
+  { n: "tiny", weight: 600, sample: "⌘ K", where: "Keyboard keys only." },
+];
+
+const FONTS: { name: string; where: string; fonts: [string, string][] }[] = [
+  { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app"], ["mono", "npx tangi-design"]] },
+  { name: "Landing pages", where: "The serif for big headlines, the app font for the rest.", fonts: [["display", "Sound like you."], ["sans", "Every Tangi app"]] },
+  { name: "Handwriting", where: "Speech bubbles and little asides.", fonts: [["note", "See you soon!"]] },
+  { name: "Other languages", where: "Farsi and Arabic switch to this by themselves.", fonts: [["persian", "صدای خودت را بساز"]] },
+];
 
 export function Type() {
+  const fonts = tokens.font as Record<string, string>;
   return (
-    <Page title="Type" intro="System fonts only, nothing to download.">
-      <Section title="Styles">
-        <Panel className="space-y-6">
-          {[
-            ["tg-page-title", "Let's clone your voice.", "Screen title · 36 px / 700 · one per screen"],
-            ["tg-page-subtitle", "Pick a voice and type your script.", "Subtitle · 18 px · ink-dull"],
-            ["tg-section-title", "Recent projects", "Section heading · 20 px / 700"],
-            ["text-lg", "Read it out loud, the way you'd say it.", "Reading text, scripts · 18 px"],
-            ["text-base", "Dialog text and picker options.", "Dialog bodies · 16 px"],
-            ["text-sm", "Labels, descriptions, menu items and toasts.", "UI text · 15 px"],
-            ["text-md", "Tabs, table rows and compact buttons.", "Compact controls · 14 px"],
-            ["text-xs text-ink-dull", "Hints, captions, chips and counts.", "Captions and hints · 13 px"],
-            ["tg-label", "Section label", "13 px caps · ink-faint"],
-            ["text-tiny text-ink-dull", "⌘ K · keyboard keys and log levels", "11 px · nothing else this small"],
-            ["tg-display", "Sound like you.", "Landing headline only · native serif"],
-            ["tg-note text-2xl", "See you soon!", "font-note · speech bubbles, captions"],
-            ["tg-hand text-2xl", "Help me!", "font-hand · signs and asides"],
-          ].map(([cls, text, note]) => (
-            <div key={cls} className="grid items-baseline gap-2 md:grid-cols-[1fr_340px]">
-              <p className={cls}>{text}</p>
-              <code className="text-ink-faint text-xs">
-                .{cls.split(" ")[0]} · {note}
-              </code>
-            </div>
-          ))}
-        </Panel>
-      </Section>
-      <Section title="Scale" intro="Only these sizes. tangi-design check flags any px font size.">
+    <Page title="Type">
+      <Section title="Scale" intro="Every size, at the weight it's used.">
         <div className="border-app-line divide-app-line divide-y rounded-2xl border">
-          {Object.entries(tokens.text).map(([n, v]) => (
-            <div key={n} className="grid grid-cols-[88px_56px_1fr] items-baseline gap-4 px-4 py-2.5">
-              <code className="text-ink-faint text-xs">text-{n}</code>
-              <code className="text-ink-faint text-xs">{parseFloat(v) * 16} px</code>
-              <div className="min-w-0">
-                <div style={{ fontSize: v }} className="truncate">
-                  Every Tangi app
-                </div>
-                {textUse[n] && <div className="text-ink-dull text-xs">{textUse[n].replace(/^\d+ px\.\s*/, "")}</div>}
+          {SCALE.map((r) => (
+            <div key={r.n + r.weight} className="grid grid-cols-[150px_1fr_220px] items-baseline gap-4 px-4 py-3">
+              <code className="text-ink-faint whitespace-nowrap text-xs">
+                text-{r.n} · {Math.round(parseFloat(tokens.text[r.n as keyof typeof tokens.text]) * 16)} / {r.weight}
+              </code>
+              <div
+                className="min-w-0 truncate"
+                style={{
+                  fontSize: `var(--tangi-text-${r.n})`,
+                  fontWeight: r.weight,
+                  letterSpacing: r.caps ? "0.08em" : r.weight === 700 && parseFloat(tokens.text[r.n as keyof typeof tokens.text]) >= 1.5 ? "-0.02em" : undefined,
+                  textTransform: r.caps ? "uppercase" : undefined,
+                  color: r.caps ? "var(--tangi-ink-faint)" : r.n === "lg" || r.n === "xs" ? "var(--tangi-ink-dull)" : undefined,
+                }}
+              >
+                {r.sample}
               </div>
+              <div className="text-ink-dull text-xs">{r.where}</div>
             </div>
           ))}
         </div>
       </Section>
-      <Section title="Fonts">
+      <Section title="Fonts" intro="The Mac's own fonts, plus Shabnam for Farsi.">
         <div className="grid gap-3 md:grid-cols-2">
-          {Object.entries(tokens.font).map(([n, v]) => (
-            <div key={n} className="ds-card">
-              <div style={{ fontFamily: v }} className="ds-card__stage h-20 place-items-center text-2xl">
-                Tangi {n}
+          {FONTS.map((f) => (
+            <div key={f.name} className="ds-card">
+              <div className="ds-card__stage flex h-24 flex-col items-center justify-center">
+                {f.fonts.map(([n, sample]) => (
+                  <div key={n} style={{ fontFamily: fonts[n] }} className={f.fonts.length > 1 ? "text-xl" : "text-2xl"}>
+                    {sample}
+                  </div>
+                ))}
               </div>
-              <code className="ds-card__body text-ink-faint block text-tiny">
-                font-{n} · {v}
-              </code>
+              <div className="ds-card__body text-sm">
+                <div className="font-medium">{f.name}</div>
+                <div className="text-ink-dull mt-1 text-xs">{f.where}</div>
+                <code className="text-ink-faint mt-1 block text-tiny">{f.fonts.map(([n]) => `font-${n}`).join(" · ")}</code>
+              </div>
             </div>
           ))}
         </div>

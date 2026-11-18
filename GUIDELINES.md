@@ -62,7 +62,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 ## 3. Type
 
-System fonts only (`font-sans`), plus Shabnam for Persian letters, shipped with the package; nothing is downloaded. **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
+System fonts only (`font-sans`), plus Shabnam for Farsi letters, shipped with the package; nothing is downloaded. **A text style is just a size and a weight from the scale** (page title 36/700, section heading 20/700, subtitle 18/400, UI text 15/500, hint 13/400, label 13/600 caps). **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
 
 | Use | Style |
 | --- | --- |
@@ -75,8 +75,8 @@ System fonts only (`font-sans`), plus Shabnam for Persian letters, shipped with 
 | Captions and hints | 13 px (`text-xs`): hints under fields, meta, chips, counts, table headers |
 | Section labels | `.tg-label`: 13 px caps, `ink-faint` |
 | Keyboard keys, log levels | 11 px (`text-tiny`). Nothing else this small. |
-| Mascot asides, captions | `font-note` (thin handwriting) or `font-hand` (marker). Never for instructions. |
-| Persian | `font-persian`: Shabnam for Persian letters (shipped in `assets/fonts`, loads only when Persian is on screen), the system font for the rest. Anything people type or name gets `dir="auto"`; text you know is Persian gets `lang="fa" dir="rtl"`. Pills, sizes and keys inside it stay left to right (`LtrPill`). |
+| Mascot asides, speech bubbles | `font-note`, the one handwriting style. Never for instructions. (`font-hand` is an old name; don't use it in new work.) |
+| Other languages (Farsi) | `font-persian`: Shabnam for Farsi letters (shipped in `assets/fonts`, loads only when Persian is on screen), the system font for the rest. Anything people type or name gets `dir="auto"`; text you know is Farsi gets `lang="fa" dir="rtl"`. Pills, sizes and keys inside it stay left to right (`LtrPill`). |
 | Landing-page headline | `.tg-display` (native serif). Marketing pages only. |
 
 Headings are sentence case and end with a full stop when they are a sentence ("Let's clone your voice.").

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Type, simpler.** A style is just a size and a weight from the scale; the showcase's Type page shows each size at the weight it's used, with real examples ("Let's clone your voice." 36/700, "Recent projects" 20/700). Fonts are grouped as App, Landing pages, Handwriting and Other languages (Farsi). One handwriting style: `font-note`; `font-hand` stays as an old name. **Migration:** use `font-note` for handwriting.
+
 - **Every timing is a motion token.** New `ease-pop` (toasts and confirm cards pop in), `ease-out` (settling), `ease-in` (leaving), `exit` 200 ms, `enter` 520 ms, `loop-fast` 0.8 s (spinners, waiting dots; the dots were 1 s) and `loop` 1.6 s (breathing). Components no longer have raw `ms`. **Migration:** use `var(--tangi-motion-*)` for any timing.
 - **One tag size.** `Count`, `LevelTag` and the personal-use tag are now the same as `Chip`: 22 px, 13 px text, weight 500, 6 px corners (Count was 20 px; LevelTag was 18 px, 11 px bold). Pause and feeling pills share the corners and weight; their height follows the text. Nothing to change in projects.
 
