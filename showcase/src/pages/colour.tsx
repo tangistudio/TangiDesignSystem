@@ -81,8 +81,22 @@ export function Brand() {
             </div>
             <Tile icon={Microphone} label="Record" />
           </InUse>
-          <ColourCard name="Hover" use="The accent under the pointer (accent-faint)." value={tokens.color.light["accent-faint"]} />
-          <ColourCard name="Pressed" use="The accent while pressed (accent-deep)." value={tokens.color.light["accent-deep"]} />
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {(
+            [
+              ["Hover", "accent-faint"],
+              ["Pressed", "accent-deep"],
+            ] as const
+          ).map(([label, t]) => (
+            <div key={t} className="border-app-line flex items-center gap-3 rounded-2xl border p-3">
+              <span className="border-app-line size-9 rounded-xl border" style={{ background: `var(--tangi-${t})` }} />
+              <div className="text-sm">
+                <div className="font-medium">{label}</div>
+                <code className="text-ink-faint text-tiny">{t}</code>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -95,7 +109,7 @@ export function Brand() {
             ] as const
           ).map(([name, v]) => (
             <div key={name} className="ds-card">
-              <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-28`} />
+              <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-16`} />
               <div className="ds-card__body text-sm">
                 <div className="font-medium">{name}</div>
                 <Hex v={v} />
