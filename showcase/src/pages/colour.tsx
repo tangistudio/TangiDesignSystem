@@ -10,115 +10,122 @@ function Hex({ v }: { v: string }) {
   return <span className="text-tiny font-mono opacity-70">{v.toUpperCase()}</span>;
 }
 
-/** A colour as a ds-card (the same card as the Interface swatches): the colour fills the stage; hover shows a copy
- *  icon and the value; click copies. */
-function ColourCard({ name, use, value }: { name: string; use: string; value: string }) {
+/** A colour block with its name on it (the earlier style); hover shows a copy icon and the value; click copies. */
+function ColourCard({ label, name, use, value, ink, short }: { label: string; name: string; use: string; value: string; ink: string; short?: boolean }) {
   const [copied, setCopied] = useState(false);
   const hex = value.toUpperCase();
   return (
-    <div className="ds-card">
-      <Tooltip label={hex} style={{ display: "block" }}>
-        <button
-          type="button"
-          aria-label={`Copy ${name} ${hex}`}
-          onClick={() => navigator.clipboard?.writeText(hex).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
-          className="ds-card__stage group relative flex h-28 w-full cursor-pointer"
-          style={{ background: value, color: "#fff" }}
-        >
-          <span className={`absolute top-3 right-3 transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-90 group-focus-visible:opacity-90"}`}>
-            {copied ? <Check /> : <Copy />}
-          </span>
-        </button>
-      </Tooltip>
-      <div className="ds-card__body text-sm">
-        <div className="font-medium">{name}</div>
-        <div className="text-ink-dull mt-1 text-xs">{use}</div>
+    <Tooltip label={hex} style={{ display: "block", height: "100%" }}>
+      <button
+        type="button"
+        aria-label={`Copy ${name} ${hex}`}
+        onClick={() => navigator.clipboard?.writeText(hex).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
+        className={`rounded-card group relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-left ${short ? "min-h-24" : "min-h-36"}`}
+        style={{ background: value, color: ink }}
+      >
+        <span className="text-sm font-medium">{label}</span>
+        <span>
+          <span className="block text-2xl font-bold tracking-tight">{name}</span>
+          <span className="mt-1 block text-xs opacity-90">{use}</span>
+        </span>
+        <span className={`absolute top-5 right-5 transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-90 group-focus-visible:opacity-90"}`}>
+          {copied ? <Check /> : <Copy />}
+        </span>
+      </button>
+    </Tooltip>
+  );
+}
+
+/** Where a colour shows up: the earlier outlined box, with a small "In use" label. */
+function InUse({ children }: { children: ReactNode }) {
+  return (
+    <div className="bg-app border-app-line rounded-card flex h-full min-h-36 flex-col border p-5">
+      <span className="text-ink-faint text-sm font-medium">In use</span>
+      <div className="flex flex-1 flex-wrap items-center justify-center gap-6">{children}</div>
+    </div>
+  );
+}
+
+function Strip({ label, t }: { label: string; t: string }) {
+  return (
+    <div className="border-app-line flex items-center gap-3 rounded-2xl border p-3">
+      <span className="border-app-line size-9 rounded-xl border" style={{ background: `var(--tangi-${t})` }} />
+      <div className="text-sm">
+        <div className="font-medium">{label}</div>
+        <code className="text-ink-faint text-tiny">{t}</code>
       </div>
     </div>
   );
 }
 
-/** Where a colour shows up, in the same card. */
-function InUse({ name, use, children }: { name: string; use: string; children: ReactNode }) {
+function PageCard({ name, v }: { name: "Light" | "Dark"; v: string }) {
   return (
     <div className="ds-card">
-      <div className="ds-card__stage h-28">
-        <div className="flex h-full flex-nowrap items-center justify-center gap-5 px-4">{children}</div>
-      </div>
+      <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-16`} />
       <div className="ds-card__body text-sm">
         <div className="font-medium">{name}</div>
-        <div className="text-ink-dull mt-1 text-xs">{use}</div>
+        <Hex v={v} />
       </div>
     </div>
   );
 }
 
+/** Temporary (Nov 18): three layouts to choose from; localStorage tangi-showcase:brand-layout = a | b | c. */
+type BrandLayout = "a" | "b" | "c";
+
 export function Brand() {
+  const layout = (localStorage.getItem("tangi-showcase:brand-layout") ?? "a") as BrandLayout;
+  const cols = layout === "b" ? "md:grid-cols-[1fr_1.4fr]" : "md:grid-cols-2";
+  const two = (left: ReactNode, right: ReactNode) =>
+    layout === "c" ? (
+      <div className="grid gap-3">
+        {left}
+        {right}
+      </div>
+    ) : (
+      <div className={`grid items-stretch gap-3 ${cols}`}>
+        {left}
+        {right}
+      </div>
+    );
+  const pair = (left: ReactNode, right: ReactNode) => <div className={`grid gap-3 ${layout === "c" ? "md:grid-cols-2" : cols}`}>{left}{right}</div>;
+  const brandExamples = (
+    <InUse>
+      <div className="grid w-24">
+        <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} />
+      </div>
+      <div className="grid w-32">
+        <LayoutTile kind="floatie" />
+      </div>
+    </InUse>
+  );
+  const accentExamples = (
+    <InUse>
+      <Checkbox defaultChecked aria-label="Picked" />
+      <Switch defaultChecked aria-label="On" />
+      <div className="w-24">
+        <Progress value={0.6} label="Progress" text={null} />
+      </div>
+      <Tile icon={Microphone} label="Record" />
+    </InUse>
+  );
   return (
     <Page title="Brand">
       <Section title="Brand" intro="Tangerine, for decoration: illustrations, the little drawings in tiles, splash screens.">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <ColourCard name="Tangerine" use="The brand colour. Never for words or controls." value={tokens.color.light["accent-bright"]} />
-          <InUse name="In use" use="The Tangi tile's swatch and the dots in the drawings.">
-            <div className="grid w-24">
-              <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} />
-            </div>
-            <div className="grid w-32">
-              <LayoutTile kind="floatie" />
-            </div>
-          </InUse>
-        </div>
+        {two(
+          <ColourCard label="Brand" name="Tangerine" use="Never for words or controls." value={tokens.color.light["accent-bright"]} ink={tokens.color.light["on-accent-bright"]} short={layout === "c"} />,
+          brandExamples,
+        )}
       </Section>
 
       <Section title="Accent" intro="A deeper tangerine for what people must see: ticks, toggles, progress, icons and the ring on a pick.">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <ColourCard name="Deep tangerine" use="The accent. Ticks, toggles, progress and icons." value={tokens.color.light.accent} />
-          <InUse name="In use" use="Checkbox, switch, progress and an icon well.">
-            <Checkbox defaultChecked aria-label="Picked" />
-            <Switch defaultChecked aria-label="On" />
-            <div className="w-24">
-              <Progress value={0.6} label="Progress" text={null} />
-            </div>
-            <Tile icon={Microphone} label="Record" />
-          </InUse>
-        </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              ["Hover", "accent-faint"],
-              ["Pressed", "accent-deep"],
-            ] as const
-          ).map(([label, t]) => (
-            <div key={t} className="border-app-line flex items-center gap-3 rounded-2xl border p-3">
-              <span className="border-app-line size-9 rounded-xl border" style={{ background: `var(--tangi-${t})` }} />
-              <div className="text-sm">
-                <div className="font-medium">{label}</div>
-                <code className="text-ink-faint text-tiny">{t}</code>
-              </div>
-            </div>
-          ))}
-        </div>
+        {two(<ColourCard label="Accent" name="Deep tangerine" use="Ticks, toggles, progress and icons." value={tokens.color.light.accent} ink="#ffffff" short={layout === "c"} />, accentExamples)}
+        <div className="mt-3">{pair(<Strip label="Hover" t="accent-faint" />, <Strip label="Pressed" t="accent-deep" />)}</div>
       </Section>
 
       <Section title="Pages" intro="The page colour in light and dark. Landing pages use these too.">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              ["Light", tokens.color.light.app],
-              ["Dark", tokens.color.dark.app],
-            ] as const
-          ).map(([name, v]) => (
-            <div key={name} className="ds-card">
-              <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-16`} />
-              <div className="ds-card__body text-sm">
-                <div className="font-medium">{name}</div>
-                <Hex v={v} />
-              </div>
-            </div>
-          ))}
-        </div>
+        {pair(<PageCard name="Light" v={tokens.color.light.app} />, <PageCard name="Dark" v={tokens.color.dark.app} />)}
       </Section>
-
     </Page>
   );
 }
