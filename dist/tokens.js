@@ -12,8 +12,8 @@ export const tokens = {
       "recording-hover": "#8a3b08",
       "on-recording": "#fff7eb",
       "ink": "#2b211a",
-      "ink-dull": "#5f544b",
-      "ink-faint": "#776b61",
+      "ink-dull": "#534a42",
+      "ink-faint": "#7c6f65",
       "app": "#fbf8f3",
       "app-box": "#ffffff",
       "app-dark-box": "#f0e4d1",
@@ -42,8 +42,8 @@ export const tokens = {
       "app-explorer-scrollbar": "#d4bb98",
       "sidebar-box": "#ffffff",
       "sidebar-ink": "#2b211a",
-      "sidebar-ink-dull": "#5f544b",
-      "sidebar-ink-faint": "#776b61",
+      "sidebar-ink-dull": "#534a42",
+      "sidebar-ink-faint": "#7c6f65",
       "sidebar-divider": "#e8e0d4",
       "sidebar-button": "#faf7f2",
       "sidebar-selected": "#fbe4cf",
@@ -51,14 +51,14 @@ export const tokens = {
       "menu": "#ffffff",
       "menu-line": "#efe8dd",
       "menu-ink": "#2b211a",
-      "menu-faint": "#776b61",
+      "menu-faint": "#7c6f65",
       "menu-hover": "#f6d9bd",
       "menu-selected": "#f2cca8",
       "menu-shade": "#2a160b",
       "brown-soft": "#e3d0b5",
       "card-ink": "#3a2314",
       "bubble": "#ffffff",
-      "bubble-ink": "#5f544b",
+      "bubble-ink": "#534a42",
       "status-success": "#6cb26f",
       "status-warning": "#c5953b",
       "status-error": "#df8075",
@@ -1072,37 +1072,37 @@ export const tokens = {
         "theme": "light",
         "text": "ink-dull",
         "on": "app",
-        "ratio": 6.94
+        "ratio": 8.17
       },
       {
         "theme": "light",
         "text": "ink-dull",
         "on": "app-box",
-        "ratio": 7.35
+        "ratio": 8.66
       },
       {
         "theme": "light",
         "text": "ink-dull",
         "on": "sidebar",
-        "ratio": 6.94
+        "ratio": 8.17
       },
       {
         "theme": "light",
         "text": "ink-faint",
         "on": "app",
-        "ratio": 4.88
+        "ratio": 4.59
       },
       {
         "theme": "light",
         "text": "ink-faint",
         "on": "app-box",
-        "ratio": 5.17
+        "ratio": 4.86
       },
       {
         "theme": "light",
         "text": "ink-faint",
         "on": "sidebar",
-        "ratio": 4.88
+        "ratio": 4.59
       },
       {
         "theme": "light",

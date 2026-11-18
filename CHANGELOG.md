@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Clearer grey text in light mode.** `ink-dull` is a little darker (#5F544B → #534A42) and `ink-faint` a little lighter (#776B61 → #7C6F65), so the two greys are easier to tell apart, like they already are in dark mode. Dark is unchanged. Projects using the tokens get this on update; if a project copied the old hex values, replace them.
+
 - **Showcase colour cards.** The long "Used by tg-…" hover text is gone. Click a colour's name or value to copy it, and a short "Used in" line links to the pages that use it. Showcase only, nothing to change in projects.
 
 - **Fewer colours.** Removed `sky`, `ink-warning` and `app-shade` (nothing used them). `sidebar`, `sidebar-line` and `brown` are now old names that point to `app`, `app-line` and `app-box`, since no app has a darker sidebar or a brown feature card any more. **Migration:** replace `--tangi-sky`, `--tangi-ink-warning` and `--tangi-app-shade` if a project uses them (`ink-dull` or `status-warning` for warnings); `sidebar`, `sidebar-line` and `brown` keep working.

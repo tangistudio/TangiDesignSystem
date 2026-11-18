@@ -151,8 +151,8 @@
   --tangi-recording-hover: #8a3b08;
   --tangi-on-recording: #fff7eb;
   --tangi-ink: #2b211a;
-  --tangi-ink-dull: #5f544b;
-  --tangi-ink-faint: #776b61;
+  --tangi-ink-dull: #534a42;
+  --tangi-ink-faint: #7c6f65;
   --tangi-app: #fbf8f3;
   --tangi-app-box: #ffffff;
   --tangi-app-dark-box: #f0e4d1;
@@ -190,7 +190,7 @@
   --tangi-menu: #ffffff;
   --tangi-menu-line: #efe8dd;
   --tangi-menu-ink: var(--tangi-ink);
-  --tangi-menu-faint: #776b61;
+  --tangi-menu-faint: #7c6f65;
   --tangi-menu-hover: #f6d9bd;
   --tangi-menu-selected: #f2cca8;
   --tangi-menu-shade: #2a160b;
