@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { AuditBadge, TOKENS, useAudit } from "./audit";
+import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
-import { Check, Copy } from "@tangi/design/react";
+import { Check, Copy, Tooltip } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
 
 export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
@@ -113,40 +114,6 @@ export const usedBy: Record<string, string[]> = (() => {
   return Object.fromEntries(Object.entries(map).map(([k, s]) => [k, [...s].sort()]));
 })();
 
-/** Showcase pages and the tg-* classes they show, in sidebar order. Turns usedBy into readable links. */
-const USED_IN: [href: string, label: string, classes: string[]][] = [
-  ["#/foundations/type", "Type", ["page-title", "page-subtitle", "section-title", "display"]],
-  ["#/buttons/buttons", "Buttons", ["button"]],
-  ["#/buttons/tiles", "Big choices", ["tile"]],
-  ["#/inputs/inputs", "Text fields", ["input", "field", "search", "copy-field", "slider"]],
-  ["#/inputs/pickers", "Choices", ["checkbox", "radio", "switch", "segmented", "select", "picker", "picked", "option", "option-check", "tabs"]],
-  ["#/inputs/settings", "Settings", ["settings"]],
-  ["#/menus/menus", "Menus", ["menu", "popover"]],
-  ["#/messages/toasts", "Toasts", ["toast", "toast-gallery"]],
-  ["#/messages/notices", "Notices", ["notice", "bubble"]],
-  ["#/messages/dialogs", "Dialogs", ["dialog", "confirm"]],
-  ["#/messages/tooltip", "Tooltips", ["tip", "keys"]],
-  ["#/navigation/navigation", "Sidebar", ["nav-item", "frame", "page-panel"]],
-  ["#/content/cards", "Cards", ["card", "panel", "on-box", "on-page"]],
-  ["#/content/lists", "Lists", ["row"]],
-  ["#/content/chips", "Chips", ["chip", "count", "dot", "level"]],
-  ["#/content/board", "Board", ["board", "day"]],
-  ["#/progress/progress", "Progress", ["progress", "progress-row", "waveform"]],
-  ["#/progress/loading", "Loading", ["skeleton"]],
-  ["#/tools/toolbars", "Toolbars", ["toolbar", "statusbar"]],
-  ["#/tools/tree", "Tree", ["tree"]],
-  ["#/tools/splits", "Split panes", ["split"]],
-  ["#/tools/tables", "Tables", ["table", "log", "messages"]],
-  ["#/tools/code", "Code", ["code"]],
-  ["#/tools/dense", "Dense", ["dense"]],
-  ["#/friends/avatars", "Fruit friends", ["avatar"]],
-];
-
-function usedIn(classes: string[]) {
-  const set = new Set(classes.map((c) => c.replace(/^tg-/, "").replace(/^tk-.*/, "code")));
-  return USED_IN.filter(([, , cs]) => cs.some((c) => set.has(c)));
-}
-
 function useCopied() {
   const [copied, setCopied] = useState<string>();
   const copy = (text: string) => {
@@ -201,60 +168,66 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   const m = meta(name);
   const light = hex(name, "light");
   const dark = hex(name, "dark");
-  const users = [...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])];
-  const pages = usedIn(users);
-  const [allPages, setAllPages] = useState(false);
-  const shown = allPages ? pages : pages.slice(0, 2);
+  const users = [...new Set([...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])])];
+  const places = usedIn(users).length;
   const [copied, copy] = useCopied();
+  const [open, setOpen] = useState(false);
   const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
-  const hexButton = (v: string) => (
-    <button type="button" className="ds-copy" onClick={() => copy(v.toUpperCase())}>
-      {copied === v.toUpperCase() ? "Copied" : v.toUpperCase()}
-    </button>
-  );
+  const halves = [
+    ["tangi-light", "Light", light],
+    ["tangi-dark", "Dark", dark ?? light],
+  ] as const;
   return (
-    <div className="ds-card">
-      <div className="ds-card__stage grid-cols-2 cursor-pointer" onClick={() => copy(name)}>
-        {(["tangi-light", "tangi-dark"] as const).map((t) => (
-          <div key={t} className={`${t} ${page} flex h-20 flex-col justify-between p-2.5`}>
-            <span className="text-ink-faint text-tiny">{t === "tangi-light" ? "Light" : "Dark"}</span>
-            <div className="flex items-center">
-              <Sample name={name} kind={kind} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="ds-card__body text-sm">
-        <div className="flex items-center gap-2 font-medium">
-          <button type="button" className="ds-copy ds-copy--name" onClick={() => copy(name)}>
-            {copied === name ? "Copied" : name}
-          </button>
-          <SwatchAudit name={name} />
+    <>
+      <div
+        className={`ds-card${places ? " ds-card--open" : ""}`}
+        role={places ? "button" : undefined}
+        tabIndex={places ? 0 : undefined}
+        aria-label={places ? `Where ${name} is used` : undefined}
+        onClick={() => places && setOpen(true)}
+        onKeyDown={(e) => places && (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), setOpen(true))}
+      >
+        <div className="ds-card__stage grid-cols-2">
+          {halves.map(([t, label, v]) => {
+            const value = v.toUpperCase();
+            const done = copied === value;
+            return (
+              <Tooltip key={t} label={done ? "Copied" : `Copy ${value}`} style={{ display: "block" }}>
+                <button
+                  type="button"
+                  aria-label={`Copy ${label.toLowerCase()} ${name} ${value}`}
+                  onClick={(e) => (e.stopPropagation(), copy(value))}
+                  className={`${t} ${page} ds-swatch-half group flex h-20 w-full cursor-pointer flex-col justify-between p-2.5 text-left`}
+                >
+                  <span className="flex w-full items-center justify-between">
+                    <span className="text-ink-faint text-tiny">{label}</span>
+                    <span className={`text-ink-dull transition-opacity ${done ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
+                      {done ? <Check size={14} /> : <Copy size={14} />}
+                    </span>
+                  </span>
+                  <span className="flex w-full items-center">
+                    <Sample name={name} kind={kind} />
+                  </span>
+                </button>
+              </Tooltip>
+            );
+          })}
         </div>
-        <div className="text-ink-faint font-mono text-tiny">
-          {light && hexButton(light)}
-          {dark && dark !== light && <> · {hexButton(dark)}</>}
-        </div>
-        {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
-        {pages.length > 0 && (
-          <div className="text-ink-faint mt-1 text-xs">
-            Used in{" "}
-            {shown.map(([href, label], i) => (
-              <span key={href}>
-                {i > 0 && ", "}
-                <a href={href} className="ds-used-link">{label}</a>
-              </span>
-            ))}
-            {pages.length > shown.length && (
-              <>
-                {" "}
-                <button type="button" className="ds-copy" onClick={() => setAllPages(true)}>+{pages.length - shown.length} more</button>
-              </>
-            )}
+        <div className="ds-card__body text-sm">
+          <div className="flex items-center gap-2 font-medium">
+            {name}
+            <SwatchAudit name={name} />
           </div>
-        )}
+          <div className="text-ink-faint font-mono text-tiny">
+            {light?.toUpperCase()}
+            {dark && dark !== light && <> · {dark.toUpperCase()}</>}
+          </div>
+          {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
+          {places > 0 && <div className="text-ink-faint mt-1 text-xs">Used in {places} {places === 1 ? "place" : "places"} →</div>}
+        </div>
       </div>
-    </div>
+      {open && <UsedInDialog name={name} classes={users} open onClose={() => setOpen(false)} />}
+    </>
   );
 }
 

@@ -426,25 +426,25 @@
   padding: 10px 4px 2px;
 }
 
-/* Click a colour's name or value to copy it. */
-.ds-copy {
+/* Colour cards: click the card to see where it's used; each half copies its value. */
+.ds-card--open {
+  cursor: pointer;
+  transition: background-color var(--tangi-motion-base) ease;
+}
+.ds-card--open:hover {
+  background-color: var(--tangi-row-hover);
+}
+.ds-card--open:focus-visible {
+  outline: 2px solid var(--tangi-accent);
+  outline-offset: 2px;
+}
+.ds-swatch-half {
   font: inherit;
   color: inherit;
-  cursor: pointer;
-  border-radius: 4px;
 }
-.ds-copy:hover {
-  color: var(--tangi-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.ds-used-link {
-  color: var(--tangi-ink-dull);
-}
-.ds-used-link:hover {
-  color: var(--tangi-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.ds-tile__stage--small {
+  height: 120px;
+  overflow: hidden;
 }
 
 /* Audit badges (showcase only): Not in Voice, Duplicate, Leftover. */
