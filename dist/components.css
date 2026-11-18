@@ -300,8 +300,8 @@
     width: 40px;
     height: 40px;
     border-radius: var(--tangi-radius-xl);
-    background-color: color-mix(in srgb, var(--tangi-accent-bright) 18%, transparent);
-    color: var(--tangi-accent-bright);
+    background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+    color: var(--tangi-accent);
   }
   .tg-tile__text {
     display: flex;

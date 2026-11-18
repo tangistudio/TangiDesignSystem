@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties } from "react";
-import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Picked, Progress, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -36,31 +36,30 @@ function ColourCard({ label, name, value, ink }: { label: string; name: string; 
 export function Brand() {
   return (
     <Page title="Brand">
-      <Section title="Brand" intro="Tangerine. For illustrations, picked tiles, icons and splash screens.">
+      <Section title="Brand" intro="Tangerine. For decoration: illustrations, the little drawings in tiles, splash screens.">
         <div className="grid items-stretch gap-4 md:grid-cols-[1fr_1.4fr]">
           <ColourCard label="Brand" name="Tangerine" value={tokens.color.light["accent-bright"]} ink={tokens.color.light["on-accent-bright"]} />
           <div className="bg-app border-app-line rounded-card flex flex-wrap items-center justify-center gap-8 border p-5">
-            <div className="grid w-24">
-              <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected />
+            <div className="grid w-32">
+              <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} />
             </div>
-            <div className="grid w-40">
-              <LayoutTile kind="side" selected />
+            <div className="grid w-44">
+              <LayoutTile kind="floatie" />
             </div>
-            <Tile icon={Microphone} label="Record" />
           </div>
         </div>
       </Section>
 
-      <Section title="Accent" intro="A deeper tangerine for what people must see: ticks, toggles and progress.">
+      <Section title="Accent" intro="A deeper tangerine for what people must see: ticks, toggles, progress, icons and the ring on a pick.">
         <div className="grid items-stretch gap-4 md:grid-cols-[1fr_1.4fr]">
           <ColourCard label="Accent" name="Deep tangerine" value={tokens.color.light.accent} ink="#ffffff" />
           <div className="bg-app border-app-line rounded-card flex flex-wrap items-center justify-center gap-6 border p-5">
             <Checkbox defaultChecked aria-label="Picked" />
-            <Picked />
             <Switch defaultChecked aria-label="On" />
-            <div className="w-32">
+            <div className="w-28">
               <Progress value={0.6} label="Progress" text={null} />
             </div>
+            <Tile icon={Microphone} label="Record" />
           </div>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">

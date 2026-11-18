@@ -15,28 +15,35 @@ export function ThemeTile({ name, colors, selected = false, className, style, ty
         "--tg-theme-soft": colors.soft ?? `color-mix(in srgb, ${colors.strong} 35%, var(--tangi-app-box))`,
         ...style,
     };
-    return (_jsxs("button", { type: type, role: "radio", "aria-checked": selected, className: cx("tg-pick-tile tg-theme-tile", className), style: vars, ...rest, children: [_jsxs("span", { className: "tg-pick-tile__preview", "aria-hidden": true, children: [_jsx("span", { className: "tg-theme-tile__bar" }), _jsx("span", { className: "tg-theme-tile__card" }), _jsxs("span", { className: "tg-theme-tile__swatches", children: [_jsx("span", { className: "tg-theme-tile__soft" }), _jsx("span", { className: "tg-theme-tile__strong", children: selected && _jsx(Check, { size: 14, weight: "bold" }) })] })] }), _jsx("span", { children: name })] }));
+    return (_jsxs("button", { type: type, role: "radio", "aria-checked": selected, className: cx("tg-pick-tile tg-theme-tile", className), style: vars, ...rest, children: [_jsxs("span", { className: "tg-pick-tile__preview", "aria-hidden": true, children: [_jsx("span", { className: "tg-theme-tile__card" }), _jsxs("span", { className: "tg-theme-tile__swatches", children: [_jsx("span", { className: "tg-theme-tile__soft" }), _jsx("span", { className: "tg-theme-tile__strong", children: selected && _jsx(Check, { size: 14, weight: "bold" }) })] })] }), _jsx("span", { children: name })] }));
 }
 /** A row of `ThemeTile`s (a radio group). */
 export function ThemeTiles({ label = "Theme", className, ...rest }) {
-    return _jsx("div", { role: "radiogroup", "aria-label": label, className: cx("tg-pick-tiles", className), ...rest });
+    return _jsx("div", { role: "radiogroup", "aria-label": label, className: cx("tg-pick-tiles tg-pick-tiles--themes", className), ...rest });
 }
 const LAYOUT_NAMES = { side: "Side", top: "Top", dock: "Dock", floatie: "Floatie" };
 const fill = (v) => ({ fill: `var(--tg-lt-${v})` });
-const CARD_W = 46;
-const CARD_H = 16;
+const CARD_W = 40;
+const CARD_H = 14;
 /** The page's content, the same in every layout: a card with two lines, centred in the area given. */
 function PageCard({ x, y, w, h }) {
     const cx0 = x + (w - CARD_W) / 2;
     const cy0 = y + (h - CARD_H) / 2;
-    return (_jsxs(_Fragment, { children: [_jsx("rect", { x: cx0, y: cy0, width: CARD_W, height: CARD_H, rx: "2.5", style: fill("box") }), _jsx("rect", { x: cx0 + 6, y: cy0 + 4.6, width: "26", height: "2.2", rx: "1.1", style: fill("line") }), _jsx("rect", { x: cx0 + 6, y: cy0 + 9.2, width: "17", height: "2.2", rx: "1.1", style: fill("line") })] }));
+    return (_jsxs(_Fragment, { children: [_jsx("rect", { x: cx0, y: cy0, width: CARD_W, height: CARD_H, rx: "2.5", style: fill("box") }), _jsx("rect", { x: cx0 + 4, y: cy0 + 4.2, width: "24", height: "2.2", rx: "1.1", style: fill("line") }), _jsx("rect", { x: cx0 + 4, y: cy0 + 8.4, width: "16", height: "2.2", rx: "1.1", style: fill("line") })] }));
 }
 const dot = (x, y, on = false) => _jsx("circle", { cx: x, cy: y, r: on ? 1.9 : 1.6, style: fill(on ? "on" : "dot") }, `${x}-${y}`);
+/** The compact look (decided Nov 17): one page colour with a thin line where the menu ends, like the app itself.
+ *  Tiles are wider than 2:1, so the drawing fits by height and the page colour fills the sides. Side and Floatie draw
+ *  the menu in its own layer pinned to the left edge, with the card centred in the room the menu leaves. */
 function LayoutDrawing({ kind }) {
-    return (_jsxs("svg", { viewBox: "0 0 80 40", preserveAspectRatio: "xMidYMid slice", "aria-hidden": true, children: [_jsx("rect", { width: "80", height: "40", style: fill(kind === "side" || kind === "top" ? "frame" : "page") }), kind === "side" && (_jsxs(_Fragment, { children: [_jsx("rect", { x: "3", y: "4", width: "8", height: "7", rx: "3.5", style: fill("pill") }), dot(7, 7.5, true), [14, 19.5, 25].map((y) => dot(7, y)), _jsx("rect", { x: "14", y: "3", width: "63", height: "34", rx: "3", style: fill("page") }), _jsx(PageCard, { x: 14, y: 3, w: 63, h: 34 })] })), kind === "top" && (_jsxs(_Fragment, { children: [_jsx("rect", { x: "28", y: "2", width: "9", height: "7", rx: "3.5", style: fill("pill") }), dot(32.5, 5.5, true), [39, 44.5, 50].map((x) => dot(x, 5.5)), _jsx("rect", { x: "3", y: "11", width: "74", height: "26", rx: "3", style: fill("page") }), _jsx(PageCard, { x: 3, y: 11, w: 74, h: 26 })] })), kind === "dock" && (_jsxs(_Fragment, { children: [_jsx(PageCard, { x: 0, y: 0, w: 80, h: 29 }), _jsx("rect", { x: "27", y: "30", width: "26", height: "7", rx: "3.5", style: fill("box") }), _jsx("rect", { x: "28.5", y: "31", width: "8", height: "5", rx: "2.5", style: fill("pill") }), dot(32.5, 33.5, true), [38.5, 44, 49.5].map((x) => dot(x, 33.5))] })), kind === "floatie" && (_jsxs(_Fragment, { children: [_jsx(PageCard, { x: 26, y: 0, w: 54, h: 40 }), _jsx("circle", { cx: "7", cy: "6.5", r: "3.5", style: fill("on") }), _jsx("rect", { x: "3.5", y: "12", width: "20", height: "17.5", rx: "3", style: fill("box") }), _jsx("rect", { x: "5", y: "13.5", width: "17", height: "5", rx: "2", style: fill("pill") }), [16, 21, 26].map((y, i) => (_jsx("rect", { x: "7", y: y - 0.9, width: i === 0 ? 10 : 11, height: "1.8", rx: ".9", style: fill(i === 0 ? "on" : "dot") }, y)))] }))] }));
+    if (kind === "side" || kind === "floatie") {
+        const shift = kind === "side" ? 7 : 0;
+        return (_jsxs(_Fragment, { children: [_jsx("svg", { viewBox: "0 0 80 40", preserveAspectRatio: "xMinYMid meet", overflow: "visible", "aria-hidden": true, children: kind === "side" ? (_jsxs(_Fragment, { children: [_jsx("rect", { x: "13.5", y: "-40", width: ".7", height: "120", style: fill("line") }), _jsx("rect", { x: "3", y: "4", width: "8", height: "7", rx: "3.5", style: fill("pill") }), dot(7, 7.5, true), [14, 19.5, 25].map((y) => dot(7, y))] })) : (_jsxs(_Fragment, { children: [_jsx("circle", { cx: "7", cy: "6.5", r: "3.5", style: fill("on") }), _jsx("rect", { x: "3.5", y: "12", width: "20", height: "17.5", rx: "3", style: fill("box") }), _jsx("rect", { x: "5", y: "13.5", width: "17", height: "5", rx: "2", style: fill("pill") }), [16, 21, 26].map((y, i) => (_jsx("rect", { x: "7", y: y - 0.9, width: i === 0 ? 10 : 11, height: "1.8", rx: ".9", style: fill(i === 0 ? "on" : "dot") }, y)))] })) }), _jsx("svg", { viewBox: "0 0 80 40", preserveAspectRatio: "xMidYMid meet", overflow: "visible", "aria-hidden": true, children: _jsx(PageCard, { x: shift, y: 0, w: 80, h: 40 }) })] }));
+    }
+    return (_jsxs("svg", { viewBox: "0 0 80 40", preserveAspectRatio: "xMidYMid meet", overflow: "visible", "aria-hidden": true, children: [kind === "top" && (_jsxs(_Fragment, { children: [_jsx("rect", { x: "28", y: "2", width: "9", height: "7", rx: "3.5", style: fill("pill") }), dot(32.5, 5.5, true), [39, 44.5, 50].map((x) => dot(x, 5.5)), _jsx("rect", { x: "-80", y: "10.5", width: "240", height: ".7", style: fill("line") }), _jsx(PageCard, { x: 0, y: 11.2, w: 80, h: 28.8 })] })), kind === "dock" && (_jsxs(_Fragment, { children: [_jsx(PageCard, { x: 0, y: 0, w: 80, h: 30 }), _jsx("rect", { x: "27", y: "30", width: "26", height: "7", rx: "3.5", style: fill("box") }), _jsx("rect", { x: "28.5", y: "31", width: "8", height: "5", rx: "2.5", style: fill("pill") }), dot(32.5, 33.5, true), [38.5, 44, 49.5].map((x) => dot(x, 33.5))] }))] }));
 }
-/** Where the menu sits (Side, Top, Dock, Floatie), drawn as a 2:1 window in the current theme. Every kind draws the
- *  same page card. Picked, it gets the accent ring. Put several in `LayoutTiles`. */
+/** Where the menu sits (Side, Top, Dock, Floatie), drawn small in the current theme, the same height as a theme tile.
+ *  Every kind draws the same page card. Picked, it gets the accent ring. Put several in `LayoutTiles`. */
 export function LayoutTile({ kind, name, selected = false, className, type = "button", ...rest }) {
     return (_jsxs("button", { type: type, role: "radio", "aria-checked": selected, className: cx("tg-pick-tile tg-layout-tile", className), ...rest, children: [_jsx("span", { className: "tg-pick-tile__preview", children: _jsx(LayoutDrawing, { kind: kind }) }), _jsx("span", { children: name ?? LAYOUT_NAMES[kind] })] }));
 }

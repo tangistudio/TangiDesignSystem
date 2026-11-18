@@ -17,8 +17,8 @@ export declare function ThemeTiles({ label, className, ...rest }: HTMLAttributes
     label?: string;
 }): import("react").JSX.Element;
 export type LayoutKind = "side" | "top" | "dock" | "floatie";
-/** Where the menu sits (Side, Top, Dock, Floatie), drawn as a 2:1 window in the current theme. Every kind draws the
- *  same page card. Picked, it gets the accent ring. Put several in `LayoutTiles`. */
+/** Where the menu sits (Side, Top, Dock, Floatie), drawn small in the current theme, the same height as a theme tile.
+ *  Every kind draws the same page card. Picked, it gets the accent ring. Put several in `LayoutTiles`. */
 export declare function LayoutTile({ kind, name, selected, className, type, ...rest }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "name"> & {
     kind: LayoutKind;
     name?: ReactNode;
