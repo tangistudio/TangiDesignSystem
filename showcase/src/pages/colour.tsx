@@ -1,7 +1,7 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties } from "react";
 import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Switch, ThemeTile, ThemeTiles, Tile, Tooltip, type Tone } from "@tangi/design/react";
-import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
+import { BothThemes, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
 const group = (g: string) => colorNames.filter((n) => meta(n)?.group === g);
@@ -201,7 +201,7 @@ export function Palette() {
   const steps = tokens.palette.rampSteps;
   const ramp = tokens.palette.ramp as Record<string, string>;
   return (
-    <Page title="Palette" intro="For illustration and charts. Tangi 400 is the brand colour, 500 the accent.">
+    <Page title="Palette">
       <div className="space-y-1.5">
         <div className="grid grid-cols-[80px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
           <span />
@@ -220,9 +220,8 @@ export function Palette() {
           </div>
         ))}
       </div>
-      <Code>{`bg-blue-300  ·  var(--tangi-blue-300)`}</Code>
 
-      <Section title="In the interface">
+      <Section title="Tags" intro="Each colour as a tag, for labels like Done or Today.">
         <BothThemes>
           <div className="flex flex-wrap gap-2">
             {hues.map((h) => (
@@ -232,9 +231,6 @@ export function Palette() {
             ))}
           </div>
         </BothThemes>
-        <div className="mt-3">
-          <Code>{`<Chip tone="green">Done</Chip>  ·  bg-green-faint text-green-ink  ·  bg-green`}</Code>
-        </div>
       </Section>
     </Page>
   );
