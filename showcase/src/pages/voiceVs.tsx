@@ -29,7 +29,7 @@ import data from "../voice-vs/colours.json";
 
 type Mode = "light" | "dark";
 type Snap = { theme: string; mode: Mode; greys: string; tokens: Record<string, string> };
-type Pick = "voice" | "ds";
+type Pick = "voice" | "ds" | "accent";
 
 const SNAPS = data.snapshots as Snap[];
 const snap = (theme: string, mode: Mode, greys = "soft") => SNAPS.find((s) => s.theme === theme && s.mode === mode && s.greys === greys)!;
@@ -70,7 +70,7 @@ function usePicks() {
 }
 
 // ---------- side-by-side frames ----------
-function Frame({ who, mode, vars, children }: { who: "Voice" | "Design system"; mode: Mode; vars?: CSSProperties; children: ReactNode }) {
+function Frame({ who, mode, vars, children }: { who: string; mode: Mode; vars?: CSSProperties; children: ReactNode }) {
   return (
     <div className={`tangi-${mode} bg-app text-ink border-app-line rounded-2xl border p-4`} style={vars}>
       <div className="tg-label mb-3">
@@ -80,6 +80,27 @@ function Frame({ who, mode, vars, children }: { who: "Voice" | "Design system"; 
     </div>
   );
 }
+/** A proposed hover: a light see-through wash of the accent, a step lighter than selected (15% / 18%), so it follows
+ *  the colour theme too. Shown in Tangi and in Blue so the theme-following is visible. */
+const ACCENT_HOVER: Record<Mode, number> = { light: 7, dark: 9 };
+const accentHoverVars = (m: Mode, accent?: string) =>
+  ({ "--tangi-app-hover": `color-mix(in srgb, var(--tangi-accent) ${ACCENT_HOVER[m]}%, transparent)`, ...(accent ? { "--tangi-accent": accent } : {}) }) as CSSProperties;
+function AccentHover({ children }: { children: ReactNode }) {
+  const blue = (m: Mode) => voiceValue(snap("blue", m).tokens, "accent");
+  return (
+    <div className="mt-2 grid gap-2 md:grid-cols-2">
+      {(["light", "dark"] as Mode[]).flatMap((m) => [
+        <Frame key={`a${m}`} who={`Accent wash ${ACCENT_HOVER[m]}% · Tangi`} mode={m} vars={accentHoverVars(m)}>
+          {children}
+        </Frame>,
+        <Frame key={`b${m}`} who={`Accent wash ${ACCENT_HOVER[m]}% · Blue theme`} mode={m} vars={accentHoverVars(m, blue(m))}>
+          {children}
+        </Frame>,
+      ])}
+    </div>
+  );
+}
+
 /** The same preview drawn with Voice's colours and with the design system's, in light and dark. */
 function Twice({ children, theme = "classic" }: { children: ReactNode; theme?: string }) {
   return (
@@ -356,7 +377,7 @@ const ROWS: Row[] = [
 ];
 const GROUPS = [...new Set(ROWS.map((r) => r.group))];
 
-function PickSwitch({ value, onChange, isNew }: { value: Pick; onChange: (p: Pick) => void; isNew?: boolean }) {
+function PickSwitch({ value, onChange, isNew, extra }: { value: Pick; onChange: (p: Pick) => void; isNew?: boolean; extra?: string }) {
   return (
     <Segmented<Pick>
       label="Which one"
@@ -365,6 +386,7 @@ function PickSwitch({ value, onChange, isNew }: { value: Pick; onChange: (p: Pic
       options={[
         { value: "voice", label: "Voice" },
         { value: "ds", label: isNew ? "Leave out" : "Design system" },
+        ...(extra ? [{ value: "accent" as Pick, label: extra }] : []),
       ]}
     />
   );
@@ -420,9 +442,21 @@ export function VoiceVs() {
                         </div>
                         <div className="text-ink-dull text-sm">{r.note}</div>
                       </div>
-                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} />
+                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} extra={r.id === "hover" ? "Accent wash" : undefined} />
                     </div>
                     {r.group === "Components" || r.group === "Themes" ? r.show : <Twice>{r.show}</Twice>}
+                    {r.id === "hover" && (
+                      <>
+                        <div className="mt-4 text-sm font-medium">New option: a lighter wash of the accent</div>
+                        <div className="text-ink-dull text-xs">A step lighter than selected, so it follows the colour theme too.</div>
+                        <AccentHover>
+                          <div className="grid gap-2">
+                            <HoverPreview />
+                            <SelectedPreview />
+                          </div>
+                        </AccentHover>
+                      </>
+                    )}
                     {r.tokens && <Values names={r.tokens} />}
                   </div>
                 );
