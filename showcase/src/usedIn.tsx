@@ -5,6 +5,7 @@ import {
   Card,
   Chip,
   CodeBlock,
+  Count,
   Dialog,
   LevelTag,
   List,
@@ -293,7 +294,11 @@ export function usedIn(classes: string[]) {
 export function UsedInDialog({ name, classes, open, onClose }: { name: string; classes: string[]; open: boolean; onClose: () => void }) {
   const pages = usedIn(classes);
   return (
-    <Dialog open={open} onClose={onClose} title={`Where ${name} is used`} width={960}>
+    <Dialog open={open} onClose={onClose} title={
+        <span className="flex items-center gap-2">
+          Where {name} is used <Count>{pages.length}</Count>
+        </span>
+      } width={960}>
       <div className="grid max-h-[60vh] gap-3 overflow-auto sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((p) => (
           <a key={p.href} href={p.href} onClick={onClose} className="ds-tile no-underline">

@@ -202,7 +202,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
                   <span className="flex w-full items-center justify-between">
                     <span className="text-ink-faint text-tiny">{label}</span>
                     <span className={`text-ink-dull transition-opacity ${done ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
-                      {done ? <Check size={14} /> : <Copy size={14} />}
+                      {done ? <Check size={14} /> : <span className="font-mono text-tiny">{value}</span>}
                     </span>
                   </span>
                   <span className="flex w-full items-center">
@@ -217,12 +217,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
             {name}
             <SwatchAudit name={name} />
           </div>
-          <div className="text-ink-faint font-mono text-tiny">
-            {light?.toUpperCase()}
-            {dark && dark !== light && <> · {dark.toUpperCase()}</>}
-          </div>
           {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
-          {places > 0 && <div className="text-ink-faint mt-1 text-xs">Used in {places} {places === 1 ? "place" : "places"} →</div>}
         </div>
       </div>
       {open && <UsedInDialog name={name} classes={users} open onClose={() => setOpen(false)} />}
