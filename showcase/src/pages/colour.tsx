@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties } from "react";
-import { Check, Checkbox, Chip, Copy, Picked, Progress, Switch, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Picked, Progress, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -10,24 +10,51 @@ function Hex({ v }: { v: string }) {
   return <span className="text-tiny font-mono opacity-70">{v.toUpperCase()}</span>;
 }
 
+/** A colour block: name on it; hover swaps in a copy icon and shows the value; click copies. */
+function ColourCard({ label, name, value, ink }: { label: string; name: string; value: string; ink: string }) {
+  const [copied, setCopied] = useState(false);
+  const hex = value.toUpperCase();
+  return (
+    <Tooltip label={hex} style={{ display: "block", height: "100%" }}>
+      <button
+        type="button"
+        aria-label={`Copy ${name} ${hex}`}
+        onClick={() => navigator.clipboard?.writeText(hex).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
+        className="rounded-card group relative flex h-full min-h-32 w-full cursor-pointer flex-col justify-between p-5 text-left"
+        style={{ background: value, color: ink }}
+      >
+        <span className="text-sm font-medium">{label}</span>
+        <span className="text-2xl font-bold tracking-tight">{name}</span>
+        <span className={`absolute top-5 right-5 transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-90 group-focus-visible:opacity-90"}`}>
+          {copied ? <Check /> : <Copy />}
+        </span>
+      </button>
+    </Tooltip>
+  );
+}
+
 export function Brand() {
   return (
     <Page title="Brand">
-      <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-        <div className="bg-accent-bright text-on-accent-bright rounded-card flex min-h-56 flex-col justify-between p-6">
-          <div className="text-sm font-medium">Brand colour</div>
-          <div>
-            <div className="text-3xl font-bold tracking-tight">Tangerine</div>
-            <Hex v={tokens.color.light["accent-bright"]} />
-            <p className="mt-2 text-sm">For illustrations, picked tiles, icons and splash screens.</p>
+      <Section title="Brand" intro="Tangerine. For illustrations, picked tiles, icons and splash screens.">
+        <div className="grid items-stretch gap-4 md:grid-cols-[1fr_1.4fr]">
+          <ColourCard label="Brand" name="Tangerine" value={tokens.color.light["accent-bright"]} ink={tokens.color.light["on-accent-bright"]} />
+          <div className="bg-app border-app-line rounded-card flex flex-wrap items-center justify-center gap-8 border p-5">
+            <div className="grid w-24">
+              <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected />
+            </div>
+            <div className="grid w-40">
+              <LayoutTile kind="side" selected />
+            </div>
+            <Tile icon={Microphone} label="Record" />
           </div>
         </div>
-        <div className="bg-app-box rounded-card flex flex-col justify-between gap-5 p-6">
-          <div>
-            <div className="text-ink text-base font-medium">Accent</div>
-            <div className="text-ink-dull text-sm">A deeper tangerine for what people must see.</div>
-          </div>
-          <div className="flex flex-wrap items-center gap-5">
+      </Section>
+
+      <Section title="Accent" intro="A deeper tangerine for what people must see: ticks, toggles and progress.">
+        <div className="grid items-stretch gap-4 md:grid-cols-[1fr_1.4fr]">
+          <ColourCard label="Accent" name="Deep tangerine" value={tokens.color.light.accent} ink="#ffffff" />
+          <div className="bg-app border-app-line rounded-card flex flex-wrap items-center justify-center gap-6 border p-5">
             <Checkbox defaultChecked aria-label="Picked" />
             <Picked />
             <Switch defaultChecked aria-label="On" />
@@ -35,12 +62,8 @@ export function Brand() {
               <Progress value={0.6} label="Progress" text={null} />
             </div>
           </div>
-          <Hex v={tokens.color.light.accent} />
         </div>
-      </div>
-
-      <Section title="States">
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
           {(
             [
               ["Hover", "accent-faint"],
@@ -154,18 +177,21 @@ export function Interface() {
 }
 
 /** A ramp swatch: hover shows a copy icon, click copies its hex. */
-function CopySwatch({ name, hex, dark }: { name: string; hex: string; dark: boolean }) {
+function CopySwatch({ name, hex, dark, label }: { name: string; hex: string; dark: boolean; label?: string }) {
   const [copied, setCopied] = useState(false);
   const value = hex.toUpperCase();
   return (
-    <Tooltip label={copied ? "Copied" : `${name} · ${value}`} style={{ display: "block" }}>
+    <Tooltip label={value} style={{ display: "block" }}>
       <button
         type="button"
         aria-label={`Copy ${name} ${value}`}
         onClick={() => navigator.clipboard?.writeText(value).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
-        className="group flex h-10 w-full cursor-pointer items-center justify-center rounded-lg"
+        className="group relative flex h-10 w-full cursor-pointer items-center justify-center rounded-lg"
         style={{ background: hex, color: dark ? "#fff" : "#2a160b" }}
       >
+        {label && (
+          <span className={`absolute text-xs font-semibold transition-opacity ${copied ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0"}`}>{label}</span>
+        )}
         <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>
           {copied ? <Check /> : <Copy />}
         </span>
@@ -178,7 +204,7 @@ export function Palette() {
   const steps = tokens.palette.rampSteps;
   const ramp = tokens.palette.ramp as Record<string, string>;
   return (
-    <Page title="Palette" intro="For illustration and charts. Tangerine 400 is the brand colour, 500 the accent.">
+    <Page title="Palette" intro="For illustration and charts. Tangi 400 is the brand colour, 500 the accent.">
       <div className="space-y-1.5">
         <div className="grid grid-cols-[80px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
           <span />
@@ -189,13 +215,10 @@ export function Palette() {
           ))}
         </div>
         {["orange", ...hues.filter((h) => h !== "orange")].map((h) => (
-          <div key={h} className="grid grid-cols-[80px_repeat(9,1fr)] items-start gap-1.5">
-            <span className="flex h-10 items-center text-sm font-medium">{h === "orange" ? "tangerine" : h}</span>
+          <div key={h} className={`grid grid-cols-[80px_repeat(9,1fr)] items-center gap-1.5${h === "orange" ? " border-app-line mb-3 border-b pb-3" : ""}`}>
+            <span className="text-sm font-medium">{h === "orange" ? "tangi" : h}</span>
             {steps.map((s) => (
-              <div key={s}>
-                <CopySwatch name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500} />
-                {h === "orange" && (s === 400 || s === 500) && <div className="text-ink-faint text-tiny mt-1 text-center">{s === 400 ? "brand" : "accent"}</div>}
-              </div>
+              <CopySwatch key={s} name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500 || (h === "orange" && s === 400)} label={h === "orange" ? ({ 400: "brand", 500: "accent" } as Record<number, string>)[s] : undefined} />
             ))}
           </div>
         ))}
