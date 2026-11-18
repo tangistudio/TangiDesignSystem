@@ -1011,6 +1011,7 @@ export declare const tokens: {
     "note": string;
     "hand": string;
     "display": string;
+    "landing": string;
     "persian": string;
   };
   "text": {

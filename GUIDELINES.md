@@ -62,7 +62,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 ## 3. Type
 
-System fonts only (`font-sans`), plus Shabnam for Farsi letters, shipped with the package; nothing is downloaded. **A text style is just a size and a weight from the scale** (page title 36/700, section heading 20/700, subtitle 18/400, UI text 15/500, hint 13/400, label 13/600 caps). **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
+System fonts in the apps (`font-sans`, `font-mono`), plus Shabnam for Farsi letters. Landing pages add EB Garamond for headlines (`font-display`) and DM Sans for the text under them (`font-landing`); both ship in `assets/fonts` and only download where they're used. Handwriting is `font-note`. Fonts are shipped with the package; nothing is downloaded. **A text style is just a size and a weight from the scale** (page title 36/700, section heading 20/700, subtitle 18/400, UI text 15/500, hint 13/400, label 13/600 caps). **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
 
 | Use | Style |
 | --- | --- |

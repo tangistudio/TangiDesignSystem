@@ -16,14 +16,20 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
   { n: "md", weight: 500, sample: "Tabs and table rows", where: "Compact controls." },
   { n: "xs", weight: 400, sample: "A little chime when your clip is ready.", where: "Hints, captions, tags." },
   { n: "xs", weight: 600, sample: "Microphone", where: "Section labels, in capitals.", caps: true },
-  { n: "tiny", weight: 600, sample: "⌘ K", where: "Keyboard keys only." },
+  { n: "tiny", weight: 600, sample: "⌘ K · EN · +2", where: "Inside key caps, the language code on a voice, the +2 on stacked avatars." },
 ];
 
-const FONTS: { name: string; where: string; fonts: [string, string][] }[] = [
-  { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app"], ["mono", "npx tangi-design"]] },
-  { name: "Landing pages", where: "The serif for big headlines, the app font for the rest.", fonts: [["display", "Sound like you."], ["sans", "Every Tangi app"]] },
-  { name: "Handwriting", where: "Speech bubbles and little asides.", fonts: [["note", "See you soon!"]] },
-  { name: "Other languages", where: "Farsi and Arabic switch to this by themselves.", fonts: [["persian", "صدای خودت را بساز"]] },
+const FONTS: { name: string; where: string; fonts: [string, string, string][] }[] = [
+  { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app", "System font"], ["mono", "npx tangi-design", "System mono"]] },
+  { name: "Landing pages", where: "EB Garamond for headlines, DM Sans for the text under them.", fonts: [["display", "Sound like you.", "EB Garamond"], ["landing", "Make clips in your own voice.", "DM Sans"]] },
+  { name: "Handwriting", where: "Speech bubbles, captions and little notes, in the apps and on landing pages.", fonts: [["note", "See you soon!", "System handwriting"]] },
+];
+
+/** Other languages: any script the system font doesn't do justice gets its own font, only for its letters. */
+const LANGUAGES: { name: string; sample: string; font: string; how: string; lang: string; dir?: "rtl" }[] = [
+  { name: "Farsi", sample: "صدای خودت را بساز", font: "persian", how: "Shabnam, only for Farsi letters. Loads only when they're on screen.", lang: "fa", dir: "rtl" },
+  { name: "Arabic", sample: "اصنع صوتك", font: "sans", how: "The system font. Marked lang=\"ar\" so it doesn't take Farsi's font.", lang: "ar", dir: "rtl" },
+  { name: "Everything else", sample: "你好 · こんにちは · Привет", font: "sans", how: "The system font covers it. Add a font here when one reads badly.", lang: "und" },
 ];
 
 export function Type() {
@@ -54,13 +60,13 @@ export function Type() {
           ))}
         </div>
       </Section>
-      <Section title="Fonts" intro="The Mac's own fonts, plus Shabnam for Farsi.">
-        <div className="grid gap-3 md:grid-cols-2">
+      <Section title="Fonts" intro="The Mac's own fonts in the apps. Landing pages add two of their own.">
+        <div className="grid gap-3 md:grid-cols-3">
           {FONTS.map((f) => (
             <div key={f.name} className="ds-card">
-              <div className="ds-card__stage flex h-24 flex-col items-center justify-center">
+              <div className="ds-card__stage flex h-28 flex-col items-center justify-center gap-1 px-3 text-center">
                 {f.fonts.map(([n, sample]) => (
-                  <div key={n} style={{ fontFamily: fonts[n] }} className={f.fonts.length > 1 ? "text-xl" : "text-2xl"}>
+                  <div key={n} style={{ fontFamily: fonts[n] }} className={n === "display" ? "text-3xl" : n === "note" ? "text-2xl" : "text-lg"}>
                     {sample}
                   </div>
                 ))}
@@ -68,7 +74,22 @@ export function Type() {
               <div className="ds-card__body text-sm">
                 <div className="font-medium">{f.name}</div>
                 <div className="text-ink-dull mt-1 text-xs">{f.where}</div>
-                <code className="text-ink-faint mt-1 block text-tiny">{f.fonts.map(([n]) => `font-${n}`).join(" · ")}</code>
+                <code className="text-ink-faint mt-1 block text-tiny">{f.fonts.map(([n, , real]) => `font-${n} (${real})`).join(" · ")}</code>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Other languages" intro="Names and scripts can be in any language. Each script gets the font that reads best, only for its own letters.">
+        <div className="grid gap-3 md:grid-cols-3">
+          {LANGUAGES.map((l) => (
+            <div key={l.name} className="ds-card">
+              <div lang={l.lang} dir={l.dir} style={{ fontFamily: fonts[l.font] }} className="ds-card__stage flex h-24 items-center justify-center px-3 text-xl">
+                {l.sample}
+              </div>
+              <div className="ds-card__body text-sm">
+                <div className="font-medium">{l.name}</div>
+                <div className="text-ink-dull mt-1 text-xs">{l.how}</div>
               </div>
             </div>
           ))}

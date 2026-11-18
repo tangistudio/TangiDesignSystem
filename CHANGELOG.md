@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Landing fonts in the design system.** `font-display` is now EB Garamond and the new `font-landing` is DM Sans, the fonts Tangi Voice's landing page uses. Both ship in `assets/fonts` (SIL OFL) and only download where they're used, so apps never fetch them. The Type page has a separate **Other languages** section (Farsi, Arabic, everything else). **Migration:** landing pages can drop their own fontsource imports and use `var(--tangi-font-display)` / `var(--tangi-font-landing)`.
+
 - **Type, simpler.** A style is just a size and a weight from the scale; the showcase's Type page shows each size at the weight it's used, with real examples ("Let's clone your voice." 36/700, "Recent projects" 20/700). Fonts are grouped as App, Landing pages, Handwriting and Other languages (Farsi). One handwriting style: `font-note`; `font-hand` stays as an old name. **Migration:** use `font-note` for handwriting.
 
 - **Every timing is a motion token.** New `ease-pop` (toasts and confirm cards pop in), `ease-out` (settling), `ease-in` (leaving), `exit` 200 ms, `enter` 520 ms, `loop-fast` 0.8 s (spinners, waiting dots; the dots were 1 s) and `loop` 1.6 s (breathing). Components no longer have raw `ms`. **Migration:** use `var(--tangi-motion-*)` for any timing.

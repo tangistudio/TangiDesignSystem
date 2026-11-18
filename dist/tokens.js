@@ -1021,7 +1021,8 @@ export const tokens = {
     "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
     "note": "\"Bradley Hand\", \"Segoe Print\", \"Ink Free\", \"Chalkboard SE\", cursive",
     "hand": "\"Marker Felt\", \"Ink Free\", \"Segoe Print\", \"Bradley Hand\", \"Chalkboard SE\", cursive",
-    "display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif",
+    "display": "\"Tangi EB Garamond\", \"EB Garamond\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+    "landing": "\"Tangi DM Sans\", \"DM Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
     "persian": "\"Tangi Shabnam\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
   },
   "text": {
