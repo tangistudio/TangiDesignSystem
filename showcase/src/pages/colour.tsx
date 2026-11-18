@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties } from "react";
-import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Switch, ThemeTile, ThemeTiles, Tile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -117,23 +117,20 @@ const THEMES = [["tangi", "Tangi"], ...(["blue", "teal", "green", "amber", "red"
 const ramp = tokens.palette.ramp as unknown as Record<string, string>;
 const themeAccent = (id: string, theme: "light" | "dark") => (id === "tangi" ? tokens.color[theme].accent : ramp[`${id}-${theme === "light" ? 600 : 400}`]);
 
-function ThemeDots({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+/** The States section's theme picker: the same ThemeTiles as Settings → Look, no new pattern. */
+function ThemePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   return (
-    <div role="radiogroup" aria-label="Theme" className="flex flex-wrap items-center gap-1.5">
+    <ThemeTiles className="mb-4 max-w-2xl">
       {THEMES.map(([id, name]) => (
-        <Tooltip key={id} label={name}>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={value === id}
-            aria-label={name}
-            onClick={() => onChange(id)}
-            className="ds-theme-dot"
-            style={{ background: themeAccent(id, "light") }}
-          />
-        </Tooltip>
+        <ThemeTile
+          key={id}
+          name={name}
+          colors={{ strong: id === "tangi" ? "var(--tangi-accent-bright)" : themeAccent(id, "light") }}
+          selected={value === id}
+          onClick={() => onChange(id)}
+        />
       ))}
-    </div>
+    </ThemeTiles>
   );
 }
 
@@ -160,7 +157,8 @@ export function Interface() {
       </BothThemes>
       <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with a faint edge, and cards sit on it.</p>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
-        <Section key={g} title={g} intro={INTRO[g]} actions={g === "States" && <ThemeDots value={theme} onChange={setTheme} />}>
+        <Section key={g} title={g} intro={INTRO[g]}>
+          {g === "States" && <ThemePicker value={theme} onChange={setTheme} />}
           <div
             className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3${g === "States" ? " ds-themed" : ""}`}
             style={g === "States" ? ({ "--ds-accent-light": themeAccent(theme, "light"), "--ds-accent-dark": themeAccent(theme, "dark") } as CSSProperties) : undefined}

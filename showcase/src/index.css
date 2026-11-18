@@ -445,17 +445,6 @@
 .ds-themed .tangi-dark {
   --tangi-accent: var(--ds-accent-dark);
 }
-.ds-theme-dot {
-  display: block;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.ds-theme-dot[aria-checked="true"] {
-  outline: 2px solid var(--tangi-ink);
-  outline-offset: 2px;
-}
 .ds-swatch-half {
   font: inherit;
   color: inherit;
