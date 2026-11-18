@@ -58,17 +58,6 @@ function Strip({ label, t }: { label: string; t: string }) {
   );
 }
 
-function PageCard({ name, v }: { name: "Light" | "Dark"; v: string }) {
-  return (
-    <div className="ds-card">
-      <div className={`ds-card__stage ${name === "Light" ? "tangi-light" : "tangi-dark"} h-16`} />
-      <div className="ds-card__body text-sm">
-        <div className="font-medium">{name}</div>
-        <Hex v={v} />
-      </div>
-    </div>
-  );
-}
 
 /** Temporary (Nov 18): three layouts to choose from; localStorage tangi-showcase:brand-layout = a | b | c. */
 type BrandLayout = "a" | "b" | "c";
@@ -123,9 +112,6 @@ export function Brand() {
         <div className="mt-3">{pair(<Strip label="Hover" t="accent-faint" />, <Strip label="Pressed" t="accent-deep" />)}</div>
       </Section>
 
-      <Section title="Pages" intro="The page colour in light and dark. Landing pages use these too.">
-        {pair(<PageCard name="Light" v={tokens.color.light.app} />, <PageCard name="Dark" v={tokens.color.dark.app} />)}
-      </Section>
     </Page>
   );
 }
