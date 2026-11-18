@@ -14,15 +14,19 @@ export function Brand() {
   return (
     <Page title="Brand">
       <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-        <div className="bg-accent text-on-accent rounded-card flex flex-col justify-between p-6">
-          <div className="text-sm font-medium">Accent</div>
+        <div className="bg-accent-bright text-on-accent-bright rounded-card flex min-h-56 flex-col justify-between p-6">
+          <div className="text-sm font-medium">Brand colour</div>
           <div>
             <div className="text-3xl font-bold tracking-tight">Tangerine</div>
-            <Hex v={tokens.color.light.accent} />
+            <Hex v={tokens.color.light["accent-bright"]} />
+            <p className="mt-2 text-sm">For illustrations, picked tiles, icons and splash screens.</p>
           </div>
         </div>
-        <div className="bg-app-box rounded-card flex flex-col justify-center gap-5 p-6">
-          <div className="text-ink text-base font-medium">Where the tangerine shows up</div>
+        <div className="bg-app-box rounded-card flex flex-col justify-between gap-5 p-6">
+          <div>
+            <div className="text-ink text-base font-medium">Accent</div>
+            <div className="text-ink-dull text-sm">A deeper tangerine for what people must see.</div>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             <Checkbox defaultChecked aria-label="Picked" />
             <Picked />
@@ -31,6 +35,7 @@ export function Brand() {
               <Progress value={0.6} label="Progress" text={null} />
             </div>
           </div>
+          <Hex v={tokens.color.light.accent} />
         </div>
       </div>
 
@@ -173,9 +178,9 @@ export function Palette() {
   const steps = tokens.palette.rampSteps;
   const ramp = tokens.palette.ramp as Record<string, string>;
   return (
-    <Page title="Palette" intro="Other colours, for illustration, marketing and charts.">
+    <Page title="Palette" intro="For illustration and charts. Tangerine 400 is the brand colour, 500 the accent.">
       <div className="space-y-1.5">
-        <div className="grid grid-cols-[64px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
+        <div className="grid grid-cols-[80px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
           <span />
           {steps.map((s) => (
             <span key={s} className="text-center">
@@ -183,11 +188,14 @@ export function Palette() {
             </span>
           ))}
         </div>
-        {hues.map((h) => (
-          <div key={h} className="grid grid-cols-[64px_repeat(9,1fr)] items-center gap-1.5">
-            <span className="text-sm font-medium">{h}</span>
+        {["orange", ...hues.filter((h) => h !== "orange")].map((h) => (
+          <div key={h} className="grid grid-cols-[80px_repeat(9,1fr)] items-start gap-1.5">
+            <span className="flex h-10 items-center text-sm font-medium">{h === "orange" ? "tangerine" : h}</span>
             {steps.map((s) => (
-              <CopySwatch key={s} name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500} />
+              <div key={s}>
+                <CopySwatch name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500} />
+                {h === "orange" && (s === 400 || s === 500) && <div className="text-ink-faint text-tiny mt-1 text-center">{s === 400 ? "brand" : "accent"}</div>}
+              </div>
             ))}
           </div>
         ))}

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Tangerine is the brand colour, and it's in the palette.** The palette's orange row is now the tangerine family, picked by hand: 100 #FFF1E5, 200 #FEDEC4, 300 #FEC396, **400 #FF9043 (the brand colour)**, **500 #E0702F (the accent)**, 600 #C75D25, 700 #A34C1B, 800 #723E14, 900 #4B2915. `accent-bright` is orange-400 and `accent` is orange-500; the build fails if they drift apart. The Brand page leads with Tangerine as the brand colour, with the accent beside it for what people must see. **Migration:** `orange-*` ramp values changed. If a project uses them (landing pages, charts), check they still look right.
+
 - **The happy tangerine for little things.** New `accent-bright` (#FF9043, the big tangerine's colour) with `on-accent-bright` (white ticks). It's for decoration only: the ring on a picked theme or layout tile, the dots in their drawings, the Tangi theme tile, and icon wells on big choices and start pills. It doesn't pass contrast on purpose, so buttons, toggles, checkboxes and text keep `accent` (#E0702F). **Migration:** use `accent-bright` for picked picture tiles, little drawings and icon wells; keep `accent` for everything people must see.
 - **One line colour.** `outline-line` now points to `app-line`, so outline buttons, pickers, cards and inputs all share the same edge. `app-divider` stays only for the stronger edges of empty checkboxes and radios, scrollbars and slider handles. **Migration:** nothing breaks; use `app-line` in new code.
 
