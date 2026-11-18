@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Every timing is a motion token.** New `ease-pop` (toasts and confirm cards pop in), `ease-out` (settling), `ease-in` (leaving), `exit` 200 ms, `enter` 520 ms, `loop-fast` 0.8 s (spinners, waiting dots; the dots were 1 s) and `loop` 1.6 s (breathing). Components no longer have raw `ms`. **Migration:** use `var(--tangi-motion-*)` for any timing.
+- **One tag size.** `Count`, `LevelTag` and the personal-use tag are now the same as `Chip`: 22 px, 13 px text, weight 500, 6 px corners (Count was 20 px; LevelTag was 18 px, 11 px bold). Pause and feeling pills share the corners and weight; their height follows the text. Nothing to change in projects.
+
 - **New: `ScriptLine` and `ScriptLines`**, from Tangi Voice's project lines (the One menu look, decided Nov 17). One tight card with the voice, the text and Play; everything else in ⋯ with Add a feeling / Add a pause sub-menus; a drag handle outside the card that shows on hover; ⌥↑ ⌥↓ to move. **`Picker` shows the picked option's avatar** in its button. **Migration:** Voice can swap its ProjectLines card for `ScriptLine`, passing its VoicePicker or a `Picker` as `voice` and its drag library's handlers as `handleProps`.
 
 - **Walkthroughs use the brand tangerine.** `Walkthrough`'s pictures and doodled tile outlines are now `accent-bright`. Rule for every walkthrough (setup steps, record tips): pictures, outlines and step dots are `accent-bright`; icons, focus rings, recording bars and buttons stay `accent`. **Migration:** a project's own walkthroughs should follow the same split.

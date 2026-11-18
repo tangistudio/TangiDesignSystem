@@ -381,10 +381,10 @@
     height: var(--tg-bar-h, 30px);
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-tangerine-light);
-    transition: height 90ms linear;
+    transition: height var(--tangi-motion-fast) linear;
   }
   .tg-rec__bars[data-idle] .tg-rec__bar {
-    animation: tg-rec-idle 1.6s ease-in-out infinite;
+    animation: tg-rec-idle var(--tangi-motion-loop) ease-in-out infinite;
   }
   .tg-rec__actions {
     display: flex;
@@ -591,9 +591,9 @@
   /* A licence limit on one option: a small chip that says it, not a lone warning icon. */
   .tg-personal-use {
     display: inline-flex;
-    height: 20px;
+    height: 22px;
     align-items: center;
-    padding: 0 6px;
+    padding: 0 8px;
     border-radius: var(--tangi-radius-tag);
     background-color: var(--tangi-amber-faint);
     color: var(--tangi-amber-ink);

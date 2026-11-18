@@ -5,5 +5,6 @@
   "what": "A few animations use 90 ms, 200 ms and 1.6 s instead of the motion tokens.",
   "source": "src/css/components.css:568; src/css/pieces.css:385,388",
   "notes": "Use the motion tokens; add one slow token for loops.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "Done (Nov 18): every timing is a motion token. Added ease-pop, ease-out, ease-in, exit, enter, loop-fast and loop."
 }

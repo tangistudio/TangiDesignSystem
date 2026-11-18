@@ -18,7 +18,7 @@ export const COMPONENTS: Record<string, Finding> = {
   MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
   Tabs: { tag: "dupe", note: "Pill tabs look like Segmented.", see: ["Segmented", "#/inputs/pickers"] },
   TipKeys: { tag: "dupe", note: "Same as Keys, smaller.", see: ["Keys", "#/messages/tooltip"] },
-  Count: { tag: "dupe", note: "A grey tag. Could be a Chip, so there's one tag.", see: ["Chip", "#/content/chips"] },
+  Count: { tag: "dupe", note: "A grey tag, now the same size as Chip. Could be a Chip, so there's one tag.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
   PersonalUse: { tag: "dupe", note: "A Chip with a tooltip.", see: ["Chip", "#/content/chips"] },
   Card: { tag: "dupe", note: "Same look as Panel.", see: ["Panel", "#/content/cards"] },
@@ -105,7 +105,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   loading: [["Skeleton corners", { tag: "off", note: "8 px, not a token." }]],
   tooltip: [["Key cap corners", { tag: "off", note: "Keys inside a tooltip are 7 px; Keys elsewhere use md (12). One key cap." }]],
   dialogs: [["Shadow", { tag: "off", note: "Dialogs and menus have drop shadows. You prefer flat; open on the Review tab." }]],
-  chips: [["Three tag shapes", { tag: "off", note: "Chip, Count and LevelTag are each a small boxed word. Corners now match (6 px); sizes and padding still differ." }]],
 };
 
 /** Whole pages that are leftovers or explorations. */

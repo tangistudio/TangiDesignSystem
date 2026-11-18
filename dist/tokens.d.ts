@@ -1084,6 +1084,13 @@ export declare const tokens: {
     "fast": string;
     "base": string;
     "slow": string;
+    "ease-pop": string;
+    "ease-out": string;
+    "ease-in": string;
+    "exit": string;
+    "enter": string;
+    "loop-fast": string;
+    "loop": string;
     "stagger": string;
     "spring": string;
   };
@@ -1092,6 +1099,13 @@ export declare const tokens: {
     "fast": string;
     "base": string;
     "slow": string;
+    "ease-pop": string;
+    "ease-out": string;
+    "ease-in": string;
+    "exit": string;
+    "enter": string;
+    "loop-fast": string;
+    "loop": string;
     "stagger": string;
     "spring": string;
   };

@@ -5,5 +5,6 @@
   "what": "Compare with shadcn, Archive and Cast (exploring) sit in Brand next to finished pages.",
   "source": "showcase/src/Showcase.tsx:175,194,205",
   "notes": "Remove Compare (you've decided), move Archive and Cast to a small 'Explorations' link at the bottom, or delete them.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "Compare (shadcn) is removed. Cast stays for now; Sepideh is going through the pages one by one."
 }

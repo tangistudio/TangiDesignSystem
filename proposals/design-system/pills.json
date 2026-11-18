@@ -6,5 +6,6 @@
   "source": "src/css/components.css:1814; src/css/pieces.css:189,284,465",
   "notes": "Build PausePill, FeelingPill and PersonalUse on top of Chip, so there's one pill shape and size.",
   "proposed": "2026-11-16",
-  "similar": "Chip"
+  "similar": "Chip",
+  "decision": "One shape and size (Nov 18): Chip, Count, LevelTag and PersonalUse are all 22 px with 13 px text and 6 px corners. Pills in text share the corners and weight; their height follows the text."
 }

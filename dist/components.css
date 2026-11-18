@@ -439,7 +439,7 @@
     background-color: color-mix(in srgb, var(--tangi-accent) 80%, transparent);
   }
   .tg-waveform--playing > span {
-    animation: tg-bar 0.8s ease-in-out infinite;
+    animation: tg-bar var(--tangi-motion-loop-fast) ease-in-out infinite;
   }
 
   /* Rows you pick from (voice lists, menus, engine tiles, history, picture pickers). Hover is a light accent tint,
@@ -530,11 +530,11 @@
     transform-origin: bottom center;
     /* Spring: a little overshoot when it arrives or the stack moves; a quick, plain exit. */
     transition:
-      transform 520ms cubic-bezier(0.34, 1.45, 0.64, 1),
-      opacity 260ms ease-out,
-      height 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform var(--tangi-motion-enter) var(--tangi-motion-ease-pop),
+      opacity var(--tangi-motion-exit) ease-out,
+      height var(--tangi-motion-slow) var(--tangi-motion-ease-out);
     pointer-events: auto;
-    animation: tg-toast-in 520ms cubic-bezier(0.34, 1.45, 0.64, 1);
+    animation: tg-toast-in var(--tangi-motion-enter) var(--tangi-motion-ease-pop);
   }
   /* Bridges the gap between spread toasts so the stack stays open while the pointer moves across it. */
   .tg-toaster__item::after {
@@ -562,13 +562,13 @@
   }
   .tg-toaster__item[data-closing] {
     transition:
-      transform 220ms cubic-bezier(0.4, 0, 1, 1),
-      opacity 180ms ease;
+      transform var(--tangi-motion-exit) var(--tangi-motion-ease-in),
+      opacity var(--tangi-motion-exit) ease;
   }
   @media (prefers-reduced-motion: reduce) {
     .tg-toaster__item {
-      transition: opacity 200ms ease;
-      animation: tg-fade-in 200ms ease;
+      transition: opacity var(--tangi-motion-exit) ease;
+      animation: tg-fade-in var(--tangi-motion-exit) ease;
     }
   }
 
@@ -670,7 +670,7 @@
     height: 4px;
     border-radius: 50%;
     background-color: currentColor;
-    animation: tg-wave-dot 1s ease-in-out infinite;
+    animation: tg-wave-dot var(--tangi-motion-loop-fast) ease-in-out infinite;
   }
   .tg-wave-dots > span:nth-child(2) {
     animation-delay: 0.15s;
@@ -1174,13 +1174,13 @@
     border: 2px solid color-mix(in srgb, currentColor 20%, transparent);
     border-top-color: currentColor;
     border-radius: 50%;
-    animation: tg-spin 0.8s linear infinite;
+    animation: tg-spin var(--tangi-motion-loop-fast) linear infinite;
   }
   .tg-skeleton {
     display: block;
     border-radius: 8px;
     background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
-    animation: tg-breathe 1.6s ease-in-out infinite;
+    animation: tg-breathe var(--tangi-motion-loop) ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .tg-spinner {
@@ -1446,11 +1446,11 @@
     display: inline-block;
     flex-shrink: 0;
     min-width: 40px;
-    padding: 1px 6px;
+    padding: 0 8px;
     border-radius: var(--tangi-radius-tag);
-    font-size: var(--tangi-text-tiny);
-    font-weight: 600;
-    line-height: 16px;
+    font-size: var(--tangi-text-xs);
+    font-weight: 500;
+    line-height: 22px;
     text-align: center;
   }
   .tg-level[data-level="debug"] {
@@ -1856,8 +1856,8 @@
     display: inline-grid;
     place-content: center;
     min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
+    height: 22px;
+    padding: 0 8px;
     border-radius: var(--tangi-radius-tag);
     background-color: var(--tangi-app-dark-box);
     color: var(--tangi-ink-faint);
@@ -2323,7 +2323,7 @@
     color: var(--tangi-ink);
     text-align: center;
     box-shadow: var(--tangi-shadow-confirm);
-    animation: tg-confirm-in 320ms cubic-bezier(0.34, 1.3, 0.64, 1);
+    animation: tg-confirm-in var(--tangi-motion-slow) var(--tangi-motion-ease-pop);
   }
   .tg-confirm[data-closing] {
     animation: tg-fade-out var(--tangi-motion-base) ease forwards;

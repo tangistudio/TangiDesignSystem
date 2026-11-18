@@ -5,5 +5,6 @@
   "what": "Notice, copy field, slider, waveform, keys and speech bubble share one vague page.",
   "source": "showcase/src/Showcase.tsx:158",
   "notes": "Move each to where it belongs (Notice to Overlays, Slider to Forms, Keys to Shortcuts) and drop the page.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "Left out for now (the page was already split into Notices, Text fields and Tooltips on Nov 17)."
 }

@@ -151,7 +151,9 @@ export function Motion() {
         <div className="flex items-center gap-6">
           <EaseCurve />
           <p className="text-ink-dull max-w-md text-sm">
-            One curve for everything that moves: starts quickly, settles gently. <code>var(--tangi-motion-ease)</code>, Tailwind <code>ease-tangi</code>.
+            One curve for most things: starts quickly, settles gently. <code>var(--tangi-motion-ease)</code>, Tailwind <code>ease-tangi</code>.
+            <br />
+            Three more for special moments: <code>ease-pop</code> for toasts, <code>ease-out</code> for settling, <code>ease-in</code> for leaving.
           </p>
         </div>
       </Section>

@@ -1,4 +1,5 @@
 import { Chip, useTheme } from "@tangi/design/react";
+import { REVIEW_VISUALS } from "./reviewVisuals";
 
 /** A piece an app built that the design system doesn't have yet, sent with `npx tangi-design propose`. */
 type Proposal = {
@@ -81,7 +82,9 @@ export function Review() {
                     {(p.source || p.proposed) && <code className="text-ink-faint mt-4 block text-xs">{[p.source, p.proposed].filter(Boolean).join(" · ")}</code>}
                   </div>
                   <div className="ds-review__stage">
-                    {pic ? (
+                    {REVIEW_VISUALS[p.id] ? (
+                      REVIEW_VISUALS[p.id]
+                    ) : pic ? (
                       <img src={pic} alt={`${p.name} in ${p.app}`} className="max-w-full rounded-xl" onLoad={(e) => (e.currentTarget.style.width = `${Math.min(e.currentTarget.naturalWidth / 2, 520)}px`)} />
                     ) : (
                       <span className="text-ink-faint text-sm">No picture sent.</span>

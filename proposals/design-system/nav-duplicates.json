@@ -5,5 +5,6 @@
   "what": "Tiles vs Theme & layout tiles, Menus vs Menus with pictures, Toasts vs Toasts across apps, Navigation vs Icon rail.",
   "source": "showcase/src/Showcase.tsx",
   "notes": "Merge each pair into one page with two sections.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "Done: overlapping pages were merged into one page with sections (Nov 17)."
 }

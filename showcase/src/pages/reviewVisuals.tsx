@@ -1,0 +1,112 @@
+import type { CSSProperties, ReactNode } from "react";
+import {
+  Chip,
+  Count,
+  FeelingPill,
+  Keys,
+  LevelTag,
+  MenuPanel,
+  MenuRow,
+  PausePill,
+  PersonalUse,
+  TipKeys,
+  Copy,
+  Trash,
+} from "@tangi/design/react";
+
+/** Live pictures for design-system review items, drawn with the real components in the current theme. */
+
+const ring = (style: CSSProperties) => ({ display: "inline-flex", alignItems: "center", padding: "6px 14px", borderRadius: 12, background: "var(--tangi-app-box)", ...style });
+const accent = (pct: number) => `color-mix(in srgb, var(--tangi-accent) ${pct}%, transparent)`;
+
+function Labelled({ items }: { items: [string, ReactNode, string][] }) {
+  return (
+    <div className="grid w-full gap-4">
+      {items.map(([name, show, where]) => (
+        <div key={name} className="grid grid-cols-[180px_1fr] items-center gap-4">
+          <div className="flex justify-center py-1">{show}</div>
+          <div className="text-sm">
+            <div className="font-medium">{name}</div>
+            <div className="text-ink-dull text-xs">{where}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const REVIEW_VISUALS: Record<string, ReactNode> = {
+  "focus-ring": (
+    <Labelled
+      items={[
+        ["2 px ring, 2 px gap", <span style={ring({ outline: "2px solid var(--tangi-accent)", outlineOffset: 2 })}>Button</span>, "Most things: buttons, links, switches, checkboxes. The proposed one for everything."],
+        ["2 px ring, no gap", <span style={ring({ boxShadow: "0 0 0 2px var(--tangi-accent)" })}>Tile</span>, "Theme and layout tiles, start pills, the rail, radio buttons."],
+        ["2 px ring inside", <span style={ring({ boxShadow: "inset 0 0 0 2px var(--tangi-accent)" })}>Row</span>, "Tree rows and table rows (developer tools)."],
+        ["3 px soft glow", <span style={ring({ boxShadow: `0 0 0 3px ${accent(20)}`, border: "1px solid var(--tangi-accent)" })}>Select</span>, "The plain select box."],
+        ["2 px faint ring, 4 px gap", <span style={ring({ outline: `2px solid ${accent(40)}`, outlineOffset: 4 })}>Slider</span>, "Sliders."],
+        ["Edge only", <span style={ring({ border: `1px solid color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box))` })}>Text field</span>, "Text fields: the edge turns light orange, no ring."],
+      ]}
+    />
+  ),
+  keys: (
+    <Labelled
+      items={[
+        ["Keys", <Keys combo="mod+shift+k" />, "Shortcuts lists and menus: its own soft box per combo."],
+        [
+          "TipKeys",
+          <span className="tg-tip" style={{ position: "static", whiteSpace: "nowrap" }}>
+            Add a pause <TipKeys combo="mod+shift+k" />
+          </span>,
+          "Inside tooltips: a smaller box per key. Proposed: one Keys with a small size for tooltips.",
+        ],
+      ]}
+    />
+  ),
+  "menus-two-systems": (
+    <div className="grid w-full gap-3">
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <div className="tg-label mb-2">Menu + MenuItem</div>
+          <div className="tg-popover tg-menu" style={{ boxShadow: "none", border: "1px solid var(--tangi-app-line)" }}>
+            <div className="tg-menu__item">
+              <Copy />
+              <span className="tg-menu__label">Duplicate</span>
+            </div>
+            <div className="tg-menu__item" data-danger="">
+              <Trash />
+              <span className="tg-menu__label">Delete</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div className="tg-label mb-2">MenuPanel + MenuRow</div>
+          <MenuPanel width="100%" style={{ boxShadow: "none", border: "1px solid var(--tangi-app-line)" }}>
+            <MenuRow role="menuitem" media={<Copy />}>Duplicate</MenuRow>
+            <MenuRow role="menuitem" media={<Trash />}>Delete</MenuRow>
+          </MenuPanel>
+        </div>
+      </div>
+      <p className="text-ink-dull text-xs">
+        They look the same. The difference is for whoever builds with them: Menu opens, closes and handles the arrow keys by itself; MenuPanel is only
+        the look, so every app has to add that itself, and the two can drift apart. People using the app don't see a difference.
+      </p>
+    </div>
+  ),
+  pills: (
+    <Labelled
+      items={[
+        ["Tag", <Chip tone="green">Done</Chip>, "22 px, 13 px text, 6 px corners."],
+        ["Count", <Count>0/7</Count>, "Now the same as a tag (was 20 px)."],
+        ["Log tag", <LevelTag level="error" />, "Now the same as a tag (was 18 px, 11 px bold)."],
+        ["Personal use", <PersonalUse />, "Now the same as a tag (was 20 px)."],
+        [
+          "Pills in text",
+          <span className="text-base">
+            Hi <PausePill seconds={1} /> there <FeelingPill emoji="😂" word="laugh" />
+          </span>,
+          "Same corners and weight; their height follows the words around them, so they don't look shrunk inside a sentence.",
+        ],
+      ]}
+    />
+  ),
+};

@@ -162,7 +162,7 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 
 ## 8. Motion
 
-- Ease `--tangi-motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); 100 ms for colour changes, 150 ms for hovers, 350 ms for things entering, staggered by 70 ms.
+- Ease `--tangi-motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); 100 ms for colour changes, 150 ms for hovers, 350 ms for things entering, staggered by 70 ms. Leaving takes `exit` (200 ms, `ease-in`); toasts pop in with `enter` (520 ms, `ease-pop`); loops use `loop-fast` (0.8 s: spinners, waiting dots) or `loop` (1.6 s: breathing). **Every timing is a motion token**; no raw `ms` in components.
 - Things enter by fading up ~10 px. Dialogs spring in from scale 0.94.
 - Honour `prefers-reduced-motion`: drop movement, keep fades.
 

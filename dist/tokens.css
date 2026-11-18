@@ -51,6 +51,13 @@
   --tangi-motion-fast: 100ms;
   --tangi-motion-base: 150ms;
   --tangi-motion-slow: 350ms;
+  --tangi-motion-ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --tangi-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tangi-motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --tangi-motion-exit: 200ms;
+  --tangi-motion-enter: 520ms;
+  --tangi-motion-loop-fast: 0.8s;
+  --tangi-motion-loop: 1.6s;
   --tangi-motion-stagger: 70ms;
   --tangi-motion-spring: 420 30;
   --tangi-red-100: #ffedeb;

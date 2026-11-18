@@ -275,5 +275,5 @@
 }
 
 @utility animate-bar {
-  animation: tg-bar 0.8s ease-in-out infinite;
+  animation: tg-bar var(--tangi-motion-loop-fast) ease-in-out infinite;
 }
