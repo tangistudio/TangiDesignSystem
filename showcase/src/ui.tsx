@@ -122,10 +122,11 @@ export const usedBy: Record<string, string[]> = (() => {
 
 function useCopied() {
   const [copied, setCopied] = useState<string>();
-  const copy = (text: string) => {
+  // `key` says which button copied, so two buttons with the same value don't both show the tick.
+  const copy = (text: string, key = text) => {
     void navigator.clipboard?.writeText(text);
-    setCopied(text);
-    window.setTimeout(() => setCopied((c) => (c === text ? undefined : c)), 1200);
+    setCopied(key);
+    window.setTimeout(() => setCopied((c) => (c === key ? undefined : c)), 1200);
   };
   return [copied, copy] as const;
 }
@@ -195,13 +196,13 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
         <div className="ds-card__stage grid-cols-2">
           {halves.map(([t, label, v]) => {
             const value = v;
-            const done = copied === value;
+            const done = copied === t;
             return (
               <Tooltip key={t} label={value} style={{ display: "block" }}>
                 <button
                   type="button"
                   aria-label={`Copy ${label.toLowerCase()} ${name} ${value}`}
-                  onClick={(e) => (e.stopPropagation(), copy(value))}
+                  onClick={(e) => (e.stopPropagation(), copy(value, t))}
                   className={`${t} ${page} ds-swatch-half group flex h-20 w-full cursor-pointer flex-col justify-between p-2.5 text-left`}
                 >
                   <span className="flex w-full items-center justify-between">
