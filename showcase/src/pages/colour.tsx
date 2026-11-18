@@ -62,12 +62,11 @@ export function Brand() {
             <Tile icon={Microphone} label="Record" />
           </div>
         </div>
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {(
             [
               ["Hover", "accent-faint"],
               ["Pressed", "accent-deep"],
-              ["Text on it", "on-accent"],
             ] as const
           ).map(([label, t]) => (
             <div key={t} className="border-app-line flex items-center gap-3 rounded-2xl border p-3" title={meta(t)?.use}>
