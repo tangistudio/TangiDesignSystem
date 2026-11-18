@@ -44,6 +44,7 @@ import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
 import { Illustrations } from "./pages/illustrations";
+import { VoiceCheck } from "./pages/voiceCheck";
 
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
@@ -119,6 +120,8 @@ const AREAS: Area[] = [
     ],
   },
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
+  // Temporary (Nov 17): remove with pages/voiceCheck.tsx and voice-check/ once the issues are fixed.
+  { id: "voice-check", section: "Docs", label: "Voice check", blurb: "Issues in Tangi Voice's finished screens. Temporary.", icon: TaskDaily01Icon, pages: [{ id: "voice-check", label: "Voice check", page: VoiceCheck }] },
   {
     id: "buttons",
     section: "Components",
