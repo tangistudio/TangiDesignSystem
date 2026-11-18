@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
-import { Check, Copy, Tooltip } from "@tangi/design/react";
+import { Check, Copy } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
 
 export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
@@ -192,8 +192,8 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
             const value = v.toUpperCase();
             const done = copied === value;
             return (
-              <Tooltip key={t} label={done ? "Copied" : `Copy ${value}`} style={{ display: "block" }}>
                 <button
+                  key={t}
                   type="button"
                   aria-label={`Copy ${label.toLowerCase()} ${name} ${value}`}
                   onClick={(e) => (e.stopPropagation(), copy(value))}
@@ -209,7 +209,6 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
                     <Sample name={name} kind={kind} />
                   </span>
                 </button>
-              </Tooltip>
             );
           })}
         </div>
