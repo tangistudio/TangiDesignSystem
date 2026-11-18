@@ -6,5 +6,6 @@
   "source": "src/react/overlay.tsx:199,295; src/react/pieces.tsx:374,389",
   "notes": "Keep one: MenuItem gains the picture, title and 'personal use' bits, and MenuPanel/MenuRow go away.",
   "proposed": "2026-11-16",
-  "similar": "Menu"
+  "similar": "Menu",
+  "decision": "Keep Menu + MenuItem (Nov 18). MenuItem gains the picture, title and personal-use bits; MenuPanel and MenuRow go away, and apps move to Menu."
 }

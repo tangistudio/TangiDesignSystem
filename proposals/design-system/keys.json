@@ -6,5 +6,6 @@
   "source": "src/react/components.tsx:117; src/react/tooltip.tsx:27",
   "notes": "One Keys component with a small size for tooltips.",
   "proposed": "2026-11-16",
-  "similar": "Keys"
+  "similar": "Keys",
+  "decision": "On hold (Nov 18)."
 }

@@ -18,6 +18,9 @@ type Proposal = {
 
 const files = import.meta.glob("../../../proposals/*/*.json", { eager: true, import: "default" }) as Record<string, Proposal>;
 const pictures = import.meta.glob("../../../proposals/*/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+/** Real screenshots of where something shows up: proposals/<app>/<id>.shots.json lists { file, caption } in shots/. */
+const shotLists = import.meta.glob("../../../proposals/*/*.shots.json", { eager: true, import: "default" }) as Record<string, { file: string; caption: string }[]>;
+const shotFiles = import.meta.glob("../../../proposals/*/shots/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 
 export const PROPOSALS = Object.entries(files)
   .map(([path, p]) => ({ ...p, dir: path.slice(0, path.lastIndexOf("/") + 1) }))
@@ -90,6 +93,18 @@ export function Review() {
                       <span className="text-ink-faint text-sm">No picture sent.</span>
                     )}
                   </div>
+                  {shotLists[`${p.dir}${p.id}.shots.json`] && (
+                    <div className="grid gap-3 md:col-span-2 md:grid-cols-2">
+                      {shotLists[`${p.dir}${p.id}.shots.json`].map((x) => (
+                        <figure key={x.file} className="ds-card m-0">
+                          <div className="ds-card__stage flex items-center justify-center p-3">
+                            <img src={shotFiles[`${p.dir}shots/${x.file}`]} alt="" className="max-h-72 max-w-full rounded-lg" onLoad={(e) => (e.currentTarget.style.width = `${e.currentTarget.naturalWidth / 2}px`)} />
+                          </div>
+                          <figcaption className="ds-card__body text-ink-dull text-xs">{x.caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </article>
               );
             })}
