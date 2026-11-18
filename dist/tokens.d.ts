@@ -1008,6 +1008,7 @@ export declare const tokens: {
   };
   "radius": {
     "sm": string;
+    "tag": string;
     "md": string;
     "lg": string;
     "xl": string;
@@ -1017,6 +1018,7 @@ export declare const tokens: {
   };
   "radiusMeta": {
     "sm": string;
+    "tag": string;
     "md": string;
     "lg": string;
     "xl": string;

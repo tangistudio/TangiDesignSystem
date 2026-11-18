@@ -236,6 +236,7 @@
   --text-xs--line-height: 1.45;
   --text-sm--line-height: 1.5;
   --radius-sm: var(--tangi-radius-sm);
+  --radius-tag: var(--tangi-radius-tag);
   --radius-md: var(--tangi-radius-md);
   --radius-lg: var(--tangi-radius-lg);
   --radius-xl: var(--tangi-radius-xl);
