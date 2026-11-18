@@ -78,7 +78,7 @@ const ramps = {};
 for (const [hue, def] of Object.entries(hues))
   ramp.steps.forEach((step, i) => (ramps[`${hue}-${step}`] = def.ramp?.[step] ?? oklch(ramp.l[i], ramp.c[i] * (def.chroma ?? 1), def.h)));
 // The brand tangerine and the accent are steps of that family, so they can't drift apart.
-for (const [token, step] of [["accent-bright", "orange-400"], ["accent", "orange-500"]])
+for (const [token, step] of [["accent-bright", "orange-400"], ["accent", "orange-500"], ["splash-pith", "orange-200"], ["splash-juice", "orange-300"]])
   if (t.color[token] && t.color[token].light.toLowerCase() !== ramps[step]) fail(`${token} (${t.color[token].light}) should match ${step} (${ramps[step]})`);
 const paletteName = (hue, step) => (step === "solid" ? hue : `${hue}-${step}`);
 for (const [hue, def] of Object.entries(hues)) {

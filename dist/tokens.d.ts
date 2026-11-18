@@ -7,6 +7,9 @@ export declare const tokens: {
       "accent-deep": string;
       "accent-bright": string;
       "on-accent-bright": string;
+      "splash": string;
+      "splash-pith": string;
+      "splash-juice": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -112,6 +115,9 @@ export declare const tokens: {
       "accent-deep": string;
       "accent-bright": string;
       "on-accent-bright": string;
+      "splash": string;
+      "splash-pith": string;
+      "splash-juice": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -234,6 +240,22 @@ export declare const tokens: {
       "use": string;
     };
     "on-accent-bright": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "splash": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "splash-pith": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "splash-juice": {
       "group": string;
       "kind": string;
       "use": string;

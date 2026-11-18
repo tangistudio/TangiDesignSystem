@@ -148,6 +148,9 @@
   --tangi-accent-deep: #c75d25;
   --tangi-accent-bright: #ff9043;
   --tangi-on-accent-bright: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-splash-pith: #fedec4;
+  --tangi-splash-juice: #fec396;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #ffffff;
   --tangi-recording: #722f00;
@@ -260,6 +263,9 @@
   --tangi-accent-deep: #e8864f;
   --tangi-accent-bright: #ff9043;
   --tangi-on-accent-bright: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-splash-pith: #fedec4;
+  --tangi-splash-juice: #fec396;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #2a160b;
   --tangi-recording: #722f00;

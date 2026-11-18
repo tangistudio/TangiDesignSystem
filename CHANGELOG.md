@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Splash colours.** New `splash` (the brand tangerine, #FF9043), `splash-pith` (tangi-200 #FEDEC4) and `splash-juice` (tangi-300 #FEC396); green drops use `leaf`. Splash screens should be the happy tangerine, not the deeper accent. **Migration:** a project's splash should fill with `var(--tangi-splash)` and use these instead of its own colours (Tangi Voice: `bg-accent` and `--splash-pith/-drop-*` in tangi.css).
+
 - **Fix: an emoji-only FeelingPill could make the whole page scroll.** Its hidden screen-reader word was placed against the page instead of the pill, so it landed below the window and added a second scroll. Pause and feeling pills are now `position: relative`. Nothing to change in projects; Voice's own copy of the pill may have the same bug.
 
 - **The design system's own CSS uses real token names.** components.css, pieces.css and the brown-card utility no longer read old names (`sidebar`, `sidebar-ink`, `sidebar-ink-dull`, `sidebar-selected`, `bubble`, `bubble-ink`, `brown`); they read `app`, `ink`, `ink-dull`, `app-selected` and `app-box`. Same colours. Nothing to change in projects.
