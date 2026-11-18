@@ -629,7 +629,7 @@
     position: absolute;
     inset: 0;
     overflow: visible;
-    color: var(--tangi-accent);
+    color: var(--tangi-accent-bright);
     opacity: 0.45;
     pointer-events: none;
   }
@@ -638,7 +638,7 @@
     height: 76px;
     align-items: center;
     justify-content: center;
-    color: var(--tangi-accent);
+    color: var(--tangi-accent-bright);
   }
   .tg-tips__words > span {
     display: block;
