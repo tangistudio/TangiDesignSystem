@@ -61,6 +61,7 @@ import {
   Play,
 } from "@tangi/design/react";
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
+import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
@@ -512,7 +513,24 @@ export function Pickers() {
 
 export function Chips() {
   return (
-    <Page title="Chips & pills" intro="Small labels: dates, tags and statuses; counts next to titles; dots for project colours.">
+    <Page title="Chips & pills" intro="Small words that mark or name things.">
+      <Example title="Which one" note="Three kinds, each with one job. Tags and pills share 6 px corners.">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {(
+            [
+              ["Label", "Names a group. Text only, no box.", <span className="tg-label">Tangi Voice</span>],
+              ["Tag", "Marks an item: a date, status or count.", <span className="flex gap-2"><Chip tone="green">Done</Chip><Count>0/7</Count></span>],
+              ["Pill in text", "Sits inside what people wrote.", <span className="text-sm">Hello <FeelingPill emoji="😂" word="laugh" /> there</span>],
+            ] as const
+          ).map(([name, job, show]) => (
+            <div key={name} className="bg-app-box rounded-2xl p-4">
+              <div className="flex h-10 items-center">{show}</div>
+              <div className="mt-2 text-sm font-medium">{name}</div>
+              <div className="text-ink-dull text-xs">{job}</div>
+            </div>
+          ))}
+        </div>
+      </Example>
       <Example code={`<Chip icon={Cal} variant="accent">Today</Chip>\n<Chip icon={Cal}>Wed</Chip>\n<Chip tone="purple">Design</Chip>\n<Count>0/7</Count>  <Dot tone="blue" />`}>
         <div className="flex flex-wrap items-center gap-3">
           <Chip icon={Cal} variant="accent">

@@ -113,13 +113,15 @@
     padding: 0 8px;
     font-size: var(--tangi-text-xs);
   }
+  /* Each square button is as tall as the text button of the same size, so they line up side by side:
+     icon-xs 24 (xs), icon-sm 30 (sm), icon 34 (md), icon-lg 36 (lg, the default). */
   .tg-button--icon,
   .tg-button--icon-xs,
   .tg-button--icon-sm,
   .tg-button--icon-lg {
     min-height: 0;
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     border-radius: var(--tangi-radius-pill);
   }
@@ -128,12 +130,12 @@
     height: 24px;
   }
   .tg-button--icon-sm {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
   }
   .tg-button--icon-lg {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
   /* The 24 px buttons are too small for an 18 px icon: 14 px there. */
   :is(.tg-button--xs, .tg-button--icon-xs) svg.tg-icon-auto {

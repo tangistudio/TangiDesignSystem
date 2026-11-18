@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Icon buttons line up with text buttons.** Each square button is now as tall as the text button of the same size: `icon-lg` 36 (was 38, next to `lg`), `icon` 34 (was 30, next to `md`), `icon-sm` 30 (was 28, next to `sm`), `icon-xs` 24. Icons stay 18 px. **Migration:** an icon button beside a text button should use the matching size (`icon-lg` beside the default `lg`).
+- **A clearer line.** `app-line` is a little stronger (light #EFE8DD → #E4D9C8, dark #3C3735 → #47413E), so outline buttons and pickers, card edges and dividers are easy to see now that every line uses it. Nothing to change in projects.
+
 - **One corner for small boxed words: 6 px.** New `radius-tag` (6 px), used by `Chip`, `Count`, `LevelTag`, `FeelingPill`, `PausePill` and the personal-use tag. They were 4 or 6 px; Tangi Voice's pills were already 6 px. `radius-sm` (4 px) stays for checkboxes and tiny drawings. **Migration:** projects with their own tags or inline pills should use the components or `var(--tangi-radius-tag)` instead of their own copies.
 
 - **Compact theme and layout tiles, from Tangi Voice (decided Nov 17).** `ThemeTile` and `LayoutTile` are both 68 px tall. Theme tiles have no top bar, five to a row (ten themes make two rows). Layout tiles draw one page colour with a thin line where the menu ends, four to a row. **Accent for what people see, brand for decoration:** the ring on a picked tile and the icon wells on big choices and start pills are back on `accent`; `accent-bright` stays on the Tangi tile's swatch and the dots inside the drawings. **Migration:** nothing to change if a project uses the components; if it drew its own tiles, match Voice's Settings → Look.
