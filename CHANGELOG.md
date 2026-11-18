@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Fix: an emoji-only FeelingPill could make the whole page scroll.** Its hidden screen-reader word was placed against the page instead of the pill, so it landed below the window and added a second scroll. Pause and feeling pills are now `position: relative`. Nothing to change in projects; Voice's own copy of the pill may have the same bug.
+
 - **The design system's own CSS uses real token names.** components.css, pieces.css and the brown-card utility no longer read old names (`sidebar`, `sidebar-ink`, `sidebar-ink-dull`, `sidebar-selected`, `bubble`, `bubble-ink`, `brown`); they read `app`, `ink`, `ink-dull`, `app-selected` and `app-box`. Same colours. Nothing to change in projects.
 
 - **Icon buttons line up with text buttons.** Each square button is now as tall as the text button of the same size: `icon-lg` 36 (was 38, next to `lg`), `icon` 34 (was 30, next to `md`), `icon-sm` 30 (was 28, next to `sm`), `icon-xs` 24. Icons stay 18 px. **Migration:** an icon button beside a text button should use the matching size (`icon-lg` beside the default `lg`).

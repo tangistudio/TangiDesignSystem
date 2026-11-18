@@ -464,8 +464,10 @@
 
   /* ---------- Pills inside text: pauses and feelings ---------- */
   /* One solid piece in the words, in the theme colour, hugging its label. */
+  /* position: relative keeps the hidden screen-reader word inside the pill, so it can't stretch the page. */
   .tg-pause-pill,
   .tg-feeling-pill {
+    position: relative;
     display: inline-block;
     margin: 0 2px;
     padding: 0 4px;
