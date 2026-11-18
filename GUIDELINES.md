@@ -33,7 +33,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
 | Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Decoration only: illustrations, the dots and pills inside little drawings (layout tiles), the Tangi theme tile's swatch, splash screens | `accent-bright` (#FF9043, the brand tangerine), ticks on it `on-accent-bright` (white). It doesn't pass contrast on purpose, so never use it for words, icons, buttons, toggles, checkboxes, the ring on a pick or anything people must see; use `accent` there. Icon wells: `accent` at 15% behind an `accent` icon. |
-| Big feature card | `brown` (`<Card>` / `brown-card`) |
+| Big feature card | `app-box` (`<Card>`) |
 | Success / warning / error / info | `status-*` (the palette's green / amber / red / blue), only to signal meaning |
 
 **Aliases.** Older names still work. Most point to a core token; a few (`app-light-box`, `app-button`, `app-input`, `app-focus`, `app-darker-box`, `app-frame`, `app-slider`, `sidebar-divider`, `sidebar-shade`, `brown-soft`, `card-ink`, `menu-shade`) now carry their own tuned values per theme, as Tangi Voice ships them. Don't use them in new code:

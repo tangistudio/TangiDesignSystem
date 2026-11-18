@@ -327,7 +327,7 @@
   .tg-card {
     padding: 32px;
     border-radius: var(--tangi-radius-2xl);
-    background-color: var(--tangi-brown);
+    background-color: var(--tangi-app-box);
     color: var(--tangi-card-ink);
     box-shadow: var(--tangi-shadow-card);
   }
@@ -384,19 +384,19 @@
     gap: 8px;
     padding: 8px 12px;
     border-radius: var(--tangi-radius-md);
-    color: var(--tangi-sidebar-ink-dull);
+    color: var(--tangi-ink-dull);
     text-decoration: none;
     cursor: pointer;
     transition: background-color var(--tangi-motion-base) ease, color var(--tangi-motion-base) ease;
   }
   .tg-nav-item:hover {
     background-color: var(--tangi-app-hover);
-    color: var(--tangi-sidebar-ink);
+    color: var(--tangi-ink);
   }
   .tg-nav-item[aria-current="page"],
   .tg-nav-item[aria-current="true"] {
-    background-color: var(--tangi-sidebar-selected);
-    color: var(--tangi-sidebar-ink);
+    background-color: var(--tangi-app-selected);
+    color: var(--tangi-ink);
   }
 
   /* ---------- Little things ---------- */
@@ -405,8 +405,8 @@
     max-width: 300px;
     padding: 8px 20px;
     border-radius: var(--tangi-radius-2xl);
-    background-color: var(--tangi-bubble);
-    color: var(--tangi-bubble-ink);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink-dull);
     font-family: var(--tangi-font-note);
     font-size: var(--tangi-text-sm);
     line-height: 1.375;
@@ -1352,7 +1352,7 @@
     height: 26px;
     padding: 0 8px;
     border-top: 1px solid var(--tangi-app-line);
-    background-color: var(--tangi-sidebar);
+    background-color: var(--tangi-app);
     color: var(--tangi-ink-dull);
     font-size: var(--tangi-text-xs);
   }

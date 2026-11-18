@@ -252,7 +252,7 @@
 
 /* Tailwind-only extras, appended to dist/tailwind.css. Same names Tangi Voice uses. */
 @utility brown-card {
-  background-color: var(--tangi-brown);
+  background-color: var(--tangi-app-box);
   color: var(--tangi-card-ink);
   border-radius: var(--tangi-radius-2xl);
   box-shadow: var(--tangi-shadow-card);

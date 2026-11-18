@@ -478,6 +478,10 @@
   background-color: var(--tangi-stone-faint);
   color: var(--tangi-stone-ink);
 }
+.ds-audit--off {
+  background-color: var(--tangi-amber-faint);
+  color: var(--tangi-amber-ink);
+}
 .ds-audit-dot {
   width: 8px;
   height: 8px;
@@ -492,6 +496,9 @@
 }
 .ds-audit-dot.ds-audit--stale {
   background-color: var(--tangi-stone);
+}
+.ds-audit-dot.ds-audit--off {
+  background-color: var(--tangi-amber);
 }
 .ds-audit-strip {
   display: grid;
