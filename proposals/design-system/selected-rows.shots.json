@@ -1,0 +1,26 @@
+[
+  {
+    "file": "selected-rows--voice-voice-picker.png",
+    "caption": "Filled row: Voice's voice picker on Speak with Ryan picked. The picked row gets a soft orange fill and an orange tick."
+  },
+  {
+    "file": "selected-rows--showcase-menu-quality.png",
+    "caption": "Filled row in a design system menu (Quality, Feelings picked). Showcase only (Menus page)."
+  },
+  {
+    "file": "selected-rows--showcase-picker-options.png",
+    "caption": "Options using the app-selected fill: the picked voice (Me, chatty) in a list of options. Showcase only (Choices page)."
+  },
+  {
+    "file": "selected-rows--showcase-tree.png",
+    "caption": "Tree row picked (Replace a fetch/XHR response.ts): the same soft orange fill. Showcase only (Tree page)."
+  },
+  {
+    "file": "selected-rows--showcase-tree-focused.png",
+    "caption": "The same picked tree row when it also has keyboard focus: that is when the orange line inside the row shows. Showcase only."
+  },
+  {
+    "file": "selected-rows--showcase-table.png",
+    "caption": "Table row picked (GET 200): the same fill, no line until it is focused. Showcase only (Tables page)."
+  }
+]

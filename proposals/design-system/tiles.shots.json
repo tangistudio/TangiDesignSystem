@@ -1,0 +1,26 @@
+[
+  {
+    "file": "tiles--voice-opening-start-pills.png",
+    "caption": "Voice's new voice screen: Record, System audio, Upload. These are Voice's own buttons that look like StartPill; Voice does not use the design system's StartPill."
+  },
+  {
+    "file": "tiles--voice-settings-look.png",
+    "caption": "Voice Settings, Look: the Theme and Layout tiles. They are Voice's own versions, not the design system's ThemeTile and LayoutTile."
+  },
+  {
+    "file": "tiles--showcase-tile.png",
+    "caption": "Tile, a big choice with an icon, title and line of text (Record is shown hovered). Showcase only (Big choices page)."
+  },
+  {
+    "file": "tiles--showcase-start-pills.png",
+    "caption": "StartPill, the design system's version of Voice's Record, System audio, Upload. Showcase only."
+  },
+  {
+    "file": "tiles--showcase-theme-tiles.png",
+    "caption": "ThemeTile, the design system's version of Voice's Theme tiles (Tangi picked). Showcase only."
+  },
+  {
+    "file": "tiles--showcase-layout-tiles.png",
+    "caption": "LayoutTile, the design system's version of Voice's Layout tiles (Side picked). Showcase only."
+  }
+]

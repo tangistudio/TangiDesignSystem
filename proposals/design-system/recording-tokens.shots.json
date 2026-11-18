@@ -1,0 +1,10 @@
+[
+  {
+    "file": "recording-tokens--voice-stop-recording.png",
+    "caption": "Voice's Stop recording button while recording a new voice. It is now the normal dark main button and does not use the recording colours."
+  },
+  {
+    "file": "recording-tokens--voice-design-page-swatches.png",
+    "caption": "The only place the recording colours still show in Voice: three colour swatches on Voice's own Design system page (Brand and recording). Voice also still has a .recording-button style in tangi.css, but no screen uses it."
+  }
+]

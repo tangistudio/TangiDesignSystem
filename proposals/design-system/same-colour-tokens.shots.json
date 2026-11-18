@@ -1,0 +1,18 @@
+[
+  {
+    "file": "same-colour-tokens--voice-scrim-light.png",
+    "caption": "Voice light: the warm dim behind the Delete all your data confirm (Settings). This is the scrim token."
+  },
+  {
+    "file": "same-colour-tokens--voice-scrim-dark.png",
+    "caption": "Voice dark: the same confirm. Voice does not keep the scrim the same here; it swaps in its own much darker black dim."
+  },
+  {
+    "file": "same-colour-tokens--showcase-scrim-light.png",
+    "caption": "Design system light: the warm dim behind the Delete Pear? confirm. Showcase (Dialogs page)."
+  },
+  {
+    "file": "same-colour-tokens--showcase-scrim-dark.png",
+    "caption": "Design system dark: the same warm brown dim as in light, because scrim is the same in both modes. It reads as a muddy brown wash over the dark page."
+  }
+]

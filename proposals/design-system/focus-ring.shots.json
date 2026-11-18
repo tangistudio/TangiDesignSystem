@@ -1,0 +1,82 @@
+[
+  {
+    "file": "focus-ring--a-showcase-button.png",
+    "caption": "Style a, the 2px orange outline with a 2px gap, on a focused button. Showcase only (Buttons page)."
+  },
+  {
+    "file": "focus-ring--a-showcase-switch.png",
+    "caption": "Style a on a focused switch in a settings row. Showcase only (Settings page)."
+  },
+  {
+    "file": "focus-ring--a-voice-button.png",
+    "caption": "Voice does not use style a. Its buttons (here Show folder in Settings, Your files) get the browser's own blue ring, because Voice leaves out the design system's base styles."
+  },
+  {
+    "file": "focus-ring--a-voice-switch.png",
+    "caption": "Voice's own switch (Settings, Clean up noise and echo) focused by keyboard: the same browser blue ring, not the orange outline."
+  },
+  {
+    "file": "focus-ring--x-voice-segmented.png",
+    "caption": "Voice's Mode choice (Settings, Look) focused by keyboard: the design system's Segmented, but again with the browser blue ring."
+  },
+  {
+    "file": "focus-ring--b-showcase-theme-tile.png",
+    "caption": "Style b, a 2px orange ring with no gap, on a focused theme tile (Blue). Showcase only (Big choices page)."
+  },
+  {
+    "file": "focus-ring--b-showcase-start-pill.png",
+    "caption": "Style b on a focused start pill (Record). Showcase only (Big choices page)."
+  },
+  {
+    "file": "focus-ring--b-showcase-rail.png",
+    "caption": "Style b on a focused rail item (Voices). Showcase only (Sidebar and rail page)."
+  },
+  {
+    "file": "focus-ring--b-showcase-radio.png",
+    "caption": "Style b on a focused radio row (Best). Showcase only (Choices page)."
+  },
+  {
+    "file": "focus-ring--b-voice-theme-tile.png",
+    "caption": "Voice Settings, Look: the Blue theme tile has keyboard focus but shows no ring at all. Voice asks for a 2px orange ring, but its 'flat buttons, no shadows' rule wipes it out."
+  },
+  {
+    "file": "focus-ring--b-voice-start-pill.png",
+    "caption": "Voice's new voice screen (Record, System audio, Upload): Record has keyboard focus and shows the browser blue ring plus a grey fill. These are Voice's own pills, not the design system's."
+  },
+  {
+    "file": "focus-ring--b-voice-rail-none.png",
+    "caption": "Voice's side menu with Voices focused by keyboard: no ring, only the tooltip appears. Same cause as the theme tile."
+  },
+  {
+    "file": "focus-ring--c-showcase-tree-row.png",
+    "caption": "Style c, a 2px orange ring drawn inside the row, on a focused tree row. Showcase only (Tree page)."
+  },
+  {
+    "file": "focus-ring--c-showcase-table-row.png",
+    "caption": "Style c on a focused table row (POST 201). Showcase only (Tables page)."
+  },
+  {
+    "file": "focus-ring--c-voice-menu-row.png",
+    "caption": "Voice has no trees or tables. Its closest rows are menu rows: here Serena in the voice picker (Speak) is focused by keyboard and only gets a grey fill, no ring."
+  },
+  {
+    "file": "focus-ring--d-showcase-select.png",
+    "caption": "Style d, a 3px soft orange glow with an orange edge, on a focused select (By status). Showcase only (Choices page); Voice has no select boxes."
+  },
+  {
+    "file": "focus-ring--e-showcase-slider.png",
+    "caption": "Style e, a faint 2px ring with a 4px gap, on a focused slider. Showcase (Text fields page, Copy field and slider)."
+  },
+  {
+    "file": "focus-ring--e-voice-speed-slider.png",
+    "caption": "Voice does use style e: the Speed slider in the Speak screen's Speed pop-up, focused by keyboard."
+  },
+  {
+    "file": "focus-ring--f-showcase-input.png",
+    "caption": "Style f, a text field whose edge turns light orange with no ring, while typing. Showcase (Dialogs, task dialog)."
+  },
+  {
+    "file": "focus-ring--f-voice-speak-box.png",
+    "caption": "Voice's version of style f: the Speak text box while typing, its edge turns light orange and there is no ring."
+  }
+]

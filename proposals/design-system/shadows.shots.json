@@ -1,0 +1,66 @@
+[
+  {
+    "file": "shadows--voice-voice-picker-light.png",
+    "caption": "Menu shadow in Voice, light: the voice picker on Speak. Voice draws its own menu (tangi-popover), with a soft drop shadow."
+  },
+  {
+    "file": "shadows--voice-voice-picker-dark.png",
+    "caption": "The same Voice menu in dark mode; the shadow is barely visible on the dark page."
+  },
+  {
+    "file": "shadows--voice-toast-light.png",
+    "caption": "Toast shadow in Voice, light: the 'Couldn't copy' toast at the bottom of Settings (design system toast)."
+  },
+  {
+    "file": "shadows--voice-toast-dark.png",
+    "caption": "The same Voice toast in dark mode."
+  },
+  {
+    "file": "shadows--voice-confirm-light.png",
+    "caption": "Confirm card shadow in Voice, light: Settings, Delete all my data."
+  },
+  {
+    "file": "shadows--voice-confirm-dark.png",
+    "caption": "The same Voice confirm card in dark. Voice swaps in its own darker shadow and a thin edge here."
+  },
+  {
+    "file": "shadows--showcase-menu-light.png",
+    "caption": "Design system menu (popover) shadow, light. Showcase only (Menus page)."
+  },
+  {
+    "file": "shadows--showcase-menu-dark.png",
+    "caption": "The same menu in dark. Showcase only."
+  },
+  {
+    "file": "shadows--showcase-toast-light.png",
+    "caption": "Design system toast shadow, light. Showcase only (Toasts page)."
+  },
+  {
+    "file": "shadows--showcase-toast-dark.png",
+    "caption": "The same toast in dark. Showcase only."
+  },
+  {
+    "file": "shadows--showcase-card-light.png",
+    "caption": "The big card (tg-card): in light it only has a faint 1px edge, no real drop shadow. Showcase only (Cards page); Voice does not use it."
+  },
+  {
+    "file": "shadows--showcase-card-dark.png",
+    "caption": "The same card in dark, where it does get a soft drop shadow. Showcase only."
+  },
+  {
+    "file": "shadows--showcase-dialog-light.png",
+    "caption": "Dialog shadow, light: the task dialog. Showcase only (Dialogs page)."
+  },
+  {
+    "file": "shadows--showcase-dialog-dark.png",
+    "caption": "The same dialog in dark. Showcase only."
+  },
+  {
+    "file": "shadows--showcase-confirm-light.png",
+    "caption": "Confirm card shadow, light (Delete Pear?). Showcase (Dialogs page)."
+  },
+  {
+    "file": "shadows--showcase-confirm-dark.png",
+    "caption": "The same confirm card in dark, using the design system's own dark styles. Compare with Voice's dark confirm."
+  }
+]

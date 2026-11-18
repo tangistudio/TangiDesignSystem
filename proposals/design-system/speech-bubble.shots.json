@@ -1,0 +1,10 @@
+[
+  {
+    "file": "speech-bubble--showcase-speech-bubble.png",
+    "caption": "The design system's SpeechBubble above the tangerine. Showcase only (Notices page)."
+  },
+  {
+    "file": "speech-bubble--voice-memory-pill-instead.png",
+    "caption": "MemoryRow's speech bubble is not reachable in Voice: MemoryRow is never put on any screen, so its bubble never shows, even with Design options set to Tangerine. What Voice actually shows for low memory is this plain pill under the Speak box."
+  }
+]

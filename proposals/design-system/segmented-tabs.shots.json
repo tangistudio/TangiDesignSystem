@@ -1,0 +1,26 @@
+[
+  {
+    "file": "segmented-tabs--voice-settings-mode.png",
+    "caption": "Voice Settings, Look: Mode (System, Light, Dark) is the design system's Segmented, for a choice. Voice also uses Segmented in Projects, Import (one line per paragraph or sentence), not shown."
+  },
+  {
+    "file": "segmented-tabs--showcase-segmented.png",
+    "caption": "Segmented for switching how a list is shown (By project, By day, Board). Showcase only (Choices page)."
+  },
+  {
+    "file": "segmented-tabs--showcase-settings-segmented.png",
+    "caption": "Segmented as a setting (Mode) inside a settings group. Showcase only (Settings page)."
+  },
+  {
+    "file": "segmented-tabs--showcase-line-tabs.png",
+    "caption": "Line tabs (Log, Network, Problems) for switching views, with an orange line under the open one. Showcase only; Voice uses no tabs anywhere."
+  },
+  {
+    "file": "segmented-tabs--showcase-workbench-line-tabs.png",
+    "caption": "Line tabs in a real layout: the bottom panel of the Workbench (Log, Network). Showcase only."
+  },
+  {
+    "file": "segmented-tabs--showcase-pill-tabs.png",
+    "caption": "Pill tabs (All voices, Mine) for page sections. Showcase only. They look almost the same as Segmented."
+  }
+]
