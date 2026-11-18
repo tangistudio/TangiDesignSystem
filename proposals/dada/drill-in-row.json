@@ -8,5 +8,6 @@
   "whenNotToUse": "Picking one of many in place; use Picker or Option.",
   "similar": "ListRow",
   "notes": "Still a Design option in Voice (Other apps setup, Pick your app). Hover is row-hover, 16 px corners, status line in ink-dull.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "On hold (Nov 18): Sepideh is holding off on this exploration. Not in the design system for now."
 }

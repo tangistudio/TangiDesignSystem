@@ -7,5 +7,6 @@
   "whenToUse": "Settings someone pastes into another app, like ChatGPT's config lines.",
   "whenNotToUse": "A single address; use an Input with a Copy button beside it.",
   "notes": "app-dark-box fill, 12 px corners, mono 14 px, ghost icon button with a Copy tooltip.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "On hold (Nov 18): Sepideh is holding off on this exploration. Not in the design system for now."
 }
