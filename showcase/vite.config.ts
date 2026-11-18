@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
+import { writeFileSync } from "node:fs";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -9,7 +10,24 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   root: r("."),
   publicDir: r("../assets"),
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Temporary (Nov 18): the Voice vs design system page saves its picks here, so the agent can read them.
+    {
+      name: "voice-vs-picks",
+      configureServer(server) {
+        server.middlewares.use("/__voice-vs-picks", (req, res) => {
+          let body = "";
+          req.on("data", (c) => (body += c));
+          req.on("end", () => {
+            writeFileSync(r("../proposals/voice-vs-picks.json"), body);
+            res.end("ok");
+          });
+        });
+      },
+    },
+  ],
   resolve: {
     alias: {
       "@tangi/design/react": r("../src/react/index.ts"),
