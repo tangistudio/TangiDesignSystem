@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase colour cards.** The long "Used by tg-…" hover text is gone. Click a colour's name or value to copy it, and a short "Used in" line links to the pages that use it. Showcase only, nothing to change in projects.
+
 - **Fewer colours.** Removed `sky`, `ink-warning` and `app-shade` (nothing used them). `sidebar`, `sidebar-line` and `brown` are now old names that point to `app`, `app-line` and `app-box`, since no app has a darker sidebar or a brown feature card any more. **Migration:** replace `--tangi-sky`, `--tangi-ink-warning` and `--tangi-app-shade` if a project uses them (`ink-dull` or `status-warning` for warnings); `sidebar`, `sidebar-line` and `brown` keep working.
 
 - **Illustrations live in the design system.** `assets/illustrations/` holds the soft 3D tangerine pair and every picture from Tangi Voice's landing page (header pieces, how it works, faces, sketches, doodles), shown on the showcase's Illustrations page. The style rule is in GUIDELINES: soft 3D, clear background, no ground shadow. **Migration:** apps take shared pictures from `@tangi/design/assets/illustrations/` instead of keeping their own copies.

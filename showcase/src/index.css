@@ -426,6 +426,27 @@
   padding: 10px 4px 2px;
 }
 
+/* Click a colour's name or value to copy it. */
+.ds-copy {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.ds-copy:hover {
+  color: var(--tangi-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ds-used-link {
+  color: var(--tangi-ink-dull);
+}
+.ds-used-link:hover {
+  color: var(--tangi-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Audit badges (showcase only): Not in Voice, Duplicate, Leftover. */
 .ds-audit {
   display: inline-flex;

@@ -113,7 +113,50 @@ export const usedBy: Record<string, string[]> = (() => {
   return Object.fromEntries(Object.entries(map).map(([k, s]) => [k, [...s].sort()]));
 })();
 
-/** A colour: name and value. What it's for and which components use it show on hover. */
+/** Showcase pages and the tg-* classes they show, in sidebar order. Turns usedBy into readable links. */
+const USED_IN: [href: string, label: string, classes: string[]][] = [
+  ["#/foundations/type", "Type", ["page-title", "page-subtitle", "section-title", "display"]],
+  ["#/buttons/buttons", "Buttons", ["button"]],
+  ["#/buttons/tiles", "Big choices", ["tile"]],
+  ["#/inputs/inputs", "Text fields", ["input", "field", "search", "copy-field", "slider"]],
+  ["#/inputs/pickers", "Choices", ["checkbox", "radio", "switch", "segmented", "select", "picker", "picked", "option", "option-check", "tabs"]],
+  ["#/inputs/settings", "Settings", ["settings"]],
+  ["#/menus/menus", "Menus", ["menu", "popover"]],
+  ["#/messages/toasts", "Toasts", ["toast", "toast-gallery"]],
+  ["#/messages/notices", "Notices", ["notice", "bubble"]],
+  ["#/messages/dialogs", "Dialogs", ["dialog", "confirm"]],
+  ["#/messages/tooltip", "Tooltips", ["tip", "keys"]],
+  ["#/navigation/navigation", "Sidebar", ["nav-item", "frame", "page-panel"]],
+  ["#/content/cards", "Cards", ["card", "panel", "on-box", "on-page"]],
+  ["#/content/lists", "Lists", ["row"]],
+  ["#/content/chips", "Chips", ["chip", "count", "dot", "level"]],
+  ["#/content/board", "Board", ["board", "day"]],
+  ["#/progress/progress", "Progress", ["progress", "progress-row", "waveform"]],
+  ["#/progress/loading", "Loading", ["skeleton"]],
+  ["#/tools/toolbars", "Toolbars", ["toolbar", "statusbar"]],
+  ["#/tools/tree", "Tree", ["tree"]],
+  ["#/tools/splits", "Split panes", ["split"]],
+  ["#/tools/tables", "Tables", ["table", "log", "messages"]],
+  ["#/tools/code", "Code", ["code"]],
+  ["#/tools/dense", "Dense", ["dense"]],
+  ["#/friends/avatars", "Fruit friends", ["avatar"]],
+];
+
+function usedIn(classes: string[]) {
+  const set = new Set(classes.map((c) => c.replace(/^tg-/, "").replace(/^tk-.*/, "code")));
+  return USED_IN.filter(([, , cs]) => cs.some((c) => set.has(c)));
+}
+
+function useCopied() {
+  const [copied, setCopied] = useState<string>();
+  const copy = (text: string) => {
+    void navigator.clipboard?.writeText(text);
+    setCopied(text);
+    window.setTimeout(() => setCopied((c) => (c === text ? undefined : c)), 1200);
+  };
+  return [copied, copy] as const;
+}
+
 /** One real place each colour is used, shown as a tiny example and named under it. */
 const EXAMPLE: Record<string, { show: string; where: string }> = {
   ink: { show: "Settings", where: "Titles, labels and anything people read first." },
@@ -159,11 +202,19 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   const light = hex(name, "light");
   const dark = hex(name, "dark");
   const users = [...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])];
-  const tip = users.length ? `Used by ${[...new Set(users)].join(", ")}` : undefined;
+  const pages = usedIn(users);
+  const [allPages, setAllPages] = useState(false);
+  const shown = allPages ? pages : pages.slice(0, 2);
+  const [copied, copy] = useCopied();
   const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
+  const hexButton = (v: string) => (
+    <button type="button" className="ds-copy" onClick={() => copy(v.toUpperCase())}>
+      {copied === v.toUpperCase() ? "Copied" : v.toUpperCase()}
+    </button>
+  );
   return (
-    <div className="ds-card" title={tip}>
-      <div className="ds-card__stage grid-cols-2">
+    <div className="ds-card">
+      <div className="ds-card__stage grid-cols-2 cursor-pointer" onClick={() => copy(name)}>
         {(["tangi-light", "tangi-dark"] as const).map((t) => (
           <div key={t} className={`${t} ${page} flex h-20 flex-col justify-between p-2.5`}>
             <span className="text-ink-faint text-tiny">{t === "tangi-light" ? "Light" : "Dark"}</span>
@@ -175,14 +226,33 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
       </div>
       <div className="ds-card__body text-sm">
         <div className="flex items-center gap-2 font-medium">
-          {name}
+          <button type="button" className="ds-copy ds-copy--name" onClick={() => copy(name)}>
+            {copied === name ? "Copied" : name}
+          </button>
           <SwatchAudit name={name} />
         </div>
         <div className="text-ink-faint font-mono text-tiny">
-          {light?.toUpperCase()}
-          {dark && dark !== light && <> · {dark.toUpperCase()}</>}
+          {light && hexButton(light)}
+          {dark && dark !== light && <> · {hexButton(dark)}</>}
         </div>
         {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
+        {pages.length > 0 && (
+          <div className="text-ink-faint mt-1 text-xs">
+            Used in{" "}
+            {shown.map(([href, label], i) => (
+              <span key={href}>
+                {i > 0 && ", "}
+                <a href={href} className="ds-used-link">{label}</a>
+              </span>
+            ))}
+            {pages.length > shown.length && (
+              <>
+                {" "}
+                <button type="button" className="ds-copy" onClick={() => setAllPages(true)}>+{pages.length - shown.length} more</button>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
