@@ -1,5 +1,5 @@
 import { tokens } from "@tangi/design/tokens";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Check, Checkbox, Chip, Copy, Picked, Progress, Switch, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Code, Page, Section, Swatch, colorNames, meta } from "../ui";
 
@@ -80,12 +80,38 @@ export function Brand() {
 const INTRO: Record<string, string> = {
   Text: "Each colour has a light and a dark version. The app swaps them with the theme.",
   Surfaces: "The page, the cards on it and the sunken spots inside them.",
-  States: "Hover, selected and pressed.",
+  States: "Hover, selected and pressed. Selected and pressed follow the theme: pick one to see them.",
   Lines: "Borders and dividers.",
   Status: "Saved, careful, problem and info.",
 };
 
+/** The colour themes apps offer (Tangi Voice: Settings → Look → Theme). Each uses its hue's 600 in light and 400 in dark. */
+const THEMES = [["tangi", "Tangi"], ...(["blue", "teal", "green", "amber", "red", "pink", "purple", "stone", "cocoa"] as const).map((h) => [h, h[0].toUpperCase() + h.slice(1)])] as [string, string][];
+const ramp = tokens.palette.ramp as unknown as Record<string, string>;
+const themeAccent = (id: string, theme: "light" | "dark") => (id === "tangi" ? tokens.color[theme].accent : ramp[`${id}-${theme === "light" ? 600 : 400}`]);
+
+function ThemeDots({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  return (
+    <div role="radiogroup" aria-label="Theme" className="flex flex-wrap items-center gap-1.5">
+      {THEMES.map(([id, name]) => (
+        <Tooltip key={id} label={name}>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={value === id}
+            aria-label={name}
+            onClick={() => onChange(id)}
+            className="ds-theme-dot"
+            style={{ background: themeAccent(id, "light") }}
+          />
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+
 export function Interface() {
+  const [theme, setTheme] = useState("tangi");
   return (
     <Page title="Interface">
       <BothThemes>
@@ -107,8 +133,11 @@ export function Interface() {
       </BothThemes>
       <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with a faint edge, and cards sit on it.</p>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
-        <Section key={g} title={g} intro={INTRO[g]}>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Section key={g} title={g} intro={INTRO[g]} actions={g === "States" && <ThemeDots value={theme} onChange={setTheme} />}>
+          <div
+            className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3${g === "States" ? " ds-themed" : ""}`}
+            style={g === "States" ? ({ "--ds-accent-light": themeAccent(theme, "light"), "--ds-accent-dark": themeAccent(theme, "dark") } as CSSProperties) : undefined}
+          >
             {group(g).map((n) => (
               <Swatch key={n} name={n} kind={g} />
             ))}

@@ -262,7 +262,7 @@ const TOKENS = size((t.color as Record<string, unknown>)?.light) + size(t.brand)
 
 function AreaMark({ area, size = 40 }: { area: Area; size?: number }) {
   return (
-    <span className="bg-row-selected text-accent grid shrink-0 place-items-center rounded-xl" style={{ width: size, height: size }}>
+    <span className="bg-app-selected text-accent grid shrink-0 place-items-center rounded-xl" style={{ width: size, height: size }}>
       {area.art ? <img src={area.art} alt="" style={{ width: size * 0.7, height: size * 0.7 }} /> : area.icon && <Icon icon={area.icon} size={size >= 40 ? 22 : 18} />}
     </span>
   );
@@ -617,7 +617,7 @@ function Home() {
             ] as [string, string][]
           ).map(([a, b], k) => (
             <div key={a} className="flex items-start gap-3">
-              <span className="bg-row-selected text-accent grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold">{k + 1}</span>
+              <span className="bg-app-selected text-accent grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold">{k + 1}</span>
               <div>
                 <div className="font-semibold">{a}</div>
                 <div className="text-ink-dull text-sm">{b}</div>

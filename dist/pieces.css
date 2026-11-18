@@ -219,7 +219,7 @@
   }
   .tg-rail__item:not([aria-current="page"]):hover .tg-rail__pill,
   .tg-rail__button:not([aria-current="page"]):hover {
-    background-color: var(--tangi-sidebar-button);
+    background-color: var(--tangi-app-hover);
   }
   .tg-rail:is([data-look="line"], [data-look="dot"], [data-look="bold"]) .tg-rail__item:hover .tg-rail__pill {
     background-color: transparent;
@@ -302,14 +302,14 @@
     transition: background-image var(--tangi-motion-base) ease;
   }
   .tg-start-pill:hover {
-    background-image: linear-gradient(var(--tangi-row-hover), var(--tangi-row-hover));
+    background-image: linear-gradient(var(--tangi-app-hover), var(--tangi-app-hover));
   }
   .tg-start-pill:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);
   }
   .tg-start-pill[aria-checked="true"],
   .tg-start-pill[aria-pressed="true"] {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
     background-image: none;
   }
   .tg-start-pill__well {
@@ -514,13 +514,13 @@
   /* ---------- Menus with a title and leading media (feelings, colon, quality, language) ---------- */
   /* The pick in a menu is the picker's: the row tint plus the Picked mark. */
   .tg-menu__item:is([aria-checked="true"], [aria-selected="true"]) {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-menu__item:is([aria-checked="true"], [aria-selected="true"]):hover {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-menu__item[data-active] {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   /* A row with more than one line (a model, a language): the end mark sits on the first line. */
   .tg-menu__item--lines {

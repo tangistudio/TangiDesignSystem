@@ -20,11 +20,9 @@ export const tokens = {
       "sidebar": "#fbf8f3",
       "brown": "#ffffff",
       "scrim": "#3c1e0a47",
-      "app-hover": "#f4eee5",
-      "app-selected": "#fbe4cf",
-      "app-active": "#f2cca8",
-      "row-hover": "#2b211a0f",
-      "row-selected": "#e0702f21",
+      "app-hover": "#2b211a0f",
+      "app-selected": "#e0702f26",
+      "app-active": "#e0702f47",
       "app-line": "#efe8dd",
       "outline-line": "#eadfce",
       "app-divider": "#d9c5a6",
@@ -37,7 +35,7 @@ export const tokens = {
       "app-darker-box": "#e9dac3",
       "app-overlay-shade": "#f0e4d1",
       "app-slider": "#e6d5bb",
-      "app-selected-item": "#f8e4cf",
+      "app-selected-item": "#e0702f26",
       "app-frame": "#e5d4ba",
       "app-explorer-scrollbar": "#d4bb98",
       "sidebar-box": "#ffffff",
@@ -45,15 +43,17 @@ export const tokens = {
       "sidebar-ink-dull": "#534a42",
       "sidebar-ink-faint": "#7c6f65",
       "sidebar-divider": "#e8e0d4",
-      "sidebar-button": "#faf7f2",
-      "sidebar-selected": "#fbe4cf",
+      "sidebar-button": "#2b211a0f",
+      "sidebar-selected": "#e0702f26",
+      "row-hover": "#2b211a0f",
+      "row-selected": "#e0702f26",
       "sidebar-shade": "#fbf4e8",
       "menu": "#ffffff",
       "menu-line": "#efe8dd",
       "menu-ink": "#2b211a",
       "menu-faint": "#7c6f65",
-      "menu-hover": "#f6d9bd",
-      "menu-selected": "#f2cca8",
+      "menu-hover": "#2b211a0f",
+      "menu-selected": "#e0702f26",
       "menu-shade": "#2a160b",
       "brown-soft": "#e3d0b5",
       "card-ink": "#3a2314",
@@ -123,11 +123,9 @@ export const tokens = {
       "sidebar": "#1e1b1a",
       "brown": "#292625",
       "scrim": "#3c1e0a47",
-      "app-hover": "#312d2b",
-      "app-selected": "#49362d",
-      "app-active": "#574034",
-      "row-hover": "#f2efec14",
-      "row-selected": "#f59a6821",
+      "app-hover": "#f2efec14",
+      "app-selected": "#f59a682e",
+      "app-active": "#f59a6847",
       "app-line": "#3c3735",
       "outline-line": "#413c39",
       "app-divider": "#544e4a",
@@ -140,7 +138,7 @@ export const tokens = {
       "app-darker-box": "#1a1817",
       "app-overlay-shade": "#252120",
       "app-slider": "#3c3735",
-      "app-selected-item": "#3b2d27",
+      "app-selected-item": "#f59a682e",
       "app-frame": "#45403d",
       "app-explorer-scrollbar": "#544e4a",
       "sidebar-box": "#292625",
@@ -148,15 +146,17 @@ export const tokens = {
       "sidebar-ink-dull": "#c7c2bd",
       "sidebar-ink-faint": "#96908c",
       "sidebar-divider": "#252120",
-      "sidebar-button": "#252120",
-      "sidebar-selected": "#49362d",
+      "sidebar-button": "#f2efec14",
+      "sidebar-selected": "#f59a682e",
+      "row-hover": "#f2efec14",
+      "row-selected": "#f59a682e",
       "sidebar-shade": "#312d2b",
       "menu": "#262221",
       "menu-line": "#36322f",
       "menu-ink": "#f2efec",
       "menu-faint": "#ada7a3",
-      "menu-hover": "#654230",
-      "menu-selected": "#574034",
+      "menu-hover": "#f2efec14",
+      "menu-selected": "#f59a682e",
       "menu-shade": "#000000",
       "brown-soft": "#282322",
       "card-ink": "#f6eadf",
@@ -300,27 +300,32 @@ export const tokens = {
     "app-hover": {
       "group": "States",
       "kind": "core",
-      "use": "Hover on anything clickable."
+      "tint": {
+        "of": "ink",
+        "light": 6,
+        "dark": 8
+      },
+      "use": "Hover on anything you can click or pick: a see-through wash of ink."
     },
     "app-selected": {
       "group": "States",
       "kind": "core",
-      "use": "Selected / current item."
+      "tint": {
+        "of": "accent",
+        "light": 15,
+        "dark": 18
+      },
+      "use": "Selected: the current page, the picked row or option. A see-through wash of the accent, so it follows the theme."
     },
     "app-active": {
       "group": "States",
       "kind": "core",
-      "use": "Pressed."
-    },
-    "row-hover": {
-      "group": "States",
-      "kind": "core",
-      "use": "Hover on rows you pick from: a see-through wash of ink (6% light, 8% dark)."
-    },
-    "row-selected": {
-      "group": "States",
-      "kind": "core",
-      "use": "The picked row: accent at 13%, with the Picked mark."
+      "tint": {
+        "of": "accent",
+        "light": 28,
+        "dark": 28
+      },
+      "use": "Pressed: while a button or row is held down. A stronger wash of the accent."
     },
     "app-line": {
       "group": "Lines",
@@ -386,7 +391,8 @@ export const tokens = {
     },
     "app-selected-item": {
       "group": "Aliases (kept for compatibility)",
-      "kind": "core",
+      "kind": "alias",
+      "alias": "app-selected",
       "use": "Selected row."
     },
     "app-frame": {
@@ -430,7 +436,8 @@ export const tokens = {
     },
     "sidebar-button": {
       "group": "Aliases (kept for compatibility)",
-      "kind": "core",
+      "kind": "alias",
+      "alias": "app-hover",
       "use": "Sidebar item hover."
     },
     "sidebar-selected": {
@@ -438,6 +445,18 @@ export const tokens = {
       "kind": "alias",
       "alias": "app-selected",
       "use": "Sidebar item selected."
+    },
+    "row-hover": {
+      "group": "Aliases (kept for compatibility)",
+      "kind": "alias",
+      "alias": "app-hover",
+      "use": "Old name for app-hover."
+    },
+    "row-selected": {
+      "group": "Aliases (kept for compatibility)",
+      "kind": "alias",
+      "alias": "app-selected",
+      "use": "Old name for app-selected."
     },
     "sidebar-shade": {
       "group": "Aliases (kept for compatibility)",
@@ -467,12 +486,14 @@ export const tokens = {
     },
     "menu-hover": {
       "group": "Aliases (kept for compatibility)",
-      "kind": "core",
+      "kind": "alias",
+      "alias": "app-hover",
       "use": "Menu item hover."
     },
     "menu-selected": {
       "group": "Aliases (kept for compatibility)",
-      "kind": "core",
+      "kind": "alias",
+      "alias": "app-selected",
       "use": "Menu item selected."
     },
     "menu-shade": {
@@ -1108,18 +1129,18 @@ export const tokens = {
         "theme": "light",
         "text": "ink",
         "on": "app-selected",
-        "ratio": 12.81
+        "ratio": 12.75
       },
       {
         "theme": "light",
         "text": "ink",
-        "on": "row-selected",
-        "ratio": 12.97
+        "on": "app-active",
+        "ratio": 11.05
       },
       {
         "theme": "light",
         "text": "ink",
-        "on": "row-hover",
+        "on": "app-hover",
         "ratio": 13.25
       },
       {
@@ -1246,18 +1267,18 @@ export const tokens = {
         "theme": "dark",
         "text": "ink",
         "on": "app-selected",
-        "ratio": 9.92
+        "ratio": 10.54
       },
       {
         "theme": "dark",
         "text": "ink",
-        "on": "row-selected",
-        "ratio": 11.82
+        "on": "app-active",
+        "ratio": 8.46
       },
       {
         "theme": "dark",
         "text": "ink",
-        "on": "row-hover",
+        "on": "app-hover",
         "ratio": 12.1
       },
       {

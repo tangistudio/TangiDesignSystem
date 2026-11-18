@@ -372,7 +372,7 @@ function Builder({ look, setLook }: { look: Look; setLook: (l: Look) => void }) 
                 aria-label={n}
                 aria-pressed={r.name === n}
                 onClick={() => setR(PRESETS[n])}
-                className={`rounded-xl p-1 transition-colors ${r.name === n ? "bg-row-selected" : "hover:bg-row-hover"}`}
+                className={`rounded-xl p-1 transition-colors ${r.name === n ? "bg-app-selected" : "hover:bg-app-hover"}`}
               >
                 <img src={thumbs[n]} alt="" width={44} height={44} className="mx-auto" />
               </button>

@@ -388,7 +388,7 @@
     transition: background-color var(--tangi-motion-base) ease, color var(--tangi-motion-base) ease;
   }
   .tg-nav-item:hover {
-    background-color: var(--tangi-sidebar-button);
+    background-color: var(--tangi-app-hover);
     color: var(--tangi-sidebar-ink);
   }
   .tg-nav-item[aria-current="page"],
@@ -754,10 +754,10 @@
     transition: background-color var(--tangi-motion-fast) ease;
   }
   .tg-option-check:hover {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-option-check[aria-checked="true"] {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-option-check:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);
@@ -817,10 +817,10 @@
     transition: background-color var(--tangi-motion-base) ease;
   }
   .tg-option:is(:hover, :focus-visible, [data-highlighted]) {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-option:is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [data-selected]) {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-option__label {
     flex: 1;
@@ -873,7 +873,7 @@
   .tg-menu__item:hover,
   .tg-menu__item:focus-visible,
   .tg-menu__item[data-open] {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-menu__item[aria-disabled="true"] {
     opacity: 0.45;
@@ -1111,7 +1111,7 @@
     outline: none;
   }
   .tg-radio:hover:not(:disabled) {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-radio:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);
@@ -1237,10 +1237,10 @@
     user-select: none;
   }
   .tg-tree__row:hover {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-tree__row[aria-selected="true"] {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-tree__row:focus-visible {
     box-shadow: inset 0 0 0 2px var(--tangi-accent);
@@ -1371,7 +1371,7 @@
     cursor: pointer;
   }
   button.tg-statusbar__item:hover {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
     color: var(--tangi-ink);
   }
   .tg-statusbar__item[data-tone="error"] > svg {
@@ -1425,10 +1425,10 @@
     outline: none;
   }
   .tg-table tbody tr[data-clickable]:hover {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
   }
   .tg-table tbody tr[aria-selected="true"] {
-    background-color: var(--tangi-row-selected);
+    background-color: var(--tangi-app-selected);
   }
   .tg-table tbody tr:focus-visible {
     box-shadow: inset 0 0 0 2px var(--tangi-accent);
@@ -1696,7 +1696,7 @@
     cursor: pointer;
   }
   .tg-picker__action:is(:hover, :focus-visible) {
-    background-color: var(--tangi-row-hover);
+    background-color: var(--tangi-app-hover);
     outline: none;
   }
   .tg-picker__action small {

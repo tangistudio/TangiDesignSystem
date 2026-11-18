@@ -22,8 +22,6 @@ export declare const tokens: {
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
-      "row-hover": string;
-      "row-selected": string;
       "app-line": string;
       "outline-line": string;
       "app-divider": string;
@@ -46,6 +44,8 @@ export declare const tokens: {
       "sidebar-divider": string;
       "sidebar-button": string;
       "sidebar-selected": string;
+      "row-hover": string;
+      "row-selected": string;
       "sidebar-shade": string;
       "menu": string;
       "menu-line": string;
@@ -125,8 +125,6 @@ export declare const tokens: {
       "app-hover": string;
       "app-selected": string;
       "app-active": string;
-      "row-hover": string;
-      "row-selected": string;
       "app-line": string;
       "outline-line": string;
       "app-divider": string;
@@ -149,6 +147,8 @@ export declare const tokens: {
       "sidebar-divider": string;
       "sidebar-button": string;
       "sidebar-selected": string;
+      "row-hover": string;
+      "row-selected": string;
       "sidebar-shade": string;
       "menu": string;
       "menu-line": string;
@@ -299,26 +299,31 @@ export declare const tokens: {
     "app-hover": {
       "group": string;
       "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
       "use": string;
     };
     "app-selected": {
       "group": string;
       "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
       "use": string;
     };
     "app-active": {
       "group": string;
       "kind": string;
-      "use": string;
-    };
-    "row-hover": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
-    "row-selected": {
-      "group": string;
-      "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
       "use": string;
     };
     "app-line": {
@@ -386,6 +391,7 @@ export declare const tokens: {
     "app-selected-item": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "app-frame": {
@@ -430,9 +436,22 @@ export declare const tokens: {
     "sidebar-button": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "sidebar-selected": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "row-hover": {
+      "group": string;
+      "kind": string;
+      "alias": string;
+      "use": string;
+    };
+    "row-selected": {
       "group": string;
       "kind": string;
       "alias": string;
@@ -467,11 +486,13 @@ export declare const tokens: {
     "menu-hover": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "menu-selected": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "menu-shade": {

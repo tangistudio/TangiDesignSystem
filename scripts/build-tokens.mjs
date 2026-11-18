@@ -51,11 +51,26 @@ const contrast = (a, b) => {
 const colors = {};
 for (const [name, tok] of Object.entries(t.color)) {
   if (tok.alias) colors[name] = { ...tok, kind: "alias" };
+  else if (tok.tint) colors[name] = { ...tok, kind: "core" };
   else {
     for (const theme of THEMES) if (typeof tok[theme] !== "string") fail(`color.${name} needs "light" and "dark" (or "alias")`);
     colors[name] = { ...tok, kind: "core" };
   }
 }
+// Tints: a see-through wash of another colour (states). The hex is that colour with alpha; CSS mixes the live
+// variable instead, so a theme that changes --tangi-accent changes these too.
+for (const [name, tok] of Object.entries(colors)) {
+  if (!tok.tint) continue;
+  const base = colors[tok.tint.of];
+  if (!base || base.kind !== "core" || base.tint) fail(`color.${name} tints "${tok.tint.of}", which isn't a plain core colour`);
+  for (const theme of THEMES) {
+    const pct = tok.tint[theme];
+    if (typeof pct !== "number" || pct <= 0 || pct >= 100) fail(`color.${name}.tint needs a "${theme}" percentage`);
+    tok[theme] = base[theme].slice(0, 7) + Math.round((pct / 100) * 255).toString(16).padStart(2, "0");
+  }
+}
+const cssValue = (tok, theme) =>
+  tok.kind === "alias" ? `var(${v("color", tok.alias)})` : tok.tint ? `color-mix(in srgb, var(${v("color", tok.tint.of)}) ${tok.tint[theme]}%, transparent)` : tok[theme];
 const { steps, hues, ramp } = t.palette;
 // Ramps: 100–900 per hue for illustration, marketing and charts. The same in both themes.
 const ramps = {};
@@ -104,7 +119,7 @@ const banner = `/* @tangi/design ${pkg.version}. Generated from tokens/tokens.js
 // Aliases are repeated in each theme block so a .tangi-dark subtree re-resolves them.
 const themeBlock = (theme) =>
   [
-    ...Object.entries(colors).map(([n, tok]) => `  ${v("color", n)}: ${tok.kind === "alias" ? `var(${v("color", tok.alias)})` : tok[theme]};`),
+    ...Object.entries(colors).map(([n, tok]) => `  ${v("color", n)}: ${cssValue(tok, theme)};`),
     ...Object.entries(t.shadow).map(([n, tok]) => `  ${v("shadow", n)}: ${tok[theme]};`),
   ].join("\n");
 const staticBlock = [
@@ -172,8 +187,8 @@ const flatten = (fg, bg) => {
 const TEXT_PAIRS = [
   ...["ink", "ink-dull", "ink-faint"].flatMap((f) => ["app", "app-box", "sidebar"].map((b) => [f, b])),
   ["ink", "app-selected"],
-  ["ink", "row-selected"],
-  ["ink", "row-hover"],
+  ["ink", "app-active"],
+  ["ink", "app-hover"],
   ["on-accent", "accent"],
   ["on-recording", "recording"],
   ["card-ink", "app-box"],
@@ -194,7 +209,7 @@ if (failing.length) fail(`contrast below AA (4.5:1): ${failing.map((c) => `${c.t
 const pick = (group, key) => Object.fromEntries(Object.entries(t[group]).filter(([, tok]) => tok[key] !== undefined).map(([n, tok]) => [n, tok[key]]));
 const pickColors = (theme) => Object.fromEntries(Object.entries(colors).map(([n, tok]) => [n, tok[theme]]));
 const meta = Object.fromEntries(
-  Object.entries(colors).map(([n, tok]) => [n, { group: tok.group, kind: tok.kind, ...(tok.alias && { alias: tok.alias }), ...(tok.hue && { hue: tok.hue, step: tok.step }), use: tok.use ?? "" }]),
+  Object.entries(colors).map(([n, tok]) => [n, { group: tok.group, kind: tok.kind, ...(tok.alias && { alias: tok.alias }), ...(tok.hue && { hue: tok.hue, step: tok.step }), ...(tok.tint && { tint: tok.tint }), use: tok.use ?? "" }]),
 );
 const data = {
   version: pkg.version,

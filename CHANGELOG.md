@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One hover, one selected, one pressed.** `app-hover` (ink 6% light, 8% dark), `app-selected` (accent 15% / 18%) and `app-active` (accent 28%) are now the only state colours. All three are see-through, so they work on the page, cards and menus alike. Selected and pressed are mixed from `--tangi-accent` in CSS, so they follow an app's colour theme (Blue, Teal…) with no extra work. `row-hover`, `row-selected`, `menu-hover`, `menu-selected`, `sidebar-button` and `app-selected-item` now point to these. Tokens can now be a `tint` (a percentage of another colour). **Migration:** nothing breaks; use `app-hover` / `app-selected` / `app-active` in new code. If the project mixes its own selected or pressed colours from its theme accent (like Tangi Voice's `color-mix` rules in `tangi.css`), those can go: the tokens do it now.
+
 - **Clearer grey text in light mode.** `ink-dull` is a little darker (#5F544B → #534A42) and `ink-faint` a little lighter (#776B61 → #7C6F65), so the two greys are easier to tell apart, like they already are in dark mode. Dark is unchanged. Projects using the tokens get this on update; if a project copied the old hex values, replace them.
 
 - **Showcase colour cards.** Each card shows just the name and what it's for. Hover the Light or Dark half for a copy icon and its value; click to copy. Click the card to open "Where it's used", with the count and a small preview of each place. Showcase only, nothing to change in projects.

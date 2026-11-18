@@ -11,8 +11,8 @@ const GAP = 8;
 const EDGE = 8;
 
 /**
- * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `row-hover`, the
- * pick `row-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
+ * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
+ * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows.
  */
 export function Picker<T extends string>({

@@ -15,10 +15,15 @@ export function Page({ title, intro, children }: { title: string; intro?: ReactN
   );
 }
 
-export function Section({ title, intro, children }: { title?: string; intro?: ReactNode; children: ReactNode }) {
+export function Section({ title, intro, actions, children }: { title?: string; intro?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
     <section>
-      {title && <h2 className="tg-section-title mb-1">{title}</h2>}
+      {title && (
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="tg-section-title">{title}</h2>
+          {actions}
+        </div>
+      )}
       {intro && <p className="text-ink-dull mb-4 max-w-3xl text-sm">{intro}</p>}
       <div className={title || intro ? "mt-4" : ""}>{children}</div>
     </section>
@@ -101,7 +106,8 @@ export function Callout({ children, tone = "accent" }: { children: ReactNode; to
 // ---------- tokens helpers ----------
 export type ColorName = keyof typeof tokens.color.light;
 export const colorNames = Object.keys(tokens.color.light) as ColorName[];
-export const meta = (n: string) => (tokens.colorMeta as Record<string, { group: string; kind: string; alias?: string; use: string; hue?: string; step?: string }>)[n];
+export const meta = (n: string) =>
+  (tokens.colorMeta as Record<string, { group: string; kind: string; alias?: string; use: string; hue?: string; step?: string; tint?: { of: string; light: number; dark: number } }>)[n];
 export const hex = (n: string, theme: "light" | "dark" = "light") => (tokens.color[theme] as Record<string, string>)[n];
 
 /** Which tg-* components read each --tangi-* variable, from components.css. */
@@ -133,11 +139,9 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
   "app-box": { show: "", where: "Cards, settings groups, menus and dialogs." },
   "app-dark-box": { show: "", where: "Slider tracks, the progress bar's track." },
   scrim: { show: "", where: "Dims the window behind a confirm dialog." },
-  "app-hover": { show: "Rename", where: "Hover on a button or a menu row." },
-  "app-selected": { show: "Speak", where: "The current page in the menu." },
-  "app-active": { show: "Make clip", where: "While a button is pressed." },
-  "row-hover": { show: "Serena", where: "Hover on a row you can pick, like a voice." },
-  "row-selected": { show: "Pear", where: "The picked row, with a tick." },
+  "app-hover": { show: "Rename", where: "Hover on anything you can click." },
+  "app-selected": { show: "Speak", where: "The current page, the picked row or option." },
+  "app-active": { show: "Make clip", where: "While a button or row is pressed." },
   "app-line": { show: "", where: "The edge of cards and inputs, lines between rows." },
   "outline-line": { show: "", where: "The ring around outline buttons." },
   "app-divider": { show: "", where: "Stronger lines: scrollbars, slider handles." },
@@ -173,9 +177,11 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   const [copied, copy] = useCopied();
   const [open, setOpen] = useState(false);
   const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
+  // A tint follows the theme, so it's named by its recipe ("accent 15%") rather than one hex.
+  const shown = (theme: "light" | "dark", v: string) => (m?.tint ? `${m.tint.of} ${m.tint[theme]}%` : v.toUpperCase());
   const halves = [
-    ["tangi-light", "Light", light],
-    ["tangi-dark", "Dark", dark ?? light],
+    ["tangi-light", "Light", shown("light", light)],
+    ["tangi-dark", "Dark", shown("dark", dark ?? light)],
   ] as const;
   return (
     <>
@@ -189,7 +195,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
       >
         <div className="ds-card__stage grid-cols-2">
           {halves.map(([t, label, v]) => {
-            const value = v.toUpperCase();
+            const value = v;
             const done = copied === value;
             return (
               <Tooltip key={t} label={value} style={{ display: "block" }}>

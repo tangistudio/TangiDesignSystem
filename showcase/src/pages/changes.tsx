@@ -88,7 +88,7 @@ const log = (
 const tree = (
   <div className="bg-sidebar w-44 rounded-xl p-2 text-xs">
     <div className="text-ink font-semibold">⌄ Tangi Tweak</div>
-    <div className="bg-row-selected mt-1 rounded-md px-3 py-0.5">replace.ts</div>
+    <div className="bg-app-selected mt-1 rounded-md px-3 py-0.5">replace.ts</div>
     <div className="px-3 py-0.5">cors.ts</div>
   </div>
 );
