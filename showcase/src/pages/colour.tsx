@@ -120,7 +120,7 @@ const themeAccent = (id: string, theme: "light" | "dark") => (id === "tangi" ? t
 /** The States section's theme picker: the same ThemeTiles as Settings → Look, no new pattern. */
 function ThemePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   return (
-    <ThemeTiles className="mb-4 max-w-2xl">
+    <ThemeTiles className="mb-4" style={{ gridTemplateColumns: "repeat(10, minmax(0, 1fr))" }}>
       {THEMES.map(([id, name]) => (
         <ThemeTile
           key={id}
