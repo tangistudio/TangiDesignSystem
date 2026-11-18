@@ -16,6 +16,8 @@
   --color-accent: var(--tangi-accent);
   --color-accent-faint: var(--tangi-accent-faint);
   --color-accent-deep: var(--tangi-accent-deep);
+  --color-accent-bright: var(--tangi-accent-bright);
+  --color-on-accent-bright: var(--tangi-on-accent-bright);
   --color-on-accent: var(--tangi-on-accent);
   --color-on-pick: var(--tangi-on-pick);
   --color-recording: var(--tangi-recording);

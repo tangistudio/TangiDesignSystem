@@ -143,7 +143,6 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
   "app-selected": { show: "Speak", where: "The current page, the picked row or option." },
   "app-active": { show: "Make clip", where: "While a button or row is pressed." },
   "app-line": { show: "", where: "The edge of cards and inputs, lines between rows." },
-  "outline-line": { show: "", where: "The ring around outline buttons." },
   "app-divider": { show: "", where: "Stronger lines: scrollbars, slider handles." },
   "status-success": { show: "Saved", where: "Done: the tick in a success toast." },
   "status-warning": { show: "Getting ready", where: "Careful: a heads-up toast or notice." },

@@ -87,7 +87,7 @@ export function PillsPage() {
 // ---------- Picture tiles ----------
 
 const THEMES: [string, string][] = [
-  ["Tangi", "var(--tangi-accent)"],
+  ["Tangi", "var(--tangi-accent-bright)"],
   ["Blue", "var(--tangi-blue)"],
   ["Teal", "var(--tangi-teal)"],
   ["Green", "var(--tangi-green)"],

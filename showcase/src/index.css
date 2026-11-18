@@ -19,7 +19,7 @@
 .ds-version {
   margin-left: 4px;
   padding: 3px 10px;
-  border: 1px solid var(--tangi-outline-line);
+  border: 1px solid var(--tangi-app-line);
   border-radius: var(--tangi-radius-pill);
   color: var(--tangi-ink-dull);
   font-size: var(--tangi-text-xs);
@@ -68,7 +68,7 @@
   cursor: pointer;
 }
 .ds-search-button:hover {
-  border-color: var(--tangi-outline-line);
+  border-color: var(--tangi-app-line);
   color: var(--tangi-ink-dull);
 }
 .ds-search-button kbd {
@@ -529,7 +529,7 @@
 }
 .ds-audit-toggle[aria-pressed="true"] {
   color: var(--tangi-ink);
-  border-color: var(--tangi-outline-line);
+  border-color: var(--tangi-app-line);
 }
 .ds-audit-toggle__dot {
   width: 8px;

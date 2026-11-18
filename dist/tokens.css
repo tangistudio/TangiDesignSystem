@@ -145,6 +145,8 @@
   --tangi-accent: #e0702f;
   --tangi-accent-faint: #d4652a;
   --tangi-accent-deep: #c75d25;
+  --tangi-accent-bright: #ff9043;
+  --tangi-on-accent-bright: #ffffff;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #ffffff;
   --tangi-recording: #722f00;
@@ -163,7 +165,7 @@
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
   --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #efe8dd;
-  --tangi-outline-line: #eadfce;
+  --tangi-outline-line: var(--tangi-app-line);
   --tangi-app-divider: #d9c5a6;
   --tangi-sidebar-line: var(--tangi-app-line);
   --tangi-app-light-box: #ffffff;
@@ -255,6 +257,8 @@
   --tangi-accent: #f59a68;
   --tangi-accent-faint: #f7ac82;
   --tangi-accent-deep: #e8864f;
+  --tangi-accent-bright: #ff9043;
+  --tangi-on-accent-bright: #ffffff;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #2a160b;
   --tangi-recording: #722f00;
@@ -273,7 +277,7 @@
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
   --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #3c3735;
-  --tangi-outline-line: #413c39;
+  --tangi-outline-line: var(--tangi-app-line);
   --tangi-app-divider: #544e4a;
   --tangi-sidebar-line: var(--tangi-app-line);
   --tangi-app-light-box: #312e2c;

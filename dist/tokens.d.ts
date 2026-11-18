@@ -5,6 +5,8 @@ export declare const tokens: {
       "accent": string;
       "accent-faint": string;
       "accent-deep": string;
+      "accent-bright": string;
+      "on-accent-bright": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -108,6 +110,8 @@ export declare const tokens: {
       "accent": string;
       "accent-faint": string;
       "accent-deep": string;
+      "accent-bright": string;
+      "on-accent-bright": string;
       "on-accent": string;
       "on-pick": string;
       "recording": string;
@@ -224,6 +228,16 @@ export declare const tokens: {
       "kind": string;
       "use": string;
     };
+    "accent-bright": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
+    "on-accent-bright": {
+      "group": string;
+      "kind": string;
+      "use": string;
+    };
     "on-accent": {
       "group": string;
       "kind": string;
@@ -334,6 +348,7 @@ export declare const tokens: {
     "outline-line": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "app-divider": {

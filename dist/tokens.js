@@ -6,6 +6,8 @@ export const tokens = {
       "accent": "#e0702f",
       "accent-faint": "#d4652a",
       "accent-deep": "#c75d25",
+      "accent-bright": "#ff9043",
+      "on-accent-bright": "#ffffff",
       "on-accent": "#2a160b",
       "on-pick": "#ffffff",
       "recording": "#722f00",
@@ -24,7 +26,7 @@ export const tokens = {
       "app-selected": "#e0702f26",
       "app-active": "#e0702f47",
       "app-line": "#efe8dd",
-      "outline-line": "#eadfce",
+      "outline-line": "#efe8dd",
       "app-divider": "#d9c5a6",
       "sidebar-line": "#efe8dd",
       "app-light-box": "#ffffff",
@@ -109,6 +111,8 @@ export const tokens = {
       "accent": "#f59a68",
       "accent-faint": "#f7ac82",
       "accent-deep": "#e8864f",
+      "accent-bright": "#ff9043",
+      "on-accent-bright": "#ffffff",
       "on-accent": "#2a160b",
       "on-pick": "#2a160b",
       "recording": "#722f00",
@@ -127,7 +131,7 @@ export const tokens = {
       "app-selected": "#f59a682e",
       "app-active": "#f59a6847",
       "app-line": "#3c3735",
-      "outline-line": "#413c39",
+      "outline-line": "#3c3735",
       "app-divider": "#544e4a",
       "sidebar-line": "#3c3735",
       "app-light-box": "#312e2c",
@@ -224,6 +228,16 @@ export const tokens = {
       "group": "Accent",
       "kind": "core",
       "use": "Accent pressed."
+    },
+    "accent-bright": {
+      "group": "Accent",
+      "kind": "core",
+      "use": "The happy tangerine, for decoration only: the ring on a picked picture tile, the dots in little drawings, icon wells. Too light for text, buttons or controls people must see; use accent there."
+    },
+    "on-accent-bright": {
+      "group": "Accent",
+      "kind": "core",
+      "use": "A tick or icon on accent-bright (light, like the tick on a picked theme)."
     },
     "on-accent": {
       "group": "Accent",
@@ -333,9 +347,10 @@ export const tokens = {
       "use": "Borders of cards, inputs and rows."
     },
     "outline-line": {
-      "group": "Lines",
-      "kind": "core",
-      "use": "Outline buttons and outline pickers: a soft neutral ring (light: app-divider 55% into app-box; dark: ink 22% into app-box)."
+      "group": "Aliases (kept for compatibility)",
+      "kind": "alias",
+      "alias": "app-line",
+      "use": "Old name for app-line: outline buttons and pickers now use the same line as everything else."
     },
     "app-divider": {
       "group": "Lines",

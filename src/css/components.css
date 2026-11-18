@@ -196,7 +196,7 @@
   /* Outline: a quieter bordered button, no fill. */
   .tg-button--outline,
   .tg-button--outline:hover:not(:disabled) {
-    border-color: var(--tangi-outline-line);
+    border-color: var(--tangi-app-line);
   }
   .tg-button--outline {
     background-color: transparent;
@@ -300,8 +300,8 @@
     width: 40px;
     height: 40px;
     border-radius: var(--tangi-radius-xl);
-    background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
-    color: var(--tangi-accent);
+    background-color: color-mix(in srgb, var(--tangi-accent-bright) 18%, transparent);
+    color: var(--tangi-accent-bright);
   }
   .tg-tile__text {
     display: flex;

@@ -41,7 +41,7 @@
     box-shadow: 0 0 0 2px var(--tangi-app-divider);
   }
   .tg-pick-tile[aria-checked="true"] .tg-pick-tile__preview {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    box-shadow: 0 0 0 2px var(--tangi-accent-bright);
   }
   .tg-pick-tile__preview > svg {
     position: absolute;
@@ -138,7 +138,7 @@
     --tg-lt-line: var(--tangi-app-line);
     --tg-lt-pill: var(--tangi-sidebar-selected);
     --tg-lt-dot: color-mix(in srgb, var(--tangi-sidebar-ink-dull) 50%, transparent);
-    --tg-lt-on: var(--tangi-accent);
+    --tg-lt-on: var(--tangi-accent-bright);
   }
 
   /* ---------- Icon rail (Tangi Voice's Side layout) ---------- */
@@ -320,8 +320,8 @@
     align-items: center;
     justify-content: center;
     border-radius: var(--tangi-radius-xl);
-    background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
-    color: var(--tangi-accent);
+    background-color: color-mix(in srgb, var(--tangi-accent-bright) 18%, transparent);
+    color: var(--tangi-accent-bright);
   }
   .tg-start-pills {
     display: flex;
