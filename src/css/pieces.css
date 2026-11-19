@@ -34,7 +34,7 @@
     overflow: hidden;
     border-radius: var(--tangi-radius-md);
     background-color: var(--tangi-app);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tangi-app-line) 70%, transparent);
+    box-shadow: 0 0 0 1px var(--tangi-app-line-soft);
     transition: box-shadow var(--tangi-motion-base) ease;
   }
   .tg-pick-tile:hover .tg-pick-tile__preview {

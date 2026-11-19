@@ -28,6 +28,7 @@ export declare const tokens: {
       "app-selected": string;
       "app-active": string;
       "app-line": string;
+      "app-line-soft": string;
       "outline-line": string;
       "app-divider": string;
       "sidebar-line": string;
@@ -136,6 +137,7 @@ export declare const tokens: {
       "app-selected": string;
       "app-active": string;
       "app-line": string;
+      "app-line-soft": string;
       "outline-line": string;
       "app-divider": string;
       "sidebar-line": string;
@@ -365,6 +367,16 @@ export declare const tokens: {
     "app-line": {
       "group": string;
       "kind": string;
+      "use": string;
+    };
+    "app-line-soft": {
+      "group": string;
+      "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
       "use": string;
     };
     "outline-line": {

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New `app-line-soft`: quiet lines.** 60% of `app-line`, see-through, so it works on any surface and theme (picked in Tangi Voice's Quiet lines option). Used for dividers between settings rows, list rows, table rows, log rows and message rows, and the resting edge of theme and layout tiles. Outline buttons, pickers, inputs, cards and menus keep the full `app-line`. **Migration:** use `app-line-soft` for row dividers and tile edges (Tangi Voice: replace `--line-quiet`).
+
 - **Fix: Picker with long labels or long lists.** A long option label no longer widens the menu past its edge (the list's column can shrink, so the label ellipsizes). Lists scroll after `min(320px, 40vh)`, so 20+ options always fit above or below the trigger. The menu keeps 16 px from the window edges, like every menu. **Migration:** remove local overrides of `.tg-picker__list` (Tangi Voice: the "remove once the package has it" block in src/index.css).
 
 - **Landing fonts in the design system.** `font-display` is now EB Garamond and the new `font-landing` is DM Sans, the fonts Tangi Voice's landing page uses. Both ship in `assets/fonts` (SIL OFL) and only download where they're used, so apps never fetch them. The Type page has a separate **Other languages** section (Farsi, Arabic, everything else). **Migration:** landing pages can drop their own fontsource imports and use `var(--tangi-font-display)` / `var(--tangi-font-landing)`.

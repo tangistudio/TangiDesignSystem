@@ -39,6 +39,7 @@
   --color-app-selected: var(--tangi-app-selected);
   --color-app-active: var(--tangi-app-active);
   --color-app-line: var(--tangi-app-line);
+  --color-app-line-soft: var(--tangi-app-line-soft);
   --color-outline-line: var(--tangi-outline-line);
   --color-app-divider: var(--tangi-app-divider);
   --color-sidebar-line: var(--tangi-sidebar-line);

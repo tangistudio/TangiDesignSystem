@@ -31,6 +31,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Controls ("Even"): secondary buttons, pickers, segmented tracks, the off switch | one shared fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Automatic; see Button. |
 | Borders / strong lines and dividers | `app-line` / `app-divider` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
+| Lines | `app-line` for anything people must see the edge of: outline buttons, pickers, inputs, cards, menus. `app-line-soft` (60% of it) for quiet lines: dividers between rows and the resting edge of picture tiles. `app-divider` only for handles and empty checkboxes. |
 | Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Decoration only: illustrations, the dots and pills inside little drawings (layout tiles), the Tangi theme tile's swatch, splash screens | `accent-bright` (#FF9043, the brand tangerine), ticks on it `on-accent-bright` (white). It doesn't pass contrast on purpose, so never use it for words, icons, buttons, toggles, checkboxes, the ring on a pick or anything people must see; use `accent` there. Icon wells: `accent` at 15% behind an `accent` icon. |
 | Big feature card | `app-box` (`<Card>`) |

@@ -29,6 +29,7 @@ export const tokens = {
       "app-selected": "#e0702f26",
       "app-active": "#e0702f47",
       "app-line": "#e4d9c8",
+      "app-line-soft": "#e4d9c899",
       "outline-line": "#e4d9c8",
       "app-divider": "#d9c5a6",
       "sidebar-line": "#e4d9c8",
@@ -137,6 +138,7 @@ export const tokens = {
       "app-selected": "#f59a682e",
       "app-active": "#f59a6847",
       "app-line": "#47413e",
+      "app-line-soft": "#47413e99",
       "outline-line": "#47413e",
       "app-divider": "#544e4a",
       "sidebar-line": "#47413e",
@@ -367,6 +369,16 @@ export const tokens = {
       "group": "Lines",
       "kind": "core",
       "use": "Borders of cards, inputs and rows."
+    },
+    "app-line-soft": {
+      "group": "Lines",
+      "kind": "core",
+      "tint": {
+        "of": "app-line",
+        "light": 60,
+        "dark": 60
+      },
+      "use": "Quiet lines: dividers between rows and the resting edge of picture tiles. 60% of app-line, see-through."
     },
     "outline-line": {
       "group": "Aliases (kept for compatibility)",
