@@ -1669,9 +1669,15 @@
   .tg-picker__menu {
     padding: 8px;
   }
+  /* One column that can shrink (long labels ellipsize instead of widening the menu); long lists scroll and always fit
+     above or below the trigger. */
   .tg-picker__list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
+    max-height: min(320px, 40vh);
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   .tg-option.tg-picker__option {
     gap: 10px;

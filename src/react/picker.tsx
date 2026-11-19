@@ -8,7 +8,7 @@ import { CaretDown } from "./icons.js";
 export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string };
 
 const GAP = 8;
-const EDGE = 8;
+const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
 
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the

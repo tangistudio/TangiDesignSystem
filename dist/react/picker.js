@@ -5,7 +5,7 @@ import { Button, cx } from "./components.js";
 import { Picked } from "./controls.js";
 import { CaretDown } from "./icons.js";
 const GAP = 8;
-const EDGE = 8;
+const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
  * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
