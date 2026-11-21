@@ -1386,9 +1386,13 @@
     color: var(--tangi-status-success);
   }
 
-  /* Table: compact rows, thin lines, quiet headers. */
+  /* Table: one look everywhere. A card-cornered box with a line edge, a quiet header and soft row lines.
+     Inside a tool pane (tg-dense) the pane is the edge, so the box goes away. */
   .tg-table-wrap {
     overflow: auto;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app-box);
   }
   .tg-table {
     width: 100%;
@@ -1399,8 +1403,8 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    height: 32px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 16px;
     border-bottom: 1px solid var(--tangi-app-line);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink-faint);
@@ -1410,13 +1414,27 @@
     white-space: nowrap;
   }
   .tg-table td {
-    height: 36px;
-    padding: 0 12px;
+    height: 44px;
+    padding: 0 16px;
     border-bottom: 1px solid var(--tangi-app-line-soft);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 0;
+  }
+  .tg-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .tg-dense .tg-table-wrap {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .tg-dense .tg-table :is(th, td) {
+    padding: 0 12px;
+  }
+  .tg-dense .tg-table th {
+    height: 32px;
   }
   .tg-table td[data-mono] {
     font-family: var(--tangi-font-mono);

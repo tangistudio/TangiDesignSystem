@@ -395,7 +395,7 @@ export function TablesPage() {
         <LogList entries={shown} query={q} />
       </Example>
       <div className="mt-4">
-        <Example title="Table" code={`<Table label="Requests" columns={cols} rows={rows} rowKey={(r) => r.id} selected={id} onRowClick={…} />`} pad={false}>
+        <Example title="Table" code={`<Table label="Requests" columns={cols} rows={rows} rowKey={(r) => r.id} selected={id} onRowClick={…} />`}>
           <Table
             label="Requests"
             rows={REQUESTS}

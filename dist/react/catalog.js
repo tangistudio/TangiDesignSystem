@@ -81,7 +81,7 @@ const VOICE_SHORTCUTS = [
 export const SHORTCUTS = [...VOICE_SHORTCUTS];
 /** The shared set: an app that has the thing uses this combo for it, and never uses the combo for something else. */
 export const SHARED_SHORTCUTS = [
-    { combo: "mod+k", action: "Search or jump to anything", note: "Not in Tangi Voice yet" },
+    { combo: "mod+k", action: "Search or jump to anything" },
     { combo: "mod+,", action: "Settings", note: "The Mac's own convention" },
     { combo: "mod+1", action: "First section in the sidebar", note: "mod+2, mod+3, mod+4 for the next ones, in sidebar order" },
     { combo: "mod+n", action: "New of the app's main thing", note: "A voice, a download, a task" },

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One table look.** `Table` is now a box with card corners, an `app-line` edge, a quiet header, roomier rows (44 px, 16 px sides) and no line under the last row. Inside `tg-dense` it stays edge to edge with tighter rows. Showcase: the shared shortcuts list uses `Table` too, ⌘K says "Not used yet" instead of naming one app, and clicking the app names in "Used in" shows where a shortcut is used. **Migration:** remove any border, corners or padding you added around a `Table`; check that fixed column widths still fit their text.
+
 - **Pause pills read "1 s" inside Farsi and Arabic.** `.tg-pause-pill` is now always left to right; it showed "s 1" in right-to-left text. No code changes needed. Showcase: the Right-to-left page is now a "Right to left" section on the Type page, under Other languages (its rules are in GUIDELINES.md).
 
 - **Fewer motion tokens.** `motion-stagger` and `motion-spring` are gone (nothing used them), and `motion-ease-out` is now an old name for `motion-ease`, so there's one settling curve. The Motion page lost its intro, the reduced-motion note and the code example; they're in GUIDELINES.md. **Migration:** stop using `motion-stagger` and `motion.spring`, and use `--tangi-motion-ease` instead of `--tangi-motion-ease-out`. Replace hand-typed timings (`150ms`, `0.2s`) with motion tokens.

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import {
   APPS,
   Button,
+  Count,
+  Dialog,
   Input,
   Keys,
   LtrPill,
@@ -20,6 +22,7 @@ import {
   toast,
   type CatalogShortcut,
   type CatalogToast,
+  type SharedShortcut,
   type TangiApp,
 } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
@@ -92,23 +95,51 @@ const shortcutColumns = [
 ];
 
 export function ShortcutsPage() {
-  const used = (combo: string) => [...new Set(SHORTCUTS.filter((s) => s.combo === combo).map((s) => short(s.app)))];
+  const [open, setOpen] = useState<SharedShortcut | null>(null);
+  const usedBy = (combo: string) => SHORTCUTS.filter((s) => s.combo === combo);
+  const apps = (combo: string) => [...new Set(usedBy(combo).map((s) => short(s.app)))];
+  const sharedColumns = [
+    { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} /> },
+    { key: "action", label: "What it does", render: (s: SharedShortcut) => s.action },
+    { key: "note", label: "Note", render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
+    {
+      key: "used",
+      label: "Used in",
+      width: 160,
+      render: (s: SharedShortcut) =>
+        apps(s.combo).length ? (
+          <Button variant="link" onClick={() => setOpen(s)}>
+            {apps(s.combo).join(", ")}
+          </Button>
+        ) : (
+          <span className="text-ink-faint">Not used yet</span>
+        ),
+    },
+  ];
+  const whereColumns = [
+    { key: "app", label: "App", width: 140, render: (s: CatalogShortcut) => s.app },
+    { key: "where", label: "Where", width: 200, render: (s: CatalogShortcut) => (s.scope === "global" ? "Anywhere" : s.where) },
+    { key: "action", label: "What it does", render: (s: CatalogShortcut) => s.action },
+  ];
   return (
-    <Page title="Shortcuts" intro="The keys every Tangi app shares, then each app's own.">
+    <Page title="Shortcuts">
       <Section title="The same in every app" intro="An app that has the thing uses this combo for it. It never uses the combo for anything else.">
-        <div className="bg-app border-app-line divide-app-line divide-y rounded-3xl border">
-          {SHARED_SHORTCUTS.map((s) => (
-            <div key={s.combo} className="flex items-center gap-4 px-5 py-3 text-sm">
-              <span className="w-28 shrink-0">
-                <Keys combo={s.combo} />
-              </span>
-              <span className="flex-1">{s.action}</span>
-              <span className="text-ink-dull flex-1 text-xs">{s.note}</span>
-              <span className="text-ink-faint w-24 text-right text-xs">{used(s.combo).join(", ") || "Not used yet"}</span>
-            </div>
-          ))}
-        </div>
+        <Table label="Shortcuts every app shares" columns={sharedColumns} rows={SHARED_SHORTCUTS} rowKey={(s) => s.combo} />
       </Section>
+      <Dialog
+        open={!!open}
+        onClose={() => setOpen(null)}
+        width={720}
+        title={
+          open && (
+            <span className="flex items-center gap-2">
+              Where <Keys combo={open.combo} /> is used <Count>{usedBy(open.combo).length}</Count>
+            </span>
+          )
+        }
+      >
+        {open && <Table label="Where it's used" columns={whereColumns} rows={usedBy(open.combo)} rowKey={(s) => `${s.app}|${s.where ?? ""}|${s.action}`} />}
+      </Dialog>
       <Example title="In a tooltip" note="Hover a button: the shortcut shows as flat keycaps after the label." code={`<Tooltip label="Generate" combo="mod+enter">\n  <Button>Generate</Button>\n</Tooltip>`}>
         <div className="flex flex-wrap gap-3">
           <Tooltip label="Generate" combo="mod+enter">
