@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New fonts: Pangolin for handwriting, Bricolage Grotesque for landing headlines.** `font-note` is now Pangolin everywhere (apps and landing pages), shipped in `assets/fonts`, so speech bubbles and notes look the same on Mac, Windows and Linux; `font-hand` is an old name for it. `font-display` (landing headlines) is Bricolage Grotesque instead of EB Garamond; `font-landing` stays DM Sans. All SIL OFL, loaded only when used. **Migration:** remove your own Pangolin, Bricolage or EB Garamond font packages and `@font-face` rules and use `font-note` / `font-display`; don't bold handwriting (Pangolin has one weight).
+- **Showcase: the keycap test is gone.** Keycaps stay as they are. No code changes needed.
+
 ## 1.0.0 · 2026-11-21
 
 

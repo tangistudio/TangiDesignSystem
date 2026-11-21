@@ -56,12 +56,12 @@
     font-weight: 800;
     letter-spacing: -0.05em;
   }
-  .tg-note {
-    font-family: var(--tangi-font-note);
-    letter-spacing: 0;
-  }
+  /* Pangolin has one weight; never fake a bold. */
+  .tg-note,
   .tg-hand {
-    font-family: var(--tangi-font-hand);
+    font-family: var(--tangi-font-note);
+    font-weight: 400;
+    font-synthesis: none;
     letter-spacing: 0;
   }
 
@@ -423,6 +423,8 @@
     color: var(--tangi-ink-dull);
     font-family: var(--tangi-font-note);
     font-size: var(--tangi-text-sm);
+    font-weight: 400;
+    font-synthesis: none;
     line-height: 1.375;
     text-align: center;
     white-space: pre-line;

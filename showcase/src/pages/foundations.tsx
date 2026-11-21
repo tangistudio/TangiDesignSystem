@@ -22,8 +22,8 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
 
 const FONTS: { name: string; where: string; fonts: [string, string, string][] }[] = [
   { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app", "System font"], ["mono", "npx tangi-design", "System mono"]] },
-  { name: "Landing pages", where: "EB Garamond for headlines, DM Sans for the text under them.", fonts: [["display", "Sound like you.", "EB Garamond"], ["landing", "Make clips in your own voice.", "DM Sans"]] },
-  { name: "Handwriting", where: "Speech bubbles, captions and little notes, in the apps and on landing pages.", fonts: [["note", "See you soon!", "System handwriting"]] },
+  { name: "Landing pages", where: "Bricolage Grotesque for headlines, DM Sans for the text under them.", fonts: [["display", "Sound like you.", "Bricolage Grotesque"], ["landing", "Make clips in your own voice.", "DM Sans"]] },
+  { name: "Handwriting", where: "Speech bubbles, captions and little notes, in the apps and on landing pages.", fonts: [["note", "See you soon!", "Pangolin"]] },
 ];
 
 /** Other languages: any script the system font doesn't do justice gets its own font, only for its letters. */
@@ -61,7 +61,7 @@ export function Type() {
           ))}
         </div>
       </Section>
-      <Section title="Fonts" intro="The Mac's own fonts in the apps. Landing pages add two of their own.">
+      <Section title="Fonts" intro="Each computer's own font in the apps. Landing pages add two of their own. Handwriting is Pangolin everywhere.">
         <div className="grid gap-3 md:grid-cols-3">
           {FONTS.map((f) => (
             <div key={f.name} className="ds-card">
