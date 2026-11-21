@@ -36,6 +36,7 @@
   --color-brown: var(--tangi-brown);
   --color-scrim: var(--tangi-scrim);
   --color-app-hover: var(--tangi-app-hover);
+  --color-app-card-hover: var(--tangi-app-card-hover);
   --color-app-selected: var(--tangi-app-selected);
   --color-app-active: var(--tangi-app-active);
   --color-app-line: var(--tangi-app-line);

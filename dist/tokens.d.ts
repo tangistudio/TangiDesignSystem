@@ -25,6 +25,7 @@ export declare const tokens: {
       "brown": string;
       "scrim": string;
       "app-hover": string;
+      "app-card-hover": string;
       "app-selected": string;
       "app-active": string;
       "app-line": string;
@@ -134,6 +135,7 @@ export declare const tokens: {
       "brown": string;
       "scrim": string;
       "app-hover": string;
+      "app-card-hover": string;
       "app-selected": string;
       "app-active": string;
       "app-line": string;
@@ -335,6 +337,16 @@ export declare const tokens: {
       "use": string;
     };
     "app-hover": {
+      "group": string;
+      "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
+      "use": string;
+    };
+    "app-card-hover": {
       "group": string;
       "kind": string;
       "tint": {
@@ -574,7 +586,6 @@ export declare const tokens: {
     "status-success": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "status-warning": {
@@ -586,7 +597,6 @@ export declare const tokens: {
     "status-error": {
       "group": string;
       "kind": string;
-      "alias": string;
       "use": string;
     };
     "status-info": {
@@ -975,12 +985,14 @@ export declare const tokens: {
   };
   "shadow": {
     "light": {
+      "float": string;
       "card": string;
       "dialog": string;
       "confirm": string;
       "toast": string;
     };
     "dark": {
+      "float": string;
       "card": string;
       "dialog": string;
       "confirm": string;

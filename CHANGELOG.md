@@ -4,6 +4,12 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Hover follows the theme.** `app-hover` is now a light wash of the accent (7% light, 9% dark) instead of ink. New `app-card-hover` (10% / 12%) for a whole card on hover; `Tile`, board cards and anything with `.tg-card-hover` use it, laid over the card's own surface. No code changes needed; use `.tg-card-hover` (or `bg-app-card-hover`) on your own hoverable cards.
+- **Stronger success and problem colours.** `status-success` and `status-error` are the palette's green and red one step stronger (600 in light, 400 in dark). No code changes needed.
+- **Floating things lift in dark.** New `shadow-float` for menus, pickers, popovers, dialogs and the confirm dialog; in dark it adds a thin light edge, and those surfaces sit on `app-light-box`. Toasts get the same edge in dark. `shadow-dialog` and `shadow-confirm` are old names for it. **Migration:** use `shadow-float` for anything that floats; delete your own dark-mode menu or dialog shadows.
+- **Every control is round.** Segmented controls, text fields, search, selects, nav items and tabs are fully round like buttons; a multi-line text box keeps a soft 12 px corner. Cards, menus, dialogs and tiles keep 24 px. **Migration:** remove any `rounded-md` / 12 px corners you put on controls.
+- **The picked thing's icon is the theme colour.** The current nav item, a picked option, a checked menu row, the selected tab and segment show their icon in `accent`. No code changes needed.
+
 - **Showcase: Shortcuts' "Used in" shows a small round mark per app** (V, T, D in the app's palette tone; hover for the name, click to see where it's used). No code changes needed.
 
 - **Sizes stay in order inside typed Farsi text.** New `keepNumbersLtr(text)`: shows text with every number-and-unit ("4.5 GB", "12 MB", "1 min", "50%") kept left to right, so it doesn't flip to "GB 4.5". `ScriptText` does it on its own. Pass `{ rtl: true }` when the piece sits inside Farsi but has none of its own (e.g. between two pills). For editors, `numberRuns(text)` returns the runs (`{ text, ltr }`) to build spans from yourself. It only changes how text looks; copying, saving and speaking use the text as typed. **Migration:** where you show text people typed with `scriptProps`, render `{keepNumbersLtr(text)}` inside it.

@@ -25,7 +25,8 @@ export const tokens = {
       "sidebar": "#fbf8f3",
       "brown": "#ffffff",
       "scrim": "#3c1e0a47",
-      "app-hover": "#2b211a0f",
+      "app-hover": "#e0702f12",
+      "app-card-hover": "#e0702f1a",
       "app-selected": "#e0702f26",
       "app-active": "#e0702f47",
       "app-line": "#e4d9c8",
@@ -49,25 +50,25 @@ export const tokens = {
       "sidebar-ink-dull": "#534a42",
       "sidebar-ink-faint": "#7c6f65",
       "sidebar-divider": "#e8e0d4",
-      "sidebar-button": "#2b211a0f",
+      "sidebar-button": "#e0702f12",
       "sidebar-selected": "#e0702f26",
-      "row-hover": "#2b211a0f",
+      "row-hover": "#e0702f12",
       "row-selected": "#e0702f26",
       "sidebar-shade": "#fbf4e8",
       "menu": "#ffffff",
       "menu-line": "#efe8dd",
       "menu-ink": "#2b211a",
       "menu-faint": "#7c6f65",
-      "menu-hover": "#2b211a0f",
+      "menu-hover": "#e0702f12",
       "menu-selected": "#e0702f26",
       "menu-shade": "#2a160b",
       "brown-soft": "#e3d0b5",
       "card-ink": "#3a2314",
       "bubble": "#ffffff",
       "bubble-ink": "#534a42",
-      "status-success": "#6cb26f",
+      "status-success": "#4e9652",
       "status-warning": "#c5953b",
-      "status-error": "#df8075",
+      "status-error": "#c36259",
       "status-info": "#58a5e4",
       "code-bg": "#f6f1ea",
       "code-ink": "#2b211a",
@@ -134,7 +135,8 @@ export const tokens = {
       "sidebar": "#1e1b1a",
       "brown": "#292625",
       "scrim": "#3c1e0a47",
-      "app-hover": "#f2efec14",
+      "app-hover": "#f59a6817",
+      "app-card-hover": "#f59a681f",
       "app-selected": "#f59a682e",
       "app-active": "#f59a6847",
       "app-line": "#47413e",
@@ -158,25 +160,25 @@ export const tokens = {
       "sidebar-ink-dull": "#c7c2bd",
       "sidebar-ink-faint": "#96908c",
       "sidebar-divider": "#252120",
-      "sidebar-button": "#f2efec14",
+      "sidebar-button": "#f59a6817",
       "sidebar-selected": "#f59a682e",
-      "row-hover": "#f2efec14",
+      "row-hover": "#f59a6817",
       "row-selected": "#f59a682e",
       "sidebar-shade": "#312d2b",
       "menu": "#262221",
       "menu-line": "#36322f",
       "menu-ink": "#f2efec",
       "menu-faint": "#ada7a3",
-      "menu-hover": "#f2efec14",
+      "menu-hover": "#f59a6817",
       "menu-selected": "#f59a682e",
       "menu-shade": "#000000",
       "brown-soft": "#282322",
       "card-ink": "#f6eadf",
       "bubble": "#292625",
       "bubble-ink": "#c7c2bd",
-      "status-success": "#77b779",
+      "status-success": "#8aca8b",
       "status-warning": "#c99d4e",
-      "status-error": "#e1897f",
+      "status-error": "#f69c91",
       "status-info": "#66abe5",
       "code-bg": "#1a1817",
       "code-ink": "#efece9",
@@ -339,11 +341,21 @@ export const tokens = {
       "group": "States",
       "kind": "core",
       "tint": {
-        "of": "ink",
-        "light": 6,
-        "dark": 8
+        "of": "accent",
+        "light": 7,
+        "dark": 9
       },
-      "use": "Hover on anything you can click or pick: a see-through wash of ink."
+      "use": "Hover on anything you can click or pick: a light see-through wash of the accent, so it follows the theme."
+    },
+    "app-card-hover": {
+      "group": "States",
+      "kind": "core",
+      "tint": {
+        "of": "accent",
+        "light": 10,
+        "dark": 12
+      },
+      "use": "Hover on a whole card (a voice card, a project card): a step stronger than app-hover so it shows on a big surface."
     },
     "app-selected": {
       "group": "States",
@@ -574,9 +586,8 @@ export const tokens = {
     },
     "status-success": {
       "group": "Status",
-      "kind": "alias",
-      "alias": "green",
-      "use": "Success. Meaning, not decoration."
+      "kind": "core",
+      "use": "Success. The palette's green one step stronger (green-600 light, green-400 dark). Meaning, not decoration."
     },
     "status-warning": {
       "group": "Status",
@@ -586,9 +597,8 @@ export const tokens = {
     },
     "status-error": {
       "group": "Status",
-      "kind": "alias",
-      "alias": "red",
-      "use": "Error / destructive confirm. Meaning, not decoration."
+      "kind": "core",
+      "use": "Error / destructive confirm. The palette's red one step stronger (red-600 light, red-400 dark). Meaning, not decoration."
     },
     "status-info": {
       "group": "Status",
@@ -986,16 +996,18 @@ export const tokens = {
   },
   "shadow": {
     "light": {
+      "float": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)",
       "card": "0 0 0 1px rgba(90, 50, 20, 0.08)",
-      "dialog": "0 25px 50px -12px rgba(90, 50, 20, 0.25)",
-      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)",
+      "dialog": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)",
+      "confirm": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)",
       "toast": "0 14px 36px -14px rgba(40, 20, 5, 0.45), 0 2px 8px -4px rgba(40, 20, 5, 0.18)"
     },
     "dark": {
+      "float": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
       "card": "0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7)",
-      "dialog": "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
-      "confirm": "0 30px 60px -20px rgba(60, 30, 10, 0.45)",
-      "toast": "0 16px 40px -12px rgba(0, 0, 0, 0.7)"
+      "dialog": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
+      "confirm": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
+      "toast": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.7)"
     }
   },
   "brand": {
@@ -1203,7 +1215,7 @@ export const tokens = {
         "theme": "light",
         "text": "ink",
         "on": "app-hover",
-        "ratio": 13.25
+        "ratio": 13.77
       },
       {
         "theme": "light",
@@ -1341,7 +1353,7 @@ export const tokens = {
         "theme": "dark",
         "text": "ink",
         "on": "app-hover",
-        "ratio": 12.1
+        "ratio": 12.82
       },
       {
         "theme": "dark",

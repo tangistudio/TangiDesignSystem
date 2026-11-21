@@ -285,11 +285,15 @@
     cursor: pointer;
     transition: background-color var(--tangi-motion-base) ease;
   }
+  /* A whole card lights up with app-card-hover laid over its own surface, so it keeps its colour underneath. */
   .tg-tile:hover,
   .tg-tile:focus-visible,
   .tg-tile[aria-pressed="true"],
-  .tg-tile[data-active="true"] {
-    background-color: var(--tangi-app-hover);
+  .tg-tile[data-active="true"],
+  .tg-card-hover:hover,
+  .tg-card-hover:focus-within,
+  .tg-card-hover[data-open] {
+    background-image: linear-gradient(var(--tangi-app-card-hover), var(--tangi-app-card-hover));
   }
   .tg-tile[aria-disabled="true"] {
     cursor: default;
@@ -339,7 +343,11 @@
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
-    box-shadow: var(--tangi-shadow-dialog);
+    box-shadow: var(--tangi-shadow-float);
+  }
+  /* In dark, everything that floats sits on the lighter surface with a thin light edge (in shadow-float), so it lifts off a near-black page. */
+  :is(.tangi-dark, [data-theme="dark"]) :is(.tg-dialog, .tg-popover, .tg-confirm__card) {
+    background-color: var(--tangi-app-light-box);
   }
   .tg-backdrop {
     position: fixed;
@@ -359,7 +367,7 @@
     box-sizing: border-box;
     padding: 8px 12px;
     border: 1px solid var(--tangi-app-line);
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
     font: inherit;
@@ -383,7 +391,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tangi-radius-pill);
     color: var(--tangi-ink-dull);
     text-decoration: none;
     cursor: pointer;
@@ -397,6 +405,12 @@
   .tg-nav-item[aria-current="true"] {
     background-color: var(--tangi-app-selected);
     color: var(--tangi-ink);
+  }
+
+  /* The picked thing's icon turns the theme colour, everywhere you pick something: the current page, a picked row or
+     option, the selected tab or segment. Pictures (avatars) keep their own colours. */
+  :is(.tg-nav-item[aria-current="page"], .tg-nav-item[aria-current="true"], .tg-option[aria-selected="true"], .tg-option[data-selected], .tg-menu__item[aria-checked="true"], .tg-tabs__tab[aria-selected="true"], .tg-segmented__option[aria-checked="true"], .tg-segmented__option[aria-pressed="true"]) > :is(svg, .tg-menu__media:not(.tg-menu__media--avatar), .tg-option__icon) {
+    color: var(--tangi-accent);
   }
 
   /* ---------- Little things ---------- */
@@ -607,7 +621,7 @@
     gap: 4px;
     min-width: 0;
     padding: 4px 4px 4px 12px;
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box)));
     font-family: var(--tangi-font-mono);
     font-size: var(--tangi-text-md);
@@ -832,18 +846,15 @@
     flex: 1;
     min-width: 0;
   }
-  /* Popover: a floating panel (menus, pickers). No outline, soft warm shadow. */
+  /* Popover: a floating panel (menus, pickers). No outline, the float shadow. */
   .tg-popover {
     z-index: 50;
     box-sizing: border-box;
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
-    box-shadow: 0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18);
+    box-shadow: var(--tangi-shadow-float);
     animation: tg-fade-in var(--tangi-motion-base) ease;
-  }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-popover {
-    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4);
   }
 
   /* Popover (general): a soft card that opens from a trigger. */
@@ -1080,7 +1091,7 @@
   }
   .tg-tabs__tab:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);
-    border-radius: 8px;
+    border-radius: var(--tangi-radius-pill);
   }
   .tg-tabs__count {
     min-width: 18px;
@@ -1916,7 +1927,7 @@
     display: inline-flex;
     gap: 2px;
     padding: 3px;
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
   }
   .tg-segmented__option {
@@ -1926,7 +1937,7 @@
     height: 30px;
     padding: 0 12px;
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--tangi-radius-pill);
     background: transparent;
     color: var(--tangi-ink-dull);
     font: inherit;
@@ -1952,7 +1963,7 @@
     height: 40px;
     padding: 0 36px 0 12px;
     border: 1px solid var(--tangi-app-line);
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-box);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a08670' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 9s-4.42 6-6 6-6-6-6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -1970,7 +1981,9 @@
     width: auto;
     height: 34px;
   }
+  /* Controls are round; a box you write several lines in keeps a soft corner. */
   textarea.tg-input {
+    border-radius: var(--tangi-radius-md);
     min-height: 88px;
     resize: vertical;
     line-height: 1.5;
@@ -2212,11 +2225,12 @@
   }
   .tg-board__card:hover {
     border-color: var(--tangi-app-divider);
+    background-image: linear-gradient(var(--tangi-app-card-hover), var(--tangi-app-card-hover));
   }
   .tg-board__card[data-dragging="true"] {
     cursor: grabbing;
     transform: rotate(-1.5deg);
-    box-shadow: var(--tangi-shadow-dialog);
+    box-shadow: var(--tangi-shadow-float);
   }
   .tg-board__empty {
     padding: 20px 8px;
@@ -2357,7 +2371,7 @@
     background-color: var(--tangi-app);
     color: var(--tangi-ink);
     text-align: center;
-    box-shadow: var(--tangi-shadow-confirm);
+    box-shadow: var(--tangi-shadow-float);
     animation: tg-confirm-in var(--tangi-motion-slow) var(--tangi-motion-ease-pop);
   }
   .tg-confirm[data-closing] {

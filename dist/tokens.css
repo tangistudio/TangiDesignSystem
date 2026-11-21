@@ -171,7 +171,8 @@
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
   --tangi-scrim: #3c1e0a47;
-  --tangi-app-hover: color-mix(in srgb, var(--tangi-ink) 6%, transparent);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
   --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #e4d9c8;
@@ -211,9 +212,9 @@
   --tangi-card-ink: #3a2314;
   --tangi-bubble: var(--tangi-app-box);
   --tangi-bubble-ink: var(--tangi-ink-dull);
-  --tangi-status-success: var(--tangi-green);
+  --tangi-status-success: #4e9652;
   --tangi-status-warning: var(--tangi-amber);
-  --tangi-status-error: var(--tangi-red);
+  --tangi-status-error: #c36259;
   --tangi-status-info: var(--tangi-blue);
   --tangi-code-bg: #f6f1ea;
   --tangi-code-ink: #2b211a;
@@ -256,9 +257,10 @@
   --tangi-stone: #a49d95;
   --tangi-stone-ink: #68625b;
   --tangi-stone-faint: #e9e7e6;
+  --tangi-shadow-float: 0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18);
   --tangi-shadow-card: 0 0 0 1px rgba(90, 50, 20, 0.08);
-  --tangi-shadow-dialog: 0 25px 50px -12px rgba(90, 50, 20, 0.25);
-  --tangi-shadow-confirm: 0 30px 60px -20px rgba(60, 30, 10, 0.45);
+  --tangi-shadow-dialog: 0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18);
+  --tangi-shadow-confirm: 0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18);
   --tangi-shadow-toast: 0 14px 36px -14px rgba(40, 20, 5, 0.45), 0 2px 8px -4px rgba(40, 20, 5, 0.18);
 }
 
@@ -287,7 +289,8 @@
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
   --tangi-scrim: #3c1e0a47;
-  --tangi-app-hover: color-mix(in srgb, var(--tangi-ink) 8%, transparent);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
   --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #47413e;
@@ -327,9 +330,9 @@
   --tangi-card-ink: #f6eadf;
   --tangi-bubble: var(--tangi-app-box);
   --tangi-bubble-ink: var(--tangi-ink-dull);
-  --tangi-status-success: var(--tangi-green);
+  --tangi-status-success: #8aca8b;
   --tangi-status-warning: var(--tangi-amber);
-  --tangi-status-error: var(--tangi-red);
+  --tangi-status-error: #f69c91;
   --tangi-status-info: var(--tangi-blue);
   --tangi-code-bg: #1a1817;
   --tangi-code-ink: #efece9;
@@ -372,8 +375,9 @@
   --tangi-stone: #aaa49c;
   --tangi-stone-ink: #cecac4;
   --tangi-stone-faint: #403c39;
+  --tangi-shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4);
   --tangi-shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
-  --tangi-shadow-dialog: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-  --tangi-shadow-confirm: 0 30px 60px -20px rgba(60, 30, 10, 0.45);
-  --tangi-shadow-toast: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+  --tangi-shadow-dialog: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4);
+  --tangi-shadow-confirm: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4);
+  --tangi-shadow-toast: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.7);
 }
