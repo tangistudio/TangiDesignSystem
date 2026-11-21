@@ -1,10 +1,6 @@
 /* Tangi base styles: page, text, headings, focus. In @layer base so app styles and Tailwind utilities always win. The fonts are in fonts.css. */
 
 @layer base {
-  /* Shabnam is drawn for Farsi; Arabic, Urdu and the other Arabic-script languages keep the system font. */
-  :where(:lang(ar), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb), :lang(ks)) {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
   html,
   body {
     background-color: var(--tangi-app);

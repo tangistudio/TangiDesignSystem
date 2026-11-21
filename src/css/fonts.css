@@ -37,3 +37,10 @@
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
+
+@layer base {
+  /* Shabnam is drawn for Farsi; Arabic, Urdu and the other Arabic-script languages keep the system font. */
+  :where(:lang(ar), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb), :lang(ks)) {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
