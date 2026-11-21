@@ -13,7 +13,8 @@ export function PopoverFooter({ note, label, icon, primary = false, onClick, cla
  * One setting behind a pill (Speed, Pitch): the pill opens a small popover with the setting's name on the left and its
  * value on the right, any control under it (a slider, steps), and an optional footer action. Opens 8 px under the pill
  * (over it when there's no room), kept in the window; Esc or a click outside closes it. The footer's button closes it
- * after it runs.
+ * after it runs. The body is just the control: the popover already shows the name and value, so don't pass a control
+ * that draws its own label.
  */
 export function ControlPopover({ trigger, label, value, footer, width = 288, align = "start", open: openProp, onOpenChange, className, children, }) {
     const [openState, setOpenState] = useState(false);

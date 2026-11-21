@@ -135,7 +135,7 @@ export function parsePauseSeconds(text, max = 10) {
  *  what's typed, with "s" after it (not when `small`). Enter or leaving the field keeps a new length (`onCommit`); Esc,
  *  an unchanged length or something that isn't a number calls `onCancel`. Draw it in place of the pill; if it floats
  *  over the pill instead, mark the pill `data-editing` (or `pausePillHtml(s, { editing: true })`) to hide it meanwhile. */
-export function PauseLengthField({ seconds, small, max = 10, autoFocus = true, onCommit, onCancel, className, style, }) {
+export function PauseLengthField({ seconds, small, max = 10, autoFocus = true, commitOnBlur = true, onCommit, onCancel, className, style, }) {
     const shown = seconds > 0 ? String(+seconds.toFixed(2)) : "";
     const [typed, setTyped] = useState(shown);
     const field = useRef(null);
@@ -146,17 +146,21 @@ export function PauseLengthField({ seconds, small, max = 10, autoFocus = true, o
         field.current?.focus();
         field.current?.select();
     }, [autoFocus]);
-    const finish = (keep) => {
+    const finish = (keep, fromBlur = false) => {
         if (done.current)
             return;
-        done.current = true;
         const s = keep ? parsePauseSeconds(typed, max) : undefined;
-        if (s !== undefined && typed.trim() !== shown)
+        const changed = s !== undefined && typed.trim() !== shown;
+        // Leaving an unchanged field doesn't end the edit, so focus can come back (e.g. after clicking a menu under it).
+        if (fromBlur && !changed)
+            return;
+        done.current = true;
+        if (changed)
             onCommit(s);
         else
             onCancel();
     };
-    return (_jsxs("label", { dir: "ltr", className: cx("tg-pause-pill tg-pause-pill--edit", small && "tg-pause-pill--small", className), "data-open": true, style: style, children: [_jsx("span", { className: "tg-pause-pill__size", "data-value": typed || "0", children: _jsx("input", { ref: field, value: typed, inputMode: "decimal", size: 1, maxLength: 5, "aria-label": "Pause length in seconds", onChange: (e) => setTyped(e.target.value), onBlur: () => finish(true), onKeyDown: (e) => {
+    return (_jsxs("label", { dir: "ltr", className: cx("tg-pause-pill tg-pause-pill--edit", small && "tg-pause-pill--small", className), "data-open": true, style: style, children: [_jsx("span", { className: "tg-pause-pill__size", "data-value": typed || "0", children: _jsx("input", { ref: field, value: typed, inputMode: "decimal", size: 1, maxLength: 5, "aria-label": "Pause length in seconds", onChange: (e) => setTyped(e.target.value), onBlur: () => commitOnBlur && finish(true, true), onKeyDown: (e) => {
                         if (e.key === "Enter")
                             (e.preventDefault(), finish(true));
                         else if (e.key === "Escape")

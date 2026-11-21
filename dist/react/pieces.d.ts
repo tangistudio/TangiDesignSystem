@@ -120,7 +120,9 @@ export declare function parsePauseSeconds(text: string, max?: number): number | 
  *  what's typed, with "s" after it (not when `small`). Enter or leaving the field keeps a new length (`onCommit`); Esc,
  *  an unchanged length or something that isn't a number calls `onCancel`. Draw it in place of the pill; if it floats
  *  over the pill instead, mark the pill `data-editing` (or `pausePillHtml(s, { editing: true })`) to hide it meanwhile. */
-export declare function PauseLengthField({ seconds, small, max, autoFocus, onCommit, onCancel, className, style, }: {
+export declare function PauseLengthField({ seconds, small, max, autoFocus, commitOnBlur, onCommit, onCancel, className, style, }: {
+    /** With a menu under the field, turn this off so clicking a menu row doesn't end the edit first. */
+    commitOnBlur?: boolean;
     seconds: number;
     small?: boolean;
     /** The longest pause it takes; longer lengths are cut to it. */

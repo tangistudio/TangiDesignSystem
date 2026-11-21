@@ -384,11 +384,14 @@ export function PauseLengthField({
   small,
   max = 10,
   autoFocus = true,
+  commitOnBlur = true,
   onCommit,
   onCancel,
   className,
   style,
 }: {
+  /** With a menu under the field, turn this off so clicking a menu row doesn't end the edit first. */
+  commitOnBlur?: boolean;
   seconds: number;
   small?: boolean;
   /** The longest pause it takes; longer lengths are cut to it. */
@@ -408,11 +411,14 @@ export function PauseLengthField({
     field.current?.focus();
     field.current?.select();
   }, [autoFocus]);
-  const finish = (keep: boolean) => {
+  const finish = (keep: boolean, fromBlur = false) => {
     if (done.current) return;
-    done.current = true;
     const s = keep ? parsePauseSeconds(typed, max) : undefined;
-    if (s !== undefined && typed.trim() !== shown) onCommit(s);
+    const changed = s !== undefined && typed.trim() !== shown;
+    // Leaving an unchanged field doesn't end the edit, so focus can come back (e.g. after clicking a menu under it).
+    if (fromBlur && !changed) return;
+    done.current = true;
+    if (changed) onCommit(s!);
     else onCancel();
   };
   return (
@@ -426,7 +432,7 @@ export function PauseLengthField({
           maxLength={5}
           aria-label="Pause length in seconds"
           onChange={(e) => setTyped(e.target.value)}
-          onBlur={() => finish(true)}
+          onBlur={() => commitOnBlur && finish(true, true)}
           onKeyDown={(e) => {
             if (e.key === "Enter") (e.preventDefault(), finish(true));
             else if (e.key === "Escape") (e.preventDefault(), e.stopPropagation(), finish(false));
