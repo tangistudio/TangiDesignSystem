@@ -2,6 +2,8 @@
 
 The rules every Tangi project follows, for people and for AI agents. The values themselves live in [`tokens/tokens.json`](./tokens/tokens.json); this file explains how to use them. The showcase (`pnpm dev`) shows all of it.
 
+**Take everything from the package; never copy it.** Projects import components, tokens and styles from `@tangi/design`. Never keep your own copy of a component, a colour list, `--tangi-*` values or the package CSS, not even to tweak it: a copy stops getting updates and slowly drifts. If something doesn't fit, propose a change (`npx tangi-design propose`) instead.
+
 ## 1. Character
 
 Calm, warm and clear. Tangi is the brand and the two tangerines are its face. These four principles are how every Tangi app should feel and how it talks (the showcase shows the same words):

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New rule: take everything from the package, never copy it.** Added to GUIDELINES.md, the AGENTS.md block and Get started. Don't keep your own copies of components, colour lists, `--tangi-*` values, a bridge that points them at local values, or the package CSS; import them from `@tangi/design` and propose a change if something doesn't fit. **Migration:** if this project has copies like that, delete them and use the package's version (`npx tangi-design check` helps find them).
+
 - **New illustration: the desk with a faint wood grain** (`assets/illustrations/tangi-studio/surfaces/surface-grain.webp`), from the Tangi Studio landing page: the "a little less orange" desk with long, uneven fibres and faint board bands. No code changes needed.
 
 - **One corner for big surfaces, two elevations.** `radius-2xl` (was 28 px) is now 24 px, the same as `radius-card`, so panels, cards, dialogs, tiles and bubbles share one corner. The feature card is gone: `Card` / `.tg-card` / `brown-card` are now flat like `Panel` (an `app-line` edge, no shadow, 20 px padding); `shadow-card` is unused. Elevation is just flat (on the page) or floating (menus, dialogs, toasts). **Migration:** use `rounded-card` for big surfaces; anything that used the feature card's look now gets the flat card automatically.

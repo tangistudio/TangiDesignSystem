@@ -18,6 +18,7 @@ const RULES = {
   "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
   "font-size": "Font size outside the Tangi type scale. Use a text token (Tailwind text-xs|sm|md|base|lg|xl…; CSS var(--tangi-text-…)). Relative sizes (em, %) are fine.",
+  "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
 
 function globToRegExp(glob) {
@@ -116,6 +117,9 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
           const [, hue, step] = m[0].match(new RegExp(`-(${TW_PALETTE})-(\\d+)`)) ?? [];
           if (tangiHues.has(hue) && rampSteps.has(Number(step))) continue;
           findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
+        }
+        for (const m of line.matchAll(/(?<![\w-])(--tangi-[\w-]+)(["'`]?)\s*:(?!:)|setProperty\(\s*["'`](--tangi-[\w-]+)/g)) {
+          if (m[3] || isStyle || m[2]) findings.push({ rule: "tangi-copy", ...at, detail: m[1] ?? m[3] });
         }
         const px = (n, unit) => +n * (unit === "rem" ? 16 : 1);
         for (const m of line.matchAll(/font-size\s*:\s*(\d*\.?\d+)(px|rem)\b/gi)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });

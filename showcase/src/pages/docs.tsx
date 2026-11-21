@@ -93,7 +93,10 @@ const AGENT = `Set up the Tangi design system in this project.
    import { Button, Picker, Toaster } from "@tangi/design/react";
    import { Icon } from "@tangi/design/icons";
 5. Before any UI or copy work, read node_modules/@tangi/design/GUIDELINES.md.
-6. If you build something the design system doesn't have, send it for review:
+6. Take everything from the package. Never copy a component, colour, CSS variable
+   or style into this project, even to tweak it. A copy stops getting updates.
+   If something doesn't fit, send it for review (step 7) instead.
+7. If you build something the design system doesn't have, send it for review:
    npx tangi-design propose <id> --name "Name" --what "What it is." --picture screenshot.png
 
 Later:

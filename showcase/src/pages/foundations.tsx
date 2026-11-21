@@ -102,8 +102,8 @@ export function Type() {
 export function Shape() {
   const radiusUse = tokens.radiusMeta as Record<string, string>;
   return (
-    <Page title="Shape" intro="Soft and round. Each radius has a job; the components that use it are listed under it.">
-      <Section title="Radii">
+    <Page title="Shape">
+      <Section title="Radii" intro="Each radius has a job. The components that use it are listed under it.">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Object.entries(tokens.radius).filter(([n]) => n !== "2xl").map(([n, v]) => (
             <div key={n} className="ds-card">
@@ -121,11 +121,10 @@ export function Shape() {
       </Section>
       <Section title="Rules">
         <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Buttons are pills (36 px tall with the xl radius). Tags and pills in text use tag.</li>
-          <li>Inputs, selects and segmented controls use md; menu rows, board cards and day buttons use lg.</li>
-          <li>Every big surface uses card (24 px): panels, cards, dialogs, tiles, bubbles.</li>
-          <li>Flat by default: only floating layers (dialogs, menus, toasts, a dragged card) get a shadow.</li>
-          <li>Spacing follows Tailwind's 4 px steps. Panels pad 20 px, dialogs 24 px, screens 24–40 px.</li>
+          <li>Pick the radius by job, never by eye.</li>
+          <li>Every big surface uses card: panels, cards, dialogs, tiles, bubbles.</li>
+          <li>Flat by default. Only things that float get a shadow.</li>
+          <li>Space in 4 px steps. Panels pad 20 px, dialogs 24 px.</li>
         </ul>
       </Section>
       <Section title="Elevation" intro="Two kinds: on the page, or above it.">
