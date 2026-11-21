@@ -45,7 +45,8 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
   return (
     <Dialog open onClose={onClose} title={name(p)} eyebrow={many ? `${at + 1} of ${items.length}` : undefined} width={960}>
       <div className="ds-card__stage ds-checker relative flex h-[62vh] items-center justify-center p-6">
-        <img src={url} alt={name(p)} className="max-h-full max-w-full object-contain" />
+        {/* Absolutely placed so it always fits the stage (the stage is a grid, where a % max-height has nothing to measure). */}
+        <img src={url} alt={name(p)} className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] object-contain" />
         <Tooltip label="Download" className="absolute top-3 right-3">
           <a href={url} download={fileName(p)} aria-label="Download" className="tg-button tg-button--outline tg-button--icon bg-app-box">
             <DownloadSimple />
