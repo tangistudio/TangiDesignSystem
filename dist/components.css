@@ -1717,6 +1717,21 @@
     min-width: 0;
   }
   /* The picked option's avatar leads the trigger, like the voice picker. */
+  /* Your own drawing as the picture: shown as it is, not cropped. */
+  .tg-picker__avatar--node,
+  .tg-menu__media--node {
+    display: inline-grid;
+    place-items: center;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+  .tg-picker__option[aria-disabled="true"] {
+    color: var(--tangi-ink-faint);
+    cursor: not-allowed;
+  }
+  .tg-picker__option[aria-disabled="true"]:hover {
+    background-color: transparent;
+  }
   .tg-picker__avatar {
     width: 28px;
     height: 28px;

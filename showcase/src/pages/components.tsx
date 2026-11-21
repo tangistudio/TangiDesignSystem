@@ -61,6 +61,7 @@ import {
   DownloadSimple,
   PencilSimple,
   Play,
+  WarningCircle,
 } from "@tangi/design/react";
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
@@ -363,6 +364,7 @@ function VoicePickerExample() {
             options: [
               { value: "pear", label: "Ryan", avatar: AV("pear"), description: "Dynamic, with real rhythm · English" },
               { value: "plum", label: "Aiden", avatar: AV("plum"), description: "Sunny and clear · American English" },
+              { value: "quiet", label: "Hum", avatar: <span style={{ display: "block", width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#f4bd99,#aa8dde)" }} />, description: "Made from a silent recording", disabled: true, disabledReason: "This recording was silent. Record it again.", trailing: <WarningCircle style={{ color: "var(--tangi-status-error)" }} /> },
             ],
           },
         ]}

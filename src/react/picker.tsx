@@ -3,13 +3,32 @@ import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
 import { Picked } from "./controls.js";
 import { CaretDown } from "./icons.js";
+import { scriptProps } from "./catalog.js";
 
-/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead.
- *  `description` adds a second, quieter line ("Dynamic, with real rhythm · English"); with it the picture grows to 32 px. */
-export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string; description?: ReactNode };
+/** `icon` leads the row in an 18 px box; `avatar` leads it as a 28 px picture: an image URL (cropped to a circle) or your
+ *  own drawing (a ReactNode, shown as it is, not clipped). `description` adds a second, quieter line ("Dynamic, with real
+ *  rhythm · English"); with it the picture grows to 32 px. A `disabled` row can't be picked; `disabledReason` says why on
+ *  hover, and `trailing` replaces the Picked mark (e.g. a red alert). Labels in Farsi read right to left by themselves. */
+export type PickerOption<T extends string> = {
+  value: T;
+  label: string;
+  icon?: ReactNode;
+  avatar?: string | ReactNode;
+  description?: ReactNode;
+  disabled?: boolean;
+  disabledReason?: string;
+  trailing?: ReactNode;
+};
 
 /** A titled group of rows in a Picker ("Your voices", "AI voices"). `foldable` starts it folded with a count, unless it holds the pick. */
-export type PickerGroup<T extends string> = { title: ReactNode; options: PickerOption<T>[]; foldable?: boolean };
+export type PickerGroup<T extends string> = {
+  title: ReactNode;
+  options: PickerOption<T>[];
+  foldable?: boolean;
+  /** A foldable group's state, if you keep it yourself (e.g. remembered across pickers). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
 
 const GAP = 8;
 const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
@@ -31,7 +50,18 @@ export function Picker<T extends string>({
   footer,
   title,
   groups,
+  size = "lg",
+  leading,
+  disabled,
+  disabledReason,
 }: {
+  /** `sm` for a smaller pill (30 px), e.g. inside a list row. */
+  size?: "lg" | "sm";
+  /** What leads the trigger instead of the picked option's picture: your own drawing, placed as you like. */
+  leading?: ReactNode;
+  /** Locks the picker; `disabledReason` says why on hover ("Making your clip…"). */
+  disabled?: boolean;
+  disabledReason?: string;
   value: T;
   /** The rows. Leave empty when you pass `groups`. */
   options: PickerOption<T>[];
@@ -62,7 +92,13 @@ export function Picker<T extends string>({
   const all = groups ? groups.flatMap((g) => g.options) : options;
   const current = all.find((o) => o.value === value) ?? all[0];
   const [unfolded, setUnfolded] = useState<Set<number>>(new Set());
-  const isOpen = (i: number, g: PickerGroup<T>) => !g.foldable || unfolded.has(i) || g.options.some((o) => o.value === value);
+  const isOpen = (i: number, g: PickerGroup<T>) => !g.foldable || (g.open ?? unfolded.has(i)) || g.options.some((o) => o.value === value);
+  const fold = (i: number, g: PickerGroup<T>) => {
+    const next = !isOpen(i, g);
+    g.onOpenChange?.(next);
+    setUnfolded((u) => new Set(next ? [...u, i] : [...u].filter((x) => x !== i)));
+  };
+  const picture = (a: string | ReactNode) => (typeof a === "string" ? <img src={a} alt="" /> : a);
   const close = (refocus = true) => {
     setOpen(false);
     setStyle(hidden);
@@ -116,6 +152,9 @@ export function Picker<T extends string>({
       <Button
         ref={trigger}
         variant={variant}
+        size={size === "sm" ? "sm" : "lg"}
+        disabled={disabled}
+        title={disabled ? disabledReason : undefined}
         className={cx("tg-picker", className)}
         aria-label={`${label}: ${current?.label ?? ""}`}
         aria-haspopup="listbox"
@@ -124,8 +163,8 @@ export function Picker<T extends string>({
         onClick={() => (setStyle(hidden), setOpen((o) => !o))}
         onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
       >
-        {current?.avatar ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : current?.icon}
-        <span className="tg-picker__value">{current?.label}</span>
+        {leading ?? (current?.avatar ? typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span> : current?.icon)}
+        <span className="tg-picker__value" {...scriptProps(current?.label ?? "")}>{current?.label}</span>
         <CaretDown className="tg-picker__caret" data-open={open || undefined} />
       </Button>
       {open &&
@@ -136,7 +175,7 @@ export function Picker<T extends string>({
               <div key={gi} className="tg-picker__group">
                 {g.title &&
                   (g.foldable ? (
-                    <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={isOpen(gi, g)} onClick={() => setUnfolded((u) => new Set(u.has(gi) ? [...u].filter((x) => x !== gi) : [...u, gi]))}>
+                    <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={isOpen(gi, g)} onClick={() => fold(gi, g)}>
                       <span>
                         {g.title} <span className="tg-picker__count">· {g.options.length}</span>
                       </span>
@@ -155,29 +194,30 @@ export function Picker<T extends string>({
                     type="button"
                     role="option"
                     aria-selected={on}
+                    aria-disabled={o.disabled || undefined}
+                    title={o.disabled ? o.disabledReason : undefined}
                     className="tg-option tg-picker__option"
                     data-two={o.description ? "" : undefined}
                     onClick={() => {
+                      if (o.disabled) return;
                       onChange(o.value);
                       close();
                     }}
                   >
                     {o.avatar ? (
-                      <span className="tg-menu__media tg-menu__media--avatar">
-                        <img src={o.avatar} alt="" />
-                      </span>
+                      <span className={cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node")}>{picture(o.avatar)}</span>
                     ) : (
                       o.icon && <span className="tg-menu__media">{o.icon}</span>
                     )}
                     {o.description ? (
                       <span className="tg-option__label tg-menu__label--two">
-                        {o.label}
+                        <span {...scriptProps(o.label)}>{o.label}</span>
                         <span className="tg-menu__description">{o.description}</span>
                       </span>
                     ) : (
-                      <span className="tg-option__label">{o.label}</span>
+                      <span className="tg-option__label" {...scriptProps(o.label)}>{o.label}</span>
                     )}
-                    {on && <Picked />}
+                    {o.trailing ?? (on && <Picked />)}
                   </button>
                 );
               })}

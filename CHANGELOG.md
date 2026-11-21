@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Picker covers a voice picker.** `PickerOption.avatar` takes your own drawing (a ReactNode, not cropped) as well as an image URL; options can be `disabled` with a `disabledReason` on hover and a `trailing` mark in place of Picked; `Picker` takes `disabled` + `disabledReason`, `size="sm"` and a `leading` node for the trigger; foldable groups take `open` / `onOpenChange` so you can remember them; labels in Farsi read right to left by themselves. No code changes needed.
+
 - **Secondary buttons show on floating surfaces in dark.** In dark, dialogs, menus, popovers and the confirm dialog sit on `app-light-box`, where a secondary button ("Keep it") almost vanished; it gets the same lighter fill toasts already had. No code changes needed. Showcase: Voice check now shows what's still open (your call / to do) and what's done.
 
 - **Three picture styles.** GUIDELINES now names them: flat (tangerines, friends, icons), soft 3D like clay (illustrations), drawings (doodle outlines for empty pages and landing-page touches). Showcase: the Illustrations page shows only illustrations; the painted pair, the logos, the fruit friends and the cast are on their own pages. No code changes needed.
