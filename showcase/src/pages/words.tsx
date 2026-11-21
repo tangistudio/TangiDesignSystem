@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, Table, Toast } from "@tangi/design/react";
+import { Button, COMPUTER_WORDS, Table, Toast } from "@tangi/design/react";
 import guidelines from "../../../GUIDELINES.md?raw";
 import { Page, Section } from "../ui";
 import { ExampleCard, SayNot } from "./docs";
@@ -54,6 +54,19 @@ export function Words() {
             <ExampleCard key={head} title={md(head)} lines={EXAMPLES[head]?.lines ?? [md(rest)]} picture={EXAMPLES[head]?.picture} />
           ))}
         </div>
+      </Section>
+      <Section title="Words that change with the computer" intro="Tangi apps run on Mac, Windows and Linux. Take these from the design system instead of typing them.">
+        <Table
+          label="Words that change with the computer"
+          rowKey={(r) => r[0]}
+          rows={Object.entries(COMPUTER_WORDS).map(([k, v]) => [k, v.mac, v.windows, v.linux])}
+          columns={[
+            { key: "name", label: "Name", width: 130, render: (r: string[]) => <code className="text-xs">{r[0]}</code> },
+            { key: "mac", label: "Mac", wrap: true, render: (r: string[]) => r[1] },
+            { key: "windows", label: "Windows", wrap: true, render: (r: string[]) => r[2] },
+            { key: "linux", label: "Linux", wrap: true, render: (r: string[]) => r[3] },
+          ]}
+        />
       </Section>
       <Section title="Say this, not that" intro="The same words mean the same thing in every app.">
         <Table label="Say this, not that" columns={columns} rows={rows} rowKey={(r) => r[0]} />

@@ -6,6 +6,8 @@ import {
   Dialog,
   Input,
   Keys,
+  OS as THIS_OS,
+  type OS,
   LtrPill,
   PausePill,
   SHARED_SHORTCUTS,
@@ -86,8 +88,8 @@ export function ToastsAcrossApps() {
 
 /* ---------- Shortcuts ---------- */
 
-const shortcutColumns = [
-  { key: "combo", label: "Keys", width: 140, render: (s: CatalogShortcut) => <Keys combo={s.combo} /> },
+const shortcutColumnsFor = (os: OS) => [
+  { key: "combo", label: "Keys", width: 140, render: (s: CatalogShortcut) => <Keys combo={s.combo} os={os} /> },
   { key: "action", label: "What it does", render: (s: CatalogShortcut) => s.action },
   { key: "where", label: "Where", width: 200, render: (s: CatalogShortcut) => (s.scope === "global" ? "Anywhere" : s.where) },
   { key: "note", label: "Note", wrap: true, render: (s: CatalogShortcut) => <span className="text-ink-dull">{s.note}</span> },
@@ -115,11 +117,13 @@ function AppMark({ app }: { app: TangiApp }) {
 const SHORTCUT_APPS: TangiApp[] = ["Tangi Voice", "Tangi Tweak", "Tangi Downloader"];
 
 export function ShortcutsPage() {
+  const [os, setOs] = useState<OS>(THIS_OS);
+  const shortcutColumns = shortcutColumnsFor(os);
   const [open, setOpen] = useState<SharedShortcut | null>(null);
   const usedBy = (combo: string) => SHORTCUTS.filter((s) => s.combo === combo);
   const apps = (combo: string) => [...new Set(usedBy(combo).map((s) => short(s.app)))];
   const sharedColumns = [
-    { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} /> },
+    { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} os={os} /> },
     { key: "action", label: "What it does", wrap: true, render: (s: SharedShortcut) => s.action },
     { key: "note", label: "Note", wrap: true, render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
     {
@@ -145,7 +149,22 @@ export function ShortcutsPage() {
   ];
   return (
     <Page title="Shortcuts">
-      <Section title="The same in every app" intro="An app that has the thing uses this combo for it. It never uses the combo for anything else.">
+      <Section
+        title="The same in every app"
+        intro="An app that has the thing uses this combo for it. It never uses the combo for anything else."
+        actions={
+          <Segmented<OS>
+            label="Computer"
+            value={os}
+            onChange={setOs}
+            options={[
+              { value: "mac", label: "Mac" },
+              { value: "windows", label: "Windows" },
+              { value: "linux", label: "Linux" },
+            ]}
+          />
+        }
+      >
         <Table label="Shortcuts every app shares" columns={sharedColumns} rows={SHARED_SHORTCUTS} rowKey={(s) => s.combo} />
       </Section>
       <Dialog

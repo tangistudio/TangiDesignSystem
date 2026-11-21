@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { createPortal } from "react-dom";
 import { keyLabel } from "./components.js";
 import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
+import { OS } from "./platform.js";
 
 /* Cosy, the Tangi tooltip. Timing and placement, shared by every tooltip:
    - shows after 500 ms of hovering, at once on keyboard focus; if another tip closed in the last 400 ms it shows at
@@ -20,7 +21,7 @@ let lastHidden = 0;
 const tipDelay = () => (Date.now() - lastHidden < TIP_SKIP ? 0 : TIP_DELAY);
 const markHidden = () => void (lastHidden = Date.now());
 
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const isMac = OS === "mac";
 const GLYPHS: Record<string, typeof KeyCommand> = isMac ? { mod: KeyCommand, cmd: KeyCommand, alt: KeyOption, enter: KeyEnter } : { enter: KeyEnter };
 
 /** Flat keycaps for a shortcut inside a tooltip: one cap per key, glyphs on a Mac. */

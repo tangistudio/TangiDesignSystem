@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useEffect, useState } from "react";
 import { TangiPair } from "./mascot/TangiPair.js";
+import { OS } from "./platform.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
@@ -36,31 +37,34 @@ export function EmptyState({ title, children, action, mascot = true }) {
 export function SpeechBubble({ className, ...rest }) {
     return _jsx("div", { className: cx("tg-bubble", className), ...rest });
 }
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const KEY_LABELS = {
-    mod: isMac ? "⌘" : "Ctrl",
+    mod: { mac: "⌘", other: "Ctrl" },
     cmd: "⌘",
-    ctrl: isMac ? "⌃" : "Ctrl",
-    shift: "⇧",
-    alt: isMac ? "⌥" : "Alt",
+    ctrl: { mac: "⌃", other: "Ctrl" },
+    shift: { mac: "⇧", other: "Shift" },
+    alt: { mac: "⌥", other: "Alt" },
     enter: "↵",
     escape: "Esc",
     esc: "Esc",
-    backspace: "⌫",
+    backspace: { mac: "⌫", other: "Backspace" },
     space: "Space",
     up: "↑",
     down: "↓",
     left: "←",
     right: "→",
 };
-/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
-export function keyLabel(combo) {
-    const parts = combo.toLowerCase().split("+").map((k) => KEY_LABELS[k] ?? k.toUpperCase());
-    return parts.join(isMac ? "" : "+");
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" on Windows and Linux. Pass `os` to show another computer's keys. */
+export function keyLabel(combo, os = OS) {
+    const mac = os === "mac";
+    const parts = combo.toLowerCase().split("+").map((k) => {
+        const l = KEY_LABELS[k];
+        return l === undefined ? k.toUpperCase() : typeof l === "string" ? l : mac ? l.mac : l.other;
+    });
+    return parts.join(mac ? "" : "+");
 }
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
-export function Keys({ combo, className }) {
-    return _jsx("kbd", { className: cx("tg-keys", className), children: keyLabel(combo) });
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
+export function Keys({ combo, os, className }) {
+    return _jsx("kbd", { className: cx("tg-keys", className), children: keyLabel(combo, os) });
 }
 const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));
 export function Waveform({ playing = false, className }) {

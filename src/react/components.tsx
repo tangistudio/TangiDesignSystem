@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type Compon
 /** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
 export type IconLike = ComponentType<{ size?: number }>;
 import { TangiPair } from "./mascot/TangiPair.js";
+import { OS } from "./platform.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -90,32 +91,35 @@ export function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivEleme
   return <div className={cx("tg-bubble", className)} {...rest} />;
 }
 
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-const KEY_LABELS: Record<string, string> = {
-  mod: isMac ? "⌘" : "Ctrl",
+const KEY_LABELS: Record<string, string | Record<"mac" | "other", string>> = {
+  mod: { mac: "⌘", other: "Ctrl" },
   cmd: "⌘",
-  ctrl: isMac ? "⌃" : "Ctrl",
-  shift: "⇧",
-  alt: isMac ? "⌥" : "Alt",
+  ctrl: { mac: "⌃", other: "Ctrl" },
+  shift: { mac: "⇧", other: "Shift" },
+  alt: { mac: "⌥", other: "Alt" },
   enter: "↵",
   escape: "Esc",
   esc: "Esc",
-  backspace: "⌫",
+  backspace: { mac: "⌫", other: "Backspace" },
   space: "Space",
   up: "↑",
   down: "↓",
   left: "←",
   right: "→",
 };
-/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
-export function keyLabel(combo: string) {
-  const parts = combo.toLowerCase().split("+").map((k) => KEY_LABELS[k] ?? k.toUpperCase());
-  return parts.join(isMac ? "" : "+");
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" on Windows and Linux. Pass `os` to show another computer's keys. */
+export function keyLabel(combo: string, os: OS = OS) {
+  const mac = os === "mac";
+  const parts = combo.toLowerCase().split("+").map((k) => {
+    const l = KEY_LABELS[k];
+    return l === undefined ? k.toUpperCase() : typeof l === "string" ? l : mac ? l.mac : l.other;
+  });
+  return parts.join(mac ? "" : "+");
 }
 
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
-export function Keys({ combo, className }: { combo: string; className?: string }) {
-  return <kbd className={cx("tg-keys", className)}>{keyLabel(combo)}</kbd>;
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
+export function Keys({ combo, os, className }: { combo: string; os?: OS; className?: string }) {
+  return <kbd className={cx("tg-keys", className)}>{keyLabel(combo, os)}</kbd>;
 }
 
 const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));

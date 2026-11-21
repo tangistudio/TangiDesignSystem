@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Words that change with the computer.** New `OS`, `computer` ("Mac" / "PC" / "computer"), `fileManager` (Finder / File Explorer / Files), `micSettings`, plus `COMPUTER_WORDS` and `wordsFor(os)` for all of them. `Keys` and `keyLabel` take `os` to show another computer's keys, and spell out Shift and Backspace on Windows and Linux. Showcase: a Mac / Windows / Linux switch on Shortcuts and a table on Voice & words. **Migration:** delete your own platform words file and import these from `@tangi/design/react`.
+
 - **Picker groups.** `Picker` takes `groups` (`{ title, options, foldable }`) for rows in titled groups; a `foldable` group ("AI voices · 9") folds open from its title and starts open when it holds the pick. Works with `footer`. No code changes needed; a voice picker can now be the package `Picker`.
 - **Title tooltips show shortcuts.** `TitleTips` reads `data-keys="mod+1"` next to `title` and shows the keycaps, like `Tooltip combo`. No code changes needed.
 - **Right-click menus keep the card lit.** `ContextMenu` sets `data-open` on the thing it belongs to while it's open, so `.tg-card-hover` cards keep their hover look. No code changes needed.

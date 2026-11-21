@@ -3,6 +3,7 @@ import { type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, typ
 export type IconLike = ComponentType<{
     size?: number;
 }>;
+import { OS } from "./platform.js";
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "link" | "danger" | "danger-solid"
 /** @deprecated Use `primary`. */
@@ -50,11 +51,12 @@ export declare function EmptyState({ title, children, action, mascot }: {
 }): import("react").JSX.Element;
 /** Mascot speech bubble, in the thin handwriting font. */
 export declare function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
-/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" elsewhere. */
-export declare function keyLabel(combo: string): string;
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵. */
-export declare function Keys({ combo, className }: {
+/** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" on Windows and Linux. Pass `os` to show another computer's keys. */
+export declare function keyLabel(combo: string, os?: OS): string;
+/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
+export declare function Keys({ combo, os, className }: {
     combo: string;
+    os?: OS;
     className?: string;
 }): import("react").JSX.Element;
 export declare function Waveform({ playing, className }: {

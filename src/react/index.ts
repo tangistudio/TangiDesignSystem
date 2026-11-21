@@ -17,3 +17,4 @@ export type { Veins } from "./mascot/look.js";
 export * from "./pieces.js";
 export * from "./scriptLine.js";
 export * from "./catalog.js";
+export * from "./platform.js";

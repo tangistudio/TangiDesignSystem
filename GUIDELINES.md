@@ -183,6 +183,7 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **One sentence per line**, short enough to fit. No em dashes and no comma before "and" or "or".
 - **Say privacy plainly:** "No accounts, no cloud, no tracking."
 - **Toasts and problems:** what happened and, if needed, one thing to do, said calmly. Problems start with "Couldn't…" and the reason.
+- **Words that change with the computer** ("your Mac" / "your PC", Finder / File Explorer, where to allow the mic) come from the package: `computer`, `fileManager`, `micSettings` (or `wordsFor(os)`, `COMPUTER_WORDS`). Never type "Mac" in a message. Add a new one to the package, not the app. Shortcuts use `Keys` / `keyLabel`, which show ⌘ on a Mac and Ctrl+ on Windows and Linux.
 - **Sentence case everywhere**, including buttons ("Start recording", "Make it"). Use real ellipses (…) for in-progress states: "Generating…".
 
 Words we use, consistently across every app:
