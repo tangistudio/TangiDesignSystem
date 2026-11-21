@@ -548,3 +548,13 @@
 .ds-merged > article + article > .tg-page-subtitle {
   font-size: var(--tangi-text-sm);
 }
+
+/* Temporary (Nov 21): round keycaps preview on the Shortcuts page. */
+@font-face {
+  font-family: "Preview SF Rounded";
+  src: url("/__sf-rounded.ttf") format("truetype");
+  font-weight: 100 900;
+}
+.ds-round-keys .tg-keys {
+  font-family: "Preview SF Rounded", ui-rounded, var(--tangi-font-sans);
+}

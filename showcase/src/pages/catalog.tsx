@@ -143,8 +143,23 @@ export function ShortcutsPage() {
     { key: "where", label: "Where", width: 200, render: (s: CatalogShortcut) => (s.scope === "global" ? "Anywhere" : s.where) },
     { key: "action", label: "What it does", render: (s: CatalogShortcut) => s.action },
   ];
+  const [round, setRound] = useState(() => localStorage.getItem("tangi-showcase:round-keys") === "1");
+  useEffect(() => localStorage.setItem("tangi-showcase:round-keys", round ? "1" : "0"), [round]);
   return (
+    <div className={round ? "ds-round-keys" : undefined}>
     <Page title="Shortcuts">
+      <div className="flex items-center gap-3">
+        <span className="text-ink-dull text-sm">Keycap font (test)</span>
+        <Segmented
+          label="Keycap font"
+          value={round ? "round" : "now"}
+          onChange={(v) => setRound(v === "round")}
+          options={[
+            { value: "now", label: "Now: SF Pro" },
+            { value: "round", label: "SF Pro Rounded" },
+          ]}
+        />
+      </div>
       <Section title="The same in every app" intro="An app that has the thing uses this combo for it. It never uses the combo for anything else.">
         <Table label="Shortcuts every app shares" columns={sharedColumns} rows={SHARED_SHORTCUTS} rowKey={(s) => s.combo} />
       </Section>
@@ -191,6 +206,7 @@ export function ShortcutsPage() {
         );
       })}
     </Page>
+    </div>
   );
 }
 
