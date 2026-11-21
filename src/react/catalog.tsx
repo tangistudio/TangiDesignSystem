@@ -193,24 +193,38 @@ const NUMBER_WITH_UNIT = /\d+(?:[.,]\d+)*(?:\s?%|\s?[A-Za-z]{1,4}\b)/g;
 /**
  * Shown text with every number-and-unit ("4.5 GB", "12 MB") kept together left to right, so it doesn't flip to
  * "GB 4.5" inside Farsi or Arabic. For text people typed, where you can't wrap pieces by hand. Only changes how it
- * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is.
+ * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is,
+ * unless you pass `{ rtl: true }` because the text around it is Farsi.
  */
-export function keepNumbersLtr(text: string): ReactNode {
-  if (!hasRtl(text)) return text;
-  const out: ReactNode[] = [];
+/**
+ * Splits text into runs, marking each number-and-unit ("4.5 GB") as `ltr`. No right-to-left check: the caller decides
+ * (an editor knows its whole box is Farsi even when one piece between pills isn't). Joining the runs gives the text back.
+ */
+export function numberRuns(text: string): { text: string; ltr: boolean }[] {
+  const out: { text: string; ltr: boolean }[] = [];
   let last = 0;
   for (const m of text.matchAll(NUMBER_WITH_UNIT)) {
-    if (m.index! > last) out.push(text.slice(last, m.index));
-    out.push(
-      <span key={m.index} dir="ltr" style={ltrPill}>
-        {m[0]}
-      </span>,
-    );
+    if (m.index! > last) out.push({ text: text.slice(last, m.index), ltr: false });
+    out.push({ text: m[0], ltr: true });
     last = m.index! + m[0].length;
   }
-  if (!out.length) return text;
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push({ text: text.slice(last), ltr: false });
   return out;
+}
+
+export function keepNumbersLtr(text: string, { rtl = hasRtl(text) }: { rtl?: boolean } = {}): ReactNode {
+  if (!rtl) return text;
+  const runs = numberRuns(text);
+  if (!runs.some((r) => r.ltr)) return text;
+  return runs.map((r, i) =>
+    r.ltr ? (
+      <span key={i} dir="ltr" style={ltrPill}>
+        {r.text}
+      </span>
+    ) : (
+      r.text
+    ),
+  );
 }
 
 /** Text that may be Persian: the direction worked out for it, and sizes like "4.5 GB" kept in order. */

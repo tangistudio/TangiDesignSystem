@@ -6,7 +6,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 - **Showcase: Shortcuts' "Used in" shows a small round mark per app** (V, T, D in the app's palette tone; hover for the name, click to see where it's used). No code changes needed.
 
-- **Sizes stay in order inside typed Farsi text.** New `keepNumbersLtr(text)`: shows text with every number-and-unit ("4.5 GB", "12 MB", "1 min", "50%") kept left to right, so it doesn't flip to "GB 4.5". `ScriptText` does it on its own. It only changes how text looks; copying, saving and speaking use the text as typed. **Migration:** where you show text people typed with `scriptProps`, render `{keepNumbersLtr(text)}` inside it.
+- **Sizes stay in order inside typed Farsi text.** New `keepNumbersLtr(text)`: shows text with every number-and-unit ("4.5 GB", "12 MB", "1 min", "50%") kept left to right, so it doesn't flip to "GB 4.5". `ScriptText` does it on its own. Pass `{ rtl: true }` when the piece sits inside Farsi but has none of its own (e.g. between two pills). For editors, `numberRuns(text)` returns the runs (`{ text, ltr }`) to build spans from yourself. It only changes how text looks; copying, saving and speaking use the text as typed. **Migration:** where you show text people typed with `scriptProps`, render `{keepNumbersLtr(text)}` inside it.
 
 - **`Dialog` dims the whole window.** It now renders into `<body>`, like `ConfirmDialog` and menus, so a scrolling or rounded parent can't cut off its dimmed, blurred backdrop. No code changes needed.
 

@@ -74,9 +74,20 @@ export declare const ltrPill: CSSProperties;
 /**
  * Shown text with every number-and-unit ("4.5 GB", "12 MB") kept together left to right, so it doesn't flip to
  * "GB 4.5" inside Farsi or Arabic. For text people typed, where you can't wrap pieces by hand. Only changes how it
- * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is.
+ * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is,
+ * unless you pass `{ rtl: true }` because the text around it is Farsi.
  */
-export declare function keepNumbersLtr(text: string): ReactNode;
+/**
+ * Splits text into runs, marking each number-and-unit ("4.5 GB") as `ltr`. No right-to-left check: the caller decides
+ * (an editor knows its whole box is Farsi even when one piece between pills isn't). Joining the runs gives the text back.
+ */
+export declare function numberRuns(text: string): {
+    text: string;
+    ltr: boolean;
+}[];
+export declare function keepNumbersLtr(text: string, { rtl }?: {
+    rtl?: boolean;
+}): ReactNode;
 /** Text that may be Persian: the direction worked out for it, and sizes like "4.5 GB" kept in order. */
 export declare function ScriptText({ children, lang, className, style }: {
     children: string;
