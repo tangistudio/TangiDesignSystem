@@ -1,0 +1,78 @@
+{
+  "savedAt": "2026-11-21T08:02:32.750145",
+  "note": "Decided by Sepideh on Nov 21 (chat). Rows still open stay on the page.",
+  "picks": [
+    {
+      "id": "ink-dull",
+      "group": "Text",
+      "title": "Secondary text",
+      "pick": "ds"
+    },
+    {
+      "id": "ink-faint",
+      "group": "Text",
+      "title": "Faint text",
+      "pick": "ds"
+    },
+    {
+      "id": "hover",
+      "group": "Hover and selected",
+      "title": "Hover",
+      "pick": "accent (7% light, 9% dark)"
+    },
+    {
+      "id": "selected",
+      "group": "Hover and selected",
+      "title": "Selected",
+      "pick": "ds"
+    },
+    {
+      "id": "pressed",
+      "group": "Hover and selected",
+      "title": "Pressed",
+      "pick": "ds"
+    },
+    {
+      "id": "row-selected",
+      "group": "Hover and selected",
+      "title": "Picked row",
+      "pick": "ds"
+    },
+    {
+      "id": "success",
+      "group": "Status",
+      "title": "Success",
+      "pick": "voice, but see open question: Voice's isn't from the palette"
+    },
+    {
+      "id": "error",
+      "group": "Status",
+      "title": "Problem",
+      "pick": "voice, but see open question"
+    },
+    {
+      "id": "themes",
+      "group": "Themes",
+      "title": "Colour themes",
+      "pick": "add to design system"
+    },
+    {
+      "id": "greys",
+      "group": "Themes",
+      "title": "Grey tones",
+      "pick": "add to design system"
+    },
+    {
+      "id": "c-picker-trigger",
+      "group": "Components",
+      "title": "Picker triggers",
+      "pick": "voice: outline pills with Voice's chevron"
+    },
+    {
+      "id": "c-picker-open",
+      "group": "Components",
+      "title": "Voice picker open",
+      "pick": "voice: two-line rows with avatar; add to design system menus, check corners"
+    }
+  ]
+}

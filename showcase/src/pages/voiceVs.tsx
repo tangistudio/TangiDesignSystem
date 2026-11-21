@@ -19,8 +19,11 @@ import {
   Switch,
   ThemeTile,
   ThemeTiles,
+  Table,
   Toast,
 } from "@tangi/design/react";
+import { Icon, SmileIcon, HourglassIcon, FileImportIcon, Copy01Icon } from "@tangi/design/icons";
+import { ArrowRight, Plus, Trash } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 import data from "../voice-vs/colours.json";
 
@@ -29,7 +32,7 @@ import data from "../voice-vs/colours.json";
 
 type Mode = "light" | "dark";
 type Snap = { theme: string; mode: Mode; greys: string; tokens: Record<string, string> };
-type Pick = "voice" | "ds" | "accent";
+type Pick = "voice" | "ds" | "accent" | "deeper";
 
 const SNAPS = data.snapshots as Snap[];
 const snap = (theme: string, mode: Mode, greys = "soft") => SNAPS.find((s) => s.theme === theme && s.mode === mode && s.greys === greys)!;
@@ -211,6 +214,38 @@ const ErrorPreview = () => (
   </div>
 );
 
+/** Option 3 for status: the same palette greens and reds, one step deeper in light (600) and one brighter in dark (400). */
+const DEEPER: Record<Mode, CSSProperties> = {
+  light: { "--tangi-status-success": "var(--tangi-green-600)", "--tangi-status-error": "var(--tangi-red-600)" } as CSSProperties,
+  dark: { "--tangi-status-success": "var(--tangi-green-400)", "--tangi-status-error": "var(--tangi-red-400)" } as CSSProperties,
+};
+function Thrice({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid gap-2 md:grid-cols-3">
+      {(["light", "dark"] as Mode[]).flatMap((m) => [
+        <Frame key={`v${m}`} who="Voice (not from the palette)" mode={m} vars={voiceVars(snap("classic", m).tokens)}>{children}</Frame>,
+        <Frame key={`d${m}`} who="Design system (palette)" mode={m}>{children}</Frame>,
+        <Frame key={`p${m}`} who="Palette, one step stronger" mode={m} vars={DEEPER[m]}>{children}</Frame>,
+      ])}
+    </div>
+  );
+}
+
+/** Floating things in dark mode: a black shadow barely shows on a near-black page. */
+const DarkMenu = ({ style }: { style?: CSSProperties }) => (
+  <div className="tg-popover tg-menu" style={{ width: 200, animation: "none", ...style }}>
+    <div className="tg-menu__item" data-open=""><span className="tg-menu__media"><Icon icon={Copy01Icon} /></span><span className="tg-menu__label">Copy text</span></div>
+    <div className="tg-menu__item" data-danger=""><span className="tg-menu__media"><Trash /></span><span className="tg-menu__label">Delete</span></div>
+  </div>
+);
+const DarkShadows = () => (
+  <div className="grid gap-2 md:grid-cols-3">
+    <Frame who="Now: a black shadow" mode="dark"><div className="py-6"><DarkMenu /></div></Frame>
+    <Frame who="A thin light edge" mode="dark"><div className="py-6"><DarkMenu style={{ boxShadow: "0 0 0 1px rgba(255,255,255,0.08), 0 24px 48px -24px rgba(0,0,0,0.6), 0 2px 10px -4px rgba(0,0,0,0.4)" }} /></div></Frame>
+    <Frame who="A lighter surface and the edge" mode="dark"><div className="py-6"><DarkMenu style={{ background: "var(--tangi-app-light-box)", boxShadow: "0 0 0 1px rgba(255,255,255,0.08), 0 24px 48px -24px rgba(0,0,0,0.6), 0 2px 10px -4px rgba(0,0,0,0.4)" }} /></div></Frame>
+  </div>
+);
+
 // ---------- themes ----------
 const THEMES = ["classic", "blue", "teal", "green", "amber", "red", "pink", "purple", "stone", "cocoa"];
 const NAME = (t: string) => (t === "classic" ? "Tangi" : t[0].toUpperCase() + t.slice(1));
@@ -272,9 +307,9 @@ const crop = (f: string | null) => (f ? CROPS[`../voice-vs/shots/${f}`] : undefi
 const PACKAGE: Record<string, ReactNode> = {
   buttons: (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="icon-lg" aria-label="Feelings">😊</Button>
-      <Button variant="primary">Make clip →</Button>
-      <Button>Go back</Button>
+      <Button size="icon-lg" aria-label="Add a feeling"><Icon icon={SmileIcon} /></Button>
+      <Button size="icon-lg" aria-label="Add a pause"><Icon icon={HourglassIcon} /></Button>
+      <Button variant="primary">Make clip <ArrowRight /></Button>
     </div>
   ),
   "picker-trigger": (
@@ -285,7 +320,12 @@ const PACKAGE: Record<string, ReactNode> = {
     </div>
   ),
   "picker-open": <HoverPreview />,
-  menu: <HoverPreview />,
+  menu: (
+    <div className="tg-popover tg-menu" style={{ width: 200, animation: "none" }}>
+      <div className="tg-menu__item" data-open=""><span className="tg-menu__media"><Icon icon={Copy01Icon} /></span><span className="tg-menu__label">Copy text</span></div>
+      <div className="tg-menu__item" data-danger=""><span className="tg-menu__media"><Trash /></span><span className="tg-menu__label">Delete</span></div>
+    </div>
+  ),
   "list-hover": <HoverPreview />,
   rail: <SelectedPreview />,
   "settings-row": (
@@ -314,8 +354,8 @@ const PACKAGE: Record<string, ReactNode> = {
   "toast-problem": <Toast kind="error">Couldn't save the clip</Toast>,
   "buttons-secondary": (
     <div className="flex gap-2">
-      <Button>Import</Button>
-      <Button variant="primary">New project</Button>
+      <Button><Icon icon={FileImportIcon} /> Import</Button>
+      <Button variant="primary"><Plus /> New project</Button>
     </div>
   ),
   pills: (
@@ -362,18 +402,22 @@ function CropPair({ id }: { id: string }) {
 // ---------- rows ----------
 type Row = { id: string; group: string; title: string; note: string; tokens?: string[]; show: ReactNode; isNew?: boolean };
 
+/** Decided on Nov 21; kept out of the page. Saved in proposals/voice-vs-picks.json. */
+const DECIDED: [string, string][] = [
+  ["Text", "Design system"],
+  ["Hover", "A light wash of the accent (7% light, 9% dark)"],
+  ["Selected, pressed, picked row", "Design system"],
+  ["Colour themes and grey tones", "Add to the design system"],
+  ["Picker triggers", "Voice: outline pills with Voice's arrow"],
+  ["Voice picker", "Voice: two-line rows with a picture, added to the design system's menus"],
+];
+const DONE = new Set(["picker-trigger", "picker-open"]);
+
 const ROWS: Row[] = [
-  { id: "ink-dull", group: "Text", title: "Secondary text (ink-dull)", note: "Hints and lines under titles. Voice's is a little lighter in light mode.", tokens: ["ink-dull", "sidebar-ink-dull", "bubble-ink"], show: <TextPreview /> },
-  { id: "ink-faint", group: "Text", title: "Faint text (ink-faint)", note: "Times, counts and small labels. The design system's is a little lighter, to sit further from ink-dull.", tokens: ["ink-faint", "sidebar-ink-faint"], show: <TextPreview /> },
-  { id: "hover", group: "Hover and selected", title: "Hover", note: "Voice: a solid beige. Design system: a see-through wash of ink, so it looks the same on the page, cards and menus.", tokens: ["app-hover", "menu-hover", "sidebar-button"], show: <HoverPreview /> },
-  { id: "selected", group: "Hover and selected", title: "Selected", note: "Voice: a solid peach. Design system: a see-through wash of the accent, so it follows the colour theme.", tokens: ["app-selected", "app-selected-item", "sidebar-selected", "menu-selected"], show: <SelectedPreview /> },
-  { id: "pressed", group: "Hover and selected", title: "Pressed", note: "Voice: solid. Design system: a stronger see-through wash of the accent.", tokens: ["app-active"], show: <PressedPreview /> },
-  { id: "row-selected", group: "Hover and selected", title: "Picked row", note: "The picked row in pickers. Voice 13% accent, design system 15%.", tokens: ["row-selected"], show: <RowSelectedPreview /> },
-  { id: "success", group: "Status", title: "Success", note: "Voice keeps the old bright green. The design system uses the palette's softer green.", tokens: ["status-success"], show: <SuccessPreview /> },
-  { id: "error", group: "Status", title: "Problem", note: "Voice keeps the old bright red. The design system uses the palette's softer red.", tokens: ["status-error"], show: <ErrorPreview /> },
-  { id: "themes", group: "Themes", title: "Colour themes", note: "Voice's ten themes, Day and Night. The design system doesn't have themes yet; Voice's would become them.", show: <ThemesPreview />, isNew: true },
-  { id: "greys", group: "Themes", title: "Grey tones", note: "The greys behind the colour themes. You use Cocoa with Soft.", show: <GreysPreview />, isNew: true },
-  ...crops.map((c) => ({ id: `c-${c.id}`, group: "Components", title: c.label, note: c.note ?? "", show: <CropPair id={c.id} /> })),
+  { id: "success", group: "Status", title: "Success", note: "Voice's green isn't from the palette: it's a stock bright green. The third option uses the palette's own green, one step stronger.", tokens: ["status-success"], show: <SuccessPreview /> },
+  { id: "error", group: "Status", title: "Problem", note: "Voice's red isn't from the palette either. The third option uses the palette's red, one step stronger.", tokens: ["status-error"], show: <ErrorPreview /> },
+  { id: "dark-shadow", group: "Floating things in dark", title: "Menus, pickers and dialogs in dark mode", note: "A black shadow barely shows on a near-black page. Two ways to lift them.", show: <DarkShadows />, isNew: true },
+  ...crops.filter((c) => !DONE.has(c.id)).map((c) => ({ id: `c-${c.id}`, group: "Components", title: c.label, note: c.note ?? "", show: <CropPair id={c.id} /> })),
 ];
 const GROUPS = [...new Set(ROWS.map((r) => r.group))];
 
@@ -386,7 +430,7 @@ function PickSwitch({ value, onChange, isNew, extra }: { value: Pick; onChange: 
       options={[
         { value: "voice", label: "Voice" },
         { value: "ds", label: isNew ? "Leave out" : "Design system" },
-        ...(extra ? [{ value: "accent" as Pick, label: extra }] : []),
+        ...(extra ? [{ value: (extra === "One step stronger" ? "deeper" : "accent") as Pick, label: extra }] : []),
       ]}
     />
   );
@@ -406,6 +450,9 @@ export function VoiceVs() {
         </Button>
         {saved && <span className="text-ink-dull text-sm">{saved}</span>}
       </div>
+      <Section title="Decided">
+        <Table label="Decided" rowKey={(r) => r[0]} rows={DECIDED} columns={[{ key: "what", label: "What", width: 260, render: (r: [string, string]) => r[0] }, { key: "pick", label: "Pick", wrap: true, render: (r: [string, string]) => r[1] }]} />
+      </Section>
       {GROUPS.map((g) => {
         const rows = ROWS.filter((r) => r.group === g);
         const all = rows.every((r) => (picks[r.id] ?? "voice") === "voice") ? "voice" : rows.every((r) => picks[r.id] === "ds") ? "ds" : undefined;
@@ -442,21 +489,9 @@ export function VoiceVs() {
                         </div>
                         <div className="text-ink-dull text-sm">{r.note}</div>
                       </div>
-                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} extra={r.id === "hover" ? "Accent wash" : undefined} />
+                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} extra={r.group === "Status" ? "One step stronger" : undefined} />
                     </div>
-                    {r.group === "Components" || r.group === "Themes" ? r.show : <Twice>{r.show}</Twice>}
-                    {r.id === "hover" && (
-                      <>
-                        <div className="mt-4 text-sm font-medium">New option: a lighter wash of the accent</div>
-                        <div className="text-ink-dull text-xs">A step lighter than selected, so it follows the colour theme too.</div>
-                        <AccentHover>
-                          <div className="grid gap-2">
-                            <HoverPreview />
-                            <SelectedPreview />
-                          </div>
-                        </AccentHover>
-                      </>
-                    )}
+                    {r.group === "Status" ? <Thrice>{r.show}</Thrice> : r.group === "Components" || r.isNew ? r.show : <Twice>{r.show}</Twice>}
                     {r.tokens && <Values names={r.tokens} />}
                   </div>
                 );
