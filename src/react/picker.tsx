@@ -32,6 +32,7 @@ export type PickerGroup<T extends string> = {
 
 const GAP = 8;
 const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
+const MAX_MENU = 460;
 
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
@@ -109,13 +110,19 @@ export function Picker<T extends string>({
     if (!open || !trigger.current || !menu.current) return;
     const t = trigger.current.getBoundingClientRect();
     const { width, height } = menu.current.getBoundingClientRect();
-    const below = t.bottom + GAP + height <= innerHeight - EDGE || t.top - GAP - height < EDGE;
+    // Open on the side with room; if neither fits, the roomier side, and the rows scroll so the footer stays in view.
+    const roomBelow = innerHeight - EDGE - (t.bottom + GAP);
+    const roomAbove = t.top - GAP - EDGE;
+    const below = height <= roomBelow || roomBelow >= roomAbove;
+    const maxHeight = Math.min(MAX_MENU, below ? roomBelow : roomAbove);
+    const h = Math.min(height, maxHeight);
     const x = align === "end" ? t.right - width : t.left;
     setStyle({
       position: "fixed",
       left: Math.min(Math.max(x, EDGE), innerWidth - width - EDGE),
-      top: below ? t.bottom + GAP : t.top - GAP - height,
+      top: below ? t.bottom + GAP : t.top - GAP - h,
       width: menuWidth,
+      maxHeight,
     });
   }, [open, align, menuWidth]);
 
@@ -169,15 +176,16 @@ export function Picker<T extends string>({
       </Button>
       {open &&
         createPortal(
-          <div ref={menu} className="tg-popover tg-picker__menu" style={style} onKeyDown={move}>
+          <div ref={menu} className="tg-popover tg-picker__menu" data-size={size === "sm" ? "sm" : undefined} style={style} onKeyDown={move}>
             {title && <div className="tg-menu__title">{title}</div>}
+            <div className="tg-picker__scroll">
             {(groups ?? [{ title: null, options }]).map((g, gi) => (
               <div key={gi} className="tg-picker__group">
                 {g.title &&
                   (g.foldable ? (
                     <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={isOpen(gi, g)} onClick={() => fold(gi, g)}>
                       <span>
-                        {g.title} <span className="tg-picker__count">· {g.options.length}</span>
+                        {g.title} {!isOpen(gi, g) && <span className="tg-picker__count">· {g.options.length}</span>}
                       </span>
                       <CaretDown className="tg-picker__caret" data-open={isOpen(gi, g) || undefined} />
                     </button>
@@ -225,6 +233,7 @@ export function Picker<T extends string>({
                 )}
               </div>
             ))}
+            </div>
             {footer && <div className="tg-picker__footer">{footer(() => close())}</div>}
           </div>,
           document.body,
