@@ -1591,90 +1591,6 @@ export const tokens = {
       },
       {
         "theme": "light",
-        "greys": "hint",
-        "text": "ink",
-        "on": "app",
-        "ratio": 15.83
-      },
-      {
-        "theme": "light",
-        "greys": "hint",
-        "text": "ink",
-        "on": "app-box",
-        "ratio": 16.83
-      },
-      {
-        "theme": "light",
-        "greys": "hint",
-        "text": "ink-dull",
-        "on": "app",
-        "ratio": 6.99
-      },
-      {
-        "theme": "light",
-        "greys": "hint",
-        "text": "ink-dull",
-        "on": "app-box",
-        "ratio": 7.43
-      },
-      {
-        "theme": "light",
-        "greys": "hint",
-        "text": "ink-faint",
-        "on": "app",
-        "ratio": 4.92
-      },
-      {
-        "theme": "light",
-        "greys": "hint",
-        "text": "ink-faint",
-        "on": "app-box",
-        "ratio": 5.23
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink",
-        "on": "app",
-        "ratio": 14.66
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink",
-        "on": "app-box",
-        "ratio": 12.74
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink-dull",
-        "on": "app",
-        "ratio": 9.55
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink-dull",
-        "on": "app-box",
-        "ratio": 8.3
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink-faint",
-        "on": "app",
-        "ratio": 5.26
-      },
-      {
-        "theme": "dark",
-        "greys": "hint",
-        "text": "ink-faint",
-        "on": "app-box",
-        "ratio": 4.58
-      },
-      {
-        "theme": "light",
         "greys": "warm",
         "text": "ink",
         "on": "app",
@@ -1775,7 +1691,6 @@ export const tokens = {
     "greys": [
       "soft",
       "neutral",
-      "hint",
       "warm"
     ],
     "accent": {
