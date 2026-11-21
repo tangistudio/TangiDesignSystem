@@ -107,8 +107,6 @@ export const message = (kind, where, text, sample, icon) => ({
     sample,
     icon,
 });
-/** "the disk is full" from anything thrown, for "Couldn't … : <why>" messages. */
-export const why = (e) => (e instanceof Error ? e.message : String(e));
 /**
  * Turns a catalog into notify("freed", "4.5 GB"). Shows with <Toaster /> by default; pass `show` to use another
  * toaster (e.g. Sonner: (text, o) => sonner.custom((id) => <Toast {...o} onClick={() => sonner.dismiss(id)}>{text}</Toast>)).

@@ -17,3 +17,4 @@ export * from "./pieces.js";
 export * from "./scriptLine.js";
 export * from "./catalog.js";
 export * from "./platform.js";
+export * from "./helpers.js";

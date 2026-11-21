@@ -59,8 +59,6 @@ type AnyMessage = Message<any[]>;
 type ArgsOf<M> = M extends Message<infer A> ? A : never;
 /** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
 export declare const message: <A extends unknown[] = []>(kind: ToastKind, where: string, text: (...args: A) => string, sample?: A, icon?: boolean) => Message<A>;
-/** "the disk is full" from anything thrown, for "Couldn't … : <why>" messages. */
-export declare const why: (e: unknown) => string;
 type Show = (text: string, opts: {
     kind: ToastKind;
     icon?: boolean;

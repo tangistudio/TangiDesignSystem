@@ -62,6 +62,7 @@ import {
   PencilSimple,
   Play,
   WarningCircle,
+  FitInput,
 } from "@tangi/design/react";
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
@@ -266,10 +267,24 @@ export function Cards() {
   );
 }
 
+function FitExample() {
+  const [title, setTitle] = useState("Podcast intro");
+  const [name, setName] = useState("Serena");
+  return (
+    <Example title="Edit in place" note="A name or title that looks like text until you point at it. As wide as its words." code={`<FitInput look="title" value={title} onChange={(e) => setTitle(e.target.value)} />`}>
+      <div className="grid gap-2">
+        <FitInput look="title" aria-label="Project name" className="text-2xl font-bold" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <FitInput aria-label="Voice name" value={name} onChange={(e) => setName(e.target.value)} />
+      </div>
+    </Example>
+  );
+}
+
 export function Inputs() {
   const [on, setOn] = useState(true);
   return (
     <Page title="Text fields" intro="A label above, a hint or error below.">
+      <FitExample />
       <Example
         title="Field"
         code={`<Field label="Task"><Input /></Field>\n<Field label="A note" optional><Textarea /></Field>\n<Field label="Project"><Select>…</Select></Field>`}

@@ -185,8 +185,6 @@ export const message = <A extends unknown[] = []>(kind: ToastKind, where: string
   icon,
 });
 
-/** "the disk is full" from anything thrown, for "Couldn't … : <why>" messages. */
-export const why = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 type Show = (text: string, opts: { kind: ToastKind; icon?: boolean }) => unknown;
 

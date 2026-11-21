@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Helpers every app needs, from Tangi Voice.** `useShortcut(combo, handler)` and `matchesShortcut` (letters, digits and Space by key position, so ⌥ combos and other layouts work; plain keys are ignored while typing); `usePersistentState(key, initial)` and `setPersistent` (saved settings, in step across components and windows); `timeAgo(t)` ("just now", "3 min ago", "Yesterday"); `copyText(text, { done })` (a done toast, or "Couldn't copy. Select the text and copy it yourself."); `FitInput` / `FitTextarea` (a name or title edited in place, as wide as its words); `why(e)` now turns any error into a plain short reason (pass `{ busy, offline }` for your own words). **Migration:** delete your own copies and import these from `@tangi/design/react`; `usePersistentState` stores under the exact key you give it.
+
 - **Picker covers a voice picker.** `PickerOption.avatar` takes your own drawing (a ReactNode, not cropped) as well as an image URL; options can be `disabled` with a `disabledReason` on hover and a `trailing` mark in place of Picked; `Picker` takes `disabled` + `disabledReason`, `size="sm"` and a `leading` node for the trigger; foldable groups take `open` / `onOpenChange` so you can remember them; labels in Farsi read right to left by themselves. No code changes needed.
 
 - **Secondary buttons show on floating surfaces in dark.** In dark, dialogs, menus, popovers and the confirm dialog sit on `app-light-box`, where a secondary button ("Keep it") almost vanished; it gets the same lighter fill toasts already had. No code changes needed. Showcase: Voice check now shows what's still open (your call / to do) and what's done.

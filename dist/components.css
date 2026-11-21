@@ -413,6 +413,59 @@
     color: var(--tangi-accent);
   }
 
+  /* Fit fields: a name or title edited in place, as wide as its text (an invisible copy sizes it). Plain text at rest;
+     a soft accent outline on hover and a stronger one while typing. */
+  .tg-fit {
+    display: inline-grid;
+    justify-self: start;
+    align-self: start;
+    max-width: 100%;
+    vertical-align: top;
+  }
+  .tg-fit__box {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+    transition: border-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-fit__box--title {
+    padding: 2px 12px;
+  }
+  .tg-fit__box--wrap {
+    border-radius: var(--tangi-radius-md);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .tg-fit__copy {
+    visibility: hidden;
+    overflow: hidden;
+    white-space: pre;
+  }
+  .tg-fit__box--wrap.tg-fit__copy {
+    white-space: pre-wrap;
+    padding-right: 11px;
+  }
+  .tg-fit__field {
+    width: 100%;
+    resize: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tg-fit__field:hover {
+    border-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
+  }
+  .tg-fit__field:focus {
+    border-color: color-mix(in srgb, var(--tangi-accent) 40%, transparent);
+  }
+
   /* ---------- Little things ---------- */
   .tg-bubble {
     width: max-content;
