@@ -139,16 +139,6 @@ export function Shape() {
   );
 }
 
-function EaseCurve() {
-  const [x1, y1, x2, y2] = tokens.motion.ease.match(/[\d.]+/g)!.map(Number);
-  return (
-    <svg viewBox="-0.1 -0.1 1.2 1.2" className="h-32 w-32 shrink-0">
-      <rect x={0} y={0} width={1} height={1} fill="none" stroke="var(--tangi-app-line)" strokeWidth={0.01} />
-      <path d={`M0 1 C${x1} ${1 - y1} ${x2} ${1 - y2} 1 0`} fill="none" stroke="var(--tangi-accent)" strokeWidth={0.03} strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function Motion() {
   const [run, setRun] = useState(0);
   const [open, setOpen] = useState(false);
@@ -164,16 +154,6 @@ export function Motion() {
               {notes[n] && <p className="text-ink-dull mt-1 text-xs">{notes[n]}</p>}
             </div>
           ))}
-        </div>
-      </Section>
-      <Section title="Easing">
-        <div className="flex items-center gap-6">
-          <EaseCurve />
-          <p className="text-ink-dull max-w-md text-sm">
-            One curve for most things: starts quickly, settles gently. <code>var(--tangi-motion-ease)</code>, Tailwind <code>ease-tangi</code>.
-            <br />
-            Two more for special moments: <code>ease-pop</code> for things that pop in, <code>ease-in</code> for leaving.
-          </p>
         </div>
       </Section>
       <Section title="Try it">

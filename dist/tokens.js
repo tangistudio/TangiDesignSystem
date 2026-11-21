@@ -1117,7 +1117,7 @@ export const tokens = {
     "loop": "1.6s"
   },
   "motionMeta": {
-    "ease": "Most things: starts quickly, settles gently. Hovers, things entering, a height changing.",
+    "ease": "Most things: eases in, moves, settles gently. Hovers, things entering, a height changing. Tailwind ease-tangi.",
     "fast": "Button colour changes.",
     "base": "Hovers, icon fills, overlays fading.",
     "slow": "Content entering the screen.",
