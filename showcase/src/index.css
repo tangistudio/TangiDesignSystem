@@ -541,3 +541,8 @@
 .ds-merged > article + article > .tg-page-subtitle {
   font-size: var(--tangi-text-sm);
 }
+
+/* Black line drawings turn light in dark mode so they stay visible. */
+:is(.tangi-dark, [data-theme="dark"]) .ds-line-drawing {
+  filter: invert(1);
+}
