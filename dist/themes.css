@@ -1,0 +1,1045 @@
+/* @tangi/design 0.19.0. Generated from tokens/tokens.json. Do not edit by hand. */
+
+/* Colour themes and grey tones. Included in styles.css and tailwind.css.
+   <html data-tangi-theme="blue" data-tangi-greys="neutral"> — themes: tangi, blue, teal, green, amber, red, pink, purple, stone, cocoa; greys: soft, neutral, hint, warm. */
+[data-tangi-theme="blue"],
+[data-tangi-theme="blue"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #3689c9;
+  --tangi-accent-faint: #266ea4;
+  --tangi-accent-deep: #19517b;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="teal"],
+[data-tangi-theme="teal"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #029791;
+  --tangi-accent-faint: #097974;
+  --tangi-accent-deep: #025956;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="green"],
+[data-tangi-theme="green"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #4e9652;
+  --tangi-accent-faint: #3b793f;
+  --tangi-accent-deep: #295a2c;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="amber"],
+[data-tangi-theme="amber"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #aa7906;
+  --tangi-accent-faint: #896105;
+  --tangi-accent-deep: #654702;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="red"],
+[data-tangi-theme="red"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #c36259;
+  --tangi-accent-faint: #9f4d45;
+  --tangi-accent-deep: #773731;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="pink"],
+[data-tangi-theme="pink"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #ba618e;
+  --tangi-accent-faint: #974c72;
+  --tangi-accent-deep: #713654;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="purple"],
+[data-tangi-theme="purple"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #8f70c3;
+  --tangi-accent-faint: #73599e;
+  --tangi-accent-deep: #554077;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="stone"],
+[data-tangi-theme="stone"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #898279;
+  --tangi-accent-faint: #6d6861;
+  --tangi-accent-deep: #514c47;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-theme="cocoa"],
+[data-tangi-theme="cocoa"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-accent: #997d6a;
+  --tangi-accent-faint: #7b6354;
+  --tangi-accent-deep: #5b493d;
+  --tangi-on-accent: #ffffff;
+  --tangi-on-pick: #ffffff;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-greys="soft"],
+[data-tangi-greys="soft"] :is(.tangi-light, [data-theme="light"]),
+[data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys]),
+[data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys]) :is(.tangi-light, [data-theme="light"]) {
+  --tangi-app: #faf9f7;
+  --tangi-app-box: #ffffff;
+  --tangi-app-button: #ffffff;
+  --tangi-app-dark-box: #f3f1ee;
+  --tangi-app-darker-box: #ebe8e4;
+  --tangi-app-divider: #d6d2cc;
+  --tangi-app-focus: #fafafb;
+  --tangi-app-input: #ffffff;
+  --tangi-app-light-box: #ffffff;
+  --tangi-app-line: #ded9d3;
+  --tangi-app-overlay: #ffffff;
+  --tangi-ink: #1f1d1b;
+  --tangi-ink-dull: #5a5650;
+  --tangi-ink-faint: #716d67;
+  --tangi-recording: #2c2c30;
+  --tangi-recording-hover: #3a3a3f;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-greys="neutral"],
+[data-tangi-greys="neutral"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-app: #f4f4f6;
+  --tangi-app-box: #ffffff;
+  --tangi-app-button: #ffffff;
+  --tangi-app-dark-box: #ededf0;
+  --tangi-app-darker-box: #e4e4e8;
+  --tangi-app-divider: #cfcfd5;
+  --tangi-app-focus: #fafafb;
+  --tangi-app-input: #ffffff;
+  --tangi-app-light-box: #ffffff;
+  --tangi-app-line: #d5d5dc;
+  --tangi-app-overlay: #ffffff;
+  --tangi-ink: #1d1d1f;
+  --tangi-ink-dull: #55555c;
+  --tangi-ink-faint: #6b6b72;
+  --tangi-recording: #2c2c30;
+  --tangi-recording-hover: #3a3a3f;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-greys="hint"],
+[data-tangi-greys="hint"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-app: #f8f8f6;
+  --tangi-app-box: #ffffff;
+  --tangi-app-button: #ffffff;
+  --tangi-app-dark-box: #f0efec;
+  --tangi-app-darker-box: #e7e6e2;
+  --tangi-app-divider: #d3d1cd;
+  --tangi-app-focus: #fafafb;
+  --tangi-app-input: #ffffff;
+  --tangi-app-light-box: #ffffff;
+  --tangi-app-line: #d9d8d1;
+  --tangi-app-overlay: #ffffff;
+  --tangi-ink: #1e1d1c;
+  --tangi-ink-dull: #58554f;
+  --tangi-ink-faint: #6f6c67;
+  --tangi-recording: #2c2c30;
+  --tangi-recording-hover: #3a3a3f;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+[data-tangi-greys="warm"],
+[data-tangi-greys="warm"] :is(.tangi-light, [data-theme="light"]) {
+  --tangi-app: #fbf8f3;
+  --tangi-app-box: #ffffff;
+  --tangi-app-button: #ffffff;
+  --tangi-app-dark-box: #f5f0e8;
+  --tangi-app-darker-box: #ede7de;
+  --tangi-app-divider: #d9d0c3;
+  --tangi-app-focus: #fafafb;
+  --tangi-app-input: #ffffff;
+  --tangi-app-light-box: #ffffff;
+  --tangi-app-line: #e1d8ca;
+  --tangi-app-overlay: #ffffff;
+  --tangi-ink: #211d18;
+  --tangi-ink-dull: #5c554c;
+  --tangi-ink-faint: #746c62;
+  --tangi-recording: #2c2c30;
+  --tangi-recording-hover: #3a3a3f;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="blue"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="blue"],
+[data-tangi-theme="blue"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #78bff9;
+  --tangi-accent-faint: #a3d4fe;
+  --tangi-accent-deep: #4fa6e9;
+  --tangi-on-accent: #0c3654;
+  --tangi-on-pick: #0c3654;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="teal"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="teal"],
+[data-tangi-theme="teal"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #51cec7;
+  --tangi-accent-faint: #8edfd9;
+  --tangi-accent-deep: #08b6af;
+  --tangi-on-accent: #023b39;
+  --tangi-on-pick: #023b39;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="green"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="green"],
+[data-tangi-theme="green"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #8aca8b;
+  --tangi-accent-faint: #aedcae;
+  --tangi-accent-deep: #67b36a;
+  --tangi-on-accent: #193c1b;
+  --tangi-on-pick: #193c1b;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="amber"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="amber"],
+[data-tangi-theme="amber"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #dcaf61;
+  --tangi-accent-faint: #eac992;
+  --tangi-accent-deep: #c8942d;
+  --tangi-on-accent: #442e00;
+  --tangi-on-pick: #442e00;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="red"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="red"],
+[data-tangi-theme="red"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #f69c91;
+  --tangi-accent-faint: #febab2;
+  --tangi-accent-deep: #e47c72;
+  --tangi-on-accent: #51231f;
+  --tangi-on-pick: #51231f;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="pink"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="pink"],
+[data-tangi-theme="pink"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #ed9ac1;
+  --tangi-accent-faint: #f7b9d5;
+  --tangi-accent-deep: #da7baa;
+  --tangi-on-accent: #4d2238;
+  --tangi-on-pick: #4d2238;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="purple"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="purple"],
+[data-tangi-theme="purple"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #c2a7f4;
+  --tangi-accent-faint: #d5c2fb;
+  --tangi-accent-deep: #ab8be3;
+  --tangi-on-accent: #392a51;
+  --tangi-on-pick: #392a51;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="stone"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="stone"],
+[data-tangi-theme="stone"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #bcb6ae;
+  --tangi-accent-faint: #d1cdc7;
+  --tangi-accent-deep: #a49d94;
+  --tangi-on-accent: #35322e;
+  --tangi-on-pick: #35322e;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme="cocoa"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme="cocoa"],
+[data-tangi-theme="cocoa"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-accent: #ccb1a1;
+  --tangi-accent-faint: #ddc9bd;
+  --tangi-accent-deep: #b69884;
+  --tangi-on-accent: #3d3027;
+  --tangi-on-pick: #3d3027;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-greys="soft"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-greys="soft"],
+[data-tangi-greys="soft"] :is(.tangi-dark, [data-theme="dark"]),
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys]),
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys]),
+[data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys]) :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-app: #232120;
+  --tangi-app-box: #2f2c2a;
+  --tangi-app-button: #312e2b;
+  --tangi-app-dark-box: #292725;
+  --tangi-app-darker-box: #1b1918;
+  --tangi-app-divider: #5b5650;
+  --tangi-app-focus: #181615;
+  --tangi-app-input: #2a2826;
+  --tangi-app-light-box: #383532;
+  --tangi-app-line: #4b4641;
+  --tangi-app-overlay: #312e2b;
+  --tangi-ink: #f5f2ee;
+  --tangi-ink-dull: #cbc5be;
+  --tangi-ink-faint: #9a938b;
+  --tangi-recording: #722f00;
+  --tangi-recording-hover: #8a3b08;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-greys="neutral"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-greys="neutral"],
+[data-tangi-greys="neutral"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-app: #1e1e21;
+  --tangi-app-box: #2a2a2e;
+  --tangi-app-button: #2c2c30;
+  --tangi-app-dark-box: #242428;
+  --tangi-app-darker-box: #17171a;
+  --tangi-app-divider: #55555b;
+  --tangi-app-focus: #141416;
+  --tangi-app-input: #252529;
+  --tangi-app-light-box: #323237;
+  --tangi-app-line: #44444a;
+  --tangi-app-overlay: #2c2c30;
+  --tangi-ink: #f2f2f5;
+  --tangi-ink-dull: #c4c4cb;
+  --tangi-ink-faint: #909097;
+  --tangi-recording: #722f00;
+  --tangi-recording-hover: #8a3b08;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-greys="hint"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-greys="hint"],
+[data-tangi-greys="hint"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-app: #212020;
+  --tangi-app-box: #2c2b2a;
+  --tangi-app-button: #2f2d2c;
+  --tangi-app-dark-box: #272625;
+  --tangi-app-darker-box: #1a1919;
+  --tangi-app-divider: #585553;
+  --tangi-app-focus: #171616;
+  --tangi-app-input: #282726;
+  --tangi-app-light-box: #363433;
+  --tangi-app-line: #484544;
+  --tangi-app-overlay: #2f2d2c;
+  --tangi-ink: #f4f3f1;
+  --tangi-ink-dull: #c9c6c2;
+  --tangi-ink-faint: #96928e;
+  --tangi-recording: #722f00;
+  --tangi-recording-hover: #8a3b08;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}
+
+:is(.tangi-dark, [data-theme="dark"])[data-tangi-greys="warm"],
+:is(.tangi-dark, [data-theme="dark"]) [data-tangi-greys="warm"],
+[data-tangi-greys="warm"] :is(.tangi-dark, [data-theme="dark"]) {
+  --tangi-app: #26221f;
+  --tangi-app-box: #322d29;
+  --tangi-app-button: #34302b;
+  --tangi-app-dark-box: #2c2724;
+  --tangi-app-darker-box: #1d1a17;
+  --tangi-app-divider: #5f5850;
+  --tangi-app-focus: #1a1714;
+  --tangi-app-input: #2d2925;
+  --tangi-app-light-box: #3b3531;
+  --tangi-app-line: #504840;
+  --tangi-app-overlay: #34302b;
+  --tangi-ink: #f7f2ec;
+  --tangi-ink-dull: #cfc6bc;
+  --tangi-ink-faint: #9e948a;
+  --tangi-recording: #722f00;
+  --tangi-recording-hover: #8a3b08;
+  --tangi-splash: var(--tangi-accent-bright);
+  --tangi-sidebar: var(--tangi-app);
+  --tangi-brown: var(--tangi-app-box);
+  --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
+  --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
+  --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
+  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-line-soft: color-mix(in srgb, var(--tangi-app-line) 60%, transparent);
+  --tangi-outline-line: var(--tangi-app-line);
+  --tangi-sidebar-line: var(--tangi-app-line);
+  --tangi-app-overlay-shade: var(--tangi-app-dark-box);
+  --tangi-app-selected-item: var(--tangi-app-selected);
+  --tangi-sidebar-box: var(--tangi-app-box);
+  --tangi-sidebar-ink: var(--tangi-ink);
+  --tangi-sidebar-ink-dull: var(--tangi-ink-dull);
+  --tangi-sidebar-ink-faint: var(--tangi-ink-faint);
+  --tangi-sidebar-button: var(--tangi-app-hover);
+  --tangi-sidebar-selected: var(--tangi-app-selected);
+  --tangi-row-hover: var(--tangi-app-hover);
+  --tangi-row-selected: var(--tangi-app-selected);
+  --tangi-menu-ink: var(--tangi-ink);
+  --tangi-menu-hover: var(--tangi-app-hover);
+  --tangi-menu-selected: var(--tangi-app-selected);
+  --tangi-bubble: var(--tangi-app-box);
+  --tangi-bubble-ink: var(--tangi-ink-dull);
+  --tangi-status-warning: var(--tangi-amber);
+  --tangi-status-info: var(--tangi-blue);
+}

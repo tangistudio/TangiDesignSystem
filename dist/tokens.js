@@ -1420,8 +1420,406 @@ export const tokens = {
         "text": "code-punct",
         "on": "code-bg",
         "ratio": 9.1
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink",
+        "on": "app",
+        "ratio": 15.97
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 16.8
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 6.93
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 7.29
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 4.89
+      },
+      {
+        "theme": "light",
+        "greys": "soft",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 5.14
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink",
+        "on": "app",
+        "ratio": 14.37
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 12.42
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 9.37
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 8.1
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 5.28
+      },
+      {
+        "theme": "dark",
+        "greys": "soft",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 4.57
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink",
+        "on": "app",
+        "ratio": 15.32
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 16.83
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 6.73
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 7.39
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 4.81
+      },
+      {
+        "theme": "light",
+        "greys": "neutral",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 5.29
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink",
+        "on": "app",
+        "ratio": 14.88
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 12.79
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 9.59
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 8.24
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 5.24
+      },
+      {
+        "theme": "dark",
+        "greys": "neutral",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 4.51
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink",
+        "on": "app",
+        "ratio": 15.83
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 16.83
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 6.99
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 7.43
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 4.92
+      },
+      {
+        "theme": "light",
+        "greys": "hint",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 5.23
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink",
+        "on": "app",
+        "ratio": 14.66
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 12.74
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 9.55
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 8.3
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 5.26
+      },
+      {
+        "theme": "dark",
+        "greys": "hint",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 4.58
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink",
+        "on": "app",
+        "ratio": 15.81
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 16.75
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 6.93
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 7.35
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 4.88
+      },
+      {
+        "theme": "light",
+        "greys": "warm",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 5.17
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink",
+        "on": "app",
+        "ratio": 14.17
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink",
+        "on": "app-box",
+        "ratio": 12.23
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink-dull",
+        "on": "app",
+        "ratio": 9.36
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink-dull",
+        "on": "app-box",
+        "ratio": 8.07
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink-faint",
+        "on": "app",
+        "ratio": 5.3
+      },
+      {
+        "theme": "dark",
+        "greys": "warm",
+        "text": "ink-faint",
+        "on": "app-box",
+        "ratio": 4.57
       }
     ]
+  },
+  "themes": {
+    "list": [
+      "tangi",
+      "blue",
+      "teal",
+      "green",
+      "amber",
+      "red",
+      "pink",
+      "purple",
+      "stone",
+      "cocoa"
+    ],
+    "greys": [
+      "soft",
+      "neutral",
+      "hint",
+      "warm"
+    ],
+    "accent": {
+      "tangi": {
+        "light": "#e0702f",
+        "dark": "#f59a68"
+      },
+      "blue": {
+        "light": "#3689c9",
+        "dark": "#78bff9"
+      },
+      "teal": {
+        "light": "#029791",
+        "dark": "#51cec7"
+      },
+      "green": {
+        "light": "#4e9652",
+        "dark": "#8aca8b"
+      },
+      "amber": {
+        "light": "#aa7906",
+        "dark": "#dcaf61"
+      },
+      "red": {
+        "light": "#c36259",
+        "dark": "#f69c91"
+      },
+      "pink": {
+        "light": "#ba618e",
+        "dark": "#ed9ac1"
+      },
+      "purple": {
+        "light": "#8f70c3",
+        "dark": "#c2a7f4"
+      },
+      "stone": {
+        "light": "#898279",
+        "dark": "#bcb6ae"
+      },
+      "cocoa": {
+        "light": "#997d6a",
+        "dark": "#ccb1a1"
+      }
+    }
   }
 };
 

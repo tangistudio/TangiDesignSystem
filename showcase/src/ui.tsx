@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
@@ -246,4 +246,25 @@ export function Tokens({ items }: { items: [string, string][] }) {
       ))}
     </div>
   );
+}
+
+/** The showcase's colour theme and grey tone, set on <html> like an app would (data-tangi-theme, data-tangi-greys). */
+const THEME_KEY = "tangi-showcase:colour-theme";
+const GREYS_KEY = "tangi-showcase:greys";
+export function applyShowcaseTheme(theme = localStorage.getItem(THEME_KEY) ?? "tangi", greys = localStorage.getItem(GREYS_KEY) ?? "") {
+  const r = document.documentElement;
+  if (theme === "tangi") delete r.dataset.tangiTheme;
+  else r.dataset.tangiTheme = theme;
+  if (greys) r.dataset.tangiGreys = greys;
+  else delete r.dataset.tangiGreys;
+}
+export function useShowcaseTheme() {
+  const [theme, setThemeState] = useState(() => localStorage.getItem(THEME_KEY) ?? "tangi");
+  const [greys, setGreysState] = useState(() => localStorage.getItem(GREYS_KEY) ?? "");
+  useEffect(() => {
+    localStorage.setItem(THEME_KEY, theme);
+    localStorage.setItem(GREYS_KEY, greys);
+    applyShowcaseTheme(theme, greys);
+  }, [theme, greys]);
+  return { theme, setTheme: setThemeState, greys, setGreys: setGreysState };
 }

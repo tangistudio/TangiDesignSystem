@@ -138,14 +138,14 @@ export function ContextMenu({ children, menu, label, width = 220 }) {
             }), at && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => ({ left: at.x, right: at.x, top: at.y - GAP, bottom: at.y - GAP }), side: "bottom", align: "start", onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: menu }, `${at.x},${at.y}`) }))] }));
 }
 /** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
-export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, }) {
+export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, description, }) {
     const { close } = useContext(MenuContext);
     return (_jsxs("button", { type: "button", role: "menuitem", tabIndex: -1, "aria-disabled": disabled || undefined, className: "tg-menu__item", "data-danger": danger || undefined, onClick: () => {
             if (disabled)
                 return;
             close(true);
             onSelect?.();
-        }, children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: children }), keys && _jsx("span", { className: "tg-menu__keys", children: keys })] }));
+        }, children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), description ? (_jsxs("span", { className: "tg-menu__label tg-menu__label--two", children: [children, _jsx("span", { className: "tg-menu__description", children: description })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), keys && _jsx("span", { className: "tg-menu__keys", children: keys })] }));
 }
 /** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
 export function MenuSub({ icon: I, label, children, width = 200 }) {

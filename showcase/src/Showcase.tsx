@@ -46,6 +46,9 @@ import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } fro
 import { Illustrations } from "./pages/illustrations";
 import { VoiceCheck } from "./pages/voiceCheck";
 import { VoiceVs } from "./pages/voiceVs";
+import { applyShowcaseTheme } from "./ui";
+
+applyShowcaseTheme();
 
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";

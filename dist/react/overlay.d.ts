@@ -45,13 +45,15 @@ export declare function ContextMenu({ children, menu, label, width }: {
     width?: number;
 }): import("react").JSX.Element;
 /** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
-export declare function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, }: {
+export declare function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, description, }: {
     icon?: IconLike;
     children: ReactNode;
     onSelect?: () => void;
     danger?: boolean;
     disabled?: boolean;
     keys?: ReactNode;
+    /** A second, quieter line under the label ("Dynamic, with real rhythm"). */
+    description?: ReactNode;
 }): import("react").JSX.Element;
 /** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
 export declare function MenuSub({ icon: I, label, children, width }: {

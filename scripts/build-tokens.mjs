@@ -149,6 +149,50 @@ ${themeBlock("dark")}
 }
 `;
 
+// ---------- Colour themes and grey tones ----------
+// A theme swaps the accent family for its hue's palette steps; grey tones swap the surfaces and text. Both re-declare
+// every tint and alias too, because a var() inside a custom property is resolved where it's declared.
+const TH = t.themes;
+const accentHex = (hue, theme, key) => {
+  const step = TH.accent[theme][key];
+  if (typeof step === "string") return step;
+  const hex = ramps[`${hue}-${step}`];
+  if (!hex) fail(`themes: no ramp step ${hue}-${step}`);
+  return hex;
+};
+const dependents = (theme) =>
+  Object.entries(colors)
+    .filter(([, tok]) => tok.kind === "alias" || tok.tint)
+    .map(([n, tok]) => `  ${v("color", n)}: ${cssValue(tok, theme)};`)
+    .join("\n");
+const DARK = `:is(.tangi-dark, [data-theme="dark"])`;
+const LIGHT = `:is(.tangi-light, [data-theme="light"])`;
+const themeRules = [];
+for (const theme of THEMES) {
+  for (const hue of TH.list.filter((h) => h !== "tangi")) {
+    if (!hues[hue]) fail(`themes: "${hue}" isn't a palette hue`);
+    const sel = `[data-tangi-theme="${hue}"]`;
+    const selector = theme === "light" ? `${sel},\n${sel} ${LIGHT}` : `${DARK}${sel},\n${DARK} ${sel},\n${sel} ${DARK}`;
+    const accents = Object.keys(TH.accent[theme]).map((k) => `  ${v("color", k)}: ${accentHex(hue, theme, k)};`).join("\n");
+    themeRules.push(`${selector} {\n${accents}\n${dependents(theme)}\n}`);
+  }
+  for (const [name, set] of Object.entries(TH.greys)) {
+    for (const k of Object.keys(set[theme])) if (!colors[k] || colors[k].kind !== "core" || colors[k].tint) fail(`themes.greys.${name}: "${k}" isn't a plain core colour`);
+    const explicit = `[data-tangi-greys="${name}"]`;
+    // The colour themes take the soft greys unless greys are picked; Tangi keeps its own warm surfaces.
+    const byDefault = name === TH.defaultGreys ? `[data-tangi-theme]:not([data-tangi-theme="tangi"]):not([data-tangi-greys])` : null;
+    const sels = [explicit, byDefault].filter(Boolean);
+    const selector = theme === "light" ? sels.flatMap((x) => [x, `${x} ${LIGHT}`]).join(",\n") : sels.flatMap((x) => [`${DARK}${x}`, `${DARK} ${x}`, `${x} ${DARK}`]).join(",\n");
+    const vals = Object.entries(set[theme]).map(([k, hex]) => `  ${v("color", k)}: ${hex};`).join("\n");
+    themeRules.push(`${selector} {\n${vals}\n${dependents(theme)}\n}`);
+  }
+}
+const themesCss = `${banner}
+/* Colour themes and grey tones. Included in styles.css and tailwind.css.
+   <html data-tangi-theme="blue" data-tangi-greys="neutral"> — themes: ${TH.list.join(", ")}; greys: ${Object.keys(TH.greys).join(", ")}. */
+${themeRules.join("\n\n")}
+`;
+
 // Tailwind v4: `inline` makes utilities read --tangi-* directly, so switching the theme class on any subtree works.
 const tw = (prefix, group, names = Object.keys(t[group])) => names.map((n) => `  --${prefix}${n}: var(${v(group, n)});`).join("\n");
 const tailwindCss = `${banner}
@@ -206,8 +250,16 @@ for (const theme of THEMES)
     const ratio = contrast(flatten(colors[f][theme], page), flatten(colors[b][theme], page));
     contrastChecks.push({ theme, text: f, on: b, ratio: Math.round(ratio * 100) / 100 });
   }
+// Grey tones follow the same rule: every text colour on the page and on cards.
+for (const [name, set] of Object.entries(t.themes.greys))
+  for (const theme of THEMES)
+    for (const f of ["ink", "ink-dull", "ink-faint"])
+      for (const b of ["app", "app-box"]) {
+        const ratio = contrast(set[theme][f], set[theme][b]);
+        contrastChecks.push({ theme, greys: name, text: f, on: b, ratio: Math.round(ratio * 100) / 100 });
+      }
 const failing = contrastChecks.filter((c) => c.ratio < 4.5);
-if (failing.length) fail(`contrast below AA (4.5:1): ${failing.map((c) => `${c.text} on ${c.on} (${c.theme}) ${c.ratio}`).join(", ")}`);
+if (failing.length) fail(`contrast below AA (4.5:1): ${failing.map((c) => `${c.text} on ${c.on} (${c.greys ? `${c.greys} greys, ` : ""}${c.theme}) ${c.ratio}`).join(", ")}`);
 
 // ---------- JS / JSON ----------
 const pick = (group, key) => Object.fromEntries(Object.entries(t[group]).filter(([, tok]) => tok[key] !== undefined).map(([n, tok]) => [n, tok[key]]));
@@ -239,6 +291,11 @@ const data = {
   motion: pick("motion", "value"),
   motionMeta: pick("motion", "use"),
   contrast: { level: "AA", min: 4.5, checks: contrastChecks },
+  themes: {
+    list: TH.list,
+    greys: Object.keys(TH.greys),
+    accent: Object.fromEntries(TH.list.map((h) => [h, Object.fromEntries(THEMES.map((th) => [th, h === "tangi" ? colors.accent[th] : accentHex(h, th, "accent")]))])),
+  },
 };
 const json = JSON.stringify(data, null, 2);
 const tokensJs = `${banner.replace("/*", "//").replace(" */", "")}export const tokens = ${json};
@@ -260,12 +317,13 @@ export declare function cssVar(name: ColorToken | BrandToken | \`\${"font" | "te
 // Overwrite in place rather than deleting dist/: linked projects' dev servers read these files while we build.
 mkdirSync(dist, { recursive: true });
 writeFileSync(join(dist, "tokens.css"), tokensCss);
+writeFileSync(join(dist, "themes.css"), themesCss);
 writeFileSync(join(dist, "tailwind.css"), tailwindCss);
 writeFileSync(join(dist, "tokens.js"), tokensJs);
 writeFileSync(join(dist, "tokens.d.ts"), tokensDts);
 writeFileSync(join(dist, "tokens.json"), json + "\n");
 for (const f of ["fonts.css", "base.css", "components.css", "pieces.css", "icons.css"]) copyFileSync(join(root, "src/css", f), join(dist, f));
-writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./fonts.css";\n@import "./base.css";\n@import "./components.css";\n@import "./pieces.css";\n@import "./icons.css";\n`);
+writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./themes.css";\n@import "./fonts.css";\n@import "./base.css";\n@import "./components.css";\n@import "./pieces.css";\n@import "./icons.css";\n`);
 
 const n = (k) => Object.values(colors).filter((c) => c.kind === k).length;
 console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(ramps).length} ramp, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);

@@ -1135,6 +1135,52 @@ export declare const tokens: {
     "min": number;
     "checks": object[];
   };
+  "themes": {
+    "list": string[];
+    "greys": string[];
+    "accent": {
+      "tangi": {
+        "light": string;
+        "dark": string;
+      };
+      "blue": {
+        "light": string;
+        "dark": string;
+      };
+      "teal": {
+        "light": string;
+        "dark": string;
+      };
+      "green": {
+        "light": string;
+        "dark": string;
+      };
+      "amber": {
+        "light": string;
+        "dark": string;
+      };
+      "red": {
+        "light": string;
+        "dark": string;
+      };
+      "pink": {
+        "light": string;
+        "dark": string;
+      };
+      "purple": {
+        "light": string;
+        "dark": string;
+      };
+      "stone": {
+        "light": string;
+        "dark": string;
+      };
+      "cocoa": {
+        "light": string;
+        "dark": string;
+      };
+    };
+  };
 };
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;

@@ -35,6 +35,7 @@
     "./styles.css": "./dist/styles.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
+    "./themes.css": "./dist/themes.css",
     "./icons.css": "./dist/icons.css",
     "./fonts.css": "./dist/fonts.css",
     "./assets/*": "./assets/*",

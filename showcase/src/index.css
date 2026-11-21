@@ -438,13 +438,6 @@
   outline: 2px solid var(--tangi-accent);
   outline-offset: 2px;
 }
-/* States: the theme dots swap the accent inside the swatches, so selected and pressed show that theme. */
-.ds-themed .tangi-light {
-  --tangi-accent: var(--ds-accent-light);
-}
-.ds-themed .tangi-dark {
-  --tangi-accent: var(--ds-accent-dark);
-}
 .ds-swatch-half {
   font: inherit;
   color: inherit;

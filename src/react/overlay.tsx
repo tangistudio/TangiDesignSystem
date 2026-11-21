@@ -299,6 +299,7 @@ export function MenuItem({
   danger,
   disabled,
   keys,
+  description,
 }: {
   icon?: IconLike;
   children: ReactNode;
@@ -306,6 +307,8 @@ export function MenuItem({
   danger?: boolean;
   disabled?: boolean;
   keys?: ReactNode;
+  /** A second, quieter line under the label ("Dynamic, with real rhythm"). */
+  description?: ReactNode;
 }) {
   const { close } = useContext(MenuContext);
   return (
@@ -323,7 +326,14 @@ export function MenuItem({
       }}
     >
       {I ? <I /> : <span className="tg-menu__gap" />}
-      <span className="tg-menu__label">{children}</span>
+      {description ? (
+        <span className="tg-menu__label tg-menu__label--two">
+          {children}
+          <span className="tg-menu__description">{description}</span>
+        </span>
+      ) : (
+        <span className="tg-menu__label">{children}</span>
+      )}
       {keys && <span className="tg-menu__keys">{keys}</span>}
     </button>
   );

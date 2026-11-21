@@ -1,10 +1,12 @@
 import { type ReactNode } from "react";
-/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead. */
+/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead.
+ *  `description` adds a second, quieter line ("Dynamic, with real rhythm · English"); with it the picture grows to 32 px. */
 export type PickerOption<T extends string> = {
     value: T;
     label: string;
     icon?: ReactNode;
     avatar?: string;
+    description?: ReactNode;
 };
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the

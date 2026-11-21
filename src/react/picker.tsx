@@ -4,8 +4,9 @@ import { Button, cx } from "./components.js";
 import { Picked } from "./controls.js";
 import { CaretDown } from "./icons.js";
 
-/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead. */
-export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string };
+/** `icon` leads the row in an 18 px box; `avatar` (an image URL) leads it as a 28 px circle instead.
+ *  `description` adds a second, quieter line ("Dynamic, with real rhythm · English"); with it the picture grows to 32 px. */
+export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string; description?: ReactNode };
 
 const GAP = 8;
 const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
@@ -131,6 +132,7 @@ export function Picker<T extends string>({
                     role="option"
                     aria-selected={on}
                     className="tg-option tg-picker__option"
+                    data-two={o.description ? "" : undefined}
                     onClick={() => {
                       onChange(o.value);
                       close();
@@ -143,7 +145,14 @@ export function Picker<T extends string>({
                     ) : (
                       o.icon && <span className="tg-menu__media">{o.icon}</span>
                     )}
-                    <span className="tg-option__label">{o.label}</span>
+                    {o.description ? (
+                      <span className="tg-option__label tg-menu__label--two">
+                        {o.label}
+                        <span className="tg-menu__description">{o.description}</span>
+                      </span>
+                    ) : (
+                      <span className="tg-option__label">{o.label}</span>
+                    )}
                     {on && <Picked />}
                   </button>
                 );

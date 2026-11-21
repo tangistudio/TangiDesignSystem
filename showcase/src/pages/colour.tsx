@@ -1,7 +1,7 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Switch, ThemeTile, ThemeTiles, Tile, Tooltip, type Tone } from "@tangi/design/react";
-import { BothThemes, Page, Section, Swatch, colorNames, meta } from "../ui";
+import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Segmented, Switch, ThemeTile, ThemeTiles, Tile, Tooltip, type Tone } from "@tangi/design/react";
+import { BothThemes, Page, Section, Swatch, colorNames, meta, useShowcaseTheme } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
 const group = (g: string) => colorNames.filter((n) => meta(n)?.group === g);
@@ -119,37 +119,49 @@ export function Brand() {
 const INTRO: Record<string, string> = {
   Text: "Each colour has a light and a dark version. The app swaps them with the theme.",
   Surfaces: "The page, the cards on it and the sunken spots inside them.",
-  States: "Hover, selected and pressed. Selected and pressed follow the theme: pick one to see them.",
+  States: "Hover, selected and pressed. All three follow the theme.",
   Lines: "Borders and dividers.",
   Status: "Saved, careful, problem and info.",
 };
 
-/** The colour themes apps offer (Tangi Voice: Settings → Look → Theme). Each uses its hue's 600 in light and 400 in dark. */
-const THEMES = [["tangi", "Tangi"], ...(["blue", "teal", "green", "amber", "red", "pink", "purple", "stone", "cocoa"] as const).map((h) => [h, h[0].toUpperCase() + h.slice(1)])] as [string, string][];
-const ramp = tokens.palette.ramp as unknown as Record<string, string>;
-const themeAccent = (id: string, theme: "light" | "dark") => (id === "tangi" ? tokens.color[theme].accent : ramp[`${id}-${theme === "light" ? 600 : 400}`]);
+/** The colour themes and grey tones from tokens (data-tangi-theme, data-tangi-greys). Picking one changes the whole showcase. */
+const THEMES = tokens.themes.list.map((h) => [h, h[0].toUpperCase() + h.slice(1)]) as [string, string][];
+const GREYS = tokens.themes.greys;
 
-/** The States section's theme picker: the same ThemeTiles as Settings → Look, no new pattern. */
-function ThemePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+function ThemePicker() {
+  const { theme, setTheme, greys, setGreys } = useShowcaseTheme();
   return (
-    <ThemeTiles className="mb-4" style={{ gridTemplateColumns: "repeat(10, minmax(0, 1fr))" }}>
-      {THEMES.map(([id, name]) => (
-        <ThemeTile
-          key={id}
-          name={name}
-          colors={{ strong: id === "tangi" ? "var(--tangi-accent-bright)" : themeAccent(id, "light") }}
-          selected={value === id}
-          onClick={() => onChange(id)}
+    <Section
+      title="Themes"
+      intro="A theme changes the accent. Grey tones change the surfaces behind it. Pick one to see every page in it."
+      actions={
+        <Segmented<string>
+          label="Grey tones"
+          value={greys || (theme === "tangi" ? "tangi" : "soft")}
+          onChange={(g) => setGreys(g === "tangi" ? "" : g)}
+          options={[...(theme === "tangi" ? [{ value: "tangi", label: "Tangi's own" }] : []), ...GREYS.map((g) => ({ value: g, label: g[0].toUpperCase() + g.slice(1) }))]}
         />
-      ))}
-    </ThemeTiles>
+      }
+    >
+      <ThemeTiles style={{ gridTemplateColumns: "repeat(10, minmax(0, 1fr))" }}>
+        {THEMES.map(([id, name]) => (
+          <ThemeTile
+            key={id}
+            name={name}
+            colors={{ strong: id === "tangi" ? "var(--tangi-accent-bright)" : tokens.themes.accent[id as keyof typeof tokens.themes.accent].light }}
+            selected={theme === id}
+            onClick={() => setTheme(id)}
+          />
+        ))}
+      </ThemeTiles>
+    </Section>
   );
 }
 
 export function Interface() {
-  const [theme, setTheme] = useState("tangi");
   return (
     <Page title="Interface">
+      <ThemePicker />
       <BothThemes>
         <div className="bg-app flex text-sm">
           <div className="w-28 space-y-1 py-1 pr-3">
@@ -170,11 +182,7 @@ export function Interface() {
       <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with a faint edge, and cards sit on it.</p>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
         <Section key={g} title={g} intro={INTRO[g]}>
-          {g === "States" && <ThemePicker value={theme} onChange={setTheme} />}
-          <div
-            className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3${g === "States" ? " ds-themed" : ""}`}
-            style={g === "States" ? ({ "--ds-accent-light": themeAccent(theme, "light"), "--ds-accent-dark": themeAccent(theme, "dark") } as CSSProperties) : undefined}
-          >
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group(g).map((n) => (
               <Swatch key={n} name={n} kind={g} />
             ))}
