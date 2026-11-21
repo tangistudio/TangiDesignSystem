@@ -519,8 +519,9 @@ const DECIDED: [string, string][] = [
   ["Empty pages", "Neither: new doodle-outline illustrations per app, designed by Sepideh"],
   ["Picked icons", "The picked thing's icon turns the theme colour, everywhere (nav, picker rows, tabs)"],
   ["Top navigation", "Fully round items, like buttons"],
-  ["Card hover", "Trying in Voice: accent wash at three strengths vs a wash of ink"],
-  ["Confirm dialog", "Trying in Voice: Voice's look with the menu's shadow and dark surface"],
+  ["Card hover", "Accent wash, 2 steps (10% light, 12% dark)"],
+  ["Confirm dialog", "Voice's look with the menu's shadow (and the lighter surface in dark)"],
+  ["Corners", "All round: every control you click or type in is fully round; cards, menus, dialogs, tiles stay 24 px"],
 ];
 const DONE = new Set(["confirm", "picker-trigger", "picker-open", "buttons", "buttons-secondary", "menu", "settings-row", "theme-tiles", "page-header", "tooltip", "toast-success", "toast-problem", "pills", "empty-state", "list-hover", "rail"]);
 

@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-11-21T08:27:32.636844",
+  "savedAt": "2026-11-21T08:40:46.410955",
   "note": "Decided by Sepideh on Nov 21 (chat). Rows still open stay on the page.",
   "picks": [
     {
@@ -160,15 +160,21 @@
     },
     {
       "id": "card-hover",
-      "group": "Try these",
+      "group": "Components",
       "title": "Card hover",
-      "pick": "pending: Voice Design option (accent 1/2/3 steps vs ink wash)"
+      "pick": "accent 10% light / 12% dark"
     },
     {
       "id": "c-confirm",
       "group": "Components",
       "title": "Confirm dialog",
-      "pick": "pending: Voice's look with menu shadow + dark lighter surface/edge, as a Voice Design option"
+      "pick": "Voice's look + menu shadow; dark on app-light-box with 1px light edge"
+    },
+    {
+      "id": "corners",
+      "group": "Components",
+      "title": "Corners",
+      "pick": "all round: segmented (track+options), inputs, search, nav items, tabs, buttons, picker pills = 9999px; surfaces 24px"
     }
   ]
 }
