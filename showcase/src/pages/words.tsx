@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, COMPUTER_WORDS, Table } from "@tangi/design/react";
+import { COMPUTER_WORDS, Table } from "@tangi/design/react";
 import guidelines from "../../../GUIDELINES.md?raw";
 import { Page, Section } from "../ui";
 import { ExampleCard, SayNot } from "./docs";
@@ -50,8 +50,8 @@ const GROUPS: { title: string; rules: Rule[] }[] = [
     rules: [
       { title: "One sentence per line", line: "Short enough to fit on one line.", say: "Your clip is ready.", not: "Your clip is ready \u2014 find it in History." },
       { title: "No comma before and, or, but", line: "No em dashes either.", say: "Play it back or save it.", not: "Play it back, or save it." },
-      { title: "Sentence case", line: "Buttons too.", say: <Button size="sm">Start recording</Button>, not: "Start Recording" },
-      { title: "A real ellipsis", line: "While something runs.", say: "Generating\u2026", not: "Generating..." },
+      { title: "Sentence case", line: "Only the first word gets a capital, buttons too.", say: "Start recording", not: "Start Recording" },
+      { title: "While it works", line: "Say what's happening, with \u2026 at the end.", say: "Making your clip\u2026", not: "Please wait" },
     ],
   },
 ];
