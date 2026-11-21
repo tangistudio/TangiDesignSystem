@@ -20,10 +20,11 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
   { n: "tiny", weight: 600, sample: "⌘ K · EN · +2", where: "Inside key caps, the language code on a voice, the +2 on stacked avatars." },
 ];
 
-const FONTS: { name: string; where: string; fonts: [string, string, string][] }[] = [
-  { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app", "System font"], ["mono", "npx tangi-design", "System mono"]] },
-  { name: "Landing pages", where: "Bricolage Grotesque for headlines, DM Sans for the text under them.", fonts: [["display", "Sound like you.", "Bricolage Grotesque"], ["landing", "Make clips in your own voice.", "DM Sans"]] },
-  { name: "Handwriting", where: "Speech bubbles, captions and little notes, in the apps and on landing pages.", fonts: [["note", "See you soon!", "Pangolin"]] },
+/** The fonts the package ships: one card each, the font shown in itself. */
+const SHIPPED: { token: string; font: string; where: string; sample: string; size: string }[] = [
+  { token: "display", font: "Bricolage Grotesque", where: "Landing headlines", sample: "Sound like you.", size: "text-3xl" },
+  { token: "landing", font: "DM Sans", where: "Landing text under them", sample: "Make clips in your own voice.", size: "text-lg" },
+  { token: "note", font: "Pangolin", where: "Handwriting, apps and landing", sample: "See you soon!", size: "text-2xl" },
 ];
 
 /** What font-sans and font-mono become on each computer. */
@@ -34,8 +35,8 @@ const SYSTEM_FONTS = [
 ];
 const systemColumns = [
   { key: "os", label: "Computer", width: 140, render: (r: (typeof SYSTEM_FONTS)[number]) => r.os },
-  { key: "sans", label: "font-sans", wrap: true, render: (r: (typeof SYSTEM_FONTS)[number]) => r.sans },
-  { key: "mono", label: "font-mono", render: (r: (typeof SYSTEM_FONTS)[number]) => r.mono },
+  { key: "sans", label: "Text · font-sans", wrap: true, render: (r: (typeof SYSTEM_FONTS)[number]) => r.sans },
+  { key: "mono", label: "Code · font-mono", render: (r: (typeof SYSTEM_FONTS)[number]) => r.mono },
 ];
 
 /** Other languages: any script the system font doesn't do justice gets its own font, only for its letters. */
@@ -73,26 +74,26 @@ export function Type() {
           ))}
         </div>
       </Section>
-      <Section title="Fonts" intro="Each computer's own font in the apps. Landing pages add two of their own. Handwriting is Pangolin everywhere.">
+      <Section title="App fonts" intro="Each computer's own font.">
+        <Table label="App fonts on each computer" columns={systemColumns} rows={SYSTEM_FONTS} rowKey={(r) => r.os} />
+      </Section>
+      <Section title="Landing and handwriting fonts" intro="Shipped with the package. They load only where they're used.">
         <div className="grid gap-3 md:grid-cols-3">
-          {FONTS.map((f) => (
-            <div key={f.name} className="ds-card">
-              <div className="ds-card__stage flex h-28 flex-col items-center justify-center gap-1 px-3 text-center">
-                {f.fonts.map(([n, sample]) => (
-                  <div key={n} style={{ fontFamily: fonts[n] }} className={n === "display" ? "text-3xl" : n === "note" ? "text-2xl" : "text-lg"}>
-                    {sample}
-                  </div>
-                ))}
+          {SHIPPED.map((f) => (
+            <div key={f.token} className="ds-card">
+              <div className="ds-card__stage flex h-28 items-center justify-center px-3 text-center">
+                <div style={{ fontFamily: fonts[f.token] }} className={f.size}>
+                  {f.sample}
+                </div>
               </div>
               <div className="ds-card__body text-sm">
-                <div className="font-medium">{f.name}</div>
+                <div className="font-medium">{f.font}</div>
                 <div className="text-ink-dull mt-1 text-xs">{f.where}</div>
-                <code className="text-ink-faint mt-1 block text-tiny">{f.fonts.map(([n, , real]) => `font-${n} (${real})`).join(" · ")}</code>
+                <code className="text-ink-faint mt-1 block text-tiny">font-{f.token}</code>
               </div>
             </div>
           ))}
         </div>
-        <Table className="mt-4" label="System fonts on each computer" columns={systemColumns} rows={SYSTEM_FONTS} rowKey={(r) => r.os} />
       </Section>
       <Section title="Other languages" intro="Names and scripts can be in any language. Each script gets the font that reads best, only for its own letters.">
         <div className="grid gap-3 md:grid-cols-3">

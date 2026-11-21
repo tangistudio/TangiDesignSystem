@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: Type page tidied.** App fonts (the Mac / Windows / Linux table) come first, then one row of cards for the fonts the package ships (Bricolage Grotesque, DM Sans, Pangolin). Nothing to change in projects.
 - **Showcase: Voice & words regrouped** into Less text, Tone, Messages and Punctuation. Every rule is a title, one line and a Say / Not example. Nothing to change in projects.
 - **System fonts on each computer, written down.** `font-sans` is SF Pro on a Mac, Segoe UI on Windows and the desktop's font on Linux; `font-mono` adds DejaVu Sans Mono and Liberation Mono so Linux gets a known code font. The Type page shows a table of them. Nothing to change in projects.
 - **Controls inside `.tg-field-box`** now get the on-card control fill (ink 6%, hover 10%), like panels and dialogs, so a secondary button or picker in a text box no longer nearly matches the box in dark. **Migration:** delete any local `--tg-control` override on field boxes.
