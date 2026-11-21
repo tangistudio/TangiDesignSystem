@@ -61,7 +61,6 @@ export const COMPONENTS: Record<string, Finding> = {
   QualityMenu: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (QualityPicker.tsx), not this one." },
   LanguageMenu: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (LanguagePicker.tsx), not this one." },
   Walkthrough: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (RecordTips.tsx), not this one." },
-  ScriptText: { tag: "unused", note: "Text that switches to Shabnam and right to left by itself when it holds Persian or Arabic. Voice does this its own way." },
   LtrPill: { tag: "unused", note: "Keeps a number, size or shortcut reading left to right inside right-to-left text. No app uses it yet." },
 };
 
@@ -94,7 +93,7 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   tree: ["Tree"],
   splits: ["Split"],
   code: ["CodeBlock"],
-  type: ["ScriptText", "LtrPill"],
+  type: ["LtrPill"],
 };
 
 /** Inconsistencies found on Nov 17: things that disagree with each other or with GUIDELINES, by page id. */
