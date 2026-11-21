@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Three picture styles.** GUIDELINES now names them: flat (tangerines, friends, icons), soft 3D like clay (illustrations), drawings (doodle outlines for empty pages and landing-page touches). Showcase: the Illustrations page shows only illustrations; the painted pair, the logos, the fruit friends and the cast are on their own pages. No code changes needed.
+
 - **Words that change with the computer.** New `OS`, `computer` ("Mac" / "PC" / "computer"), `fileManager` (Finder / File Explorer / Files), `micSettings`, plus `COMPUTER_WORDS` and `wordsFor(os)` for all of them. `Keys` and `keyLabel` take `os` to show another computer's keys, and spell out Shift and Backspace on Windows and Linux. Showcase: a Mac / Windows / Linux switch on Shortcuts and a table on Voice & words. **Migration:** delete your own platform words file and import these from `@tangi/design/react`.
 
 - **Picker groups.** `Picker` takes `groups` (`{ title, options, foldable }`) for rows in titled groups; a `foldable` group ("AI voices · 9") folds open from its title and starts open when it holds the pick. Works with `footer`. No code changes needed; a voice picker can now be the package `Picker`.
