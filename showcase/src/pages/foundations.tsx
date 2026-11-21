@@ -119,14 +119,6 @@ export function Shape() {
           ))}
         </div>
       </Section>
-      <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Pick the radius by job, never by eye.</li>
-          <li>Every big surface uses card: panels, cards, dialogs, tiles, bubbles.</li>
-          <li>Flat by default. Only things that float get a shadow.</li>
-          <li>Space in 4 px steps. Panels pad 20 px, dialogs 24 px.</li>
-        </ul>
-      </Section>
       <Section title="Elevation" intro="Two kinds: on the page, or above it.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">

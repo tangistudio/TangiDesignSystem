@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: no more Rules lists on pages.** The Shape, Buttons and tangerines pages lost their Rules sections; every rule is in GUIDELINES.md, which is what agents read. GUIDELINES' radius line now includes `rounded-tag` and `rounded-full`, and the tangerines section says to keep their own colours. No code changes needed.
+
 - **New rule: take everything from the package, never copy it.** Added to GUIDELINES.md, the AGENTS.md block and Get started. Don't keep your own copies of components, colour lists, `--tangi-*` values, a bridge that points them at local values, or the package CSS; import them from `@tangi/design` and propose a change if something doesn't fit. **Migration:** if this project has copies like that, delete them and use the package's version (`npx tangi-design check` helps find them).
 
 - **New illustration: the desk with a faint wood grain** (`assets/illustrations/tangi-studio/surfaces/surface-grain.webp`), from the Tangi Studio landing page: the "a little less orange" desk with long, uneven fibres and faint board bands. No code changes needed.

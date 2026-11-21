@@ -86,7 +86,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 
 ## 4. Shape, space and layout
 
-- Radii: `rounded-sm` 4 px for chips, counts and checkboxes; `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 36 px button becomes a pill); `rounded-card` 24 px for every big surface: panels, cards, dialogs, tiles and bubbles (`rounded-2xl` is an old name for it). **Two elevations only:** flat (a line, no shadow) for anything on the page, and floating (a shadow) for menus, dialogs and toasts.
+- Radii: pick by job, never by eye. `rounded-sm` 4 px for checkboxes and tiny drawings; `rounded-tag` 6 px for every small boxed word (tags, counts, feeling and pause pills); `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 36 px button becomes a pill); `rounded-card` 24 px for every big surface: panels, cards, dialogs, tiles and bubbles (`rounded-2xl` is an old name for it); `rounded-full` for search, progress, switches and dots. **Two elevations only:** flat (a line, no shadow) for anything on the page, and floating (a shadow) for menus, dialogs and toasts.
 - Spacing follows Tailwind's 4 px scale. Panels pad 20 px; dialogs 24 px; screens 24–32 px.
 - Centre focused flows (onboarding, empty states) in a column of `max-w-2xl`–`max-w-3xl`. Lists and settings can use `max-w-5xl`.
 - Buttons are flat. Only floating layers (dialogs, menus, a card being dragged) get a shadow (`shadow-dialog`).
@@ -158,6 +158,7 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 - Use them for first runs, empty states, loading and celebrations, not as decoration on every screen.
 - Scenes: `idle` (default; eyes follow the pointer), `watch` (loading), `listen` (reacting to a level), `cheer` (done!), `record` (with the mic).
 - They talk in `SpeechBubble`s in the handwriting font: short, one idea per bubble, taking turns.
+- Keep their own colours: the mascot is illustration and doesn't follow the theme. It's hidden from screen readers and respects reduced motion by default.
 - Avatars are fruit and vegetable friends drawn in the same style (`@tangi/design/assets/avatars/`). Don't draw new characters in another style.
 - `Avatar` shows a voice's picture: generated AI covers (`kind="cover"`) sit in a circle with no outline; uploaded photos (`kind="photo"`) keep a thin 10% black ring; fruit friends (`kind="fruit"`) aren't cropped. While a voice plays (`playing`), covers and fruit glow softly in the accent, photos get a soft accent ring.
 

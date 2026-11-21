@@ -86,15 +86,8 @@ export function Mascot() {
           </Example>
         </div>
       </Section>
-      <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>They talk in speech bubbles, in the handwriting font: short, one idea per bubble, taking turns.</li>
-          <li>Keep their colours: the mascot is illustration, it doesn't follow the theme.</li>
-          <li>They're decorative to screen readers (aria-hidden) and respect reduced motion.</li>
-        </ul>
-        <div className="mt-3">
-          <Code>{`import { TangiPair } from "@tangi/design/react";\n<TangiPair scene="watch" height={93} />`}</Code>
-        </div>
+      <Section title="Use it">
+        <Code>{`import { TangiPair } from "@tangi/design/react";\n<TangiPair scene="watch" height={93} />`}</Code>
       </Section>
     </Page>
   );

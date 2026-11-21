@@ -211,15 +211,6 @@ export function Buttons() {
           </Example>
         </div>
       </Section>
-
-      <Section title="Rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>One primary per screen.</li>
-          <li>Sentence case, a verb first: "Save task", "Start recording".</li>
-          <li>Icon before the words, an arrow or caret after.</li>
-          <li>Two together: the other one first, the main one last.</li>
-        </ul>
-      </Section>
     </Page>
   );
 }
