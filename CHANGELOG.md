@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 0.19.0 · 2026-11-20
+
 - **New illustrations: the things on our desk** (`assets/illustrations/tangi-studio/desk/`), from the Tangi Studio landing page, in the Tangi Voice landing page's clay style (the flowered bowl): a flowered cup of tea, a little potted plant, the flowered bowl of tangerines, and an orange notebook with a pencil or a pen. Each comes seen from above (`tea.webp`) and from the side (`tea-side.webp`), cut out on a clear background. Shown on the showcase's Illustrations page. No code changes needed.
 
 - **More Tangi Studio illustrations, and a rule to keep them all here.** From the Tangi Studio landing pages, all in the clay style: the three tangerines (`tangi-studio/tangerines/`: big, small, baby); the room built from pieces (`tangi-studio/room/`: wall, arched window with a night version, shelf, fiddle-leaf fig, floor lamp); the desk surface in three tones (`tangi-studio/surfaces/`: honey, soft, pale); and the whole clay scenes (`tangi-studio/scenes/`: six desks, kitchen, sofa, each with `-night`, and the hills). The showcase's Illustrations page now has a group for each Tangi Studio folder (the desk things weren't listed before). GUIDELINES now says every illustration made for a Tangi project is kept in `assets/illustrations/`. No code changes needed.
