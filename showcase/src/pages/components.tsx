@@ -19,6 +19,9 @@ import {
   Dialog,
   Dot,
   EmptyState,
+  ClipJarArt,
+  TwoTangerinesMicArt,
+  FolderScriptArt,
   Field,
   Input,
   Keys,
@@ -42,7 +45,6 @@ import {
   Sun,
   Moon,
   Picker,
-  FolderOpen,
   ScriptLine,
   ScriptLines,
   Tooltip,
@@ -263,16 +265,13 @@ export function Cards() {
         title="Empty state"
         use="A screen with nothing in it yet."
         avoid="Errors."
-        note="On its own it fills the page's height. Inside a section of a page, use inline. Your own art replaces the tangerines."
-        code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>\n<EmptyState inline art={<FolderOpen size={48} />} title="No clips in this folder" />`}
+        note="On its own it fills the page's height. Inside a section of a page, use inline. A doodle in art replaces the tangerines; each keeps its own height."
+        code={`<EmptyState title="Start your first project" art={<FolderScriptArt />} action={<Button variant="primary">…</Button>}>…</EmptyState>\n<EmptyState inline art={<ClipJarArt />} title="No clips" />`}
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <EmptyState inline title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
-            Make your first voice and it shows up here.
-          </EmptyState>
-          <EmptyState inline art={<span className="text-ink-faint"><FolderOpen size={48} /></span>} title="No clips in this folder">
-            Clips you move here show up in this list.
-          </EmptyState>
+        <div className="grid gap-6 md:grid-cols-3">
+          <EmptyState inline art={<ClipJarArt />} title="No clips" />
+          <EmptyState inline art={<TwoTangerinesMicArt />} title="No voices" />
+          <EmptyState inline art={<FolderScriptArt />} title="No projects" />
         </div>
       </Example>
     </Page>
