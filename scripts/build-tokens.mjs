@@ -264,8 +264,8 @@ writeFileSync(join(dist, "tailwind.css"), tailwindCss);
 writeFileSync(join(dist, "tokens.js"), tokensJs);
 writeFileSync(join(dist, "tokens.d.ts"), tokensDts);
 writeFileSync(join(dist, "tokens.json"), json + "\n");
-for (const f of ["base.css", "components.css", "pieces.css", "icons.css"]) copyFileSync(join(root, "src/css", f), join(dist, f));
-writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./base.css";\n@import "./components.css";\n@import "./pieces.css";\n@import "./icons.css";\n`);
+for (const f of ["fonts.css", "base.css", "components.css", "pieces.css", "icons.css"]) copyFileSync(join(root, "src/css", f), join(dist, f));
+writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./fonts.css";\n@import "./base.css";\n@import "./components.css";\n@import "./pieces.css";\n@import "./icons.css";\n`);
 
 const n = (k) => Object.values(colors).filter((c) => c.kind === k).length;
 console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(ramps).length} ramp, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);

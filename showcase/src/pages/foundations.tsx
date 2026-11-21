@@ -28,7 +28,7 @@ const FONTS: { name: string; where: string; fonts: [string, string, string][] }[
 
 /** Other languages: any script the system font doesn't do justice gets its own font, only for its letters. */
 const LANGUAGES: { name: string; sample: string; font: string; how: string; lang: string; dir?: "rtl" }[] = [
-  { name: "Farsi", sample: "صدای خودت را بساز", font: "persian", how: "Shabnam, only for Farsi letters. Loads only when they're on screen.", lang: "fa", dir: "rtl" },
+  { name: "Farsi", sample: "صدای خودت را بساز", font: "sans", how: "Shabnam, built into every Tangi font for Farsi letters only. Loads only when they're on screen.", lang: "fa", dir: "rtl" },
   { name: "Arabic", sample: "اصنع صوتك", font: "sans", how: "The system font. Marked lang=\"ar\" so it doesn't take Farsi's font.", lang: "ar", dir: "rtl" },
   { name: "Everything else", sample: "你好 · こんにちは · Привет", font: "sans", how: "The system font covers it. Add a font here when one reads badly.", lang: "und" },
 ];

@@ -1,43 +1,10 @@
-/* Tangi base styles: page, text, headings, focus. In @layer base so app styles and Tailwind utilities always win. */
-
-/* Landing pages only: EB Garamond headlines and DM Sans text (SIL OFL), shipped in assets/fonts. A font only downloads
-   when something on screen uses it, so apps never fetch these. */
-@font-face {
-  font-family: "Tangi EB Garamond";
-  src: url("../assets/fonts/EBGaramond-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tangi DM Sans";
-  src: url("../assets/fonts/DMSans-opsz.woff2") format("woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-/* Persian letters: Shabnam (SIL OFL), shipped in assets/fonts. unicode-range means it only loads when Persian is on screen. */
-@font-face {
-  font-family: "Tangi Shabnam";
-  src: url("../assets/fonts/Shabnam-WOL.woff2") format("woff2");
-  font-weight: 100 450;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
-}
-@font-face {
-  font-family: "Tangi Shabnam";
-  src: url("../assets/fonts/Shabnam-Medium-WOL.woff2") format("woff2");
-  font-weight: 451 550;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
-}
-@font-face {
-  font-family: "Tangi Shabnam";
-  src: url("../assets/fonts/Shabnam-Bold-WOL.woff2") format("woff2");
-  font-weight: 551 900;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
-}
+/* Tangi base styles: page, text, headings, focus. In @layer base so app styles and Tailwind utilities always win. The fonts are in fonts.css. */
 
 @layer base {
+  /* Shabnam is drawn for Farsi; Arabic, Urdu and the other Arabic-script languages keep the system font. */
+  :where(:lang(ar), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb), :lang(ks)) {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
   html,
   body {
     background-color: var(--tangi-app);

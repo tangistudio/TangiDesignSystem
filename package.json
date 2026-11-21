@@ -36,6 +36,7 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
     "./icons.css": "./dist/icons.css",
+    "./fonts.css": "./dist/fonts.css",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },

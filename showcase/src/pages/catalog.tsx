@@ -17,7 +17,6 @@ import {
   Toast,
   Tooltip,
   persianFontFace,
-  scriptFont,
   scriptProps,
   toast,
   type CatalogShortcut,
@@ -209,7 +208,7 @@ export function RightToLeft() {
           </p>
         </Example>
         <Example title="A right-to-left field" note="It turns as people type.">
-          <Input dir="auto" value={value} onChange={(e) => setValue(e.target.value)} style={{ fontFamily: scriptFont(value), maxWidth: 360 }} />
+          <Input dir="auto" value={value} onChange={(e) => setValue(e.target.value)} style={{ maxWidth: 360 }} />
         </Example>
       </div>
     </Section>

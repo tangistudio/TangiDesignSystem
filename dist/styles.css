@@ -2,6 +2,7 @@
 
 /* Plain CSS entry: tokens + base + components. No Tailwind needed. */
 @import "./tokens.css";
+@import "./fonts.css";
 @import "./base.css";
 @import "./components.css";
 @import "./pieces.css";

@@ -14,12 +14,12 @@
   --tangi-paper: #fffbf5;
   --tangi-espresso: #1b0a01;
   --tangi-burnt: #8a3707;
-  --tangi-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tangi-font-sans: "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --tangi-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --tangi-font-note: "Bradley Hand", "Segoe Print", "Ink Free", "Chalkboard SE", cursive;
-  --tangi-font-hand: "Marker Felt", "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
-  --tangi-font-display: "Tangi EB Garamond", "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --tangi-font-landing: "Tangi DM Sans", "DM Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tangi-font-note: "Bradley Hand", "Segoe Print", "Ink Free", "Chalkboard SE", "Tangi Shabnam", cursive;
+  --tangi-font-hand: "Marker Felt", "Ink Free", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Tangi Shabnam", cursive;
+  --tangi-font-display: "Tangi EB Garamond", "EB Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, "Tangi Shabnam", serif;
+  --tangi-font-landing: "Tangi DM Sans", "DM Sans Variable", "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --tangi-font-persian: "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --tangi-text-tiny: 0.6875rem;
   --tangi-text-xs: 0.8125rem;

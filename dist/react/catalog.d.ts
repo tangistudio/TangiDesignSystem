@@ -54,13 +54,13 @@ export declare const hasRtl: (text: string) => boolean;
 /** Which way the text reads, from its first strong letter (what dir="auto" does). */
 export declare const textDirection: (text: string) => "rtl" | "ltr";
 /**
- * The font for a piece of text: Shabnam first when it has Persian or Arabic letters, the system font otherwise.
- * The @font-face's unicode-range keeps Shabnam to those letters, so Latin words in the same line stay in the system font.
+ * The font for a piece of text. Every Tangi font now has Shabnam for Farsi letters, so text keeps the font around it
+ * (sans, handwriting or display): this returns "inherit". Kept so older code still works.
  */
-export declare const scriptFont: (text: string) => "\"Tangi Shabnam\", var(--tangi-font-sans, system-ui, sans-serif)" | "var(--tangi-font-sans, system-ui, sans-serif)";
+export declare const scriptFont: (_text: string) => string;
 /**
  * Props for an element showing text that may be Persian: dir="auto" whenever it has right-to-left letters (names and
- * text people type are never marked), and the font. Spread them: <span {...scriptProps(name)}>{name}</span>.
+ * text people type are never marked). The fonts already cover Farsi. Spread them: <span {...scriptProps(name)}>{name}</span>.
  */
 export declare function scriptProps(text: string, { lang }?: {
     lang?: string;

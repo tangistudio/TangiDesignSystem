@@ -110,18 +110,18 @@ export const hasRtl = (text) => RTL_SCRIPT.test(text);
 /** Which way the text reads, from its first strong letter (what dir="auto" does). */
 export const textDirection = (text) => (RTL_SCRIPT.test(text.match(FIRST_STRONG)?.[0] ?? "") ? "rtl" : "ltr");
 /**
- * The font for a piece of text: Shabnam first when it has Persian or Arabic letters, the system font otherwise.
- * The @font-face's unicode-range keeps Shabnam to those letters, so Latin words in the same line stay in the system font.
+ * The font for a piece of text. Every Tangi font now has Shabnam for Farsi letters, so text keeps the font around it
+ * (sans, handwriting or display): this returns "inherit". Kept so older code still works.
  */
-export const scriptFont = (text) => (hasArabicScript(text) ? PERSIAN_FONT_STACK : "var(--tangi-font-sans, system-ui, sans-serif)");
+export const scriptFont = (_text) => "inherit";
 /**
  * Props for an element showing text that may be Persian: dir="auto" whenever it has right-to-left letters (names and
- * text people type are never marked), and the font. Spread them: <span {...scriptProps(name)}>{name}</span>.
+ * text people type are never marked). The fonts already cover Farsi. Spread them: <span {...scriptProps(name)}>{name}</span>.
  */
 export function scriptProps(text, { lang } = {}) {
     if (!hasRtl(text))
         return lang ? { lang } : {};
-    return { dir: "auto", ...(lang ? { lang } : {}), style: { fontFamily: scriptFont(text) } };
+    return { dir: "auto", ...(lang ? { lang } : {}) };
 }
 /** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
 export const ltrPill = { direction: "ltr", unicodeBidi: "isolate", whiteSpace: "nowrap", display: "inline-block" };
