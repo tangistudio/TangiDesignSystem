@@ -6,7 +6,6 @@ import {
   Dialog,
   Input,
   Keys,
-  keyLabel,
   LtrPill,
   PausePill,
   SHARED_SHORTCUTS,
@@ -25,7 +24,6 @@ import {
   type SharedShortcut,
   type TangiApp,
 } from "@tangi/design/react";
-import { ArrowTurnBackwardIcon, CommandIcon, Icon, OptionIcon } from "@tangi/design/icons";
 import { Example, Page, Section } from "../ui";
 
 type Pick = TangiApp | "all";
@@ -113,53 +111,6 @@ function AppMark({ app }: { app: TangiApp }) {
   );
 }
 
-/** Test (Nov 21): ⌘ ⌥ ↵ drawn as our round icons instead of font letters. Showcase only until picked. */
-const KEY_ICONS: Record<string, typeof CommandIcon> = { "⌘": CommandIcon, "⌥": OptionIcon, "↵": ArrowTurnBackwardIcon };
-function IconKeys({ combo, plain }: { combo: string; plain?: boolean }) {
-  const parts = [...keyLabel(combo)].reduce<string[]>((out, ch) => {
-    if (KEY_ICONS[ch] || !out.length || KEY_ICONS[out[out.length - 1]]) out.push(ch);
-    else out[out.length - 1] += ch;
-    return out;
-  }, []);
-  return (
-    <kbd className={plain ? undefined : "tg-keys"} style={{ display: "inline-flex", alignItems: "center", gap: 2, ...(plain ? { opacity: 0.6, fontSize: "var(--tangi-text-xs)" } : {}) }}>
-      {parts.map((p, i) => (KEY_ICONS[p] ? <Icon key={i} icon={KEY_ICONS[p]} size={plain ? 13 : 12} strokeWidth={2} /> : <span key={i}>{p}</span>))}
-    </kbd>
-  );
-}
-const KEYS_STYLE = "tangi-showcase:keys-style";
-type KeysStyle = "font" | "icons";
-const TEST_COMBOS = ["mod+k", "mod+enter", "mod+shift+n", "escape", "alt+space"];
-function KeysTest() {
-  const row = (title: string, k: (c: string) => ReactNode, inside: ReactNode) => (
-    <div className="grid gap-2">
-      <div className="text-ink-dull text-xs font-semibold">{title}</div>
-      <div className="flex flex-wrap items-center gap-2">{TEST_COMBOS.map((c) => <span key={c}>{k(c)}</span>)}</div>
-      <div className="flex flex-wrap items-center gap-2">{inside}</div>
-    </div>
-  );
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      {row(
-        "Now: letters from the font",
-        (c) => <Keys combo={c} />,
-        <>
-          <Button variant="primary">Accept <Keys combo="mod+enter" /></Button>
-          <Button>Settings <Keys combo="mod+," /></Button>
-        </>,
-      )}
-      {row(
-        "⌘ ⌥ ↵ as our round icons",
-        (c) => <IconKeys combo={c} />,
-        <>
-          <Button variant="primary">Accept <IconKeys combo="mod+enter" /></Button>
-          <Button>Settings <IconKeys combo="mod+," /></Button>
-        </>,
-      )}
-    </div>
-  );
-}
-
 /** The apps listed on the Shortcuts page, in order. Moosh Planner is left out for now. */
 const SHORTCUT_APPS: TangiApp[] = ["Tangi Voice", "Tangi Tweak", "Tangi Downloader"];
 
@@ -167,12 +118,8 @@ export function ShortcutsPage() {
   const [open, setOpen] = useState<SharedShortcut | null>(null);
   const usedBy = (combo: string) => SHORTCUTS.filter((s) => s.combo === combo);
   const apps = (combo: string) => [...new Set(usedBy(combo).map((s) => short(s.app)))];
-  const [keysStyle, setKeysStyle] = useState<KeysStyle>(() => (localStorage.getItem(KEYS_STYLE) as KeysStyle) || "font");
-  useEffect(() => localStorage.setItem(KEYS_STYLE, keysStyle), [keysStyle]);
-  const K = ({ combo }: { combo: string }) => (keysStyle === "icons" ? <IconKeys combo={combo} /> : <Keys combo={combo} />);
-  const appColumns = shortcutColumns.map((c) => (c.key === "combo" ? { ...c, render: (x: CatalogShortcut) => <K combo={x.combo} /> } : c));
   const sharedColumns = [
-    { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <K combo={s.combo} /> },
+    { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} /> },
     { key: "action", label: "What it does", wrap: true, render: (s: SharedShortcut) => s.action },
     { key: "note", label: "Note", wrap: true, render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
     {
@@ -198,23 +145,6 @@ export function ShortcutsPage() {
   ];
   return (
     <Page title="Shortcuts">
-      <Section
-        title="Keycaps (test)"
-        intro="Letters from the font, or ⌘ ⌥ ↵ drawn as our round icons. The switch changes every keycap on this page."
-        actions={
-          <Segmented<KeysStyle>
-            label="Keycaps"
-            value={keysStyle}
-            onChange={setKeysStyle}
-            options={[
-              { value: "font", label: "Font" },
-              { value: "icons", label: "Icons" },
-            ]}
-          />
-        }
-      >
-        <KeysTest />
-      </Section>
       <Section title="The same in every app" intro="An app that has the thing uses this combo for it. It never uses the combo for anything else.">
         <Table label="Shortcuts every app shares" columns={sharedColumns} rows={SHARED_SHORTCUTS} rowKey={(s) => s.combo} />
       </Section>
@@ -225,7 +155,7 @@ export function ShortcutsPage() {
         title={
           open && (
             <span className="flex items-center gap-2">
-              Where <K combo={open.combo} /> is used <Count>{usedBy(open.combo).length}</Count>
+              Where <Keys combo={open.combo} /> is used <Count>{usedBy(open.combo).length}</Count>
             </span>
           )
         }
@@ -253,7 +183,7 @@ export function ShortcutsPage() {
         return (
           <Section key={app} title={app}>
             {rows.length ? (
-              <Table label={`${app} shortcuts`} columns={appColumns} rows={rows} rowKey={(s) => `${s.where ?? ""}|${s.combo}|${s.action}`} />
+              <Table label={`${app} shortcuts`} columns={shortcutColumns} rows={rows} rowKey={(s) => `${s.where ?? ""}|${s.combo}|${s.action}`} />
             ) : (
               <p className="text-ink-dull text-sm">No shortcuts listed yet.</p>
             )}

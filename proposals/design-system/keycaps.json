@@ -6,5 +6,6 @@
   "source": "",
   "notes": "Try the Font / Icons switch on Shortcuts. SF Pro Rounded and SF Compact were tried: Rounded looks the same at 11 px, Compact can't be used by apps.",
   "proposed": "2026-11-21",
-  "similar": "Keys"
+  "similar": "Keys",
+  "decision": "Keep the font keycaps as they are (Nov 21). The test switch is removed."
 }
