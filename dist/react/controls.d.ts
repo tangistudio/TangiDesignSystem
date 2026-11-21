@@ -109,7 +109,7 @@ export declare function Dialog({ open, onClose, eyebrow, title, children, footer
     children?: ReactNode;
     footer?: ReactNode;
     width?: number;
-}): import("react").JSX.Element | null;
+}): import("react").ReactPortal | null;
 /** The picked row's mark: a little orange dot with a white tick. */
 export declare function Picked({ className }: {
     className?: string;

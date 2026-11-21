@@ -1,4 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { createPortal } from "react-dom";
 import { forwardRef, useEffect, useId, useRef, } from "react";
 import { cx, Button } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
@@ -108,7 +109,8 @@ export function Dialog({ open, onClose, eyebrow, title, children, footer, width 
     }, [open, onClose]);
     if (!open)
         return null;
-    return (_jsx("div", { className: "tg-backdrop", onMouseDown: (e) => e.target === e.currentTarget && onClose(), children: _jsxs("div", { ref: panel, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "tg-dialog tg-dialog--animate", style: { maxWidth: width }, children: [_jsxs("div", { className: "tg-dialog__header", children: [_jsxs("div", { children: [eyebrow && _jsx("div", { className: "tg-label", children: eyebrow }), _jsx("h2", { id: titleId, className: "tg-section-title", style: { fontSize: "var(--tangi-text-2xl)" }, children: title })] }), _jsx(Button, { size: "icon", variant: "ghost", "aria-label": "Close", "data-close": true, onClick: onClose, children: _jsx(X, {}) })] }), children, footer && _jsx("div", { className: "tg-dialog__footer", children: footer })] }) }));
+    // Rendered into <body> so a scrolling or rounded parent can't clip the dimmed backdrop.
+    return createPortal(_jsx("div", { className: "tg-backdrop", onMouseDown: (e) => e.target === e.currentTarget && onClose(), children: _jsxs("div", { ref: panel, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, className: "tg-dialog tg-dialog--animate", style: { maxWidth: width }, children: [_jsxs("div", { className: "tg-dialog__header", children: [_jsxs("div", { children: [eyebrow && _jsx("div", { className: "tg-label", children: eyebrow }), _jsx("h2", { id: titleId, className: "tg-section-title", style: { fontSize: "var(--tangi-text-2xl)" }, children: title })] }), _jsx(Button, { size: "icon", variant: "ghost", "aria-label": "Close", "data-close": true, onClick: onClose, children: _jsx(X, {}) })] }), children, footer && _jsx("div", { className: "tg-dialog__footer", children: footer })] }) }), document.body);
 }
 /** The picked row's mark: a little orange dot with a white tick. */
 export function Picked({ className }) {

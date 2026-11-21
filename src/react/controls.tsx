@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import {
   forwardRef,
   useEffect,
@@ -288,7 +289,8 @@ export function Dialog({
     };
   }, [open, onClose]);
   if (!open) return null;
-  return (
+  // Rendered into <body> so a scrolling or rounded parent can't clip the dimmed backdrop.
+  return createPortal(
     <div className="tg-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} className="tg-dialog tg-dialog--animate" style={{ maxWidth: width }}>
         <div className="tg-dialog__header">
@@ -305,7 +307,8 @@ export function Dialog({
         {children}
         {footer && <div className="tg-dialog__footer">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

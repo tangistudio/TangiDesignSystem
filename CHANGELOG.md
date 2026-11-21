@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`Dialog` dims the whole window.** It now renders into `<body>`, like `ConfirmDialog` and menus, so a scrolling or rounded parent can't cut off its dimmed, blurred backdrop. No code changes needed.
+
 - **Shortcut keys stay left to right inside Farsi or Arabic** on their own, like pause pills (`.tg-keys`). `LtrPill` is now only for a size or number with a unit that the app puts into Farsi text ("4.5 GB", not "GB 4.5"). No code changes needed.
 
 - **Writing rules: "Calm and helpful about problems" merged into "Toasts and problems"** in GUIDELINES.md (they said the same thing). Showcase: each rule card on Voice & words is one short line, except Toasts and problems and Sentence case. No code changes needed.
