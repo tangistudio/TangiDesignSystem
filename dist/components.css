@@ -276,7 +276,7 @@
     min-height: 56px;
     padding: 8px 20px 8px 8px;
     border: 0;
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-button);
     color: var(--tangi-ink);
     font: inherit;
@@ -323,13 +323,13 @@
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
   }
-  /* The big rounded "brown" feature card from the landing page. */
+  /* A card is flat, like a panel: a line, no shadow. (The old "feature card" with its own ring is gone.) */
   .tg-card {
-    padding: 32px;
-    border-radius: var(--tangi-radius-2xl);
+    padding: 20px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
-    color: var(--tangi-card-ink);
-    box-shadow: var(--tangi-shadow-card);
+    color: var(--tangi-ink);
   }
   .tg-dialog {
     width: 100%;
@@ -404,7 +404,7 @@
     width: max-content;
     max-width: 300px;
     padding: 8px 20px;
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink-dull);
     font-family: var(--tangi-font-note);
@@ -694,7 +694,7 @@
 
   /* A message catalog for a design page: kind, words, where, id and a Show button. */
   .tg-messages {
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
   }
   .tg-messages__row {
@@ -2324,7 +2324,7 @@
     max-width: 24rem;
     box-sizing: border-box;
     padding: 28px;
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app);
     color: var(--tangi-ink);
     text-align: center;

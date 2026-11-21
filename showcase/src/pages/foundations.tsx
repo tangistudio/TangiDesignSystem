@@ -105,7 +105,7 @@ export function Shape() {
     <Page title="Shape" intro="Soft and round. Each radius has a job; the components that use it are listed under it.">
       <Section title="Radii">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(tokens.radius).map(([n, v]) => (
+          {Object.entries(tokens.radius).filter(([n]) => n !== "2xl").map(([n, v]) => (
             <div key={n} className="ds-card">
               <div className="ds-card__stage p-4">
                 <div className="bg-accent/15 border-accent/40 h-16 w-full border" style={{ borderRadius: v }} />
@@ -121,29 +121,24 @@ export function Shape() {
       </Section>
       <Section title="Rules">
         <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Buttons are pills (36 px tall with the xl radius). Chips and counts use sm.</li>
-          <li>Inputs, selects and segmented controls use md; board cards and day buttons use lg.</li>
-          <li>Panels and dialogs use card (24 px); tiles, bubbles and the feature card use 2xl (28 px).</li>
-          <li>Flat by default: only floating layers (dialogs, menus, a dragged card) get a shadow.</li>
+          <li>Buttons are pills (36 px tall with the xl radius). Tags and pills in text use tag.</li>
+          <li>Inputs, selects and segmented controls use md; menu rows, board cards and day buttons use lg.</li>
+          <li>Every big surface uses card (24 px): panels, cards, dialogs, tiles, bubbles.</li>
+          <li>Flat by default: only floating layers (dialogs, menus, toasts, a dragged card) get a shadow.</li>
           <li>Spacing follows Tailwind's 4 px steps. Panels pad 20 px, dialogs 24 px, screens 24–40 px.</li>
         </ul>
       </Section>
-      <Section title="Elevation">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="bg-app-box border-app-line rounded-3xl border p-5 text-sm">
-            Flat card
+      <Section title="Elevation" intro="Two kinds: on the page, or above it.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
+            Flat
             <br />
-            <span className="text-ink-faint text-xs">border app-line, no shadow</span>
+            <span className="text-ink-faint text-xs">Panels, cards, settings groups. A line, no shadow.</span>
           </div>
-          <div className="tg-card text-sm">
-            Feature card
-            <br />
-            <span className="text-xs opacity-70">shadow-card</span>
-          </div>
-          <div className="bg-app-box rounded-3xl p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
+          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
             Floating
             <br />
-            <span className="text-ink-faint text-xs">shadow-dialog</span>
+            <span className="text-ink-faint text-xs">Menus, dialogs, toasts. A shadow, because they sit above the page.</span>
           </div>
         </div>
       </Section>

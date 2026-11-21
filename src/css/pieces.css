@@ -288,7 +288,7 @@
     gap: 12px;
     padding: 8px 20px 8px 8px;
     border: 0;
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
     font: inherit;
@@ -677,7 +677,7 @@
     gap: 6px;
     padding: 10px;
     border: 1px solid transparent;
-    border-radius: var(--tangi-radius-2xl);
+    border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     transition: border-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
   }

@@ -1058,7 +1058,7 @@ export const tokens = {
     "md": "12px",
     "lg": "16px",
     "xl": "22px",
-    "2xl": "28px",
+    "2xl": "24px",
     "card": "24px",
     "pill": "9999px"
   },
@@ -1068,8 +1068,8 @@ export const tokens = {
     "md": "Inputs, selects, segmented controls, nav items, key caps.",
     "lg": "Board cards and day buttons.",
     "xl": "Buttons (a pill at 36 px) and tile icon wells.",
-    "2xl": "Tiles, speech bubbles, the feature card.",
-    "card": "Panels and dialogs.",
+    "2xl": "Old name for card (24 px). Every big surface has one corner size; use card.",
+    "card": "Every big surface: panels, cards, dialogs, tiles, speech bubbles.",
     "pill": "Search, progress, switches, dots."
   },
   "textMeta": {

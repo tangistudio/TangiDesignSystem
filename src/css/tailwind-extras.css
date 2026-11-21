@@ -2,8 +2,8 @@
 @utility brown-card {
   background-color: var(--tangi-app-box);
   color: var(--tangi-card-ink);
-  border-radius: var(--tangi-radius-2xl);
-  box-shadow: var(--tangi-shadow-card);
+  border-radius: var(--tangi-radius-card);
+  border: 1px solid var(--tangi-app-line);
 }
 
 @utility page-title {

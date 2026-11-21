@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One corner for big surfaces, two elevations.** `radius-2xl` (was 28 px) is now 24 px, the same as `radius-card`, so panels, cards, dialogs, tiles and bubbles share one corner. The feature card is gone: `Card` / `.tg-card` / `brown-card` are now flat like `Panel` (an `app-line` edge, no shadow, 20 px padding); `shadow-card` is unused. Elevation is just flat (on the page) or floating (menus, dialogs, toasts). **Migration:** use `rounded-card` for big surfaces; anything that used the feature card's look now gets the flat card automatically.
+
 - **Showcase: look at illustrations bigger.** Click any picture on the Illustrations page to open it in a dialog, with back and next (or ← →) through its group and a Download button in the top right. Showcase only.
 
 ## 0.19.0 · 2026-11-20

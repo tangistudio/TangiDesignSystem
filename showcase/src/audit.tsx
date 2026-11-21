@@ -21,7 +21,7 @@ export const COMPONENTS: Record<string, Finding> = {
   Count: { tag: "dupe", note: "A grey tag, now the same size as Chip. Could be a Chip, so there's one tag.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
   PersonalUse: { tag: "dupe", note: "A Chip with a tooltip.", see: ["Chip", "#/content/chips"] },
-  Card: { tag: "dupe", note: "Same look as Panel.", see: ["Panel", "#/content/cards"] },
+  Card: { tag: "dupe", note: "Now looks exactly like Panel (the feature card is gone). Could be removed in a major release.", see: ["Panel", "#/content/cards"] },
   Textarea: { tag: "dupe", note: "GrowTextarea does the same and grows.", see: ["GrowTextarea", "#/inputs/pickers"] },
   Select: { tag: "dupe", note: "Picker does the same, in our style.", see: ["Picker", "#/inputs/pickers"] },
   Waveform: { tag: "dupe", note: "WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },

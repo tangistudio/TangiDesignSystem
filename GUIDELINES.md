@@ -34,7 +34,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Lines | `app-line` for anything people must see the edge of: outline buttons, pickers, inputs, cards, menus. `app-line-soft` (60% of it) for quiet lines: dividers between rows and the resting edge of picture tiles. `app-divider` only for handles and empty checkboxes. |
 | Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Decoration only: illustrations, the dots and pills inside little drawings (layout tiles), the Tangi theme tile's swatch, splash screens | `accent-bright` (#FF9043, the brand tangerine), ticks on it `on-accent-bright` (white). It doesn't pass contrast on purpose, so never use it for words, icons, buttons, toggles, checkboxes, the ring on a pick or anything people must see; use `accent` there. Icon wells: `accent` at 15% behind an `accent` icon. |
-| Big feature card | `app-box` (`<Card>`) |
+| Cards and panels | `app-box` with an `app-line` edge, no shadow (`<Panel>` / `<Card>`) |
 | Success / warning / error / info | `status-*` (the palette's green / amber / red / blue), only to signal meaning |
 
 **Aliases.** Older names still work. Most point to a core token; a few (`app-light-box`, `app-button`, `app-input`, `app-focus`, `app-darker-box`, `app-frame`, `app-slider`, `sidebar-divider`, `sidebar-shade`, `brown-soft`, `card-ink`, `menu-shade`) now carry their own tuned values per theme, as Tangi Voice ships them. Don't use them in new code:
@@ -84,7 +84,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 
 ## 4. Shape, space and layout
 
-- Radii: `rounded-sm` 4 px for chips, counts and checkboxes; `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 36 px button becomes a pill); `rounded-card` 24 px for panels and dialogs; `rounded-2xl` 28 px for tiles, bubbles and the feature card.
+- Radii: `rounded-sm` 4 px for chips, counts and checkboxes; `rounded-md` 12 px for inputs, selects, segmented controls and nav items; `rounded-lg` 16 px for board cards and day buttons; `rounded-xl` 22 px for buttons and icon wells (a 36 px button becomes a pill); `rounded-card` 24 px for every big surface: panels, cards, dialogs, tiles and bubbles (`rounded-2xl` is an old name for it). **Two elevations only:** flat (a line, no shadow) for anything on the page, and floating (a shadow) for menus, dialogs and toasts.
 - Spacing follows Tailwind's 4 px scale. Panels pad 20 px; dialogs 24 px; screens 24–32 px.
 - Centre focused flows (onboarding, empty states) in a column of `max-w-2xl`–`max-w-3xl`. Lists and settings can use `max-w-5xl`.
 - Buttons are flat. Only floating layers (dialogs, menus, a card being dragged) get a shadow (`shadow-dialog`).
