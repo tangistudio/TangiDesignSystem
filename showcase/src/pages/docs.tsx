@@ -22,16 +22,7 @@ export const PRINCIPLES: { word: string; lines: [string, string]; picture: React
   {
     word: "Playful",
     lines: ["Fun, casual and clear.", "Talk like a friend: say \"you\" and keep it short."],
-    picture: (
-      <div className="grid gap-1.5 text-sm">
-        <span className="flex items-center gap-2">
-          <Chip tone="green">Say</Chip> Got it
-        </span>
-        <span className="flex items-center gap-2">
-          <Chip tone="red">Not</Chip> <span className="text-ink-faint line-through">Acknowledge</span>
-        </span>
-      </div>
-    ),
+    picture: <SayNot say="Got it" not="Acknowledge" />,
   },
   {
     word: "Warm",
@@ -57,24 +48,43 @@ export const PRINCIPLES: { word: string; lines: [string, string]; picture: React
   },
 ];
 
-/** How Tangi talks, in one line. Also opens "Voice and words" in GUIDELINES.md. */
-export const TONE_LINE = "Casual and clear, like a helpful friend. Never cheesy.";
 
+
+/** A rule with a picture of it: the card on Principles and on Voice & words. */
+export function ExampleCard({ title, lines, picture }: { title: ReactNode; lines: ReactNode[]; picture?: ReactNode }) {
+  return (
+    <div className="bg-app-box rounded-card flex flex-col p-6">
+      <h3 className="tg-section-title">{title}</h3>
+      {lines.map((x, i) => (
+        <p key={i} className="text-ink-dull mt-1 text-sm">
+          {x}
+        </p>
+      ))}
+      {picture && <div className="bg-app mt-5 flex min-h-24 flex-1 items-center justify-center rounded-2xl p-4">{picture}</div>}
+    </div>
+  );
+}
+
+/** Say this, not that, as two tagged lines. */
+export function SayNot({ say, not }: { say: ReactNode; not: ReactNode }) {
+  return (
+    <div className="grid gap-1.5 text-sm">
+      <span className="flex items-center gap-2">
+        <Chip tone="green">Say</Chip> {say}
+      </span>
+      <span className="flex items-center gap-2">
+        <Chip tone="red">Not</Chip> <span className="text-ink-faint line-through">{not}</span>
+      </span>
+    </div>
+  );
+}
 
 export function Principles() {
   return (
     <Section title="Principles" intro={PRINCIPLES_LINE}>
       <div className="grid gap-3 sm:grid-cols-2">
         {PRINCIPLES.map((p) => (
-          <div key={p.word} className="bg-app-box rounded-card flex flex-col p-6">
-            <h3 className="tg-section-title">{p.word}</h3>
-            {p.lines.map((x) => (
-              <p key={x} className="text-ink-dull mt-1 text-sm">
-                {x}
-              </p>
-            ))}
-            <div className="bg-app mt-5 flex min-h-24 flex-1 items-center justify-center rounded-2xl p-4">{p.picture}</div>
-          </div>
+          <ExampleCard key={p.word} title={p.word} lines={p.lines} picture={p.picture} />
         ))}
       </div>
     </Section>

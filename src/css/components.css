@@ -1437,6 +1437,12 @@
   .tg-dense .tg-table th {
     height: 32px;
   }
+  .tg-table td[data-wrap] {
+    padding-block: 10px;
+    white-space: normal;
+    overflow: visible;
+    max-width: none;
+  }
   .tg-table td[data-mono] {
     font-family: var(--tangi-font-mono);
     font-size: var(--tangi-text-md);

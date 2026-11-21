@@ -91,7 +91,7 @@ const shortcutColumns = [
   { key: "combo", label: "Keys", width: 140, render: (s: CatalogShortcut) => <Keys combo={s.combo} /> },
   { key: "action", label: "What it does", render: (s: CatalogShortcut) => s.action },
   { key: "where", label: "Where", width: 200, render: (s: CatalogShortcut) => (s.scope === "global" ? "Anywhere" : s.where) },
-  { key: "note", label: "Note", render: (s: CatalogShortcut) => <span className="text-ink-dull">{s.note}</span> },
+  { key: "note", label: "Note", wrap: true, render: (s: CatalogShortcut) => <span className="text-ink-dull">{s.note}</span> },
 ];
 
 /** The apps listed on the Shortcuts page, in order. Moosh Planner is left out for now. */
@@ -104,7 +104,7 @@ export function ShortcutsPage() {
   const sharedColumns = [
     { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} /> },
     { key: "action", label: "What it does", render: (s: SharedShortcut) => s.action },
-    { key: "note", label: "Note", render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
+    { key: "note", label: "Note", wrap: true, render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
     {
       key: "used",
       label: "Used in",

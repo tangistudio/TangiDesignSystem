@@ -58,12 +58,14 @@ export declare function StatusItem({ icon: I, tone, children, onClick, title }: 
     onClick?: () => void;
     title?: string;
 }): import("react").JSX.Element;
+/** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
 export type Column<R> = {
     key: string;
     label: ReactNode;
     width?: number | string;
     align?: "left" | "right";
     mono?: boolean;
+    wrap?: boolean;
     render?: (row: R) => ReactNode;
 };
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
