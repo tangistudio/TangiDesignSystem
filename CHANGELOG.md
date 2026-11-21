@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: look at illustrations bigger.** Click any picture on the Illustrations page to open it in a dialog, with back and next (or ← →) through its group and a Download button in the top right. Showcase only.
+
 ## 0.19.0 · 2026-11-20
 
 - **New illustrations: the things on our desk** (`assets/illustrations/tangi-studio/desk/`), from the Tangi Studio landing page, in the Tangi Voice landing page's clay style (the flowered bowl): a flowered cup of tea, a little potted plant, the flowered bowl of tangerines, and an orange notebook with a pencil or a pen. Each comes seen from above (`tea.webp`) and from the side (`tea-side.webp`), cut out on a clear background. Shown on the showcase's Illustrations page. No code changes needed.

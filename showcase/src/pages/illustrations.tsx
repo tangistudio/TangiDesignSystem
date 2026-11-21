@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Button, Dialog, DownloadSimple, Tooltip } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 
 const files = import.meta.glob(["../../../assets/illustrations/**/*.{png,webp,svg}", "../../../assets/avatars/*.svg", "../../../assets/*.svg", "../cast/*.svg"], { eager: true, query: "?url", import: "default" }) as Record<string, string>;
@@ -23,9 +25,50 @@ const GROUPS: [string, string, string][] = [
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");
+const fileName = (p: string) => p.slice(p.lastIndexOf("/") + 1);
+
+type Item = [path: string, url: string];
+
+/** A bigger look at one picture, in the system's Dialog: back and next (or ← →), and Download in the top right. */
+function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onMove: (i: number) => void; onClose: () => void }) {
+  const [p, url] = items[at];
+  const go = (by: number) => onMove((at + by + items.length) % items.length);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight") go(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  const many = items.length > 1;
+  return (
+    <Dialog open onClose={onClose} title={name(p)} eyebrow={many ? `${at + 1} of ${items.length}` : undefined} width={960}>
+      <div className="ds-card__stage ds-checker relative flex h-[62vh] items-center justify-center p-6">
+        <img src={url} alt={name(p)} className="max-h-full max-w-full object-contain" />
+        <Tooltip label="Download" className="absolute top-3 right-3">
+          <a href={url} download={fileName(p)} aria-label="Download" className="tg-button tg-button--outline tg-button--icon bg-app-box">
+            <DownloadSimple />
+          </a>
+        </Tooltip>
+        {many && (
+          <>
+            <Button size="icon" variant="outline" aria-label="Back" className="bg-app-box absolute top-1/2 left-3 -translate-y-1/2" onClick={() => go(-1)}>
+              <ArrowLeft />
+            </Button>
+            <Button size="icon" variant="outline" aria-label="Next" className="bg-app-box absolute top-1/2 right-3 -translate-y-1/2" onClick={() => go(1)}>
+              <ArrowRight />
+            </Button>
+          </>
+        )}
+      </div>
+    </Dialog>
+  );
+}
 
 export function Illustrations() {
   const used = new Set<string>();
+  const [view, setView] = useState<{ items: Item[]; at: number }>();
   return (
     <Page title="Illustrations" intro="Every picture the apps use, in one place.">
       <Section title="Style">
@@ -47,18 +90,19 @@ export function Illustrations() {
         return (
           <Section key={title} title={title} intro={intro || undefined}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {list.map(([p, url]) => (
-                <a key={p} href={url} target="_blank" rel="noreferrer" className="ds-card">
+              {list.map(([p, url], i) => (
+                <button key={p} type="button" onClick={() => setView({ items: list, at: i })} className="ds-card ds-card--open text-left" aria-label={`Look at ${name(p)}`}>
                   <div className="ds-card__stage ds-checker h-36 p-2">
                     <img src={url} alt={name(p)} className="h-full w-full object-contain" loading="lazy" />
                   </div>
                   <div className="ds-card__body text-ink-dull truncate text-xs">{name(p)}</div>
-                </a>
+                </button>
               ))}
             </div>
           </Section>
         );
       })}
+      {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
     </Page>
   );
 }
