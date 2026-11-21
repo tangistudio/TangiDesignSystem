@@ -316,7 +316,7 @@ export function RailPage() {
 // ---------- Script ----------
 
 const STORY = `Here's a little story about two tangerines.
-They have lovely voices, but hate recording every time.
+They have lovely voices but hate recording every time.
 Got your own words? Paste them in and read those.
 Nobody will be sour about it.
 

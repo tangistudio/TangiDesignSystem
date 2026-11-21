@@ -92,7 +92,7 @@ const AREAS: Area[] = [
     id: "start",
     section: "Docs",
     label: "Get started",
-    blurb: "How to add Tangi to a project, and the principles.",
+    blurb: "How to add Tangi to a project and the principles.",
     icon: BookOpen01Icon,
     pages: [{ id: "get-started", label: "Get started", page: GetStarted }],
   },

@@ -527,7 +527,7 @@ export function Pickers() {
   });
   const [day, setDay] = useState<Date>(start);
   return (
-    <Page title="Choices" intro="Choosing a view, a day, or one thing from a list.">
+    <Page title="Choices" intro="Choosing a view, a day or one thing from a list.">
       <PickerExample />
       <FieldPickerExample />
       <VoicePickerExample />

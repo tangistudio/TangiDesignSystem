@@ -145,7 +145,7 @@ export function SettingsPage() {
     <Page title="Settings" intro="Titled groups of rows: a label and one line of hint on the left, the control on the right.">
       <Example code={`<SettingsGroup title="Look">\n  <SettingsRow label="Ready sound" hint="A little chime when a clip is ready.">\n    <Switch … />\n  </SettingsRow>\n</SettingsGroup>`}>
         <SettingsGroup title="Look" description="How Tangi looks on this Mac.">
-          <SettingsRow label="Mode" hint="Follow your Mac, or pick one.">
+          <SettingsRow label="Mode" hint="Follow your Mac or pick one.">
             <Segmented
               label="Mode"
               value={mode}

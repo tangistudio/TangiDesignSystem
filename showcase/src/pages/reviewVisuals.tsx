@@ -88,7 +88,7 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
       </div>
       <p className="text-ink-dull text-xs">
         They look the same. The difference is for whoever builds with them: Menu opens, closes and handles the arrow keys by itself; MenuPanel is only
-        the look, so every app has to add that itself, and the two can drift apart. People using the app don't see a difference.
+        the look, so every app has to add that itself and the two can drift apart. People using the app don't see a difference.
       </p>
     </div>
   ),

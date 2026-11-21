@@ -121,7 +121,7 @@ export function Shape() {
           ))}
         </div>
       </Section>
-      <Section title="Elevation" intro="Two kinds: on the page, or above it.">
+      <Section title="Elevation" intro="Two kinds: on the page or above it.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
             Flat

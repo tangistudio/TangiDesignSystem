@@ -136,7 +136,7 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
   ink: { show: "Settings", where: "Titles, labels and anything people read first." },
   "ink-dull": { show: "A short hint", where: "The line under a title, hints, descriptions." },
   "ink-faint": { show: "2 min ago", where: "Times, counts and small labels." },
-  app: { show: "", where: "The page behind everything, and the menu beside it." },
+  app: { show: "", where: "The page behind everything and the menu beside it." },
   "app-box": { show: "", where: "Cards, settings groups, menus and dialogs." },
   "app-dark-box": { show: "", where: "Slider tracks, the progress bar's track." },
   scrim: { show: "", where: "Dims the window behind a confirm dialog." },
@@ -148,7 +148,7 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
   "app-divider": { show: "", where: "Stronger lines: scrollbars, slider handles." },
   "status-success": { show: "Saved", where: "Done: the tick in a success toast." },
   "status-warning": { show: "Getting ready", where: "Careful: a heads-up toast or notice." },
-  "status-error": { show: "Couldn't save", where: "A problem, and Delete buttons." },
+  "status-error": { show: "Couldn't save", where: "A problem and Delete buttons." },
   "status-info": { show: "New version", where: "Information." },
 };
 

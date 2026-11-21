@@ -49,7 +49,7 @@ const VOICE_TOASTS: CatalogToast[] = [
   voice("Saving and files", "coloursCopied", "success", "Design options → Theme colours → Copy all", "Copied every theme's colours"),
   voice("Saving and files", "freed", "success", "Settings → Voice engine → Free up space, Delete", "Freed 4.5 GB"),
 
-  voice("Getting ready", "engineStarting", "info", "Start now, or Settings → Voice engine → Start", "Getting Tangi ready…"),
+  voice("Getting ready", "engineStarting", "info", "Start now or Settings → Voice engine → Start", "Getting Tangi ready…"),
   voice("Getting ready", "folderNeedsEngine", "heads-up", "Settings → Your files → Show folder, not ready", "Tangi is still getting ready, so the folder can't open yet.", "Start now"),
   voice("Getting ready", "hearNeedsEngine", "heads-up", "Voices → hear an AI voice, not ready", "Tangi is still getting ready. Try Serena again in a moment.", "Start now"),
   voice("Getting ready", "standInPlaying", "heads-up", "History → play, not ready", "Tangi is still getting ready, so this is your Mac's basic voice.", "Start now"),
@@ -109,14 +109,14 @@ const VOICE_SHORTCUTS: CatalogShortcut[] = [
   vs("Speak", "mod+shift+enter", "Play or pause the clip"),
   vs("Speak", "alt+space", "Add a pause"),
   vs("Speak", ":", "Add a feeling", "Typed in the text; arrows, Enter or Tab pick, Esc closes"),
-  vs("Speak", "escape", "Stop making the clip, or pause it"),
+  vs("Speak", "escape", "Stop making the clip or pause it"),
   vs("Speak", "mod+z", "Undo in the text"),
   vs("Speak", "mod+shift+z", "Redo in the text", "Ctrl+Y too"),
   vs("Speak", "backspace", "Take out the pause or feeling beside the caret, whole"),
   vs("Speak", "left", "Nudge a trim handle back 0.1 s", "→ nudges it forward"),
 
   vs("Projects", "mod+shift+n", "New project"),
-  vs("Projects", "mod+enter", "Play all, or stop"),
+  vs("Projects", "mod+enter", "Play all or stop"),
   vs("Projects", "alt+enter", "New line after this one"),
   vs("Projects", "escape", "Stop playing"),
 
