@@ -1,0 +1,12 @@
+{
+  "id": "table-row-actions",
+  "app": "tangi-flags",
+  "name": "Row actions on hover",
+  "what": "A table row whose actions show at its end only while it's hovered or has keyboard focus; the row gets the app-hover fill.",
+  "source": "design/sheet.html:72",
+  "whenToUse": "Tables where every row has the same few actions and the content should stay calm (asset lists, files, history).",
+  "whenNotToUse": "Touch screens and narrow windows: show the actions all the time. Rows with one main action: make the row clickable instead.",
+  "similar": "Table",
+  "notes": "CSS only, on the package Table: tr:is(:hover, :has(:focus-visible)) gets app-hover and its actions go from opacity 0 to 1 (motion-fast). The hiding only applies with (hover: hover) and (pointer: fine); a header-less last column holds the actions. Could become a Column option such as actions: true, or a rowActions render prop on Table.",
+  "proposed": "2026-11-21"
+}
