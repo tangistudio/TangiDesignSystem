@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+## 1.0.0 · 2026-11-21
+
+
 - **Showcase: the temporary Voice vs design system page is gone.** Every pick is applied in this release; the record stays in `proposals/voice-vs-picks.json`. No code changes needed.
 
 - **Colour themes and grey tones.** Ten themes (Tangi, Blue, Teal, Green, Amber, Red, Pink, Purple, Stone, Cocoa) and four grey tones (Soft, Neutral, Hint, Warm), from Tangi Voice, now live in the package (`dist/themes.css`, inside `styles.css` and `tailwind.css`). Turn them on with `data-tangi-theme="blue"` and `data-tangi-greys="neutral"` on `<html>` or any subtree; a theme swaps the accent family from its hue's palette steps, grey tones swap surfaces and text, and every hover, selection and focus follows. `tokens.themes` lists them and each theme's accent for theme tiles. The light grey tones' faint text is a little darker than Voice's so it passes AA. **Migration:** delete your own theme colour tables and any CSS that sets `--tangi-*` per theme; set the two attributes instead.
