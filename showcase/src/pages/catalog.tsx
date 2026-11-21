@@ -94,6 +94,9 @@ const shortcutColumns = [
   { key: "note", label: "Note", render: (s: CatalogShortcut) => <span className="text-ink-dull">{s.note}</span> },
 ];
 
+/** The apps listed on the Shortcuts page, in order. Moosh Planner is left out for now. */
+const SHORTCUT_APPS: TangiApp[] = ["Tangi Voice", "Tangi Tweak", "Tangi Downloader"];
+
 export function ShortcutsPage() {
   const [open, setOpen] = useState<SharedShortcut | null>(null);
   const usedBy = (combo: string) => SHORTCUTS.filter((s) => s.combo === combo);
@@ -156,11 +159,15 @@ export function ShortcutsPage() {
           </Tooltip>
         </div>
       </Example>
-      {APPS.map((app) => {
+      {SHORTCUT_APPS.map((app) => {
         const rows = SHORTCUTS.filter((s) => s.app === app);
         return (
           <Section key={app} title={app}>
-            <Table label={`${app} shortcuts`} columns={shortcutColumns} rows={rows} rowKey={(s) => `${s.where ?? ""}|${s.combo}|${s.action}`} empty="No shortcuts listed yet." />
+            {rows.length ? (
+              <Table label={`${app} shortcuts`} columns={shortcutColumns} rows={rows} rowKey={(s) => `${s.where ?? ""}|${s.combo}|${s.action}`} />
+            ) : (
+              <p className="text-ink-dull text-sm">No shortcuts listed yet.</p>
+            )}
           </Section>
         );
       })}

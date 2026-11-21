@@ -1386,13 +1386,12 @@
     color: var(--tangi-status-success);
   }
 
-  /* Table: one look everywhere. A card-cornered box with a line edge, a quiet header and soft row lines.
-     Inside a tool pane (tg-dense) the pane is the edge, so the box goes away. */
+  /* Table: one look everywhere. A card-cornered line around it (no fill: it shows what it sits on), a quiet header and soft row lines.
+     Inside a tool pane (tg-dense) the pane is the edge, so the line goes away and the header sticks. */
   .tg-table-wrap {
     overflow: auto;
     border: 1px solid var(--tangi-app-line);
     border-radius: var(--tangi-radius-card);
-    background-color: var(--tangi-app-box);
   }
   .tg-table {
     width: 100%;
@@ -1400,13 +1399,9 @@
     font-size: var(--tangi-text-md);
   }
   .tg-table th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
     height: 40px;
     padding: 0 16px;
     border-bottom: 1px solid var(--tangi-app-line);
-    background-color: var(--tangi-app-box);
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
     font-weight: 600;
@@ -1416,6 +1411,7 @@
   .tg-table td {
     height: 44px;
     padding: 0 16px;
+    font-weight: 500;
     border-bottom: 1px solid var(--tangi-app-line-soft);
     white-space: nowrap;
     overflow: hidden;
@@ -1428,7 +1424,12 @@
   .tg-dense .tg-table-wrap {
     border: 0;
     border-radius: 0;
-    background-color: transparent;
+  }
+  .tg-dense .tg-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--tangi-app-box);
   }
   .tg-dense .tg-table :is(th, td) {
     padding: 0 12px;

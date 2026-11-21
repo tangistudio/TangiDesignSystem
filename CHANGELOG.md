@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- **One table look.** `Table` is now a box with card corners, an `app-line` edge, a quiet header, roomier rows (44 px, 16 px sides) and no line under the last row. Inside `tg-dense` it stays edge to edge with tighter rows. Showcase: the shared shortcuts list uses `Table` too, ⌘K says "Not used yet" instead of naming one app, and clicking the app names in "Used in" shows where a shortcut is used. **Migration:** remove any border, corners or padding you added around a `Table`; check that fixed column widths still fit their text.
+- **One table look.** `Table` now has a card-cornered `app-line` edge with no fill (it shows what it sits on), a quiet header, roomier rows (44 px, 16 px sides, 14 px at weight 500 as the type scale says) and no line under the last row. Inside `tg-dense` it stays edge to edge with tighter rows and a sticky header. Showcase: the shared shortcuts list uses `Table` too, ⌘K says "Not used yet" instead of naming one app, and clicking the app names in "Used in" shows where a shortcut is used; the app lists are Voice, Tweak, Downloader (Moosh Planner left out for now), and an app with none says "No shortcuts listed yet." **Migration:** remove any border, corners or padding you added around a `Table`; check that fixed column widths still fit their text.
 
 - **Pause pills read "1 s" inside Farsi and Arabic.** `.tg-pause-pill` is now always left to right; it showed "s 1" in right-to-left text. No code changes needed. Showcase: the Right-to-left page is now a "Right to left" section on the Type page, under Other languages (its rules are in GUIDELINES.md).
 
