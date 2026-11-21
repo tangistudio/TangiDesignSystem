@@ -23,7 +23,8 @@ import {
   Toast,
 } from "@tangi/design/react";
 import { Icon, SmileIcon, HourglassIcon, FileImportIcon, Copy01Icon } from "@tangi/design/icons";
-import { ArrowRight, Plus, Trash } from "@tangi/design/react";
+import { ArrowRight, Avatar, Folder, OptionCheck, Plus, Trash } from "@tangi/design/react";
+import { Icon as HIcon, AudioWave01Icon, AiVoiceIcon, Archive02Icon } from "@tangi/design/icons";
 import { Page, Section } from "../ui";
 import data from "../voice-vs/colours.json";
 
@@ -252,6 +253,92 @@ const DarkShadows = () => (
   </div>
 );
 
+/** Card hover: Voice's Ryan card three ways. Hover a card (or see the second one, shown hovered). */
+const VOICE_CARD_HOVER: Record<string, Record<Mode, string>> = {
+  voice: { light: "#F1ECE4", dark: "#3A3533" },
+  ds: { light: "color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box))", dark: "color-mix(in srgb, var(--tangi-ink) 8%, var(--tangi-app-box))" },
+  accent: { light: "color-mix(in srgb, var(--tangi-accent) 7%, var(--tangi-app-box))", dark: "color-mix(in srgb, var(--tangi-accent) 9%, var(--tangi-app-box))" },
+};
+function VoiceCard({ hover, mode, forced }: { hover: string; mode: Mode; forced?: boolean }) {
+  const [on, setOn] = useState(false);
+  const lit = on || forced;
+  return (
+    <div
+      onMouseEnter={() => setOn(true)}
+      onMouseLeave={() => setOn(false)}
+      className="flex items-center gap-3 rounded-card p-3"
+      style={{ background: lit ? VOICE_CARD_HOVER[hover][mode] : "var(--tangi-app-box)", transition: "background-color var(--tangi-motion-base) var(--tangi-motion-ease)" }}
+    >
+      <Avatar src="/avatars/pear.svg" kind="fruit" size={40} />
+      <div className="min-w-0 flex-1 text-sm">
+        <div className="font-medium">Ryan</div>
+        <div className="text-ink-dull truncate">Dynamic, with real rhythm</div>
+        <div className="text-ink-faint truncate">English · Male</div>
+      </div>
+      {lit && <Button size="sm">Use</Button>}
+    </div>
+  );
+}
+const CardHover = () => (
+  <div className="grid gap-2 md:grid-cols-3">
+    {(["light", "dark"] as Mode[]).flatMap((m) =>
+      ([["voice", "Voice today: solid beige"], ["ds", "Design system: a wash of ink"], ["accent", "A light wash of the accent"]] as const).map(([k, who]) => (
+        <Frame key={k + m} who={who} mode={m}>
+          <div className="grid gap-2">
+            <VoiceCard hover={k} mode={m} forced />
+            <VoiceCard hover={k} mode={m} />
+          </div>
+        </Frame>
+      )),
+    )}
+  </div>
+);
+
+/** Suggestion: the icon of whatever is picked turns the theme colour, everywhere you pick something. Click around. */
+function PickedIcons() {
+  const [on, setOn] = useState(true);
+  const [blue, setBlue] = useState(false);
+  const [page, setPage] = useState("Voices");
+  const [row, setRow] = useState("Best quality");
+  const nav: [string, typeof AudioWave01Icon][] = [["Speak", AudioWave01Icon], ["Voices", AiVoiceIcon], ["Projects", Archive02Icon]];
+  const tint = (picked: boolean) => (on && picked ? { color: "var(--tangi-accent)" } : undefined);
+  return (
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Segmented<string> label="Icon" value={on ? "on" : "off"} onChange={(v) => setOn(v === "on")} options={[{ value: "off", label: "Icon stays ink" }, { value: "on", label: "Picked icon in the theme colour" }]} />
+        <Segmented<string> label="Theme" value={blue ? "blue" : "tangi"} onChange={(v) => setBlue(v === "blue")} options={[{ value: "tangi", label: "Tangi" }, { value: "blue", label: "Blue theme" }]} />
+      </div>
+      <div className="grid gap-2 md:grid-cols-2">
+        {(["light", "dark"] as Mode[]).map((m) => (
+          <Frame key={m} who="Click to pick" mode={m} vars={blue ? ({ "--tangi-accent": voiceValue(snap("blue", m).tokens, "accent") } as CSSProperties) : undefined}>
+            <div className="grid gap-3">
+              <nav className="flex gap-1">
+                {nav.map(([n, I]) => (
+                  <a key={n} className="tg-nav-item" aria-current={page === n ? "page" : undefined} onClick={() => setPage(n)}>
+                    <HIcon icon={I} style={tint(page === n)} /> {n}
+                  </a>
+                ))}
+              </nav>
+              <div className="bg-app-box rounded-xl p-1">
+                {[["Best quality", Sparkle], ["Quick", Folder]].map(([n, I]) => {
+                  const C = I as typeof Sparkle;
+                  return (
+                    <div key={n as string} className="tg-option" data-selected={row === n ? "" : undefined} onClick={() => setRow(n as string)} style={{ cursor: "pointer" }}>
+                      <span style={{ display: "inline-flex", ...tint(row === n) }}><C /></span>
+                      <span className="tg-option__label">{n as string}</span>
+                      {row === n && <Picked />}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </Frame>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ---------- themes ----------
 const THEMES = ["classic", "blue", "teal", "green", "amber", "red", "pink", "purple", "stone", "cocoa"];
 const NAME = (t: string) => (t === "classic" ? "Tangi" : t[0].toUpperCase() + t.slice(1));
@@ -357,7 +444,11 @@ const PACKAGE: Record<string, ReactNode> = {
   "page-header": <PageHeader title="Settings" description="How Tangi Voice looks, listens and speaks." />,
   tooltip: <span className="tg-tip" style={{ position: "static" }}>Add a feeling</span>,
   "toast-success": <Toast kind="success">Saved to your Mac</Toast>,
-  "toast-problem": <Toast kind="error">Couldn't save the clip</Toast>,
+  "toast-problem": (
+    <Toast kind="error" action={{ label: "Try again", onClick: () => {} }} onClose={() => {}}>
+      Couldn't save the clip. Your Mac is full.
+    </Toast>
+  ),
   "buttons-secondary": (
     <div className="flex gap-2">
       <Button><Icon icon={FileImportIcon} /> Import</Button>
@@ -371,12 +462,15 @@ const PACKAGE: Record<string, ReactNode> = {
   ),
   "empty-state": <EmptyState title="No projects yet">Make one to keep long scripts together.</EmptyState>,
   confirm: (
-    <div className="tg-dialog" style={{ boxShadow: "none" }}>
-      <div className="font-semibold">Delete all your data?</div>
-      <div className="text-ink-dull mt-1 text-sm">You can't undo this.</div>
-      <div className="mt-4 flex justify-end gap-2">
-        <Button>Cancel</Button>
-        <Button variant="danger">Delete</Button>
+    <div className="tg-confirm__card" data-wide="" style={{ position: "static", boxShadow: "none", border: "1px solid var(--tangi-app-line)" }}>
+      <h2 className="tg-confirm__title">Delete all your data?</h2>
+      <p className="tg-confirm__body">Your voices, recordings, history and projects are removed from this Mac. No undo.</p>
+      <div className="tg-confirm__extra">
+        <OptionCheck checked={false} onChange={() => {}} title="Also remove the voice models" hint="43.3 GB. They download again when needed." />
+      </div>
+      <div className="tg-confirm__actions">
+        <Button>Keep it</Button>
+        <Button variant="danger">Delete everything</Button>
       </div>
     </div>
   ),
@@ -413,16 +507,22 @@ const DECIDED: [string, string][] = [
   ["Text", "Design system"],
   ["Hover", "A light wash of the accent (7% light, 9% dark)"],
   ["Selected, pressed, picked row", "Design system"],
+  ["Success and problem colours", "The palette's green and red, one step stronger"],
+  ["Menus, pickers, dialogs, toasts in dark", "A lighter surface with a thin light edge"],
   ["Colour themes and grey tones", "Add to the design system"],
+  ["Buttons, secondary button, menu", "Design system"],
   ["Picker triggers", "Voice: outline pills with Voice's arrow"],
   ["Voice picker", "Voice: two-line rows with a picture, added to the design system's menus"],
+  ["Settings group", "Voice: rows can have two lines (a hint) and any control on the right"],
+  ["Theme and layout tiles", "Voice's"],
+  ["Page header, tooltip, toasts, script pills", "Design system. Tooltips always centred over their button; toasts keep their action and ×"],
+  ["Empty pages", "Neither: new doodle-outline illustrations per app, designed by Sepideh"],
 ];
-const DONE = new Set(["picker-trigger", "picker-open"]);
+const DONE = new Set(["picker-trigger", "picker-open", "buttons", "buttons-secondary", "menu", "settings-row", "theme-tiles", "page-header", "tooltip", "toast-success", "toast-problem", "pills", "empty-state", "list-hover", "rail"]);
 
 const ROWS: Row[] = [
-  { id: "success", group: "Status", title: "Success", note: "Voice's green is a stock bright green, not from the palette. The other two are the palette's own green, one or two steps stronger.", tokens: ["status-success"], show: <SuccessPreview /> },
-  { id: "error", group: "Status", title: "Problem", note: "Voice's red is a stock bright red, not from the palette. The other two are the palette's own red, one or two steps stronger.", tokens: ["status-error"], show: <ErrorPreview /> },
-  { id: "dark-shadow", group: "Floating things in dark", title: "Menus, pickers and dialogs in dark mode", note: "A black shadow barely shows on a near-black page. Two ways to lift them.", show: <DarkShadows />, isNew: true },
+  { id: "card-hover", group: "Try these", title: "Card hover, on Voice's Ryan card", note: "The first card in each is shown hovered; hover the second one yourself.", show: <CardHover />, isNew: true },
+  { id: "picked-icons", group: "Try these", title: "The picked thing's icon in the theme colour", note: "Voice colours the current page's icon. What if every picked thing did? Click the pages and rows.", show: <PickedIcons />, isNew: true },
   ...crops.filter((c) => !DONE.has(c.id)).map((c) => ({ id: `c-${c.id}`, group: "Components", title: c.label, note: c.note ?? "", show: <CropPair id={c.id} /> })),
 ];
 const GROUPS = [...new Set(ROWS.map((r) => r.group))];

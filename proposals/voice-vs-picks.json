@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-11-21T08:02:32.750145",
+  "savedAt": "2026-11-21T08:22:00.313553",
   "note": "Decided by Sepideh on Nov 21 (chat). Rows still open stay on the page.",
   "picks": [
     {
@@ -39,18 +39,6 @@
       "pick": "ds"
     },
     {
-      "id": "success",
-      "group": "Status",
-      "title": "Success",
-      "pick": "voice, but see open question: Voice's isn't from the palette"
-    },
-    {
-      "id": "error",
-      "group": "Status",
-      "title": "Problem",
-      "pick": "voice, but see open question"
-    },
-    {
       "id": "themes",
       "group": "Themes",
       "title": "Colour themes",
@@ -73,6 +61,90 @@
       "group": "Components",
       "title": "Voice picker open",
       "pick": "voice: two-line rows with avatar; add to design system menus, check corners"
+    },
+    {
+      "id": "success",
+      "group": "Status",
+      "title": "Success",
+      "pick": "palette green one step stronger (light 600, dark 400)"
+    },
+    {
+      "id": "error",
+      "group": "Status",
+      "title": "Problem",
+      "pick": "palette red one step stronger (light 600, dark 400)"
+    },
+    {
+      "id": "dark-shadow",
+      "group": "Floating",
+      "title": "Dark floating surfaces",
+      "pick": "lighter surface (app-light-box) + 1px rgba(255,255,255,.08) edge + shadow"
+    },
+    {
+      "id": "c-buttons",
+      "group": "Components",
+      "title": "Buttons",
+      "pick": "ds"
+    },
+    {
+      "id": "c-buttons-secondary",
+      "group": "Components",
+      "title": "Secondary button",
+      "pick": "ds"
+    },
+    {
+      "id": "c-menu",
+      "group": "Components",
+      "title": "Menu",
+      "pick": "ds (+ dark floating fix)"
+    },
+    {
+      "id": "c-settings-row",
+      "group": "Components",
+      "title": "Settings group",
+      "pick": "voice: two-line rows with hint, any control"
+    },
+    {
+      "id": "c-theme-tiles",
+      "group": "Components",
+      "title": "Theme and layout tiles",
+      "pick": "voice"
+    },
+    {
+      "id": "c-page-header",
+      "group": "Components",
+      "title": "Page header",
+      "pick": "ds"
+    },
+    {
+      "id": "c-tooltip",
+      "group": "Components",
+      "title": "Tooltip",
+      "pick": "ds; always centred over its button (Voice's pause tooltip isn't)"
+    },
+    {
+      "id": "c-toast-success",
+      "group": "Components",
+      "title": "Toast done",
+      "pick": "ds"
+    },
+    {
+      "id": "c-toast-problem",
+      "group": "Components",
+      "title": "Toast problem",
+      "pick": "ds with action + \u00d7"
+    },
+    {
+      "id": "c-pills",
+      "group": "Components",
+      "title": "Script pills",
+      "pick": "ds"
+    },
+    {
+      "id": "c-empty-state",
+      "group": "Components",
+      "title": "Empty page",
+      "pick": "neither: doodle-outline illustrations per app, Sepideh designs"
     }
   ]
 }
