@@ -201,10 +201,10 @@ export function RightToLeft() {
             <ScriptText className="block">Made with سپیده’s voice</ScriptText>
           </div>
         </Example>
-        <Example title="Pills in right-to-left text" note="A pause, a size or a shortcut still reads left to right.">
+        <Example title="Numbers and keys in right-to-left text" note="Pauses and shortcuts stay left to right on their own. Wrap a size in LtrPill.">
           <p {...scriptProps(PARAGRAPH)} className="text-base leading-loose">
             سلام <PausePill seconds={1} /> دنیا،
-            حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <LtrPill><Keys combo="mod+enter" /></LtrPill>
+            حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <Keys combo="mod+enter" />
           </p>
         </Example>
         <Example title="A right-to-left field" note="It turns as people type.">

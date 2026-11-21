@@ -413,8 +413,12 @@
     text-align: center;
     white-space: pre-line;
   }
+  /* A shortcut reads left to right even inside Farsi or Arabic. */
   .tg-keys {
     display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
     padding: 1px 6px;
     border-radius: 6px;
     background-color: rgba(0, 0, 0, 0.05);

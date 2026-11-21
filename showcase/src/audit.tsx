@@ -61,7 +61,7 @@ export const COMPONENTS: Record<string, Finding> = {
   QualityMenu: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (QualityPicker.tsx), not this one." },
   LanguageMenu: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (LanguagePicker.tsx), not this one." },
   Walkthrough: { tag: "unused", note: "Copied from Voice, but Voice still runs its original (RecordTips.tsx), not this one." },
-  LtrPill: { tag: "unused", note: "Keeps a number, size or shortcut reading left to right inside right-to-left text. No app uses it yet." },
+  LtrPill: { tag: "unused", note: "Keeps a size like 4.5 GB in order inside Farsi text. Voice's sizes are in scripts people type, which it can't wrap, so no app needs it yet." },
 };
 
 /** Colour tokens, by name. */
