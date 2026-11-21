@@ -1,15 +1,11 @@
 import type { ReactNode } from "react";
-import { Button, COMPUTER_WORDS, Table, Toast } from "@tangi/design/react";
+import { Button, COMPUTER_WORDS, Table } from "@tangi/design/react";
 import guidelines from "../../../GUIDELINES.md?raw";
 import { Page, Section } from "../ui";
 import { ExampleCard, SayNot } from "./docs";
 
-// The voice rules and word list come straight from GUIDELINES.md, so this page never drifts from it.
+// The Say / Not word list comes straight from GUIDELINES.md; the rules above it are its short, grouped form.
 const words = guidelines.split(/^## /m).find((s) => s.startsWith("9."))!;
-const bullets = [...words.matchAll(/^- \*\*(.+?)\*\*\s*(.*)$/gm)].map((m) => {
-  const rest = m[2].replace(/^[,;:]\s*/, "");
-  return [m[1].replace(/[:.]$/, ""), rest.charAt(0).toUpperCase() + rest.slice(1)];
-});
 const rows = words
   .split("\n")
   .filter((l) => l.startsWith("|") && !/^\|\s*-/.test(l))
@@ -18,26 +14,47 @@ const rows = words
 
 const md = (s: string) => s.replace(/`([^`]+)`/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
 
-/** Each rule in short lines with a picture, by its name in GUIDELINES.md. A rule missing here shows its GUIDELINES words. */
-const EXAMPLES: Record<string, { lines: string[]; picture: ReactNode }> = {
-  "Short and plain": { lines: ["As few plain words as you can."], picture: <SayNot say="Type. Pick a voice. Go." not="Enter your text and initiate generation." /> },
-  "Second person, active": { lines: ["Say \"you\" and use active verbs."], picture: <SayNot say="Write a line first." not="A line must be entered first." /> },
-  "Helpful, not cute": { lines: ["Every line says something people need, never a joke."], picture: <SayNot say="Your clip is ready." not="Ta-da! Fresh-squeezed audio!" /> },
-  "The same words everywhere": { lines: ["One name for each thing, in every app."], picture: <SayNot say="Make a voice" not="Train a voice model" /> },
-  "One sentence per line": { lines: ["Short, no em dashes, no comma before \"and\"."], picture: <SayNot say="Your clip is ready." not="Your clip is ready — find it in History." /> },
-  "Say privacy plainly": { lines: ["A few plain words, no legal tone."], picture: <SayNot say="No accounts, no cloud, no tracking." not="We value your privacy." /> },
-  "Toasts and problems": {
-    lines: ["What happened and, if needed, one thing to do.", "Problems start with \"Couldn't…\" and the reason."],
-    picture: (
-      <div className="whitespace-nowrap">
-        <Toast kind="error" action={{ label: "Try again", onClick: () => {} }}>
-          Couldn't save. The disk is full.
-        </Toast>
-      </div>
-    ),
+type Rule = { title: string; line: string; say: ReactNode; not: ReactNode };
+
+/** Every rule the same shape: a title, one short line, Say / Not. Grouped so the page reads in four parts. */
+const GROUPS: { title: string; rules: Rule[] }[] = [
+  {
+    title: "Less text",
+    rules: [
+      { title: "A title and one line", line: "No label above the title. One line under it.", say: "Full-detail SVGs for 249 countries.", not: "Flags. Full-detail SVGs for 249 countries." },
+      { title: "Don't repeat the screen", line: "No counts, hints or lines that say what's already there.", say: "Search", not: "Search 249 flags. Click one to copy it." },
+      { title: "No button for a click", line: "If clicking the thing does it, skip the button.", say: "Click the flag", not: "Click the flag, then Copy" },
+      { title: "Labels are the action", line: "Only what the button does.", say: "Download all flags", not: "Download all flags (.zip)" },
+      { title: "Default first", line: "In any row of choices.", say: "Tangi · Original · Pop", not: "Pop · Warm · Tangi" },
+      { title: "A search with no match", line: "One quiet line where the list was.", say: "No language called \u201cKlingon\u201d.", not: "No results found. Try another search." },
+    ],
   },
-  "Sentence case everywhere": { lines: ["Buttons too.", "A real ellipsis (…) while something runs: \"Generating…\""], picture: <SayNot say={<Button size="sm">Start recording</Button>} not="Start Recording" /> },
-};
+  {
+    title: "Tone",
+    rules: [
+      { title: "Short and plain", line: "As few plain words as you can.", say: "Type. Pick a voice. Go.", not: "Enter your text and initiate generation." },
+      { title: "Say \u201cyou\u201d", line: "Second person, active verbs.", say: "Write a line first.", not: "A line must be entered first." },
+      { title: "Helpful, not cute", line: "Something people need, never a joke.", say: "Your clip is ready.", not: "Ta-da! Fresh-squeezed audio!" },
+      { title: "Privacy, plainly", line: "No legal tone.", say: "No accounts, no cloud, no tracking.", not: "We value your privacy." },
+    ],
+  },
+  {
+    title: "Messages",
+    rules: [
+      { title: "What happened", line: "Then one thing to do, if needed.", say: "Couldn't save. The disk is full.", not: "Oops! Something went wrong." },
+      { title: "Problems start with \u201cCouldn't\u201d", line: "And the reason.", say: "Couldn't open the file. It isn't audio.", not: "Error: invalid file format." },
+    ],
+  },
+  {
+    title: "Punctuation",
+    rules: [
+      { title: "One sentence per line", line: "Short enough to fit on one line.", say: "Your clip is ready.", not: "Your clip is ready \u2014 find it in History." },
+      { title: "No comma before and, or, but", line: "No em dashes either.", say: "Play it back or save it.", not: "Play it back, or save it." },
+      { title: "Sentence case", line: "Buttons too.", say: <Button size="sm">Start recording</Button>, not: "Start Recording" },
+      { title: "A real ellipsis", line: "While something runs.", say: "Generating\u2026", not: "Generating..." },
+    ],
+  },
+];
 
 type Row = string[];
 const columns = [
@@ -48,14 +65,16 @@ const columns = [
 export function Words() {
   return (
     <Page title="Voice & words">
-      <Section title="How Tangi writes">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {bullets.map(([head, rest]) => (
-            <ExampleCard key={head} title={md(head)} lines={EXAMPLES[head]?.lines ?? [md(rest)]} picture={EXAMPLES[head]?.picture} />
-          ))}
-        </div>
-      </Section>
-      <Section title="Words that change with the computer" intro="Tangi apps run on Mac, Windows and Linux. Take these from the design system instead of typing them.">
+      {GROUPS.map((g) => (
+        <Section key={g.title} title={g.title}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {g.rules.map((r) => (
+              <ExampleCard key={r.title} title={r.title} lines={[r.line]} picture={<SayNot say={r.say} not={r.not} />} />
+            ))}
+          </div>
+        </Section>
+      ))}
+      <Section title="Words that change with the computer" intro="Take them from the package. Never type “Mac”.">
         <Table
           label="Words that change with the computer"
           rowKey={(r) => r[0]}

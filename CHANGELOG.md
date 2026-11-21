@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: Voice & words regrouped** into Less text, Tone, Messages and Punctuation. Every rule is a title, one line and a Say / Not example. Nothing to change in projects.
 - **System fonts on each computer, written down.** `font-sans` is SF Pro on a Mac, Segoe UI on Windows and the desktop's font on Linux; `font-mono` adds DejaVu Sans Mono and Liberation Mono so Linux gets a known code font. The Type page shows a table of them. Nothing to change in projects.
 - **Controls inside `.tg-field-box`** now get the on-card control fill (ink 6%, hover 10%), like panels and dialogs, so a secondary button or picker in a text box no longer nearly matches the box in dark. **Migration:** delete any local `--tg-control` override on field boxes.
 - **Empty-state doodles:** `ClipJarArt` (no clips, 100 px), `TwoTangerinesMicArt` (no voices, 77 px) and `FolderScriptArt` (no projects, 106 px), for `EmptyState`'s `art`. Ink lines with an `accent-bright` leaf and sparkle, so they follow the theme in light and dark. Each keeps its own height so the lines match; pass `height` only to scale one. The SVG files are in `assets/illustrations/empty-states/`. **Migration:** replace your own copies with `art={<ClipJarArt />}` (and the others) from `@tangi/design/react`, then delete them.
