@@ -13,6 +13,15 @@ import {
   Folder,
   Gear,
   ControlPopover,
+  FieldPopover,
+  MenuPanel,
+  MenuRow,
+  MenuRowAction,
+  MenuTitle,
+  PauseLengthField,
+  SaidPill,
+  Trash,
+  pauseLabel,
   LanguageMenu,
   LanguagePicker,
   PickerTrigger,
@@ -46,12 +55,26 @@ import {
   type LayoutKind,
   type RailLook,
 } from "@tangi/design/react";
-import { Icon, TranslateIcon, SmileIcon, HourglassIcon, FileEditIcon, BubbleChatIcon, VolumeLowIcon, Door01Icon, Route01Icon, Timer02Icon } from "@tangi/design/icons";
+import { Icon, FavouriteIcon, TextFontIcon, TranslateIcon, SmileIcon, HourglassIcon, FileEditIcon, BubbleChatIcon, VolumeLowIcon, Door01Icon, Route01Icon, Timer02Icon } from "@tangi/design/icons";
 import { BothThemes, Example, Page, Section } from "../ui";
 
 const Translate = (p: { size?: number }) => <Icon icon={TranslateIcon} {...p} />;
 const Smile = (p: { size?: number }) => <Icon icon={SmileIcon} {...p} />;
 const Hourglass = (p: { size?: number }) => <Icon icon={HourglassIcon} {...p} />;
+const Heart = (p: { size?: number }) => <Icon icon={FavouriteIcon} {...p} />;
+const TextFont = (p: { size?: number }) => <Icon icon={TextFontIcon} {...p} />;
+
+function EditablePause() {
+  const [seconds, setSeconds] = useState(1.5);
+  const [editing, setEditing] = useState(false);
+  return (
+    <p className="m-0 max-w-2xl text-lg leading-relaxed" data-edit-pause>
+      Take a breath here
+      <PausePill seconds={seconds} editing={editing} onClick={() => setEditing(true)} onCommit={(s) => (setSeconds(s), setEditing(false))} onCancel={() => setEditing(false)} />
+      and carry on. On the wave: <PauseLengthField seconds={0.5} small autoFocus={false} onCommit={() => {}} onCancel={() => {}} />
+    </p>
+  );
+}
 
 // ---------- Pills ----------
 
@@ -96,6 +119,29 @@ export function PillsPage() {
               }}
             />
           </div>
+        </BothThemes>
+      </Example>
+      <Example
+        title="Typing a pause length"
+        note="Click the pause: it turns into a small field in the pill's look. Enter or clicking away keeps the length, Esc leaves it as it was. If the field floats over the pill instead, mark the pill data-editing to hide it meanwhile."
+        use="Any length, not just the ones in the menu."
+        code={`<PausePill seconds={s} editing={editing} onClick={() => setEditing(true)}\n  onCommit={(s) => (setS(s), setEditing(false))} onCancel={() => setEditing(false)} />\n<PauseLengthField seconds={0.5} small onCommit={…} onCancel={…} />`}
+      >
+        <BothThemes>
+          <EditablePause />
+        </BothThemes>
+      </Example>
+      <Example
+        title="Said your way"
+        note="A small label in the pause pill's colours, at 12 px, beside a sentence you changed."
+        use="Marking a sentence that's read your way."
+        avoid="Tags inside the text. Use a pause or feeling pill."
+        code={`<SaidPill>Said your way</SaidPill>`}
+      >
+        <BothThemes>
+          <p className="m-0 text-base" data-said>
+            Welcome back to the show. <SaidPill>Said your way</SaidPill>
+          </p>
         </BothThemes>
       </Example>
       <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips and counts sit outside it.">
@@ -456,14 +502,14 @@ function SpeedExample() {
   return (
     <Example
       title="Control popover"
-      note="One setting behind a pill: its name and value on top, the control under them, one action at the bottom."
+      note="One setting behind a pill: its name and value on top, the control under them, one action at the bottom. The chip has no caret (caret={false}): it opens a control, not a list."
       use="A setting that needs more than a click: speed, pitch."
-      code={`<ControlPopover label="Speed" value={\`\${speed.toFixed(2)}×\`}\n  trigger={<PickerTrigger variant="secondary" size="sm" prefix="Speed" value={…} />}\n  footer={{ label: "Make it again", icon: <ArrowClockwise />, onClick: remake }}>\n  <Slider … />\n</ControlPopover>`}
+      code={`<ControlPopover label="Speed" value={\`\${speed.toFixed(2)}×\`}\n  trigger={<PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} value={…} />}\n  footer={{ label: "Make it again", icon: <ArrowClockwise />, onClick: remake }}>\n  <Slider … />\n</ControlPopover>`}
     >
       <ControlPopover
         label="Speed"
         value={`${speed.toFixed(2)}×`}
-        trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" open={open} value={`${speed.toFixed(2)}×`} />}
+        trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} open={open} value={`${speed.toFixed(2)}×`} />}
         footer={{ note: "The clip keeps its speed until you make it again.", label: "Make it again", icon: <ArrowClockwise />, onClick: () => {} }}
       >
         <Slider value={speed * 100} min={50} max={200} step={5} onChange={(e) => setSpeed(+e.target.value / 100)} aria-label="Speed" style={{ width: "100%" }} />
@@ -471,6 +517,81 @@ function SpeedExample() {
     </Example>
   );
 }
+const LOVED = ["Welcome back to the show.", "Thanks for listening, see you next week.", "Let's get into it.", "That's all for today."];
+
+function FieldPopoverExample() {
+  const [loved, setLoved] = useState(LOVED);
+  const [words] = useState([
+    ["Tangi", "TAN-ghee"],
+    ["Sepideh", "seh-pee-DEH"],
+  ]);
+  return (
+    <Example
+      title="Field popover"
+      note="A form field that opens any content under it, as wide as the field and capped to the room on its side. Arrow keys move between rows; a row's own delete button doesn't pick it."
+      use="A list or form behind one line of a panel: loved sentences, pronunciations."
+      avoid="Picking one of many. Use a picker."
+      code={`<FieldPopover label="Loved sentences" icon={<Heart />} value={\`\${loved.length} sentences\`} minWidth={320}>\n  {(close) => loved.map((t) => (\n    <MenuRow key={t} role="menuitem" onClick={() => (use(t), close())}\n      action={<MenuRowAction label="Remove" onClick={() => remove(t)}><Trash /></MenuRowAction>}>{t}</MenuRow>\n  ))}\n</FieldPopover>`}
+    >
+      <div className="grid max-w-xs gap-4" data-field-popover>
+        <div>
+          <span className="mb-2 block text-sm font-medium">Loved sentences</span>
+          <FieldPopover label="Loved sentences" icon={<Heart size={18} />} value={`${loved.length} sentences`} minWidth={320} title="Tap one to use it">
+            {(close) =>
+              loved.length ? (
+                <div role="menu" aria-label="Loved sentences">
+                  {loved.map((t) => (
+                    <MenuRow key={t} role="menuitem" onClick={close} action={<MenuRowAction label="Remove" onClick={() => setLoved((l) => l.filter((x) => x !== t))}><Trash /></MenuRowAction>}>
+                      {t}
+                    </MenuRow>
+                  ))}
+                </div>
+              ) : (
+                <p className="tg-menu__empty">Nothing loved yet.</p>
+              )
+            }
+          </FieldPopover>
+        </div>
+        <div>
+          <span className="mb-2 block text-sm font-medium">Pronunciations</span>
+          <FieldPopover label="Pronunciations" icon={<TextFont size={18} />} value={`${words.length} words`} size="sm">
+            {words.map(([w, say]) => (
+              <MenuRow key={w} role="menuitem" meta={say} action={<MenuRowAction label={`Remove ${w}`}><Trash /></MenuRowAction>}>
+                {w}
+              </MenuRow>
+            ))}
+          </FieldPopover>
+        </div>
+      </div>
+    </Example>
+  );
+}
+
+const PAUSES = [0.25, 0.5, 1, 1.5, 2];
+
+function RowActionExample() {
+  const [pick, setPick] = useState(1);
+  return (
+    <Example
+      title="Rows with their own button"
+      note="A MenuRow's action sits before the Picked mark. Clicking it doesn't pick the row; Up, Down, Home and End move between rows, Enter or Space picks."
+      use="A quiet delete or edit on one row."
+      code={`<MenuRow selected={on} onClick={() => pick(s)}\n  action={on && <MenuRowAction label="Remove pause" onClick={remove}><Trash /></MenuRowAction>}>\n  {pauseLabel(s)}\n</MenuRow>`}
+    >
+      <Stage>
+        <MenuPanel aria-label="Pause after sentence 3" data-row-action>
+          <MenuTitle>Pause after sentence 3</MenuTitle>
+          {PAUSES.map((s) => (
+            <MenuRow key={s} selected={s === pick} onClick={() => setPick(s)} action={s === pick ? <MenuRowAction label="Remove pause" onClick={() => setPick(0)}><Trash /></MenuRowAction> : undefined}>
+              {pauseLabel(s)}
+            </MenuRow>
+          ))}
+        </MenuPanel>
+      </Stage>
+    </Example>
+  );
+}
+
 const COLON: ColonItem[] = [
   { kind: "feeling", feeling: feeling("sigh") },
   { kind: "feeling", feeling: feeling("shush") },
@@ -534,8 +655,10 @@ export function RichMenusPage() {
         />
         </div>
       </Example>
+      <RowActionExample />
       <PickersInText />
       <SpeedExample />
+      <FieldPopoverExample />
       <Example
         title="Language menu"
         note="Search on top and each language's own name under it."

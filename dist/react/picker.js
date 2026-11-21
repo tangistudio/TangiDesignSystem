@@ -8,9 +8,10 @@ import { CaretDown } from "./icons.js";
 import { scriptProps } from "./catalog.js";
 const MAX_MENU = 460;
 /** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
- *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open. */
-export const PickerTrigger = forwardRef(function PickerTrigger({ variant = "secondary", size = "lg", prefix, leading, open, value, className, children, ...rest }, ref) {
-    const inside = (_jsxs(_Fragment, { children: [leading, prefix != null && _jsx("span", { className: "tg-picker__prefix", children: prefix }), _jsx("span", { className: "tg-picker__value", ...(typeof value === "string" ? scriptProps(value) : {}), children: value }), children, _jsx(CaretDown, { className: "tg-picker__caret", "data-open": open || undefined })] }));
+ *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open.
+ *  `caret={false}` drops the caret, for a chip that opens a popover rather than a list ("Speed 1.00×"). */
+export const PickerTrigger = forwardRef(function PickerTrigger({ variant = "secondary", size = "lg", prefix, leading, open, value, caret = true, className, children, ...rest }, ref) {
+    const inside = (_jsxs(_Fragment, { children: [leading, prefix != null && _jsx("span", { className: "tg-picker__prefix", children: prefix }), _jsx("span", { className: "tg-picker__value", ...(typeof value === "string" ? scriptProps(value) : {}), children: value }), children, caret && _jsx(CaretDown, { className: "tg-picker__caret", "data-open": open || undefined })] }));
     if (variant === "field")
         return (_jsx("button", { ref: ref, type: "button", "data-size": size === "sm" ? "sm" : undefined, className: cx("tg-picker tg-picker--field", className), ...rest, children: inside }));
     return (_jsx(Button, { ref: ref, variant: variant, size: size === "sm" ? "sm" : "lg", className: cx("tg-picker", prefix != null && "tg-picker--prefix", className), ...rest, children: inside }));

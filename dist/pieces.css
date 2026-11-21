@@ -531,6 +531,60 @@
     font-size: 12px;
     line-height: 1.6;
   }
+  /* A pause pill opened to type its length (PauseLengthField): same height and colours, a ring while you type. */
+  .tg-pause-pill.tg-pause-pill--edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    vertical-align: baseline;
+    cursor: text;
+    outline: 2px solid color-mix(in srgb, var(--tangi-accent) 45%, transparent);
+    outline-offset: 0;
+  }
+  /* The field is exactly as wide as what's typed: a hidden copy of it (data-value) sets the width. */
+  .tg-pause-pill__size {
+    display: inline-grid;
+  }
+  .tg-pause-pill__size::after {
+    content: attr(data-value);
+    grid-area: 1 / 1;
+    visibility: hidden;
+    white-space: pre;
+  }
+  .tg-pause-pill__size > input {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 1ch;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: inherit;
+  }
+  /* The pill a floating PauseLengthField sits over keeps its room but hides. */
+  .tg-pause-pill[data-editing] {
+    visibility: hidden;
+  }
+  /* "Said your way": a small label in the pause pill's colours, at 12 px, beside a sentence. */
+  .tg-said-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: var(--tangi-radius-tag);
+    background-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
+    color: color-mix(in srgb, var(--tangi-accent) 72%, black);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-said-pill {
+    background-color: color-mix(in srgb, var(--tangi-accent) 20%, transparent);
+    color: var(--tangi-accent);
+  }
   /* A piece inside right-to-left text that still reads left to right ("1 s", "4.5 GB"): LtrPill and keepNumbersLtr. */
   .tg-ltr {
     display: inline-block;
@@ -588,6 +642,42 @@
   }
   .tg-menu__item--lines .tg-menu__media {
     margin-top: 3px;
+  }
+  /* A row's own button (MenuRowAction, e.g. delete), before the Picked mark. */
+  .tg-menu__action {
+    display: inline-flex;
+  }
+  .tg-menu__action-button {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-faint);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--tangi-motion-fast) ease,
+      color var(--tangi-motion-fast) ease;
+  }
+  .tg-menu__action-button:is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, var(--tangi-ink) 10%, transparent);
+    color: var(--tangi-ink);
+  }
+  .tg-menu__action-button:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  /* Its icon fills when the button itself is pointed at, not the whole row. */
+  .tg-menu__item .tg-menu__action .tg-menu__action-button:not(:hover):not(:focus-visible) .tg-icon-fill.tg-icon-fill {
+    opacity: 0;
+  }
+  .tg-menu__item .tg-menu__action .tg-menu__action-button:not(:hover):not(:focus-visible) .tg-icon-knock.tg-icon-knock {
+    opacity: 1;
   }
   .tg-menu__search {
     display: flex;
@@ -700,6 +790,20 @@
   }
   .tg-control-popover__body {
     padding: 4px 12px 8px;
+  }
+  /* Field popover: a field that opens any content (a list of loved sentences, a form) as wide as the field. */
+  .tg-field-popover {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    overflow-y: auto;
+    outline: none;
+    --tg-popover-pad: 8px;
+  }
+  .tg-field-popover__icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--tangi-accent);
   }
   .tg-menu {
     --tg-popover-pad: 6px;

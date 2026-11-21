@@ -11,7 +11,7 @@ const HIDDEN = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
  * edge, so a list that gets shorter (a search) stays next to the pill. Also closes it on Esc (refocusing the trigger),
  * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger.
  */
-export function useAnchoredMenu({ open, anchor, menu, width, align = "start", max = 460, onClose, onOpen, }) {
+export function useAnchoredMenu({ open, anchor, menu, width, align = "start", max = 460, minWidth = 0, onClose, onOpen, }) {
     const [style, setStyle] = useState(HIDDEN);
     const closeRef = useRef(onClose);
     closeRef.current = onClose;
@@ -23,7 +23,7 @@ export function useAnchoredMenu({ open, anchor, menu, width, align = "start", ma
         if (!open || !t || !el)
             return void setStyle(HIDDEN);
         const r = t.getBoundingClientRect();
-        const w = Math.min(width === "trigger" ? r.width : width, innerWidth - 2 * EDGE);
+        const w = Math.min(Math.max(width === "trigger" ? r.width : width, minWidth), innerWidth - 2 * EDGE);
         el.style.width = `${w}px`;
         el.style.maxHeight = "none";
         const height = el.getBoundingClientRect().height;
@@ -39,7 +39,7 @@ export function useAnchoredMenu({ open, anchor, menu, width, align = "start", ma
             maxHeight: Math.max(0, Math.min(max, below ? roomBelow : roomAbove)),
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [open, width, align, max]);
+    }, [open, width, align, max, minWidth]);
     useEffect(() => {
         if (!open)
             return;
@@ -69,4 +69,25 @@ export function withTip(trigger, tooltip, full = false) {
     if (tooltip == null || tooltip === "")
         return trigger;
     return (_jsx(Tooltip, { label: tooltip, style: full ? { display: "flex", width: "100%" } : undefined, children: trigger }));
+}
+/** Menu rows: the enabled `.tg-menu__item` rows of a menu, for arrow keys. */
+export const MENU_ROWS = '.tg-menu__item:not([aria-disabled="true"])';
+/** Up/Down/Home/End move focus between the rows inside `box`. Skipped when someone already handled the key, or while
+ *  typing in a field (Home and End belong to the text there). Returns true when it moved. */
+export function moveBetweenRows(e, box, rows = MENU_ROWS) {
+    if (e.defaultPrevented || !box)
+        return false;
+    const t = e.target;
+    if (t.closest("input, textarea, select, [contenteditable='true']"))
+        return false;
+    const list = [...box.querySelectorAll(rows)];
+    if (!list.length)
+        return false;
+    const i = list.findIndex((r) => r.contains(document.activeElement));
+    const to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? (i < 0 ? list.length - 1 : i - 1) : e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : null;
+    if (to === null)
+        return false;
+    e.preventDefault();
+    list[(to + list.length) % list.length]?.focus();
+    return true;
 }

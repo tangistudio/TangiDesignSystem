@@ -11,6 +11,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  type Ref,
   type TextareaHTMLAttributes,
 } from "react";
 import { createPortal } from "react-dom";
@@ -19,7 +20,7 @@ import { cx, Button, type IconLike } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Stop, icon } from "./icons.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
-import { EDGE, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 
 const Hourglass = icon(HourglassIcon, "Hourglass");
@@ -351,10 +352,11 @@ export const pauseLabel = (s: number) => (s <= 0 ? "No pause" : `${+s.toFixed(2)
 const escapeHtml = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
- *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave. */
-export function pausePillHtml(seconds: number, { open, still, small }: { open?: boolean; still?: boolean; small?: boolean } = {}) {
+ *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave.
+ *  `editing` hides it (keeping its room) while a `PauseLengthField` drawn over it takes its place. */
+export function pausePillHtml(seconds: number, { open, still, small, editing }: { open?: boolean; still?: boolean; small?: boolean; editing?: boolean } = {}) {
   const cls = cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small");
-  return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;
+  return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}${editing ? " data-editing" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;
 }
 
 const capital = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
@@ -367,9 +369,91 @@ export function feelingPillHtml(id: string, word: string, emoji: string, look: "
   return `<span contenteditable="false" class="${cls}" data-feeling="${escapeHtml(id)}" data-word="${escapeHtml(word)}" title="${escapeHtml(capital(word))}"${open ? " data-open" : ""}>${escapeHtml(emoji)}</span>`;
 }
 
+/** "1.5", "1,5 s", ".6", "2s" as seconds (0 to `max`); anything else is undefined. */
+export function parsePauseSeconds(text: string, max = 10) {
+  const m = text.trim().match(/^(\d+(?:[.,]\d+)?|[.,]\d+)\s*s?$/i);
+  return m ? Math.min(max, Math.max(0, parseFloat(m[1].replace(",", ".")))) : undefined;
+}
+
+/** A pause pill turned into a small number field, to type a length in seconds: same height and colours, as wide as
+ *  what's typed, with "s" after it (not when `small`). Enter or leaving the field keeps a new length (`onCommit`); Esc,
+ *  an unchanged length or something that isn't a number calls `onCancel`. Draw it in place of the pill; if it floats
+ *  over the pill instead, mark the pill `data-editing` (or `pausePillHtml(s, { editing: true })`) to hide it meanwhile. */
+export function PauseLengthField({
+  seconds,
+  small,
+  max = 10,
+  autoFocus = true,
+  onCommit,
+  onCancel,
+  className,
+  style,
+}: {
+  seconds: number;
+  small?: boolean;
+  /** The longest pause it takes; longer lengths are cut to it. */
+  max?: number;
+  autoFocus?: boolean;
+  onCommit: (seconds: number) => void;
+  onCancel: () => void;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const shown = seconds > 0 ? String(+seconds.toFixed(2)) : "";
+  const [typed, setTyped] = useState(shown);
+  const field = useRef<HTMLInputElement>(null);
+  const done = useRef(false);
+  useEffect(() => {
+    if (!autoFocus) return;
+    field.current?.focus();
+    field.current?.select();
+  }, [autoFocus]);
+  const finish = (keep: boolean) => {
+    if (done.current) return;
+    done.current = true;
+    const s = keep ? parsePauseSeconds(typed, max) : undefined;
+    if (s !== undefined && typed.trim() !== shown) onCommit(s);
+    else onCancel();
+  };
+  return (
+    <label dir="ltr" className={cx("tg-pause-pill tg-pause-pill--edit", small && "tg-pause-pill--small", className)} data-open style={style}>
+      <span className="tg-pause-pill__size" data-value={typed || "0"}>
+        <input
+          ref={field}
+          value={typed}
+          inputMode="decimal"
+          size={1}
+          maxLength={5}
+          aria-label="Pause length in seconds"
+          onChange={(e) => setTyped(e.target.value)}
+          onBlur={() => finish(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") (e.preventDefault(), finish(true));
+            else if (e.key === "Escape") (e.preventDefault(), e.stopPropagation(), finish(false));
+          }}
+        />
+      </span>
+      {!small && <span aria-hidden>s</span>}
+    </label>
+  );
+}
+
 /** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
- *  `still` for text you can't change (no hover); `small` on a clip's wave. */
-export function PausePill({ seconds, open, still, small, className, onClick, ...rest }: InlinePillProps & { seconds: number; small?: boolean }) {
+ *  `still` for text you can't change (no hover); `small` on a clip's wave. `editing` turns it into a `PauseLengthField`
+ *  in place, with `onCommit` and `onCancel`. */
+export function PausePill({
+  seconds,
+  open,
+  still,
+  small,
+  editing,
+  onCommit,
+  onCancel,
+  className,
+  onClick,
+  ...rest
+}: InlinePillProps & { seconds: number; small?: boolean; editing?: boolean; onCommit?: (seconds: number) => void; onCancel?: () => void }) {
+  if (editing) return <PauseLengthField seconds={seconds} small={small} className={className} onCommit={(s) => onCommit?.(s)} onCancel={() => onCancel?.()} />;
   const props = { dir: "ltr", className: cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small", className), "data-seconds": seconds, "data-open": open || undefined, ...rest };
   return onClick ? (
     <button type="button" onClick={onClick} aria-label={`Pause, ${pauseLabel(seconds)}`} {...props}>
@@ -378,6 +462,11 @@ export function PausePill({ seconds, open, still, small, className, onClick, ...
   ) : (
     <span {...props}>{pauseLabel(seconds)}</span>
   );
+}
+
+/** "Said your way" and other small labels in the pause pill's colours, at 12 px: on a sentence's card, beside its text. */
+export function SaidPill({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
+  return <span className={cx("tg-said-pill", className)} {...rest} />;
 }
 
 /** A laugh or sigh inside the text: its emoji and word in the pause pill's colours, drawn the same way as
@@ -408,14 +497,22 @@ export function MenuTitle({ children }: { children: ReactNode }) {
   return <div className="tg-menu__title">{children}</div>;
 }
 
-/** A menu drawn in place (a popover card with menu rows), with an optional title. For a menu that opens from a
- *  trigger, put the same rows in `Menu` or `Popover`. */
+/** A menu drawn in place (a popover card with menu rows), with an optional title. Up, Down, Home and End move between
+ *  its rows; Enter or Space picks one. For a menu that opens from a trigger, put the same rows in `Menu` or `Popover`. */
 export const MenuPanel = forwardRef<HTMLDivElement, Omit<HTMLAttributes<HTMLDivElement>, "title"> & { title?: ReactNode; width?: number | string }>(function MenuPanel(
-  { title, width = 224, role = "menu", className, style, children, ...rest },
+  { title, width = 224, role = "menu", className, style, children, onKeyDown, ...rest },
   ref,
 ) {
   return (
-    <div ref={ref} role={role} aria-label={typeof title === "string" ? title : undefined} className={cx("tg-popover tg-menu", className)} style={{ width, ...style }} {...rest}>
+    <div
+      ref={ref}
+      role={role}
+      aria-label={typeof title === "string" ? title : undefined}
+      className={cx("tg-popover tg-menu", className)}
+      style={{ width, ...style }}
+      onKeyDown={(e) => (onKeyDown?.(e), moveBetweenRows(e, e.currentTarget))}
+      {...rest}
+    >
       {title && <MenuTitle>{title}</MenuTitle>}
       {children}
     </div>
@@ -424,7 +521,9 @@ export const MenuPanel = forwardRef<HTMLDivElement, Omit<HTMLAttributes<HTMLDivE
 
 /** One row in a `MenuPanel`: leading `media` (an 18 px icon or emoji, or a 28 px avatar with `avatar`), the name, then
  *  optional `meta` and `about` lines. `selected` is the pick (row tint plus Picked); `active` is the keyboard
- *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. */
+ *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. `action` is a button
+ *  of its own before the Picked mark (a `MenuRowAction`, e.g. delete): clicking it doesn't pick the row, and the row
+ *  becomes a focusable element that isn't a button (a button can't hold one), still picked with Enter or Space. */
 export const MenuRow = forwardRef<
   HTMLButtonElement,
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, "role" | "about"> & {
@@ -436,23 +535,21 @@ export const MenuRow = forwardRef<
     active?: boolean;
     end?: ReactNode;
     caret?: boolean;
+    action?: ReactNode;
     role?: "menuitemradio" | "menuitem" | "option";
   }
->(function MenuRow({ media, avatar, meta, about, selected, active, end, caret, role = "menuitemradio", disabled, className, children, onClick, ...rest }, ref) {
+>(function MenuRow({ media, avatar, meta, about, selected, active, end, caret, action, role = "menuitemradio", disabled, className, children, onClick, onKeyDown, ...rest }, ref) {
   const lines = meta != null || about != null;
-  return (
-    <button
-      ref={ref}
-      type="button"
-      role={role}
-      aria-checked={role === "menuitemradio" ? !!selected : undefined}
-      aria-selected={role === "option" ? !!selected : undefined}
-      aria-disabled={disabled || undefined}
-      data-active={active || undefined}
-      className={cx("tg-menu__item", lines && "tg-menu__item--lines", className)}
-      onClick={disabled ? undefined : onClick}
-      {...rest}
-    >
+  const shared = {
+    role,
+    "aria-checked": role === "menuitemradio" ? !!selected : undefined,
+    "aria-selected": role === "option" ? !!selected : undefined,
+    "aria-disabled": disabled || undefined,
+    "data-active": active || undefined,
+    className: cx("tg-menu__item", lines && "tg-menu__item--lines", className),
+  };
+  const inside = (
+    <>
       {media != null && (
         <span aria-hidden className={cx("tg-menu__media", avatar && "tg-menu__media--avatar")}>
           {media}
@@ -467,14 +564,57 @@ export const MenuRow = forwardRef<
       ) : (
         <span className="tg-menu__label">{children}</span>
       )}
-      {(end || selected || caret) && (
+      {(end || action != null || selected || caret) && (
         <span className="tg-menu__end">
           {end}
+          {action != null && (
+            <span className="tg-menu__action" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation()}>
+              {action}
+            </span>
+          )}
           {selected && <Picked />}
           {caret && <CaretRight />}
         </span>
       )}
+    </>
+  );
+  if (action != null) {
+    const { type: _type, ...divRest } = rest;
+    return (
+      <div
+        ref={ref as unknown as Ref<HTMLDivElement>}
+        tabIndex={disabled ? -1 : 0}
+        {...shared}
+        {...(divRest as HTMLAttributes<HTMLDivElement>)}
+        onClick={disabled ? undefined : (onClick as unknown as HTMLAttributes<HTMLDivElement>["onClick"])}
+        onKeyDown={(e) => {
+          onKeyDown?.(e as unknown as ReactKeyboardEvent<HTMLButtonElement>);
+          if (e.defaultPrevented || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          e.currentTarget.click();
+        }}
+      >
+        {inside}
+      </div>
+    );
+  }
+  return (
+    <button ref={ref} type="button" {...shared} onClick={disabled ? undefined : onClick} onKeyDown={onKeyDown} {...rest}>
+      {inside}
     </button>
+  );
+});
+
+/** A small round icon button inside a `MenuRow` (its `action`): delete, edit. `label` names it and shows on hover. */
+export const MenuRowAction = forwardRef<HTMLButtonElement, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & { label: string; children: ReactNode }>(function MenuRowAction(
+  { label, className, children, ...rest },
+  ref,
+) {
+  return withTip(
+    <button ref={ref} type="button" aria-label={label} className={cx("tg-menu__action-button", className)} {...rest}>
+      {children}
+    </button>,
+    label,
   );
 });
 

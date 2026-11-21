@@ -1835,7 +1835,8 @@
     padding: 0 12px 0 14px;
     font-size: var(--tangi-text-sm);
   }
-  .tg-picker--field:hover:not(:disabled) {
+  .tg-picker--field:hover:not(:disabled),
+  .tg-picker--field[aria-expanded="true"] {
     background-color: var(--tangi-app-hover);
   }
   .tg-picker--field:focus-visible {

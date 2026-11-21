@@ -7,7 +7,7 @@ import { cx, Button } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Stop, icon } from "./icons.js";
 import { PickerTrigger } from "./picker.js";
-import { EDGE, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 const Hourglass = icon(HourglassIcon, "Hourglass");
 /** One colour theme as a tiny window: a top bar, a card with two lines, the soft dot beside the strong button.
@@ -112,10 +112,11 @@ export const ScriptBox = forwardRef(function ScriptBox({ footer, actions, childr
 export const pauseLabel = (s) => (s <= 0 ? "No pause" : `${+s.toFixed(2)} s`);
 const escapeHtml = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
- *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave. */
-export function pausePillHtml(seconds, { open, still, small } = {}) {
+ *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave.
+ *  `editing` hides it (keeping its room) while a `PauseLengthField` drawn over it takes its place. */
+export function pausePillHtml(seconds, { open, still, small, editing } = {}) {
     const cls = cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small");
-    return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;
+    return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}${editing ? " data-editing" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;
 }
 const capital = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 /** A feeling pill as an HTML string, for a contenteditable box: one piece holding only the emoji, the word drawn by CSS
@@ -125,11 +126,55 @@ export function feelingPillHtml(id, word, emoji, look = "pill", { open, still } 
     const cls = cx("tg-feeling-pill", look === "emoji" && "tg-feeling-pill--emoji", still && "tg-feeling-pill--still");
     return `<span contenteditable="false" class="${cls}" data-feeling="${escapeHtml(id)}" data-word="${escapeHtml(word)}" title="${escapeHtml(capital(word))}"${open ? " data-open" : ""}>${escapeHtml(emoji)}</span>`;
 }
+/** "1.5", "1,5 s", ".6", "2s" as seconds (0 to `max`); anything else is undefined. */
+export function parsePauseSeconds(text, max = 10) {
+    const m = text.trim().match(/^(\d+(?:[.,]\d+)?|[.,]\d+)\s*s?$/i);
+    return m ? Math.min(max, Math.max(0, parseFloat(m[1].replace(",", ".")))) : undefined;
+}
+/** A pause pill turned into a small number field, to type a length in seconds: same height and colours, as wide as
+ *  what's typed, with "s" after it (not when `small`). Enter or leaving the field keeps a new length (`onCommit`); Esc,
+ *  an unchanged length or something that isn't a number calls `onCancel`. Draw it in place of the pill; if it floats
+ *  over the pill instead, mark the pill `data-editing` (or `pausePillHtml(s, { editing: true })`) to hide it meanwhile. */
+export function PauseLengthField({ seconds, small, max = 10, autoFocus = true, onCommit, onCancel, className, style, }) {
+    const shown = seconds > 0 ? String(+seconds.toFixed(2)) : "";
+    const [typed, setTyped] = useState(shown);
+    const field = useRef(null);
+    const done = useRef(false);
+    useEffect(() => {
+        if (!autoFocus)
+            return;
+        field.current?.focus();
+        field.current?.select();
+    }, [autoFocus]);
+    const finish = (keep) => {
+        if (done.current)
+            return;
+        done.current = true;
+        const s = keep ? parsePauseSeconds(typed, max) : undefined;
+        if (s !== undefined && typed.trim() !== shown)
+            onCommit(s);
+        else
+            onCancel();
+    };
+    return (_jsxs("label", { dir: "ltr", className: cx("tg-pause-pill tg-pause-pill--edit", small && "tg-pause-pill--small", className), "data-open": true, style: style, children: [_jsx("span", { className: "tg-pause-pill__size", "data-value": typed || "0", children: _jsx("input", { ref: field, value: typed, inputMode: "decimal", size: 1, maxLength: 5, "aria-label": "Pause length in seconds", onChange: (e) => setTyped(e.target.value), onBlur: () => finish(true), onKeyDown: (e) => {
+                        if (e.key === "Enter")
+                            (e.preventDefault(), finish(true));
+                        else if (e.key === "Escape")
+                            (e.preventDefault(), e.stopPropagation(), finish(false));
+                    } }) }), !small && _jsx("span", { "aria-hidden": true, children: "s" })] }));
+}
 /** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
- *  `still` for text you can't change (no hover); `small` on a clip's wave. */
-export function PausePill({ seconds, open, still, small, className, onClick, ...rest }) {
+ *  `still` for text you can't change (no hover); `small` on a clip's wave. `editing` turns it into a `PauseLengthField`
+ *  in place, with `onCommit` and `onCancel`. */
+export function PausePill({ seconds, open, still, small, editing, onCommit, onCancel, className, onClick, ...rest }) {
+    if (editing)
+        return _jsx(PauseLengthField, { seconds: seconds, small: small, className: className, onCommit: (s) => onCommit?.(s), onCancel: () => onCancel?.() });
     const props = { dir: "ltr", className: cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small", className), "data-seconds": seconds, "data-open": open || undefined, ...rest };
     return onClick ? (_jsx("button", { type: "button", onClick: onClick, "aria-label": `Pause, ${pauseLabel(seconds)}`, ...props, children: pauseLabel(seconds) })) : (_jsx("span", { ...props, children: pauseLabel(seconds) }));
+}
+/** "Said your way" and other small labels in the pause pill's colours, at 12 px: on a sentence's card, beside its text. */
+export function SaidPill({ className, ...rest }) {
+    return _jsx("span", { className: cx("tg-said-pill", className), ...rest });
 }
 /** A laugh or sigh inside the text: its emoji and word in the pause pill's colours, drawn the same way as
  *  `feelingPillHtml` (the word comes from CSS). `emojiOnly` drops the word; `id` goes in `data-feeling` (the word if not
@@ -150,17 +195,42 @@ export function FeelingPill({ emoji, word, id, emojiOnly, open, still, className
 export function MenuTitle({ children }) {
     return _jsx("div", { className: "tg-menu__title", children: children });
 }
-/** A menu drawn in place (a popover card with menu rows), with an optional title. For a menu that opens from a
- *  trigger, put the same rows in `Menu` or `Popover`. */
-export const MenuPanel = forwardRef(function MenuPanel({ title, width = 224, role = "menu", className, style, children, ...rest }, ref) {
-    return (_jsxs("div", { ref: ref, role: role, "aria-label": typeof title === "string" ? title : undefined, className: cx("tg-popover tg-menu", className), style: { width, ...style }, ...rest, children: [title && _jsx(MenuTitle, { children: title }), children] }));
+/** A menu drawn in place (a popover card with menu rows), with an optional title. Up, Down, Home and End move between
+ *  its rows; Enter or Space picks one. For a menu that opens from a trigger, put the same rows in `Menu` or `Popover`. */
+export const MenuPanel = forwardRef(function MenuPanel({ title, width = 224, role = "menu", className, style, children, onKeyDown, ...rest }, ref) {
+    return (_jsxs("div", { ref: ref, role: role, "aria-label": typeof title === "string" ? title : undefined, className: cx("tg-popover tg-menu", className), style: { width, ...style }, onKeyDown: (e) => (onKeyDown?.(e), moveBetweenRows(e, e.currentTarget)), ...rest, children: [title && _jsx(MenuTitle, { children: title }), children] }));
 });
 /** One row in a `MenuPanel`: leading `media` (an 18 px icon or emoji, or a 28 px avatar with `avatar`), the name, then
  *  optional `meta` and `about` lines. `selected` is the pick (row tint plus Picked); `active` is the keyboard
- *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. */
-export const MenuRow = forwardRef(function MenuRow({ media, avatar, meta, about, selected, active, end, caret, role = "menuitemradio", disabled, className, children, onClick, ...rest }, ref) {
+ *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. `action` is a button
+ *  of its own before the Picked mark (a `MenuRowAction`, e.g. delete): clicking it doesn't pick the row, and the row
+ *  becomes a focusable element that isn't a button (a button can't hold one), still picked with Enter or Space. */
+export const MenuRow = forwardRef(function MenuRow({ media, avatar, meta, about, selected, active, end, caret, action, role = "menuitemradio", disabled, className, children, onClick, onKeyDown, ...rest }, ref) {
     const lines = meta != null || about != null;
-    return (_jsxs("button", { ref: ref, type: "button", role: role, "aria-checked": role === "menuitemradio" ? !!selected : undefined, "aria-selected": role === "option" ? !!selected : undefined, "aria-disabled": disabled || undefined, "data-active": active || undefined, className: cx("tg-menu__item", lines && "tg-menu__item--lines", className), onClick: disabled ? undefined : onClick, ...rest, children: [media != null && (_jsx("span", { "aria-hidden": true, className: cx("tg-menu__media", avatar && "tg-menu__media--avatar"), children: media })), lines ? (_jsxs("span", { className: "tg-menu__lines", children: [_jsx("span", { className: "tg-menu__name", children: children }), meta != null && _jsx("span", { className: "tg-menu__meta", children: meta }), about != null && _jsx("span", { className: "tg-menu__about", children: about })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), (end || selected || caret) && (_jsxs("span", { className: "tg-menu__end", children: [end, selected && _jsx(Picked, {}), caret && _jsx(CaretRight, {})] }))] }));
+    const shared = {
+        role,
+        "aria-checked": role === "menuitemradio" ? !!selected : undefined,
+        "aria-selected": role === "option" ? !!selected : undefined,
+        "aria-disabled": disabled || undefined,
+        "data-active": active || undefined,
+        className: cx("tg-menu__item", lines && "tg-menu__item--lines", className),
+    };
+    const inside = (_jsxs(_Fragment, { children: [media != null && (_jsx("span", { "aria-hidden": true, className: cx("tg-menu__media", avatar && "tg-menu__media--avatar"), children: media })), lines ? (_jsxs("span", { className: "tg-menu__lines", children: [_jsx("span", { className: "tg-menu__name", children: children }), meta != null && _jsx("span", { className: "tg-menu__meta", children: meta }), about != null && _jsx("span", { className: "tg-menu__about", children: about })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), (end || action != null || selected || caret) && (_jsxs("span", { className: "tg-menu__end", children: [end, action != null && (_jsx("span", { className: "tg-menu__action", onClick: (e) => e.stopPropagation(), onKeyDown: (e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation(), children: action })), selected && _jsx(Picked, {}), caret && _jsx(CaretRight, {})] }))] }));
+    if (action != null) {
+        const { type: _type, ...divRest } = rest;
+        return (_jsx("div", { ref: ref, tabIndex: disabled ? -1 : 0, ...shared, ...divRest, onClick: disabled ? undefined : onClick, onKeyDown: (e) => {
+                onKeyDown?.(e);
+                if (e.defaultPrevented || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " "))
+                    return;
+                e.preventDefault();
+                e.currentTarget.click();
+            }, children: inside }));
+    }
+    return (_jsx("button", { ref: ref, type: "button", ...shared, onClick: disabled ? undefined : onClick, onKeyDown: onKeyDown, ...rest, children: inside }));
+});
+/** A small round icon button inside a `MenuRow` (its `action`): delete, edit. `label` names it and shows on hover. */
+export const MenuRowAction = forwardRef(function MenuRowAction({ label, className, children, ...rest }, ref) {
+    return withTip(_jsx("button", { ref: ref, type: "button", "aria-label": label, className: cx("tg-menu__action-button", className), ...rest, children: children }), label);
 });
 /** Tangi Voice's nine feelings. */
 export const FEELINGS = [

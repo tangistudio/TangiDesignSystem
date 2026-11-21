@@ -36,7 +36,8 @@ const MAX_MENU = 460;
 export type PickerVariant = "secondary" | "outline" | "field";
 
 /** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
- *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open. */
+ *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open.
+ *  `caret={false}` drops the caret, for a chip that opens a popover rather than a list ("Speed 1.00×"). */
 export const PickerTrigger = forwardRef<
   HTMLButtonElement,
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "prefix"> & {
@@ -47,8 +48,10 @@ export const PickerTrigger = forwardRef<
     open?: boolean;
     /** What's picked, shown on the pill. */
     value: ReactNode;
+    /** Show the caret (on by default). */
+    caret?: boolean;
   }
->(function PickerTrigger({ variant = "secondary", size = "lg", prefix, leading, open, value, className, children, ...rest }, ref) {
+>(function PickerTrigger({ variant = "secondary", size = "lg", prefix, leading, open, value, caret = true, className, children, ...rest }, ref) {
   const inside = (
     <>
       {leading}
@@ -57,7 +60,7 @@ export const PickerTrigger = forwardRef<
         {value}
       </span>
       {children}
-      <CaretDown className="tg-picker__caret" data-open={open || undefined} />
+      {caret && <CaretDown className="tg-picker__caret" data-open={open || undefined} />}
     </>
   );
   if (variant === "field")

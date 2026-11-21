@@ -99,11 +99,13 @@ type InlinePillProps = Omit<HTMLAttributes<HTMLElement>, "children"> & {
 /** A pause's label: "No pause", "0.5 s", "1 s". */
 export declare const pauseLabel: (s: number) => string;
 /** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
- *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave. */
-export declare function pausePillHtml(seconds: number, { open, still, small }?: {
+ *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave.
+ *  `editing` hides it (keeping its room) while a `PauseLengthField` drawn over it takes its place. */
+export declare function pausePillHtml(seconds: number, { open, still, small, editing }?: {
     open?: boolean;
     still?: boolean;
     small?: boolean;
+    editing?: boolean;
 }): string;
 /** A feeling pill as an HTML string, for a contenteditable box: one piece holding only the emoji, the word drawn by CSS
  *  from `data-word` (so the text inside stays one character). `look: "emoji"` drops the word. Looks the same as
@@ -112,12 +114,35 @@ export declare function feelingPillHtml(id: string, word: string, emoji: string,
     open?: boolean;
     still?: boolean;
 }): string;
-/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
- *  `still` for text you can't change (no hover); `small` on a clip's wave. */
-export declare function PausePill({ seconds, open, still, small, className, onClick, ...rest }: InlinePillProps & {
+/** "1.5", "1,5 s", ".6", "2s" as seconds (0 to `max`); anything else is undefined. */
+export declare function parsePauseSeconds(text: string, max?: number): number | undefined;
+/** A pause pill turned into a small number field, to type a length in seconds: same height and colours, as wide as
+ *  what's typed, with "s" after it (not when `small`). Enter or leaving the field keeps a new length (`onCommit`); Esc,
+ *  an unchanged length or something that isn't a number calls `onCancel`. Draw it in place of the pill; if it floats
+ *  over the pill instead, mark the pill `data-editing` (or `pausePillHtml(s, { editing: true })`) to hide it meanwhile. */
+export declare function PauseLengthField({ seconds, small, max, autoFocus, onCommit, onCancel, className, style, }: {
     seconds: number;
     small?: boolean;
+    /** The longest pause it takes; longer lengths are cut to it. */
+    max?: number;
+    autoFocus?: boolean;
+    onCommit: (seconds: number) => void;
+    onCancel: () => void;
+    className?: string;
+    style?: CSSProperties;
 }): import("react").JSX.Element;
+/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
+ *  `still` for text you can't change (no hover); `small` on a clip's wave. `editing` turns it into a `PauseLengthField`
+ *  in place, with `onCommit` and `onCancel`. */
+export declare function PausePill({ seconds, open, still, small, editing, onCommit, onCancel, className, onClick, ...rest }: InlinePillProps & {
+    seconds: number;
+    small?: boolean;
+    editing?: boolean;
+    onCommit?: (seconds: number) => void;
+    onCancel?: () => void;
+}): import("react").JSX.Element;
+/** "Said your way" and other small labels in the pause pill's colours, at 12 px: on a sentence's card, beside its text. */
+export declare function SaidPill({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
 /** A laugh or sigh inside the text: its emoji and word in the pause pill's colours, drawn the same way as
  *  `feelingPillHtml` (the word comes from CSS). `emojiOnly` drops the word; `id` goes in `data-feeling` (the word if not
  *  given). */
@@ -131,15 +156,17 @@ export declare function FeelingPill({ emoji, word, id, emojiOnly, open, still, c
 export declare function MenuTitle({ children }: {
     children: ReactNode;
 }): import("react").JSX.Element;
-/** A menu drawn in place (a popover card with menu rows), with an optional title. For a menu that opens from a
- *  trigger, put the same rows in `Menu` or `Popover`. */
+/** A menu drawn in place (a popover card with menu rows), with an optional title. Up, Down, Home and End move between
+ *  its rows; Enter or Space picks one. For a menu that opens from a trigger, put the same rows in `Menu` or `Popover`. */
 export declare const MenuPanel: import("react").ForwardRefExoticComponent<Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
     title?: ReactNode;
     width?: number | string;
 } & import("react").RefAttributes<HTMLDivElement>>;
 /** One row in a `MenuPanel`: leading `media` (an 18 px icon or emoji, or a 28 px avatar with `avatar`), the name, then
  *  optional `meta` and `about` lines. `selected` is the pick (row tint plus Picked); `active` is the keyboard
- *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. */
+ *  highlight; `end` holds marks such as `PersonalUse`; `caret` shows that it opens a second level. `action` is a button
+ *  of its own before the Picked mark (a `MenuRowAction`, e.g. delete): clicking it doesn't pick the row, and the row
+ *  becomes a focusable element that isn't a button (a button can't hold one), still picked with Enter or Space. */
 export declare const MenuRow: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "role" | "about"> & {
     media?: ReactNode;
     avatar?: boolean;
@@ -149,7 +176,13 @@ export declare const MenuRow: import("react").ForwardRefExoticComponent<Omit<But
     active?: boolean;
     end?: ReactNode;
     caret?: boolean;
+    action?: ReactNode;
     role?: "menuitemradio" | "menuitem" | "option";
+} & import("react").RefAttributes<HTMLButtonElement>>;
+/** A small round icon button inside a `MenuRow` (its `action`): delete, edit. `label` names it and shows on hover. */
+export declare const MenuRowAction: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+    label: string;
+    children: ReactNode;
 } & import("react").RefAttributes<HTMLButtonElement>>;
 export type Feeling = {
     id: string;

@@ -1,7 +1,8 @@
 import { cloneElement, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
-import { useAnchoredMenu } from "./anchor.js";
+import { moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
+import { PickerTrigger } from "./picker.js";
 
 /** The one action at the bottom of a small popover or menu (New voice, Make it again, Record in Persian): after a
  *  full-width line, an optional one-line `note` over one full-width large button, secondary or `primary`, with an icon. */
@@ -97,6 +98,129 @@ export function ControlPopover({
             </div>
             <div className="tg-control-popover__body">{typeof children === "function" ? children(() => close()) : children}</div>
             {footer && <PopoverFooter {...footer} onClick={() => (footer.onClick(), close())} />}
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+/**
+ * A form field that opens any popover (Loved sentences, Pronunciations): the full-width `field` trigger (44 px,
+ * `app-box` fill, fully round) with an accent `icon`, the `value` and a caret, opening a popover under it as wide as the
+ * field (or `width`), capped to the room on its side so its body scrolls. Esc or a click outside closes it. The body is
+ * yours: a list of `MenuRow`s (arrow keys move between them), a form, anything. Gets `close` if you pass a function.
+ */
+export function FieldPopover({
+  label,
+  value,
+  icon,
+  prefix,
+  title,
+  size = "lg",
+  width = "trigger",
+  minWidth,
+  max = 460,
+  tooltip,
+  disabled,
+  open: openProp,
+  onOpenChange,
+  className,
+  popoverClassName,
+  children,
+}: {
+  /** What the field is, for screen readers and the popover ("Pronunciations"). */
+  label: string;
+  /** What the field shows ("3 words"). */
+  value: ReactNode;
+  /** Leads the field, in the accent colour. */
+  icon?: ReactNode;
+  /** A quieter word before the value. */
+  prefix?: ReactNode;
+  /** A small title on top of the popover's body. */
+  title?: ReactNode;
+  /** `sm` for a 36 px field. */
+  size?: "lg" | "sm";
+  /** As wide as the field (the default) or a width in px; kept inside the window either way. */
+  width?: number | "trigger";
+  /** The narrowest the popover gets under a narrow field (e.g. 320). */
+  minWidth?: number;
+  /** The tallest it gets; less when the room on its side is shorter. */
+  max?: number;
+  /** A hint on the field, shown in the package Tooltip. */
+  tooltip?: ReactNode;
+  disabled?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** On the field. */
+  className?: string;
+  /** On the popover. */
+  popoverClassName?: string;
+  children: ReactNode | ((close: () => void) => ReactNode);
+}) {
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const setOpen = (o: boolean) => {
+    setOpenState(o);
+    onOpenChange?.(o);
+  };
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) trigger.current?.focus();
+  };
+  const style = useAnchoredMenu({
+    open,
+    anchor: () => trigger.current,
+    menu: box,
+    width,
+    minWidth,
+    align: "start",
+    max,
+    onClose: close,
+    onOpen: () =>
+      (
+        box.current?.querySelector<HTMLElement>('[aria-checked="true"], [aria-selected="true"]') ??
+        box.current?.querySelector<HTMLElement>("input, button, select, textarea, [tabindex]:not([tabindex='-1'])") ??
+        box.current
+      )?.focus(),
+  });
+  return (
+    <>
+      {withTip(
+        <PickerTrigger
+          ref={trigger}
+          variant="field"
+          size={size}
+          prefix={prefix}
+          leading={icon != null ? <span className="tg-field-popover__icon">{icon}</span> : undefined}
+          value={value}
+          open={open}
+          disabled={disabled}
+          className={className}
+          aria-label={typeof value === "string" ? `${label}: ${value}` : label}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          onKeyDown={(e) => e.key === "ArrowDown" && (e.preventDefault(), setOpen(true))}
+        />,
+        tooltip,
+        true,
+      )}
+      {open &&
+        createPortal(
+          <div
+            ref={box}
+            role="dialog"
+            aria-label={label}
+            tabIndex={-1}
+            className={cx("tg-popover tg-field-popover", popoverClassName)}
+            style={style}
+            onKeyDown={(e) => moveBetweenRows(e, box.current)}
+          >
+            {title != null && <div className="tg-menu__title">{title}</div>}
+            {typeof children === "function" ? children(() => close()) : children}
           </div>,
           document.body,
         )}
