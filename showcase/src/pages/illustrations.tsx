@@ -14,7 +14,7 @@ const GROUPS: [string, string, string][] = [
   ["Tangi Studio · the three of us", "The landing page's tangerines: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/"],
   ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/"],
   ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/"],
-  ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange, pale.", "tangi-studio/surfaces/"],
+  ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange (also with a faint wood grain), pale.", "tangi-studio/surfaces/"],
   ["Tangi Studio · clay scenes", "Whole backgrounds; the desks, kitchen and sofa each have a night version.", "tangi-studio/scenes/"],
   ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/"],
   ["Tangi Voice · how it works", "", "tangi-voice/how/"],
