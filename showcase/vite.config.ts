@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -13,17 +13,6 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    // Temporary (Nov 21): serves the Mac's SF Pro Rounded so the Shortcuts page can preview round keycaps in Chrome.
-    // Safari and Voice reach it as ui-rounded; Chrome can't. Preview only, never shipped.
-    {
-      name: "sf-rounded-preview",
-      configureServer(server) {
-        server.middlewares.use("/__sf-rounded.ttf", (_req, res) => {
-          res.setHeader("Content-Type", "font/ttf");
-          res.end(readFileSync("/System/Library/Fonts/SFNSRounded.ttf"));
-        });
-      },
-    },
     // Temporary (Nov 18): the Voice vs design system page saves its picks here, so the agent can read them.
     {
       name: "voice-vs-picks",
