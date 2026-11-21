@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **A search with no match** shows one quiet line in place of the list (`tg-menu__empty`), worded like `No language called “Klingon”.` (the thing, the typed words in curly quotes, full stop after the quote). No picture or tips. `LanguagePicker` already does this by default, so drop an `empty` prop that only repeats it.
 - **New rule: less text.** GUIDELINES (Voice and words) and the AGENTS.md block: a page header is a title and one line; never repeat what's on screen (counts, hints, lines explaining controls); no button for what a click already does; button labels are the action only; the default option first. **Migration:** go through each screen and remove text that repeats what people can already see.
 
 - **`PauseLengthField` is easier to use with a menu under it.** Leaving the field without changing the length no longer ends the edit, and `commitOnBlur={false}` turns off finishing on blur. `ControlPopover`'s body should be the bare control (the popover shows the name and value). **Migration:** drop any onMouseDown workaround and no-op `onCancel` you added for this.
