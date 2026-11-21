@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-11-21T08:22:00.313553",
+  "savedAt": "2026-11-21T08:27:32.636844",
   "note": "Decided by Sepideh on Nov 21 (chat). Rows still open stay on the page.",
   "picks": [
     {
@@ -145,6 +145,30 @@
       "group": "Components",
       "title": "Empty page",
       "pick": "neither: doodle-outline illustrations per app, Sepideh designs"
+    },
+    {
+      "id": "picked-icons",
+      "group": "Try these",
+      "title": "Picked icon",
+      "pick": "theme colour (accent) on the picked thing's icon everywhere"
+    },
+    {
+      "id": "top-nav",
+      "group": "Components",
+      "title": "Top nav items",
+      "pick": "fully round (radius-pill), like buttons"
+    },
+    {
+      "id": "card-hover",
+      "group": "Try these",
+      "title": "Card hover",
+      "pick": "pending: Voice Design option (accent 1/2/3 steps vs ink wash)"
+    },
+    {
+      "id": "c-confirm",
+      "group": "Components",
+      "title": "Confirm dialog",
+      "pick": "pending: Voice's look with menu shadow + dark lighter surface/edge, as a Voice Design option"
     }
   ]
 }

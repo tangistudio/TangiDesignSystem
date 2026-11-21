@@ -517,12 +517,14 @@ const DECIDED: [string, string][] = [
   ["Theme and layout tiles", "Voice's"],
   ["Page header, tooltip, toasts, script pills", "Design system. Tooltips always centred over their button; toasts keep their action and ×"],
   ["Empty pages", "Neither: new doodle-outline illustrations per app, designed by Sepideh"],
+  ["Picked icons", "The picked thing's icon turns the theme colour, everywhere (nav, picker rows, tabs)"],
+  ["Top navigation", "Fully round items, like buttons"],
+  ["Card hover", "Trying in Voice: accent wash at three strengths vs a wash of ink"],
+  ["Confirm dialog", "Trying in Voice: Voice's look with the menu's shadow and dark surface"],
 ];
-const DONE = new Set(["picker-trigger", "picker-open", "buttons", "buttons-secondary", "menu", "settings-row", "theme-tiles", "page-header", "tooltip", "toast-success", "toast-problem", "pills", "empty-state", "list-hover", "rail"]);
+const DONE = new Set(["confirm", "picker-trigger", "picker-open", "buttons", "buttons-secondary", "menu", "settings-row", "theme-tiles", "page-header", "tooltip", "toast-success", "toast-problem", "pills", "empty-state", "list-hover", "rail"]);
 
 const ROWS: Row[] = [
-  { id: "card-hover", group: "Try these", title: "Card hover, on Voice's Ryan card", note: "The first card in each is shown hovered; hover the second one yourself.", show: <CardHover />, isNew: true },
-  { id: "picked-icons", group: "Try these", title: "The picked thing's icon in the theme colour", note: "Voice colours the current page's icon. What if every picked thing did? Click the pages and rows.", show: <PickedIcons />, isNew: true },
   ...crops.filter((c) => !DONE.has(c.id)).map((c) => ({ id: `c-${c.id}`, group: "Components", title: c.label, note: c.note ?? "", show: <CropPair id={c.id} /> })),
 ];
 const GROUPS = [...new Set(ROWS.map((r) => r.group))];
