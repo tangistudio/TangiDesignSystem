@@ -40,4 +40,6 @@ export declare function why(e: unknown, words?: {
     busy?: string;
     offline?: string;
 }): string;
+/** Keeps one floating thing open at a time: when this one opens, any other using useOneOpen closes. */
+export declare function useOneOpen(open: boolean, close: () => void): void;
 export {};

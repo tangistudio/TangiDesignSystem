@@ -28,6 +28,8 @@ export declare const tokens: {
       "app-card-hover": string;
       "app-selected": string;
       "app-active": string;
+      "field-hover": string;
+      "field-focus": string;
       "app-line": string;
       "app-line-soft": string;
       "outline-line": string;
@@ -138,6 +140,8 @@ export declare const tokens: {
       "app-card-hover": string;
       "app-selected": string;
       "app-active": string;
+      "field-hover": string;
+      "field-focus": string;
       "app-line": string;
       "app-line-soft": string;
       "outline-line": string;
@@ -367,6 +371,26 @@ export declare const tokens: {
       "use": string;
     };
     "app-active": {
+      "group": string;
+      "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
+      "use": string;
+    };
+    "field-hover": {
+      "group": string;
+      "kind": string;
+      "tint": {
+        "of": string;
+        "light": number;
+        "dark": number;
+      };
+      "use": string;
+    };
+    "field-focus": {
       "group": string;
       "kind": string;
       "tint": {

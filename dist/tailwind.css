@@ -39,6 +39,8 @@
   --color-app-card-hover: var(--tangi-app-card-hover);
   --color-app-selected: var(--tangi-app-selected);
   --color-app-active: var(--tangi-app-active);
+  --color-field-hover: var(--tangi-field-hover);
+  --color-field-focus: var(--tangi-field-focus);
   --color-app-line: var(--tangi-app-line);
   --color-app-line-soft: var(--tangi-app-line-soft);
   --color-outline-line: var(--tangi-outline-line);

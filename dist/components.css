@@ -460,10 +460,22 @@
     text-overflow: ellipsis;
   }
   .tg-fit__field:hover {
-    border-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
+    border-color: var(--tangi-field-hover);
   }
   .tg-fit__field:focus {
-    border-color: color-mix(in srgb, var(--tangi-accent) 40%, transparent);
+    border-color: var(--tangi-field-focus);
+  }
+  /* Field box: a card you write in (a script box, a project line). Its fill never changes; the outline does. */
+  .tg-field-box {
+    border: 1px solid transparent;
+    background-color: var(--tangi-app-box);
+    transition: border-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-field-box:hover {
+    border-color: var(--tangi-field-hover);
+  }
+  .tg-field-box:focus-within {
+    border-color: var(--tangi-field-focus);
   }
 
   /* ---------- Little things ---------- */

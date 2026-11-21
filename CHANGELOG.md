@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Field box and one-open-at-a-time, from Tangi Voice.** `.tg-field-box`: a card you write in (a script box, a project line) whose fill stays and whose outline turns soft accent on hover (`field-hover`, 16%) and stronger while typing (`field-focus`, 28%); `FitInput` uses the same two tokens. `useOneOpen(open, close)` closes other popovers when one opens. **Migration:** replace your own `--field-hover` / `--field-focus` and field-box classes with these.
+
 - **Picker menus always fit the window.** The whole menu is capped to the room on the side it opens (at most 460 px) and its rows scroll as one, with the footer always in view. A foldable group shows its count only while folded. A `size="sm"` picker opens a tighter menu too (26 px pictures, smaller row padding). No code changes needed.
 
 - **Helpers every app needs, from Tangi Voice.** `useShortcut(combo, handler)` and `matchesShortcut` (letters, digits and Space by key position, so ⌥ combos and other layouts work; plain keys are ignored while typing); `usePersistentState(key, initial)` and `setPersistent` (saved settings, in step across components and windows); `timeAgo(t)` ("just now", "3 min ago", "Yesterday"); `copyText(text, { done })` (a done toast, or "Couldn't copy. Select the text and copy it yourself."); `FitInput` / `FitTextarea` (a name or title edited in place, as wide as its words); `why(e)` now turns any error into a plain short reason (pass `{ busy, offline }` for your own words). **Migration:** delete your own copies and import these from `@tangi/design/react`; `usePersistentState` stores under the exact key you give it.

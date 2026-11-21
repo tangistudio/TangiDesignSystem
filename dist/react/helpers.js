@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { cx } from "./components.js";
 import { OS, computer } from "./platform.js";
 import { toast } from "./toast.js";
@@ -168,4 +168,20 @@ export function why(e, words = {}) {
         return "Something went wrong";
     const plain = msg.replace(/\.$/, "");
     return plain[0].toUpperCase() + plain.slice(1);
+}
+/* ---------- One open at a time ---------- */
+const openBus = new EventTarget();
+/** Keeps one floating thing open at a time: when this one opens, any other using useOneOpen closes. */
+export function useOneOpen(open, close) {
+    const me = useId();
+    const closeNow = useRef(close);
+    closeNow.current = close;
+    useEffect(() => {
+        if (!open)
+            return;
+        openBus.dispatchEvent(new CustomEvent("open", { detail: me }));
+        const other = (e) => e.detail !== me && closeNow.current();
+        openBus.addEventListener("open", other);
+        return () => openBus.removeEventListener("open", other);
+    }, [open, me]);
 }
