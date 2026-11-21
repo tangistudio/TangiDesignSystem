@@ -1066,7 +1066,7 @@ export const tokens = {
   },
   "font": {
     "sans": "\"Tangi Shabnam\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-    "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, \"DejaVu Sans Mono\", \"Liberation Mono\", monospace",
     "note": "\"Tangi Pangolin\", \"Tangi Shabnam\", cursive",
     "hand": "var(--tangi-font-note)",
     "display": "\"Tangi Bricolage Grotesque\", \"Bricolage Grotesque Variable\", \"Tangi Shabnam\", system-ui, sans-serif",

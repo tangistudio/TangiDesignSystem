@@ -15,7 +15,7 @@
   --tangi-espresso: #1b0a01;
   --tangi-burnt: #8a3707;
   --tangi-font-sans: "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --tangi-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tangi-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   --tangi-font-note: "Tangi Pangolin", "Tangi Shabnam", cursive;
   --tangi-font-hand: var(--tangi-font-note);
   --tangi-font-display: "Tangi Bricolage Grotesque", "Bricolage Grotesque Variable", "Tangi Shabnam", system-ui, sans-serif;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { tokens } from "@tangi/design/tokens";
-import { Button, Panel } from "@tangi/design/react";
+import { Button, Panel, Table } from "@tangi/design/react";
 import { Example, Page, Section, usedBy } from "../ui";
 import { RightToLeft } from "./catalog";
 
@@ -24,6 +24,18 @@ const FONTS: { name: string; where: string; fonts: [string, string, string][] }[
   { name: "App", where: "Everything in the apps. Code uses the mono.", fonts: [["sans", "Every Tangi app", "System font"], ["mono", "npx tangi-design", "System mono"]] },
   { name: "Landing pages", where: "Bricolage Grotesque for headlines, DM Sans for the text under them.", fonts: [["display", "Sound like you.", "Bricolage Grotesque"], ["landing", "Make clips in your own voice.", "DM Sans"]] },
   { name: "Handwriting", where: "Speech bubbles, captions and little notes, in the apps and on landing pages.", fonts: [["note", "See you soon!", "Pangolin"]] },
+];
+
+/** What font-sans and font-mono become on each computer. */
+const SYSTEM_FONTS = [
+  { os: "Mac", sans: "SF Pro", mono: "SF Mono" },
+  { os: "Windows", sans: "Segoe UI", mono: "Consolas" },
+  { os: "Linux", sans: "The desktop's font (Ubuntu, Cantarell, Noto Sans)", mono: "DejaVu Sans Mono" },
+];
+const systemColumns = [
+  { key: "os", label: "Computer", width: 140, render: (r: (typeof SYSTEM_FONTS)[number]) => r.os },
+  { key: "sans", label: "font-sans", wrap: true, render: (r: (typeof SYSTEM_FONTS)[number]) => r.sans },
+  { key: "mono", label: "font-mono", render: (r: (typeof SYSTEM_FONTS)[number]) => r.mono },
 ];
 
 /** Other languages: any script the system font doesn't do justice gets its own font, only for its letters. */
@@ -80,6 +92,7 @@ export function Type() {
             </div>
           ))}
         </div>
+        <Table className="mt-4" label="System fonts on each computer" columns={systemColumns} rows={SYSTEM_FONTS} rowKey={(r) => r.os} />
       </Section>
       <Section title="Other languages" intro="Names and scripts can be in any language. Each script gets the font that reads best, only for its own letters.">
         <div className="grid gap-3 md:grid-cols-3">

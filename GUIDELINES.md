@@ -67,7 +67,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 ## 3. Type
 
-System fonts in the apps (`font-sans`, `font-mono`), with Shabnam built into every font for Farsi letters. Landing pages add Bricolage Grotesque for headlines (`font-display`) and DM Sans for the text under them (`font-landing`); both ship in `assets/fonts` and only download where they're used. Handwriting is `font-note`: Pangolin, the same on every computer, in the apps and on landing pages. Fonts are shipped with the package; nothing is downloaded. **A text style is just a size and a weight from the scale** (page title 36/700, section heading 20/700, subtitle 18/400, UI text 15/500, hint 13/400, label 13/600 caps). **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
+System fonts in the apps (`font-sans`, `font-mono`): SF Pro and SF Mono on a Mac, Segoe UI and Consolas on Windows, the desktop's font and DejaVu Sans Mono on Linux, with Shabnam built into every font for Farsi letters. Landing pages add Bricolage Grotesque for headlines (`font-display`) and DM Sans for the text under them (`font-landing`); both ship in `assets/fonts` and only download where they're used. Handwriting is `font-note`: Pangolin, the same on every computer, in the apps and on landing pages. Fonts are shipped with the package; nothing is downloaded. **A text style is just a size and a weight from the scale** (page title 36/700, section heading 20/700, subtitle 18/400, UI text 15/500, hint 13/400, label 13/600 caps). **Only sizes from the scale** (`text-*` / `var(--tangi-text-*)`): no px font sizes. `npx tangi-design check` flags them.
 
 | Use | Style |
 | --- | --- |
