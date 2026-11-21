@@ -474,9 +474,8 @@
       "first-run-menu-top-dark.jpg",
       "tv-settings-light.jpg"
     ],
-    "status": "still open",
-    "note": "Settings now uses the package ThemeTiles/LayoutTiles; first-run setup still shows colour dots. For Sepideh: use the same tiles?",
-    "who": "todo"
+    "status": "fixed",
+    "note": "Nov 21: Pick your colours and Pick your menu use ThemeTiles and LayoutTiles, like Settings → Look."
   },
   {
     "id": "nospace-bar-reads-as-progress",
