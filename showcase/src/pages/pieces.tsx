@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
+  ArrowClockwise,
   ArrowRight,
   Button,
   Chip,
@@ -11,7 +12,15 @@ import {
   FileAudio,
   Folder,
   Gear,
+  ControlPopover,
   LanguageMenu,
+  LanguagePicker,
+  PickerTrigger,
+  PopoverFooter,
+  QualityPicker,
+  Slider,
+  feelingPillHtml,
+  pausePillHtml,
   LayoutTile,
   LayoutTiles,
   Laptop,
@@ -66,6 +75,28 @@ export function PillsPage() {
         <p className="text-ink-dull mt-4 mb-0 text-sm">
           Just the emoji: <FeelingPill emoji="😮‍💨" word="sigh" emojiOnly /> and a still one on a card: <PausePill seconds={0.5} />
         </p>
+      </Example>
+      <Example
+        title="Pills from HTML strings"
+        note="An editor that builds its own HTML (a contenteditable box) gets the same pills from pausePillHtml and feelingPillHtml. Left: the components. Right: the strings. Still pills are for text you can't change; the small pause sits on a clip's wave."
+        code={`el.innerHTML = \`Hi \${pausePillHtml(1)} there \${feelingPillHtml("laugh", "laugh", "😂")}\`;\n<PausePill seconds={0.5} still /> <PausePill seconds={1} small /> <span className="tg-ltr">4.5 GB</span>`}
+      >
+        <BothThemes>
+          <div className="grid gap-3 text-lg sm:grid-cols-2" data-pill-compare>
+            <p className="m-0" data-from="components">
+              Hi <PausePill seconds={1} onClick={() => {}} /> there <FeelingPill id="laugh" emoji="😂" word="laugh" onClick={() => {}} /> and <FeelingPill emoji="😮‍💨" word="sigh" emojiOnly onClick={() => {}} /> <PausePill seconds={0} still /> <PausePill seconds={0.5} small />
+            </p>
+            <p
+              className="m-0"
+              data-from="html"
+              contentEditable
+              suppressContentEditableWarning
+              dangerouslySetInnerHTML={{
+                __html: `Hi ${pausePillHtml(1)} there ${feelingPillHtml("laugh", "laugh", "😂")} and ${feelingPillHtml("sigh", "sigh", "😮‍💨", "emoji")} ${pausePillHtml(0, { still: true })} ${pausePillHtml(0.5, { small: true })}`,
+              }}
+            />
+          </div>
+        </BothThemes>
       </Example>
       <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips and counts sit outside it.">
         <BothThemes>
@@ -355,6 +386,91 @@ const MODELS = {
   ],
 };
 const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
+
+const FLAGS: Record<string, string> = { en: "🇬🇧", zh: "🇨🇳", ja: "🇯🇵", es: "🇪🇸", fr: "🇫🇷", de: "🇩🇪", fa: "🇮🇷", ru: "🇷🇺" };
+const ALL_LANGUAGES = [
+  ...LANGUAGES,
+  { id: "it", name: "Italian", native: "italiano" },
+  { id: "kab", name: "Kabyle", native: "Taqbaylit" },
+  { id: "eo", name: "Esperanto" },
+  { id: "hi", name: "Hindi", native: "हिन्दी" },
+  { id: "ar", name: "Arabic", native: "العربية" },
+].map((l) => ({ ...l, media: FLAGS[l.id], nativeLang: l.id, aliases: l.id === "fa" ? ["Farsi"] : undefined }));
+const FEATURED = ["en", "zh", "hi", "es", "fr", "ar", "ru", "ja", "de", "fa"];
+
+const PICKER_QUALITIES = [
+  {
+    id: "quick",
+    title: "Quick",
+    hint: "Smaller models. For Macs under 16 GB.",
+    models: MODELS.quick,
+    modelGroups: [{ options: MODELS.quick }, { title: "Coming soon", disabled: true, options: [{ id: "spark", name: "Spark-TTS 0.5B", by: "SparkAudio", size: "2.9 GB", about: "English and Chinese." }] }],
+  },
+  { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up.", cost: "3.4 GB download the first time", models: MODELS.natural },
+  { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet. Pick another voice.", models: MODELS.feelings, modelsTitle: "Models that support feelings" },
+];
+
+function PickersInText() {
+  const [quality, setQuality] = useState("natural");
+  const [model, setModel] = useState("qwen");
+  const [lang, setLang] = useState("fa");
+  const pick = (q: string, m?: string) => (setQuality(q), m && setModel(m));
+  const common = { options: PICKER_QUALITIES, value: quality, model, onPick: pick };
+  return (
+    <>
+      <Example
+        title="Quality picker"
+        note="The pill opens the Quality menu. Pointing at a row opens its models beside it; the picked row shows the tick, the others a ›. A disabled row says why in place of its hint."
+        use="Picking a quality and, one level in, the model."
+        code={`<QualityPicker options={qualities} value={q} model={m} onPick={(q, m) => …} tooltip={hint} />\n<QualityPicker variant="field" … />\n<QualityPicker size="sm" prefix="Quality" variant="secondary" … />`}
+      >
+        <div className="flex flex-wrap items-center gap-6">
+          <QualityPicker {...common} tooltip={PICKER_QUALITIES.find((q) => q.id === quality)?.hint} />
+          <div className="w-72">
+            <QualityPicker {...common} variant="field" />
+          </div>
+          <QualityPicker {...common} variant="secondary" size="sm" prefix="Quality" />
+        </div>
+      </Example>
+      <Example
+        title="Language picker"
+        note="Opens on the pick, in the middle of the list. Before searching it shows the most-spoken languages; a search looks through all of them. Flags keep their room on every row."
+        use="A language from a long list."
+        code={`<LanguagePicker languages={languages} featured={mostSpoken} value={lang} onPick={setLang}\n  tooltip="Tangi heard this language in your text"\n  footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label="Record in Persian" onClick={close} />} />`}
+      >
+        <LanguagePicker
+          languages={ALL_LANGUAGES}
+          featured={FEATURED}
+          value={lang}
+          onPick={setLang}
+          tooltip="Tangi heard this language in your text"
+          footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={close} />}
+        />
+      </Example>
+    </>
+  );
+}
+
+function SpeedExample() {
+  const [speed, setSpeed] = useState(1);
+  return (
+    <Example
+      title="Control popover"
+      note="One setting behind a pill: its name and value on top, the control under them, one action at the bottom."
+      use="A setting that needs more than a click: speed, pitch."
+      code={`<ControlPopover label="Speed" value={\`\${speed.toFixed(2)}×\`}\n  trigger={<PickerTrigger variant="secondary" size="sm" prefix="Speed" value={…} />}\n  footer={{ label: "Make it again", icon: <ArrowClockwise />, onClick: remake }}>\n  <Slider … />\n</ControlPopover>`}
+    >
+      <ControlPopover
+        label="Speed"
+        value={`${speed.toFixed(2)}×`}
+        trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" open={open} value={`${speed.toFixed(2)}×`} />}
+        footer={{ note: "The clip keeps its speed until you make it again.", label: "Make it again", icon: <ArrowClockwise />, onClick: () => {} }}
+      >
+        <Slider value={speed * 100} min={50} max={200} step={5} onChange={(e) => setSpeed(+e.target.value / 100)} aria-label="Speed" style={{ width: "100%" }} />
+      </ControlPopover>
+    </Example>
+  );
+}
 const COLON: ColonItem[] = [
   { kind: "feeling", feeling: feeling("sigh") },
   { kind: "feeling", feeling: feeling("shush") },
@@ -405,6 +521,7 @@ export function RichMenusPage() {
         avoid="A single list. Use a picker."
         code={`<QualityMenu\n  options={qualities} value={quality} open={open} onOpen={setOpen}\n  models={modelsFor(open)} model={model} onPickModel={pick}\n  modelsTitle="Models that support feelings"\n/>`}
       >
+        <div className="min-h-[480px]">
         <QualityMenu
           options={QUALITIES}
           value={quality}
@@ -415,7 +532,10 @@ export function RichMenusPage() {
           onPickModel={(m) => (setQuality(open), setModel(m))}
           modelsTitle={open === "feelings" ? "Models that support feelings" : `${QUALITIES.find((q) => q.id === open)?.title} models`}
         />
+        </div>
       </Example>
+      <PickersInText />
+      <SpeedExample />
       <Example
         title="Language menu"
         note="Search on top and each language's own name under it."

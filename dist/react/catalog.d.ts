@@ -69,7 +69,8 @@ export declare function scriptProps(text: string, { lang }?: {
     lang?: string;
     style?: CSSProperties;
 };
-/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
+/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break.
+ *  The same as the `tg-ltr` class (use the class in HTML you build yourself). */
 export declare const ltrPill: CSSProperties;
 /**
  * Shown text with every number-and-unit ("4.5 GB", "12 MB") kept together left to right, so it doesn't flip to

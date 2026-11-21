@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
 /** `icon` leads the row in an 18 px box; `avatar` leads it as a 28 px picture: an image URL (cropped to a circle) or your
  *  own drawing (a ReactNode, shown as it is, not clipped). `description` adds a second, quieter line ("Dynamic, with real
  *  rhythm · English"); with it the picture grows to 32 px. A `disabled` row can't be picked; `disabledReason` says why on
@@ -22,16 +22,32 @@ export type PickerGroup<T extends string> = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 };
+export type PickerVariant = "secondary" | "outline" | "field";
+/** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
+ *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open. */
+export declare const PickerTrigger: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "prefix"> & {
+    variant?: PickerVariant;
+    size?: "lg" | "sm";
+    prefix?: ReactNode;
+    leading?: ReactNode;
+    open?: boolean;
+    /** What's picked, shown on the pill. */
+    value: ReactNode;
+} & import("react").RefAttributes<HTMLButtonElement>>;
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
  * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows.
  */
-export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, title, groups, size, leading, disabled, disabledReason, }: {
+export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, title, groups, size, leading, prefix, tooltip, disabled, disabledReason, }: {
     /** `sm` for a smaller pill (30 px), e.g. inside a list row. */
     size?: "lg" | "sm";
     /** What leads the trigger instead of the picked option's picture: your own drawing, placed as you like. */
     leading?: ReactNode;
+    /** A quieter word before the value on the trigger ("Quality"). */
+    prefix?: ReactNode;
+    /** A hint on the trigger, shown in the package Tooltip (what the choice means, why it's set). */
+    tooltip?: ReactNode;
     /** Locks the picker; `disabledReason` says why on hover ("Making your clip…"). */
     disabled?: boolean;
     disabledReason?: string;
@@ -45,10 +61,11 @@ export declare function Picker<T extends string>({ value, options, onChange, lab
     label: string;
     /** Which edge of the trigger the menu lines up with. */
     align?: "start" | "end";
-    /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page. */
-    variant?: "secondary" | "outline";
+    /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page;
+     *  `field` for a full-width row in a form (44 px, `app-box` fill) whose menu is as wide as it. */
+    variant?: PickerVariant;
     className?: string;
-    /** Menu width in px. */
+    /** Menu width in px (a `field` menu is as wide as the field). */
     menuWidth?: number;
     /** A small title on top of the rows ("Your voices"). */
     title?: ReactNode;

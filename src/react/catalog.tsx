@@ -184,7 +184,8 @@ export function scriptProps(text: string, { lang }: { lang?: string } = {}): { d
   return { dir: "auto", ...(lang ? { lang } : {}) };
 }
 
-/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
+/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break.
+ *  The same as the `tg-ltr` class (use the class in HTML you build yourself). */
 export const ltrPill: CSSProperties = { direction: "ltr", unicodeBidi: "isolate", whiteSpace: "nowrap", display: "inline-block" };
 
 // A number with its unit: "4.5 GB", "12 MB", "1 min", "3s", "50%".
@@ -218,7 +219,7 @@ export function keepNumbersLtr(text: string, { rtl = hasRtl(text) }: { rtl?: boo
   if (!runs.some((r) => r.ltr)) return text;
   return runs.map((r, i) =>
     r.ltr ? (
-      <span key={i} dir="ltr" style={ltrPill}>
+      <span key={i} dir="ltr" className="tg-ltr">
         {r.text}
       </span>
     ) : (
@@ -240,7 +241,7 @@ export function ScriptText({ children, lang, className, style }: { children: str
 /** A piece inside right-to-left text that should still read left to right (a pause pill, a size, a shortcut). */
 export function LtrPill({ children, style, className }: { children: ReactNode; style?: CSSProperties; className?: string }) {
   return (
-    <span dir="ltr" className={className} style={{ ...ltrPill, ...style }}>
+    <span dir="ltr" className={className ? `tg-ltr ${className}` : "tg-ltr"} style={style}>
       {children}
     </span>
   );

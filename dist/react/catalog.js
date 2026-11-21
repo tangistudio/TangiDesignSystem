@@ -123,7 +123,8 @@ export function scriptProps(text, { lang } = {}) {
         return lang ? { lang } : {};
     return { dir: "auto", ...(lang ? { lang } : {}) };
 }
-/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
+/** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break.
+ *  The same as the `tg-ltr` class (use the class in HTML you build yourself). */
 export const ltrPill = { direction: "ltr", unicodeBidi: "isolate", whiteSpace: "nowrap", display: "inline-block" };
 // A number with its unit: "4.5 GB", "12 MB", "1 min", "3s", "50%".
 const NUMBER_WITH_UNIT = /\d+(?:[.,]\d+)*(?:\s?%|\s?[A-Za-z]{1,4}\b)/g;
@@ -156,7 +157,7 @@ export function keepNumbersLtr(text, { rtl = hasRtl(text) } = {}) {
     const runs = numberRuns(text);
     if (!runs.some((r) => r.ltr))
         return text;
-    return runs.map((r, i) => r.ltr ? (_jsx("span", { dir: "ltr", style: ltrPill, children: r.text }, i)) : (r.text));
+    return runs.map((r, i) => r.ltr ? (_jsx("span", { dir: "ltr", className: "tg-ltr", children: r.text }, i)) : (r.text));
 }
 /** Text that may be Persian: the direction worked out for it, and sizes like "4.5 GB" kept in order. */
 export function ScriptText({ children, lang, className, style }) {
@@ -165,7 +166,7 @@ export function ScriptText({ children, lang, className, style }) {
 }
 /** A piece inside right-to-left text that should still read left to right (a pause pill, a size, a shortcut). */
 export function LtrPill({ children, style, className }) {
-    return (_jsx("span", { dir: "ltr", className: className, style: { ...ltrPill, ...style }, children: children }));
+    return (_jsx("span", { dir: "ltr", className: className ? `tg-ltr ${className}` : "tg-ltr", style: style, children: children }));
 }
 /**
  * The @font-face rules for Shabnam (regular, medium, bold), Without-Latin files. The package already declares them in

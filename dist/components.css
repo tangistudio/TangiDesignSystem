@@ -1804,6 +1804,50 @@
     border-radius: 50%;
     object-fit: cover;
   }
+  /* A quieter word before the value ("Quality"). */
+  .tg-picker__prefix {
+    flex-shrink: 0;
+    color: var(--tangi-ink-dull);
+    font-weight: 400;
+  }
+  /* Field: a full-width row in a form, app-box fill, 44 px, the value then the caret at the end. */
+  .tg-picker--field {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px 0 18px;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-box);
+    color: var(--tangi-ink);
+    font: inherit;
+    font-size: var(--tangi-text-base);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--tangi-motion-fast) ease;
+  }
+  .tg-picker--field[data-size="sm"] {
+    min-height: 36px;
+    padding: 0 12px 0 14px;
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-picker--field:hover:not(:disabled) {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-picker--field:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-picker--field:disabled {
+    color: var(--tangi-ink-dull);
+    cursor: not-allowed;
+  }
+  .tg-picker--field .tg-picker__value {
+    flex: 1;
+  }
   .tg-picker__value {
     min-width: 0;
     overflow: hidden;
@@ -2490,8 +2534,35 @@
     border-radius: 0;
     object-fit: contain;
   }
-  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit)[data-playing] {
+  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit, .tg-avatar--orb)[data-playing] {
     filter: drop-shadow(0 0 6px var(--tangi-accent));
+  }
+  /* Orb: a soft blob drawn from a hue, not cropped. */
+  .tg-avatar--orb {
+    border-radius: 0;
+  }
+  /* Muted: a broken voice (a silent recording), grey and faded wherever it shows. */
+  .tg-avatar[data-muted] {
+    filter: grayscale(1);
+    opacity: 0.7;
+  }
+  .tg-avatar[data-muted][data-playing] {
+    filter: grayscale(1) drop-shadow(0 0 6px var(--tangi-accent));
+  }
+  /* A small mark on the top-right edge, on an app-box ring. */
+  .tg-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .tg-avatar__badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: flex;
+    border-radius: 50%;
+    background-color: var(--tangi-app-box);
+    box-shadow: 0 0 0 2px var(--tangi-app-box);
   }
   .tg-avatar--photo[data-playing] {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--tangi-accent) 30%, transparent);

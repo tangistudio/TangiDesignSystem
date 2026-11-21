@@ -1,0 +1,49 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { cloneElement, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Button, cx } from "./components.js";
+import { useAnchoredMenu } from "./anchor.js";
+/** The one action at the bottom of a small popover or menu (New voice, Make it again, Record in Persian): after a
+ *  full-width line, an optional one-line `note` over one full-width large button, secondary or `primary`, with an icon. */
+export function PopoverFooter({ note, label, icon, primary = false, onClick, className }) {
+    return (_jsxs("div", { className: cx("tg-popover-footer", className), children: [note != null && _jsx("p", { className: "tg-popover-footer__note", children: note }), _jsxs(Button, { variant: primary ? "primary" : "secondary", className: "tg-popover-footer__button", onClick: onClick, children: [icon, label] })] }));
+}
+/**
+ * One setting behind a pill (Speed, Pitch): the pill opens a small popover with the setting's name on the left and its
+ * value on the right, any control under it (a slider, steps), and an optional footer action. Opens 8 px under the pill
+ * (over it when there's no room), kept in the window; Esc or a click outside closes it. The footer's button closes it
+ * after it runs.
+ */
+export function ControlPopover({ trigger, label, value, footer, width = 288, align = "start", open: openProp, onOpenChange, className, children, }) {
+    const [openState, setOpenState] = useState(false);
+    const open = openProp ?? openState;
+    const host = useRef(null);
+    const box = useRef(null);
+    const anchor = () => host.current?.firstElementChild;
+    const setOpen = (o) => {
+        setOpenState(o);
+        onOpenChange?.(o);
+    };
+    const close = (refocus = true) => {
+        setOpen(false);
+        if (refocus)
+            anchor()?.focus();
+    };
+    const style = useAnchoredMenu({
+        open,
+        anchor,
+        menu: box,
+        width,
+        align,
+        max: 560,
+        onClose: close,
+        onOpen: () => (box.current?.querySelector(".tg-control-popover__body :is(input, button, select, textarea, [tabindex]:not([tabindex='-1']))") ?? box.current)?.focus(),
+    });
+    const el = typeof trigger === "function" ? trigger({ open }) : trigger;
+    return (_jsxs(_Fragment, { children: [_jsx("span", { ref: host, style: { display: "contents" }, children: cloneElement(el, {
+                    "aria-expanded": open,
+                    "aria-haspopup": "dialog",
+                    onClick: (e) => (el.props.onClick?.(e), setOpen(!open)),
+                }) }), open &&
+                createPortal(_jsxs("div", { ref: box, role: "dialog", "aria-label": label, tabIndex: -1, className: cx("tg-popover tg-control-popover", className), style: style, children: [_jsxs("div", { className: "tg-control-popover__head", children: [_jsx("span", { children: label }), value != null && _jsx("span", { className: "tg-control-popover__value", children: value })] }), _jsx("div", { className: "tg-control-popover__body", children: typeof children === "function" ? children(() => close()) : children }), footer && _jsx(PopoverFooter, { ...footer, onClick: () => (footer.onClick(), close()) })] }), document.body)] }));
+}

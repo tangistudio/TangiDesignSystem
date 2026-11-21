@@ -1,6 +1,7 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
+import { useAnchoredMenu, withTip } from "./anchor.js";
 import { Picked } from "./controls.js";
 import { CaretDown } from "./icons.js";
 import { scriptProps } from "./catalog.js";
@@ -30,9 +31,47 @@ export type PickerGroup<T extends string> = {
   onOpenChange?: (open: boolean) => void;
 };
 
-const GAP = 8;
-const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
 const MAX_MENU = 460;
+
+export type PickerVariant = "secondary" | "outline" | "field";
+
+/** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
+ *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open. */
+export const PickerTrigger = forwardRef<
+  HTMLButtonElement,
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "prefix"> & {
+    variant?: PickerVariant;
+    size?: "lg" | "sm";
+    prefix?: ReactNode;
+    leading?: ReactNode;
+    open?: boolean;
+    /** What's picked, shown on the pill. */
+    value: ReactNode;
+  }
+>(function PickerTrigger({ variant = "secondary", size = "lg", prefix, leading, open, value, className, children, ...rest }, ref) {
+  const inside = (
+    <>
+      {leading}
+      {prefix != null && <span className="tg-picker__prefix">{prefix}</span>}
+      <span className="tg-picker__value" {...(typeof value === "string" ? scriptProps(value) : {})}>
+        {value}
+      </span>
+      {children}
+      <CaretDown className="tg-picker__caret" data-open={open || undefined} />
+    </>
+  );
+  if (variant === "field")
+    return (
+      <button ref={ref} type="button" data-size={size === "sm" ? "sm" : undefined} className={cx("tg-picker tg-picker--field", className)} {...rest}>
+        {inside}
+      </button>
+    );
+  return (
+    <Button ref={ref} variant={variant} size={size === "sm" ? "sm" : "lg"} className={cx("tg-picker", prefix != null && "tg-picker--prefix", className)} {...rest}>
+      {inside}
+    </Button>
+  );
+});
 
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
@@ -53,6 +92,8 @@ export function Picker<T extends string>({
   groups,
   size = "lg",
   leading,
+  prefix,
+  tooltip,
   disabled,
   disabledReason,
 }: {
@@ -60,6 +101,10 @@ export function Picker<T extends string>({
   size?: "lg" | "sm";
   /** What leads the trigger instead of the picked option's picture: your own drawing, placed as you like. */
   leading?: ReactNode;
+  /** A quieter word before the value on the trigger ("Quality"). */
+  prefix?: ReactNode;
+  /** A hint on the trigger, shown in the package Tooltip (what the choice means, why it's set). */
+  tooltip?: ReactNode;
   /** Locks the picker; `disabledReason` says why on hover ("Making your clip…"). */
   disabled?: boolean;
   disabledReason?: string;
@@ -73,10 +118,11 @@ export function Picker<T extends string>({
   label: string;
   /** Which edge of the trigger the menu lines up with. */
   align?: "start" | "end";
-  /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page. */
-  variant?: "secondary" | "outline";
+  /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page;
+   *  `field` for a full-width row in a form (44 px, `app-box` fill) whose menu is as wide as it. */
+  variant?: PickerVariant;
   className?: string;
-  /** Menu width in px. */
+  /** Menu width in px (a `field` menu is as wide as the field). */
   menuWidth?: number;
   /** A small title on top of the rows ("Your voices"). */
   title?: ReactNode;
@@ -86,9 +132,6 @@ export function Picker<T extends string>({
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  // Hidden at its final width while it's measured, so placing it uses the real size (not the whole window).
-  const hidden: CSSProperties = { position: "fixed", left: 0, top: 0, width: menuWidth, visibility: "hidden" };
-  const [style, setStyle] = useState<CSSProperties>(hidden);
   const listId = useId();
   const all = groups ? groups.flatMap((g) => g.options) : options;
   const current = all.find((o) => o.value === value) ?? all[0];
@@ -102,48 +145,20 @@ export function Picker<T extends string>({
   const picture = (a: string | ReactNode) => (typeof a === "string" ? <img src={a} alt="" /> : a);
   const close = (refocus = true) => {
     setOpen(false);
-    setStyle(hidden);
     if (refocus) trigger.current?.focus();
   };
-
-  useLayoutEffect(() => {
-    if (!open || !trigger.current || !menu.current) return;
-    const t = trigger.current.getBoundingClientRect();
-    const { width, height } = menu.current.getBoundingClientRect();
-    // Open on the side with room; if neither fits, the roomier side, and the rows scroll so the footer stays in view.
-    const roomBelow = innerHeight - EDGE - (t.bottom + GAP);
-    const roomAbove = t.top - GAP - EDGE;
-    const below = height <= roomBelow || roomBelow >= roomAbove;
-    const maxHeight = Math.min(MAX_MENU, below ? roomBelow : roomAbove);
-    const h = Math.min(height, maxHeight);
-    const x = align === "end" ? t.right - width : t.left;
-    setStyle({
-      position: "fixed",
-      left: Math.min(Math.max(x, EDGE), innerWidth - width - EDGE),
-      top: below ? t.bottom + GAP : t.top - GAP - h,
-      width: menuWidth,
-      maxHeight,
-    });
-  }, [open, align, menuWidth]);
-
-  useEffect(() => {
-    if (!open) return;
-    menu.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus() ?? menu.current?.querySelector<HTMLElement>('[role="option"]')?.focus();
-    const away = (e: PointerEvent) => {
-      const n = e.target as Node;
-      if (!menu.current?.contains(n) && !trigger.current?.contains(n)) close(false);
-    };
-    const key = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), close());
-    const shut = () => close(false);
-    document.addEventListener("pointerdown", away, true);
-    window.addEventListener("keydown", key);
-    window.addEventListener("resize", shut);
-    return () => {
-      document.removeEventListener("pointerdown", away, true);
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("resize", shut);
-    };
-  }, [open]);
+  const field = variant === "field";
+  // Open on the side with room; if neither fits, the roomier side, and the rows scroll so the footer stays in view.
+  const style = useAnchoredMenu({
+    open,
+    anchor: () => trigger.current,
+    menu,
+    width: field ? "trigger" : menuWidth,
+    align: field ? "start" : align,
+    max: MAX_MENU,
+    onClose: close,
+    onOpen: () => (menu.current?.querySelector<HTMLElement>('[aria-selected="true"]') ?? menu.current?.querySelector<HTMLElement>('[role="option"]'))?.focus(),
+  });
 
   const move = (e: ReactKeyboardEvent) => {
     const rows = [...(menu.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
@@ -156,24 +171,27 @@ export function Picker<T extends string>({
 
   return (
     <>
-      <Button
-        ref={trigger}
-        variant={variant}
-        size={size === "sm" ? "sm" : "lg"}
-        disabled={disabled}
-        title={disabled ? disabledReason : undefined}
-        className={cx("tg-picker", className)}
-        aria-label={`${label}: ${current?.label ?? ""}`}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={open ? listId : undefined}
-        onClick={() => (setStyle(hidden), setOpen((o) => !o))}
-        onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
-      >
-        {leading ?? (current?.avatar ? typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span> : current?.icon)}
-        <span className="tg-picker__value" {...scriptProps(current?.label ?? "")}>{current?.label}</span>
-        <CaretDown className="tg-picker__caret" data-open={open || undefined} />
-      </Button>
+      {withTip(
+        <PickerTrigger
+          ref={trigger}
+          variant={variant}
+          size={size}
+          prefix={prefix}
+          open={open}
+          disabled={disabled}
+          className={className}
+          aria-label={`${label}: ${current?.label ?? ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          onClick={() => setOpen((o) => !o)}
+          onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
+          leading={leading ?? (current?.avatar ? typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span> : current?.icon)}
+          value={current?.label}
+        />,
+        disabled && disabledReason ? disabledReason : tooltip,
+        field,
+      )}
       {open &&
         createPortal(
           <div ref={menu} className="tg-popover tg-picker__menu" data-size={size === "sm" ? "sm" : undefined} style={style} onKeyDown={move}>

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Avatar, TangiPair, Switch, type Scene } from "@tangi/design/react";
+import { Avatar, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
@@ -81,6 +81,13 @@ function AvatarKinds() {
             {label}
           </span>
         ))}
+        <span className="flex items-center gap-3" data-orbs>
+          {[20, 140, 220, 300].map((hue) => (
+            <Avatar key={hue} kind="orb" hue={hue} size={48} playing={playing} />
+          ))}
+          <Avatar kind="orb" hue={60} size={48} muted badge={<WarningCircle size={18} style={{ color: "var(--tangi-status-error)" }} />} />
+          Orbs (the last one muted, with a badge)
+        </span>
         <label className="text-ink-dull flex items-center gap-2">
           <Switch checked={playing} onChange={(e) => setPlaying(e.target.checked)} /> Playing
         </label>

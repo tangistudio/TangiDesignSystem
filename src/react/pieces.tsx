@@ -9,6 +9,7 @@ import {
   type ButtonHTMLAttributes,
   type CSSProperties,
   type HTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type TextareaHTMLAttributes,
 } from "react";
@@ -17,6 +18,9 @@ import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button, type IconLike } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Stop, icon } from "./icons.js";
+import { PickerTrigger, type PickerVariant } from "./picker.js";
+import { EDGE, useAnchoredMenu, withTip } from "./anchor.js";
+import { scriptProps } from "./catalog.js";
 
 const Hourglass = icon(HourglassIcon, "Hourglass");
 
@@ -339,12 +343,34 @@ export const ScriptBox = forwardRef<
 
 // ---------- Pills inside text ----------
 
-type InlinePillProps = Omit<HTMLAttributes<HTMLElement>, "children"> & { open?: boolean };
-const pauseLabel = (s: number) => `${+s.toFixed(2)} s`;
+type InlinePillProps = Omit<HTMLAttributes<HTMLElement>, "children"> & { open?: boolean; still?: boolean };
 
-/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise. */
-export function PausePill({ seconds, open, className, onClick, ...rest }: InlinePillProps & { seconds: number }) {
-  const props = { className: cx("tg-pause-pill", className), "data-seconds": seconds, "data-open": open || undefined, ...rest };
+/** A pause's label: "No pause", "0.5 s", "1 s". */
+export const pauseLabel = (s: number) => (s <= 0 ? "No pause" : `${+s.toFixed(2)} s`);
+
+const escapeHtml = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
+ *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave. */
+export function pausePillHtml(seconds: number, { open, still, small }: { open?: boolean; still?: boolean; small?: boolean } = {}) {
+  const cls = cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small");
+  return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;
+}
+
+const capital = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+
+/** A feeling pill as an HTML string, for a contenteditable box: one piece holding only the emoji, the word drawn by CSS
+ *  from `data-word` (so the text inside stays one character). `look: "emoji"` drops the word. Looks the same as
+ *  `FeelingPill`. */
+export function feelingPillHtml(id: string, word: string, emoji: string, look: "pill" | "emoji" = "pill", { open, still }: { open?: boolean; still?: boolean } = {}) {
+  const cls = cx("tg-feeling-pill", look === "emoji" && "tg-feeling-pill--emoji", still && "tg-feeling-pill--still");
+  return `<span contenteditable="false" class="${cls}" data-feeling="${escapeHtml(id)}" data-word="${escapeHtml(word)}" title="${escapeHtml(capital(word))}"${open ? " data-open" : ""}>${escapeHtml(emoji)}</span>`;
+}
+
+/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
+ *  `still` for text you can't change (no hover); `small` on a clip's wave. */
+export function PausePill({ seconds, open, still, small, className, onClick, ...rest }: InlinePillProps & { seconds: number; small?: boolean }) {
+  const props = { dir: "ltr", className: cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small", className), "data-seconds": seconds, "data-open": open || undefined, ...rest };
   return onClick ? (
     <button type="button" onClick={onClick} aria-label={`Pause, ${pauseLabel(seconds)}`} {...props}>
       {pauseLabel(seconds)}
@@ -354,21 +380,24 @@ export function PausePill({ seconds, open, className, onClick, ...rest }: Inline
   );
 }
 
-/** A laugh or sigh inside the text: its emoji and word in the pause pill's colours. `emojiOnly` drops the word. */
-export function FeelingPill({ emoji, word, emojiOnly, open, className, onClick, ...rest }: InlinePillProps & { emoji: string; word: string; emojiOnly?: boolean }) {
-  const props = { className: cx("tg-feeling-pill", emojiOnly && "tg-feeling-pill--emoji", className), "data-feeling": word, "data-open": open || undefined, title: emojiOnly ? word : undefined, ...rest };
-  const inside = (
-    <>
-      <span aria-hidden>{emoji}</span>
-      {emojiOnly ? <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{word}</span> : word}
-    </>
-  );
+/** A laugh or sigh inside the text: its emoji and word in the pause pill's colours, drawn the same way as
+ *  `feelingPillHtml` (the word comes from CSS). `emojiOnly` drops the word; `id` goes in `data-feeling` (the word if not
+ *  given). */
+export function FeelingPill({ emoji, word, id, emojiOnly, open, still, className, onClick, ...rest }: InlinePillProps & { emoji: string; word: string; id?: string; emojiOnly?: boolean }) {
+  const props = {
+    className: cx("tg-feeling-pill", emojiOnly && "tg-feeling-pill--emoji", still && "tg-feeling-pill--still", className),
+    "data-feeling": id ?? word,
+    "data-word": word,
+    "data-open": open || undefined,
+    title: capital(word),
+    ...rest,
+  };
   return onClick ? (
-    <button type="button" onClick={onClick} {...props}>
-      {inside}
+    <button type="button" onClick={onClick} aria-label={capital(word)} {...props}>
+      {emoji}
     </button>
   ) : (
-    <span {...props}>{inside}</span>
+    <span {...props}>{emoji}</span>
   );
 }
 
@@ -513,131 +542,536 @@ export function PersonalUse({ children = "Personal use", note = "Free for person
   );
 }
 
-export type QualityOption = { id: string; title: string; hint: ReactNode; disabled?: boolean };
-export type ModelOption = { id: string; name: string; by?: string; size?: string; about?: ReactNode; personal?: boolean };
-
-/** Pick an option and, one level in, how it's made: each row opens its models beside it. Models free for personal use
- *  only carry `PersonalUse`. */
-export function QualityMenu({
-  options,
-  value,
-  open,
-  onOpen,
-  onPick,
-  models = [],
-  model,
-  onPickModel,
-  modelsTitle,
-  className,
-}: {
-  options: QualityOption[];
-  value?: string;
-  open?: string;
-  onOpen?: (id: string) => void;
-  onPick?: (id: string) => void;
+export type QualityOption = {
+  id: string;
+  title: string;
+  hint: ReactNode;
+  /** A third, fainter line: what it costs the first time ("2.5 GB download the first time"). */
+  cost?: ReactNode;
+  disabled?: boolean;
+  /** Why it can't be picked now, shown in place of the hint (the row is disabled too). */
+  disabledReason?: ReactNode;
+  /** This row's second level. */
   models?: ModelOption[];
-  model?: string;
-  onPickModel?: (id: string) => void;
+  /** This row's second level in titled groups ("Coming soon"). */
+  modelGroups?: ModelGroup[];
+  /** The title on top of this row's second level ("Models that support feelings"). */
   modelsTitle?: ReactNode;
-  className?: string;
-}) {
-  const rows = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [top, setTop] = useState(0);
-  const list = useRef<HTMLDivElement>(null);
-  // The second level lines up with its row: the row's top inside the first menu, less the title's room.
+};
+export type ModelOption = { id: string; name: string; by?: string; size?: string; about?: ReactNode; personal?: boolean; disabled?: boolean };
+/** A titled part of a second level; a `disabled` group's rows are greyed and can't be picked ("Coming soon"). */
+export type ModelGroup = { title?: ReactNode; options: ModelOption[]; disabled?: boolean };
+
+const FLYOUT_GAP = 16;
+
+/** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
+ *  room. Its ::before bridges the 16 px gap so moving across it doesn't close it. */
+function Flyout({ row, label, width, children }: { row: { current: HTMLElement | null }; label: string; width: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<CSSProperties>({ visibility: "hidden" });
+  const [side, setSide] = useState<"left" | "right">("right");
   useLayoutEffect(() => {
-    const row = open ? rows.current[open] : null;
-    setTop(row && list.current ? Math.max(0, row.getBoundingClientRect().top - list.current.getBoundingClientRect().top - (modelsTitle ? 34 : 6)) : 0);
-  }, [open, options, modelsTitle]);
+    const el = ref.current;
+    const r = row.current;
+    const panel = el?.offsetParent as HTMLElement | null;
+    if (!el || !r || !panel) return;
+    const p = panel.getBoundingClientRect();
+    const first = el.querySelector<HTMLElement>('[role="option"]');
+    const firstAt = first ? first.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
+    const h = el.offsetHeight;
+    let top = r.getBoundingClientRect().top - p.top - firstAt;
+    // Kept in the window when the menu floats (a menu drawn in a page scrolls with it, so it just lines up).
+    if (getComputedStyle(panel).position === "fixed") {
+      const over = p.top + top + h - (innerHeight - EDGE);
+      if (over > 0) top -= over;
+      if (p.top + top < EDGE) top = EDGE - p.top;
+    }
+    // Beside the menu on the side with room (the right first); with room on neither, the roomier side, nudged in.
+    const roomRight = innerWidth - EDGE - (p.right + FLYOUT_GAP);
+    const roomLeft = p.left - FLYOUT_GAP - EDGE;
+    const right = roomRight >= width || (roomLeft < width && roomRight >= roomLeft);
+    const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
+    setSide(right ? "right" : "left");
+    setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left });
+  }, [row, width]);
   return (
-    <div className={cx("tg-menu-pair", className)}>
-      <MenuPanel ref={list} role="listbox" aria-label="Quality" width={340}>
-        {options.map((o) => (
-          <MenuRow
-            key={o.id}
-            ref={(el) => void (rows.current[o.id] = el)}
-            role="option"
-            selected={o.id === value}
-            active={o.id === open && o.id !== value}
-            disabled={o.disabled}
-            about={o.hint}
-            caret={!!onOpen}
-            aria-expanded={onOpen ? o.id === open : undefined}
-            onPointerEnter={() => onOpen?.(o.id)}
-            onClick={() => (onOpen ? onOpen(o.id) : onPick?.(o.id))}
-          >
-            {o.title}
-          </MenuRow>
-        ))}
-      </MenuPanel>
-      {open && models.length > 0 && (
-        <MenuPanel role="listbox" title={modelsTitle} width={320} style={{ marginTop: top }}>
-          {models.map((m) => (
-            <MenuRow
-              key={m.id}
-              role="option"
-              selected={m.id === model}
-              meta={[m.by, m.size].filter(Boolean).join(" · ") || undefined}
-              about={m.about}
-              end={m.personal && <PersonalUse />}
-              onClick={() => onPickModel?.(m.id)}
-            >
-              {m.name}
-            </MenuRow>
+    <div ref={ref} role="listbox" aria-label={label} data-side={side} className="tg-popover tg-menu tg-quality__flyout" style={{ width, ...pos }}>
+      {children}
+    </div>
+  );
+}
+
+function QualityRow({
+  o,
+  value,
+  model,
+  isOpen,
+  hasLevel,
+  groups,
+  title,
+  flyoutWidth,
+  onEnter,
+  onClick,
+  onPickModel,
+}: {
+  o: QualityOption;
+  value?: string;
+  model?: string;
+  isOpen: boolean;
+  hasLevel: boolean;
+  groups?: ModelGroup[];
+  title?: ReactNode;
+  flyoutWidth: number;
+  onEnter: () => void;
+  onClick: () => void;
+  onPickModel?: (model: string, option: string) => void;
+}) {
+  const row = useRef<HTMLButtonElement>(null);
+  const picked = o.id === value && !o.disabled;
+  return (
+    <div className="tg-quality__row" onPointerEnter={onEnter}>
+      <MenuRow
+        ref={row}
+        role="option"
+        selected={picked}
+        active={isOpen && !picked}
+        aria-disabled={o.disabled || undefined}
+        aria-expanded={hasLevel ? isOpen : undefined}
+        className={o.disabled ? "tg-quality__off" : undefined}
+        about={
+          <>
+            {o.disabled && o.disabledReason != null ? o.disabledReason : o.hint}
+            {o.cost != null && !o.disabled && <span className="tg-menu__cost">{o.cost}</span>}
+          </>
+        }
+        caret={hasLevel && !picked}
+        onClick={onClick}
+      >
+        {o.title}
+      </MenuRow>
+      {isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (
+        <Flyout row={row} label={typeof title === "string" ? title : `${o.title} models`} width={flyoutWidth}>
+          {title && <MenuTitle>{title}</MenuTitle>}
+          {groups.map((g, gi) => (
+            <div key={gi} className="tg-quality__group">
+              {g.title && <MenuTitle>{g.title}</MenuTitle>}
+              {g.options.map((m) => (
+                <MenuRow
+                  key={m.id}
+                  role="option"
+                  selected={picked && m.id === model}
+                  disabled={m.disabled || g.disabled || o.disabled}
+                  meta={[m.by, m.size].filter(Boolean).join(" · ") || undefined}
+                  about={m.about}
+                  end={m.personal && <PersonalUse />}
+                  onClick={() => onPickModel?.(m.id, o.id)}
+                >
+                  {m.name}
+                </MenuRow>
+              ))}
+            </div>
           ))}
-        </MenuPanel>
+        </Flyout>
       )}
     </div>
   );
 }
 
-export type LanguageOption = { id: string; name: string; native?: string };
+/** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
+ *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
+ *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
+ *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
+ *  `PersonalUse`. The picked row shows the tick; the others a ›. */
+export const QualityMenu = forwardRef<
+  HTMLDivElement,
+  {
+    options: QualityOption[];
+    value?: string;
+    /** The row whose second level is open, if you keep it yourself. */
+    open?: string;
+    onOpen?: (id: string) => void;
+    onPick?: (id: string) => void;
+    /** The open row's models, when options don't carry their own. */
+    models?: ModelOption[];
+    modelGroups?: ModelGroup[];
+    model?: string;
+    /** A model was picked, in the row `option`. */
+    onPickModel?: (id: string, option: string) => void;
+    modelsTitle?: ReactNode;
+    /** Rows open a second level (on by default when there are models). */
+    levels?: boolean;
+    width?: number;
+    flyoutWidth?: number;
+    className?: string;
+    style?: CSSProperties;
+  }
+>(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth = 320, className, style }, ref) {
+  const [peek, setPeek] = useState<string>();
+  const shown = open ?? peek;
+  const later = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(later.current), []);
+  const own = options.some((o) => o.models || o.modelGroups);
+  const twoLevels = levels ?? (own || !!onOpen || !!models || !!modelGroups);
+  const hasLevel = (o: QualityOption) => twoLevels && (own ? !!(o.models?.length || o.modelGroups?.length) : true);
+  const groupsOf = (o: QualityOption): ModelGroup[] | undefined =>
+    o.modelGroups ?? (o.models ? [{ options: o.models }] : own ? undefined : (modelGroups ?? (models ? [{ options: models }] : undefined)));
+  const show = (id: string | undefined) => {
+    clearTimeout(later.current);
+    setPeek(id);
+    if (id) onOpen?.(id);
+  };
+  const soon = (id: string | undefined, wait: number) => {
+    clearTimeout(later.current);
+    later.current = window.setTimeout(() => show(id), wait);
+  };
+  return (
+    <MenuPanel
+      ref={ref}
+      role="listbox"
+      aria-label="Quality"
+      width={width}
+      className={cx("tg-quality", className)}
+      style={style}
+      onPointerLeave={() => twoLevels && soon(undefined, 300)}
+    >
+      {options.map((o) => (
+        <QualityRow
+          key={o.id}
+          o={o}
+          value={value}
+          model={model}
+          isOpen={shown === o.id}
+          hasLevel={hasLevel(o)}
+          groups={groupsOf(o)}
+          title={o.modelsTitle ?? modelsTitle}
+          flyoutWidth={flyoutWidth}
+          onEnter={() => (hasLevel(o) ? soon(o.id, shown === undefined || shown === o.id ? 0 : 150) : twoLevels && soon(undefined, 150))}
+          onClick={() => (hasLevel(o) ? show(o.id) : !o.disabled && onPick?.(o.id))}
+          onPickModel={onPickModel}
+        />
+      ))}
+    </MenuPanel>
+  );
+});
 
-/** A long list people search: a search field on top, each language with its own name under it, the current one picked. */
-export function LanguageMenu({
-  languages,
+/**
+ * Quality as a pill that opens a `QualityMenu`: `variant="outline"` in an editor, `variant="field"` for a full-width
+ * row in a form (its menu as wide as it), or `size="sm"` with a `prefix` ("Quality") as a small chip. Picking a model in
+ * the second level picks its row too. Placed like `Picker`.
+ */
+export function QualityPicker({
+  options,
   value,
+  model,
   onPick,
-  placeholder,
-  maxHeight = 360,
-  width = 320,
-  autoFocus,
+  models,
+  modelGroups,
+  modelsTitle,
+  levels,
+  label = "Quality",
+  placeholder = "…",
+  variant = "outline",
+  size = "lg",
+  prefix,
+  tooltip,
+  disabled,
+  disabledReason,
+  width = 352,
+  flyoutWidth,
+  align = "start",
   className,
 }: {
-  languages: LanguageOption[];
+  options: QualityOption[];
   value?: string;
-  onPick: (id: string) => void;
-  placeholder?: string;
-  maxHeight?: number;
+  model?: string;
+  /** A row was picked; `model` when it was picked through its second level. */
+  onPick: (id: string, model?: string) => void;
+  models?: ModelOption[];
+  modelGroups?: ModelGroup[];
+  modelsTitle?: ReactNode;
+  levels?: boolean;
+  label?: string;
+  /** Shown on the pill while there's no value yet. */
+  placeholder?: ReactNode;
+  variant?: PickerVariant;
+  size?: "lg" | "sm";
+  prefix?: ReactNode;
+  tooltip?: ReactNode;
+  disabled?: boolean;
+  disabledReason?: ReactNode;
   width?: number;
-  autoFocus?: boolean;
+  flyoutWidth?: number;
+  align?: "start" | "end";
   className?: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const current = options.find((o) => o.id === value);
+  const field = variant === "field";
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) trigger.current?.focus();
+  };
+  const style = useAnchoredMenu({
+    open,
+    anchor: () => trigger.current,
+    menu,
+    width: field ? "trigger" : width,
+    align,
+    max: 560,
+    onClose: close,
+    onOpen: () => (menu.current?.querySelector<HTMLElement>('[aria-selected="true"]') ?? menu.current?.querySelector<HTMLElement>('[role="option"]'))?.focus(),
+  });
+  return (
+    <>
+      {withTip(
+        <PickerTrigger
+          ref={trigger}
+          variant={variant}
+          size={size}
+          prefix={prefix}
+          open={open}
+          disabled={disabled}
+          className={className}
+          aria-label={`${label}: ${current?.title ?? ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          value={current?.title ?? placeholder}
+        />,
+        disabled && disabledReason != null ? disabledReason : tooltip,
+        field,
+      )}
+      {open &&
+        createPortal(
+          <QualityMenu
+            ref={menu}
+            options={options}
+            value={value}
+            model={model}
+            models={models}
+            modelGroups={modelGroups}
+            modelsTitle={modelsTitle}
+            levels={levels}
+            flyoutWidth={flyoutWidth}
+            width={field ? undefined : width}
+            className="tg-quality--floating"
+            style={style}
+            onPick={(id) => (close(), onPick(id))}
+            onPickModel={(m, id) => (close(), onPick(id, m))}
+          />,
+          document.body,
+        )}
+    </>
+  );
+}
+
+export type LanguageOption = {
+  id: string;
+  name: string;
+  /** Its own name ("فارسی"), the second line. */
+  native?: string;
+  /** The `lang` of the native name ("fa"), so it gets the right font and direction. */
+  nativeLang?: string;
+  /** More words that find it in a search (its English name, other spellings). */
+  aliases?: string[];
+  /** A flag emoji or picture, in a 24 px box before the name. */
+  media?: ReactNode;
+};
+
+const MAX_RESULTS = 80;
+
+/** A long list people search: a search field on top, each language with its own name under it, the current one picked.
+ *  `featured` is the short list shown before searching (the current one is added on top if it isn't in it); a search
+ *  looks through every language, its own name, `aliases` and id, and shows the first 80. Opens with the pick in the
+ *  middle of the list. `footer` (hidden while searching) is usually a `PopoverFooter`. */
+export const LanguageMenu = forwardRef<
+  HTMLDivElement,
+  {
+    languages: LanguageOption[];
+    value?: string;
+    onPick: (id: string) => void;
+    featured?: string[];
+    placeholder?: string;
+    /** The list's height; `null` lets the menu around it decide (a `LanguagePicker`). */
+    maxHeight?: number | null;
+    width?: number;
+    autoFocus?: boolean;
+    /** The line when a search finds nothing. */
+    empty?: (query: string) => ReactNode;
+    footer?: (close: () => void) => ReactNode;
+    /** Closes the menu it's in, for the footer. */
+    onClose?: () => void;
+    className?: string;
+    style?: CSSProperties;
+  }
+>(function LanguageMenu({ languages, value, onPick, featured, placeholder, maxHeight = 360, width = 320, autoFocus, empty, footer, onClose, className, style }, ref) {
   const [query, setQuery] = useState("");
+  const list = useRef<HTMLDivElement>(null);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return languages;
-    return languages.filter((l) => l.name.toLowerCase().includes(q) || (l.native ?? "").toLowerCase().includes(q) || l.id === q);
-  }, [languages, query]);
+    if (!q) {
+      if (!featured) return languages;
+      const short = featured.map((id) => languages.find((l) => l.id === id)).filter((l): l is LanguageOption => !!l);
+      const cur = languages.find((l) => l.id === value);
+      return cur && !short.includes(cur) ? [cur, ...short] : short;
+    }
+    const has = (t?: string) => !!t && t.toLowerCase().includes(q);
+    return languages.filter((l) => has(l.name) || has(l.native) || l.aliases?.some(has) || l.id.toLowerCase() === q).slice(0, MAX_RESULTS);
+  }, [languages, featured, value, query]);
+  const flags = languages.some((l) => l.media != null);
+  useEffect(() => {
+    // Open on the pick, in the middle of the list (after the menu around it has been placed).
+    const raf = requestAnimationFrame(() => {
+      const l = list.current;
+      const row = l?.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!l || !row) return;
+      const a = l.getBoundingClientRect();
+      const b = row.getBoundingClientRect();
+      l.scrollTop += b.top - a.top - (a.height - b.height) / 2;
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const move = (e: ReactKeyboardEvent) => {
+    const rows = [...(list.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
+    if (!rows.length) return;
+    const i = rows.indexOf(document.activeElement as HTMLElement);
+    const to = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? (i < 0 ? rows.length - 1 : i - 1) : null;
+    if (to === null) return;
+    e.preventDefault();
+    rows[(to + rows.length) % rows.length]?.focus();
+  };
   return (
-    <MenuPanel role="group" aria-label="Language" width={width} className={className}>
+    <MenuPanel ref={ref} role="group" aria-label="Language" width={width} className={cx("tg-language", className)} style={style} onKeyDown={move}>
       <SearchField
         className="tg-menu__search"
         autoFocus={autoFocus}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && query && shown[0] && (e.preventDefault(), onPick(shown[0].id))}
         placeholder={placeholder ?? `Find a language (${languages.length})`}
         aria-label="Find a language"
       />
-      <div role="listbox" aria-label="Language" className="tg-menu__scroll" style={{ maxHeight }}>
+      <div ref={list} role="listbox" aria-label="Language" className="tg-menu__scroll" style={maxHeight == null ? undefined : { maxHeight }}>
         {shown.map((l) => (
-          <MenuRow key={l.id} role="option" selected={l.id === value} about={l.native} onClick={() => onPick(l.id)}>
+          <MenuRow
+            key={l.id}
+            role="option"
+            data-lang={l.id}
+            selected={l.id === value}
+            className={flags ? "tg-menu__item--flag" : undefined}
+            media={flags ? (l.media ?? "") : undefined}
+            about={
+              l.native ? (
+                <span {...scriptProps(l.native, { lang: l.nativeLang })} className="tg-menu__native">
+                  {l.native}
+                </span>
+              ) : undefined
+            }
+            onClick={() => onPick(l.id)}
+          >
             {l.name}
           </MenuRow>
         ))}
-        {query && !shown.length && <p className="tg-menu__empty">No language called “{query}”.</p>}
+        {query && !shown.length && <p className="tg-menu__empty">{empty ? empty(query) : <>No language called “{query}”.</>}</p>}
       </div>
+      {footer && !query && footer(() => onClose?.())}
     </MenuPanel>
+  );
+});
+
+/** A language as an outline pill that opens a `LanguageMenu`, placed like `Picker` (at most 440 px tall, capped to the
+ *  room on its side). `tooltip` says why it's set ("Tangi heard this language in your text"). */
+export function LanguagePicker({
+  languages,
+  value,
+  onPick,
+  featured,
+  placeholder,
+  empty,
+  footer,
+  label = "Language",
+  tooltip,
+  variant = "outline",
+  size = "lg",
+  prefix,
+  disabled,
+  disabledReason,
+  width = 320,
+  maxHeight = 440,
+  align = "start",
+  className,
+}: {
+  languages: LanguageOption[];
+  value?: string;
+  onPick: (id: string) => void;
+  featured?: string[];
+  placeholder?: string;
+  empty?: (query: string) => ReactNode;
+  /** One action under the list, hidden while searching; gets a function that closes the menu. */
+  footer?: (close: () => void) => ReactNode;
+  label?: string;
+  tooltip?: ReactNode;
+  variant?: PickerVariant;
+  size?: "lg" | "sm";
+  prefix?: ReactNode;
+  disabled?: boolean;
+  disabledReason?: ReactNode;
+  width?: number;
+  maxHeight?: number;
+  align?: "start" | "end";
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const current = languages.find((l) => l.id === value);
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) trigger.current?.focus();
+  };
+  const field = variant === "field";
+  const style = useAnchoredMenu({ open, anchor: () => trigger.current, menu, width: field ? "trigger" : width, align, max: maxHeight, onClose: close, onOpen: () => menu.current?.querySelector("input")?.focus() });
+  return (
+    <>
+      {withTip(
+        <PickerTrigger
+          ref={trigger}
+          variant={variant}
+          size={size}
+          prefix={prefix}
+          open={open}
+          disabled={disabled}
+          className={className}
+          aria-label={`${label}: ${current?.name ?? ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          value={current?.name ?? "…"}
+        />,
+        disabled && disabledReason != null ? disabledReason : tooltip,
+        field,
+      )}
+      {open &&
+        createPortal(
+          <LanguageMenu
+            ref={menu}
+            languages={languages}
+            value={value}
+            featured={featured}
+            placeholder={placeholder}
+            empty={empty}
+            footer={footer}
+            onClose={() => close()}
+            maxHeight={null}
+            className="tg-language--floating"
+            style={style}
+            onPick={(id) => (close(), onPick(id))}
+          />,
+          document.body,
+        )}
+    </>
   );
 }
 

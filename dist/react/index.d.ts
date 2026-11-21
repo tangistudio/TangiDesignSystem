@@ -3,6 +3,7 @@ export * from "./controls.js";
 export * from "./confirm.js";
 export * from "./tooltip.js";
 export * from "./picker.js";
+export * from "./controlPopover.js";
 export * from "./toast.js";
 export * from "./extras.js";
 export * from "./overlay.js";

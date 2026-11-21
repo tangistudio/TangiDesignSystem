@@ -1,5 +1,6 @@
 import { type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { type IconLike } from "./components.js";
+import { type PickerVariant } from "./picker.js";
 /** A theme's two colours: `strong` (its buttons) and `soft` (its light tint; defaults to strong mixed into the card). */
 export type ThemeColors = {
     strong: string;
@@ -93,15 +94,37 @@ export declare const ScriptBox: import("react").ForwardRefExoticComponent<Textar
 } & import("react").RefAttributes<HTMLTextAreaElement>>;
 type InlinePillProps = Omit<HTMLAttributes<HTMLElement>, "children"> & {
     open?: boolean;
+    still?: boolean;
 };
-/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise. */
-export declare function PausePill({ seconds, open, className, onClick, ...rest }: InlinePillProps & {
+/** A pause's label: "No pause", "0.5 s", "1 s". */
+export declare const pauseLabel: (s: number) => string;
+/** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
+ *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave. */
+export declare function pausePillHtml(seconds: number, { open, still, small }?: {
+    open?: boolean;
+    still?: boolean;
+    small?: boolean;
+}): string;
+/** A feeling pill as an HTML string, for a contenteditable box: one piece holding only the emoji, the word drawn by CSS
+ *  from `data-word` (so the text inside stays one character). `look: "emoji"` drops the word. Looks the same as
+ *  `FeelingPill`. */
+export declare function feelingPillHtml(id: string, word: string, emoji: string, look?: "pill" | "emoji", { open, still }?: {
+    open?: boolean;
+    still?: boolean;
+}): string;
+/** A pause inside the text, shown as its length ("1 s"). A button when it has `onClick` (to change it), plain otherwise.
+ *  `still` for text you can't change (no hover); `small` on a clip's wave. */
+export declare function PausePill({ seconds, open, still, small, className, onClick, ...rest }: InlinePillProps & {
     seconds: number;
+    small?: boolean;
 }): import("react").JSX.Element;
-/** A laugh or sigh inside the text: its emoji and word in the pause pill's colours. `emojiOnly` drops the word. */
-export declare function FeelingPill({ emoji, word, emojiOnly, open, className, onClick, ...rest }: InlinePillProps & {
+/** A laugh or sigh inside the text: its emoji and word in the pause pill's colours, drawn the same way as
+ *  `feelingPillHtml` (the word comes from CSS). `emojiOnly` drops the word; `id` goes in `data-feeling` (the word if not
+ *  given). */
+export declare function FeelingPill({ emoji, word, id, emojiOnly, open, still, className, onClick, ...rest }: InlinePillProps & {
     emoji: string;
     word: string;
+    id?: string;
     emojiOnly?: boolean;
 }): import("react").JSX.Element;
 /** The small title on top of a menu ("Add a feeling", "Your voices"). */
@@ -167,7 +190,17 @@ export type QualityOption = {
     id: string;
     title: string;
     hint: ReactNode;
+    /** A third, fainter line: what it costs the first time ("2.5 GB download the first time"). */
+    cost?: ReactNode;
     disabled?: boolean;
+    /** Why it can't be picked now, shown in place of the hint (the row is disabled too). */
+    disabledReason?: ReactNode;
+    /** This row's second level. */
+    models?: ModelOption[];
+    /** This row's second level in titled groups ("Coming soon"). */
+    modelGroups?: ModelGroup[];
+    /** The title on top of this row's second level ("Models that support feelings"). */
+    modelsTitle?: ReactNode;
 };
 export type ModelOption = {
     id: string;
@@ -176,35 +209,124 @@ export type ModelOption = {
     size?: string;
     about?: ReactNode;
     personal?: boolean;
+    disabled?: boolean;
 };
-/** Pick an option and, one level in, how it's made: each row opens its models beside it. Models free for personal use
- *  only carry `PersonalUse`. */
-export declare function QualityMenu({ options, value, open, onOpen, onPick, models, model, onPickModel, modelsTitle, className, }: {
+/** A titled part of a second level; a `disabled` group's rows are greyed and can't be picked ("Coming soon"). */
+export type ModelGroup = {
+    title?: ReactNode;
+    options: ModelOption[];
+    disabled?: boolean;
+};
+/** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
+ *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
+ *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
+ *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
+ *  `PersonalUse`. The picked row shows the tick; the others a ›. */
+export declare const QualityMenu: import("react").ForwardRefExoticComponent<{
     options: QualityOption[];
     value?: string;
+    /** The row whose second level is open, if you keep it yourself. */
     open?: string;
     onOpen?: (id: string) => void;
     onPick?: (id: string) => void;
+    /** The open row's models, when options don't carry their own. */
     models?: ModelOption[];
+    modelGroups?: ModelGroup[];
     model?: string;
-    onPickModel?: (id: string) => void;
+    /** A model was picked, in the row `option`. */
+    onPickModel?: (id: string, option: string) => void;
     modelsTitle?: ReactNode;
+    /** Rows open a second level (on by default when there are models). */
+    levels?: boolean;
+    width?: number;
+    flyoutWidth?: number;
+    className?: string;
+    style?: CSSProperties;
+} & import("react").RefAttributes<HTMLDivElement>>;
+/**
+ * Quality as a pill that opens a `QualityMenu`: `variant="outline"` in an editor, `variant="field"` for a full-width
+ * row in a form (its menu as wide as it), or `size="sm"` with a `prefix` ("Quality") as a small chip. Picking a model in
+ * the second level picks its row too. Placed like `Picker`.
+ */
+export declare function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label, placeholder, variant, size, prefix, tooltip, disabled, disabledReason, width, flyoutWidth, align, className, }: {
+    options: QualityOption[];
+    value?: string;
+    model?: string;
+    /** A row was picked; `model` when it was picked through its second level. */
+    onPick: (id: string, model?: string) => void;
+    models?: ModelOption[];
+    modelGroups?: ModelGroup[];
+    modelsTitle?: ReactNode;
+    levels?: boolean;
+    label?: string;
+    /** Shown on the pill while there's no value yet. */
+    placeholder?: ReactNode;
+    variant?: PickerVariant;
+    size?: "lg" | "sm";
+    prefix?: ReactNode;
+    tooltip?: ReactNode;
+    disabled?: boolean;
+    disabledReason?: ReactNode;
+    width?: number;
+    flyoutWidth?: number;
+    align?: "start" | "end";
     className?: string;
 }): import("react").JSX.Element;
 export type LanguageOption = {
     id: string;
     name: string;
+    /** Its own name ("فارسی"), the second line. */
     native?: string;
+    /** The `lang` of the native name ("fa"), so it gets the right font and direction. */
+    nativeLang?: string;
+    /** More words that find it in a search (its English name, other spellings). */
+    aliases?: string[];
+    /** A flag emoji or picture, in a 24 px box before the name. */
+    media?: ReactNode;
 };
-/** A long list people search: a search field on top, each language with its own name under it, the current one picked. */
-export declare function LanguageMenu({ languages, value, onPick, placeholder, maxHeight, width, autoFocus, className, }: {
+/** A long list people search: a search field on top, each language with its own name under it, the current one picked.
+ *  `featured` is the short list shown before searching (the current one is added on top if it isn't in it); a search
+ *  looks through every language, its own name, `aliases` and id, and shows the first 80. Opens with the pick in the
+ *  middle of the list. `footer` (hidden while searching) is usually a `PopoverFooter`. */
+export declare const LanguageMenu: import("react").ForwardRefExoticComponent<{
     languages: LanguageOption[];
     value?: string;
     onPick: (id: string) => void;
+    featured?: string[];
     placeholder?: string;
-    maxHeight?: number;
+    /** The list's height; `null` lets the menu around it decide (a `LanguagePicker`). */
+    maxHeight?: number | null;
     width?: number;
     autoFocus?: boolean;
+    /** The line when a search finds nothing. */
+    empty?: (query: string) => ReactNode;
+    footer?: (close: () => void) => ReactNode;
+    /** Closes the menu it's in, for the footer. */
+    onClose?: () => void;
+    className?: string;
+    style?: CSSProperties;
+} & import("react").RefAttributes<HTMLDivElement>>;
+/** A language as an outline pill that opens a `LanguageMenu`, placed like `Picker` (at most 440 px tall, capped to the
+ *  room on its side). `tooltip` says why it's set ("Tangi heard this language in your text"). */
+export declare function LanguagePicker({ languages, value, onPick, featured, placeholder, empty, footer, label, tooltip, variant, size, prefix, disabled, disabledReason, width, maxHeight, align, className, }: {
+    languages: LanguageOption[];
+    value?: string;
+    onPick: (id: string) => void;
+    featured?: string[];
+    placeholder?: string;
+    empty?: (query: string) => ReactNode;
+    /** One action under the list, hidden while searching; gets a function that closes the menu. */
+    footer?: (close: () => void) => ReactNode;
+    label?: string;
+    tooltip?: ReactNode;
+    variant?: PickerVariant;
+    size?: "lg" | "sm";
+    prefix?: ReactNode;
+    disabled?: boolean;
+    disabledReason?: ReactNode;
+    width?: number;
+    maxHeight?: number;
+    align?: "start" | "end";
     className?: string;
 }): import("react").JSX.Element;
 export type WalkthroughTip = {

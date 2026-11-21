@@ -499,10 +499,16 @@
   .tg-feeling-pill--emoji {
     padding: 0 4px;
   }
-  button:is(.tg-pause-pill, .tg-feeling-pill) {
+  /* The feeling pill holds only its emoji; the word comes from data-word, so the React pill and the HTML string
+     (feelingPillHtml, in a contenteditable box) are the same piece. */
+  .tg-feeling-pill:not(.tg-feeling-pill--emoji)::after {
+    content: attr(data-word);
+  }
+  /* Clickable: a button, or a pill inside a contenteditable box. --still is text you can't change. */
+  :is(button, [contenteditable="false"]):is(.tg-pause-pill, .tg-feeling-pill):not(:is(.tg-pause-pill--still, .tg-feeling-pill--still)) {
     cursor: pointer;
   }
-  button:is(.tg-pause-pill, .tg-feeling-pill):is(:hover, :focus-visible),
+  :is(button, [contenteditable="false"]):is(.tg-pause-pill, .tg-feeling-pill):not(:is(.tg-pause-pill--still, .tg-feeling-pill--still)):is(:hover, :focus-visible),
   :is(.tg-pause-pill, .tg-feeling-pill)[data-open] {
     background-color: color-mix(in srgb, var(--tangi-accent) 26%, transparent);
     outline: none;
@@ -511,9 +517,26 @@
     background-color: color-mix(in srgb, var(--tangi-accent) 20%, transparent);
     color: var(--tangi-accent);
   }
-  :where(.tangi-dark, [data-theme="dark"]) button:is(.tg-pause-pill, .tg-feeling-pill):is(:hover, :focus-visible),
+  :where(.tangi-dark, [data-theme="dark"]) :is(button, [contenteditable="false"]):is(.tg-pause-pill, .tg-feeling-pill):not(:is(.tg-pause-pill--still, .tg-feeling-pill--still)):is(:hover, :focus-visible),
   :where(.tangi-dark, [data-theme="dark"]) :is(.tg-pause-pill, .tg-feeling-pill)[data-open] {
     background-color: color-mix(in srgb, var(--tangi-accent) 32%, transparent);
+  }
+  .tg-pause-pill--still,
+  .tg-feeling-pill--still {
+    cursor: default;
+  }
+  /* On a clip's wave: smaller and compact. */
+  .tg-pause-pill--small {
+    padding: 0 5px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  /* A piece inside right-to-left text that still reads left to right ("1 s", "4.5 GB"): LtrPill and keepNumbersLtr. */
+  .tg-ltr {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
   }
 
   /* ---------- Menus with a title and leading media (feelings, colon, quality, language) ---------- */
@@ -575,10 +598,131 @@
     background-color: var(--tangi-app-box);
     border-color: var(--tangi-app-line);
   }
+  /* A column, not a grid: in a menu capped to the room it has, grid rows would shrink and overlap. */
   .tg-menu__scroll {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .tg-menu__search,
+  .tg-menu__scroll > * {
+    flex-shrink: 0;
+  }
+  /* Rows with a flag: a 24 px box, kept on every row so the names line up. */
+  .tg-menu__item--flag .tg-menu__media {
+    width: 24px;
+    height: 24px;
+    font-size: 18px;
+  }
+  .tg-menu__item--flag.tg-menu__item--lines .tg-menu__media {
+    margin-top: 0;
+  }
+  .tg-menu__native {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A third, fainter line (what an option costs the first time). */
+  .tg-menu__cost {
+    display: block;
+    color: var(--tangi-ink-faint);
+  }
+  /* A menu that opens from a pill: as tall as the room it has, the list scrolling. */
+  .tg-language--floating {
+    overflow: hidden;
+  }
+
+  /* ---------- Quality: rows that open a second level beside them ---------- */
+  .tg-quality {
+    position: relative;
+    gap: 2px;
+  }
+  .tg-quality__off.tg-menu__item[aria-disabled="true"] {
+    opacity: 1;
+  }
+  .tg-quality__off .tg-menu__name {
+    color: var(--tangi-ink-dull);
+  }
+  .tg-quality__off.tg-menu__item[aria-disabled="true"]:is(:hover, [data-active]) {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-quality__flyout {
+    position: absolute;
+    z-index: 1;
+    gap: 2px;
+  }
+  /* Bridges the gap back to the row, so moving across it doesn't close the second level. */
+  .tg-quality__flyout::before {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    width: 16px;
+    content: "";
+  }
+  .tg-quality__flyout[data-side="left"]::before {
+    right: auto;
+    left: 100%;
+  }
+  .tg-quality__group {
     display: grid;
     gap: 2px;
+  }
+
+  /* ---------- Control popover and the popover footer ---------- */
+  .tg-control-popover {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
     overflow-y: auto;
+    outline: none;
+    --tg-popover-pad: 8px;
+  }
+  .tg-control-popover__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px 4px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-sm);
+    font-weight: 600;
+  }
+  .tg-control-popover__value {
+    color: var(--tangi-ink-dull);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .tg-control-popover__body {
+    padding: 4px 12px 8px;
+  }
+  .tg-menu {
+    --tg-popover-pad: 6px;
+  }
+  .tg-picker__menu {
+    --tg-popover-pad: 8px;
+  }
+  /* The one action at the bottom: a full-width line, an optional note, one full-width button. */
+  .tg-popover-footer {
+    flex-shrink: 0;
+    margin: 6px calc(-1 * var(--tg-popover-pad, 8px)) 0;
+    padding: 8px var(--tg-popover-pad, 8px) 0;
+    border-top: 1px solid var(--tangi-app-line);
+  }
+  .tg-popover-footer__note {
+    margin: 0;
+    padding: 2px 12px 8px;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-sm);
+  }
+  .tg-popover-footer__button.tg-button {
+    width: 100%;
+    font-size: var(--tangi-text-base);
   }
   .tg-menu__empty {
     margin: 0;

@@ -42,12 +42,16 @@ export declare function PageHeader({ title, description, actions, className }: {
     actions?: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
-/** Friendly placeholder with the tangerines hanging out. */
-export declare function EmptyState({ title, children, action, mascot }: {
+/** A screen with nothing in it yet: art on top (the tangerines hanging out, or your own `art`), a title, a line or two,
+ *  one action. Centred in the page's height; `inline` sits inside a section of a page instead (80 px above and below).
+ *  `mascot={false}` drops the art. */
+export declare function EmptyState({ title, children, action, mascot, art, inline }: {
     title: ReactNode;
     children?: ReactNode;
     action?: ReactNode;
     mascot?: boolean;
+    art?: ReactNode;
+    inline?: boolean;
 }): import("react").JSX.Element;
 /** Mascot speech bubble, in the thin handwriting font. */
 export declare function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
@@ -71,13 +75,28 @@ export declare function ConfirmButton({ onConfirm, children, sure, className, ti
     className?: string;
     title?: string;
 }): import("react").JSX.Element;
-/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
- *  or "fruit" (a fruit friend, not cropped). `playing` adds a soft accent glow. */
-export declare function Avatar({ src, size, kind, playing, alt, className }: {
-    src: string;
+type AvatarCommon = {
     size?: number;
-    kind?: "cover" | "photo" | "fruit";
     playing?: boolean;
+    /** Grey and faded: a voice that's broken (made from a silent recording). */
+    muted?: boolean;
+    /** A small mark on its top-right edge, on an `app-box` ring (a red alert). */
+    badge?: ReactNode;
     alt?: string;
     className?: string;
-}): import("react").JSX.Element;
+};
+export type AvatarProps = AvatarCommon & ({
+    kind?: "cover" | "photo" | "fruit";
+    src: string;
+    hue?: never;
+} | {
+    kind: "orb";
+    hue: number;
+    src?: string;
+});
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring),
+ *  "fruit" (a fruit friend, not cropped) or "orb" (no picture: a soft blob drawn from `hue`, which also picks one of six
+ *  shapes; with a `src` it shows that as a photo). `playing` adds a soft accent glow; `muted` greys it out; `badge` sits
+ *  on its top-right edge. */
+export declare function Avatar(props: AvatarProps): import("react").JSX.Element;
+export {};

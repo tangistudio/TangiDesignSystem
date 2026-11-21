@@ -42,6 +42,7 @@ import {
   Sun,
   Moon,
   Picker,
+  FolderOpen,
   ScriptLine,
   ScriptLines,
   Tooltip,
@@ -258,10 +259,21 @@ export function Cards() {
       <Example title="Page header" code={`<PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button>…</Button>} />`}>
         <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
       </Example>
-      <Example title="Empty state" use="A screen with nothing in it yet." avoid="Errors." code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>`}>
-        <EmptyState title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
-          Make your first voice and it shows up here.
-        </EmptyState>
+      <Example
+        title="Empty state"
+        use="A screen with nothing in it yet."
+        avoid="Errors."
+        note="On its own it fills the page's height. Inside a section of a page, use inline. Your own art replaces the tangerines."
+        code={`<EmptyState title="Nothing here yet." action={<Button variant="primary">…</Button>}>Make your first voice.</EmptyState>\n<EmptyState inline art={<FolderOpen size={48} />} title="No clips in this folder" />`}
+      >
+        <div className="grid gap-6 md:grid-cols-2">
+          <EmptyState inline title="Nothing here yet." action={<Button variant="primary">Make a voice</Button>}>
+            Make your first voice and it shows up here.
+          </EmptyState>
+          <EmptyState inline art={<span className="text-ink-faint"><FolderOpen size={48} /></span>} title="No clips in this folder">
+            Clips you move here show up in this list.
+          </EmptyState>
+        </div>
       </Example>
     </Page>
   );
@@ -393,6 +405,29 @@ function VoicePickerExample() {
   );
 }
 
+function FieldPickerExample() {
+  const [quality, setQuality] = useState("natural");
+  const options = [
+    { value: "quick", label: "Quick" },
+    { value: "natural", label: "Natural" },
+  ];
+  return (
+    <Example
+      title="Field picker and a word before the value"
+      note="A full-width row in a form, its menu as wide as it. A quieter word before the value makes a small chip. Both can carry a tooltip."
+      use="A choice in a form or a settings column; a compact setting in a row of chips."
+      code={`<Picker variant="field" label="Quality" value={q} onChange={setQ} options={options} tooltip="Bigger models. For 16 GB Macs and up." />\n<Picker size="sm" prefix="Quality" label="Quality" value={q} onChange={setQ} options={options} />`}
+    >
+      <div className="flex flex-wrap items-center gap-8">
+        <div className="w-80">
+          <Picker variant="field" label="Quality" value={quality} onChange={setQuality} options={options} tooltip="Bigger models. For 16 GB Macs and up." />
+        </div>
+        <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={options} align="start" menuWidth={200} />
+      </div>
+    </Example>
+  );
+}
+
 function PickerExample() {
   const [mic, setMic] = useState("default");
   const [named, setNamed] = useState(false);
@@ -494,6 +529,7 @@ export function Pickers() {
   return (
     <Page title="Choices" intro="Choosing a view, a day, or one thing from a list.">
       <PickerExample />
+      <FieldPickerExample />
       <VoicePickerExample />
       <OptionList />
       <Example

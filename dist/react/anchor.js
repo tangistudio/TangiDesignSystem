@@ -1,0 +1,72 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Tooltip } from "./tooltip.js";
+/** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
+export const GAP = 8;
+export const EDGE = 16;
+const HIDDEN = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
+/**
+ * Where a menu that opens from a trigger goes: below it when it fits, otherwise on the side with more room, capped to
+ * that room (and to `max`) so its rows scroll instead of leaving the window. Above the trigger it's pinned by its bottom
+ * edge, so a list that gets shorter (a search) stays next to the pill. Also closes it on Esc (refocusing the trigger),
+ * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger.
+ */
+export function useAnchoredMenu({ open, anchor, menu, width, align = "start", max = 460, onClose, onOpen, }) {
+    const [style, setStyle] = useState(HIDDEN);
+    const closeRef = useRef(onClose);
+    closeRef.current = onClose;
+    const openRef = useRef(onOpen);
+    openRef.current = onOpen;
+    useLayoutEffect(() => {
+        const t = anchor();
+        const el = menu.current;
+        if (!open || !t || !el)
+            return void setStyle(HIDDEN);
+        const r = t.getBoundingClientRect();
+        const w = Math.min(width === "trigger" ? r.width : width, innerWidth - 2 * EDGE);
+        el.style.width = `${w}px`;
+        el.style.maxHeight = "none";
+        const height = el.getBoundingClientRect().height;
+        const roomBelow = innerHeight - EDGE - (r.bottom + GAP);
+        const roomAbove = r.top - GAP - EDGE;
+        const below = height <= roomBelow || roomBelow >= roomAbove;
+        const x = align === "end" ? r.right - w : r.left;
+        setStyle({
+            position: "fixed",
+            left: Math.min(Math.max(x, EDGE), innerWidth - w - EDGE),
+            ...(below ? { top: r.bottom + GAP } : { bottom: innerHeight - r.top + GAP }),
+            width: w,
+            maxHeight: Math.max(0, Math.min(max, below ? roomBelow : roomAbove)),
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open, width, align, max]);
+    useEffect(() => {
+        if (!open)
+            return;
+        const raf = requestAnimationFrame(() => openRef.current?.());
+        const away = (e) => {
+            const n = e.target;
+            if (!menu.current?.contains(n) && !anchor()?.contains(n))
+                closeRef.current(false);
+        };
+        const key = (e) => e.key === "Escape" && (e.preventDefault(), closeRef.current(true));
+        const shut = () => closeRef.current(false);
+        document.addEventListener("pointerdown", away, true);
+        window.addEventListener("keydown", key);
+        window.addEventListener("resize", shut);
+        return () => {
+            cancelAnimationFrame(raf);
+            document.removeEventListener("pointerdown", away, true);
+            window.removeEventListener("keydown", key);
+            window.removeEventListener("resize", shut);
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
+    return style;
+}
+/** Wraps a trigger in the package Tooltip when there's a hint; a `field` trigger keeps its full width. */
+export function withTip(trigger, tooltip, full = false) {
+    if (tooltip == null || tooltip === "")
+        return trigger;
+    return (_jsx(Tooltip, { label: tooltip, style: full ? { display: "flex", width: "100%" } : undefined, children: trigger }));
+}
