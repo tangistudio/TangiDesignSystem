@@ -4,6 +4,6 @@
   "name": "Tokens with the same value in light and dark",
   "what": "on-accent, sky and scrim never change with the theme; recording too.",
   "source": "tokens/tokens.json:22-45,100-116",
-  "notes": "Fine as is. Only note it in their descriptions.",
+  "notes": "Fine as is. Only note it in their descriptions. Update Nov 21: on-accent now changes with the colour themes. Still the same in both: sky, scrim (muddy in dark; suggest a plain black dim) and on-recording.",
   "proposed": "2026-11-16"
 }

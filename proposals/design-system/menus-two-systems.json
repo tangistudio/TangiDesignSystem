@@ -7,5 +7,5 @@
   "notes": "Keep one: MenuItem gains the picture, title and 'personal use' bits, and MenuPanel/MenuRow go away.",
   "proposed": "2026-11-16",
   "similar": "Menu",
-  "decision": "Keep Menu + MenuItem (Nov 18). MenuItem gains the picture, title and personal-use bits; MenuPanel and MenuRow go away, and apps move to Menu."
+  "decision": "Keep Menu + MenuItem (Nov 18). MenuItem gains the picture, title and personal-use bits; MenuPanel and MenuRow go away, and apps move to Menu. Progress Nov 21: MenuItem and Picker rows have a second line (description); MenuPanel/MenuRow still exist until Voice moves off them."
 }

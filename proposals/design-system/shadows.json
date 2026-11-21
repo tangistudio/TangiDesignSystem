@@ -6,5 +6,6 @@
   "source": "src/css/components.css:330,340,461,836,2174,2315",
   "notes": "Remove all of them and use a 1 px line (app-line) instead. Menus and toasts float over the page, so give them the line and keep a very faint one only if they get lost in dark mode.",
   "proposed": "2026-11-16",
-  "similar": "Card"
+  "similar": "Card",
+  "decision": "Done (Nov 21, v1.0.0): cards are flat with a line. Only floating things (menus, pickers, dialogs, confirm, toasts) have one shadow, shadow-float; in dark they sit on the lighter surface with a thin light edge."
 }

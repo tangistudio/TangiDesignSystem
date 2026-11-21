@@ -6,5 +6,6 @@
   "source": "src/css/components.css:819,1246,1434; src/css/pieces.css:516",
   "notes": "Fill everywhere (row-selected), like the picker you chose. Keep the orange line only for keyboard focus.",
   "proposed": "2026-11-16",
-  "similar": "Picker"
+  "similar": "Picker",
+  "decision": "Done (Nov 21, v1.0.0): one selected look everywhere, app-selected (an accent wash) plus the Picked mark, and the picked thing's icon in the accent. Tree and table rows use it too."
 }

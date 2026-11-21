@@ -1,0 +1,10 @@
+{
+  "id": "empty-states",
+  "app": "Tangi Design System",
+  "name": "Empty page illustrations",
+  "what": "Empty pages (no projects, no clips, no voices) use the old 3D pictures or none. You want doodle-outline sketches, one per empty state, per app.",
+  "source": "",
+  "notes": "You'll design these. List of empty states to cover: Voice's Projects, Your clips, Voices; then each other app's.",
+  "proposed": "2026-11-21",
+  "similar": "EmptyState"
+}

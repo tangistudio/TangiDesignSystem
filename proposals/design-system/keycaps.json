@@ -1,0 +1,10 @@
+{
+  "id": "keycaps",
+  "app": "Tangi Design System",
+  "name": "Keycap style",
+  "what": "Shortcut keycaps are letters from the system font. On the Shortcuts page you can switch them to ⌘ ⌥ ↵ drawn as our round icons, or try no box inside buttons (like your Figma Accept ⌘↵).",
+  "source": "",
+  "notes": "Try the Font / Icons switch on Shortcuts. SF Pro Rounded and SF Compact were tried: Rounded looks the same at 11 px, Compact can't be used by apps.",
+  "proposed": "2026-11-21",
+  "similar": "Keys"
+}
