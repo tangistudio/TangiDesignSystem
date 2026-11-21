@@ -49,7 +49,7 @@ import { VoiceVs } from "./pages/voiceVs";
 
 import { PENDING, Review } from "./pages/review";
 import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
-import { PersianPage, ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
+import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
 import smallFriend from "../../assets/illustrations/tangi-painted-small.png";
 
@@ -116,7 +116,6 @@ const AREAS: Area[] = [
       { id: "type", label: "Type", page: Type },
       { id: "shape", label: "Shape", page: Shape },
       { id: "motion", label: "Motion", page: Motion },
-      { id: "rtl", label: "Right-to-left languages", page: PersianPage },
       { id: "shortcuts", label: "Shortcuts", page: ShortcutsPage },
     ],
   },

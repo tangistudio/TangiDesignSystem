@@ -146,7 +146,8 @@ const FACES = persianFontFace({ regular: font("Shabnam-WOL.woff2"), medium: font
 const PARAGRAPH = "صداشون خیلی قشنگه، ولی حوصله ندارن. هر جمله رو یک بار بنویس و تنگی برات می‌خونه.";
 const MIXED = "صدای Serena رو با Tangi Voice ساختم";
 
-export function PersianPage() {
+/** The right-to-left examples, shown on the Type page under Other languages. */
+export function RightToLeft() {
   const [value, setValue] = useState("سلام سپیده");
   useEffect(() => {
     const style = document.createElement("style");
@@ -155,41 +156,24 @@ export function PersianPage() {
     return () => style.remove();
   }, []);
   return (
-    <Page title="Right-to-left languages" intro="Persian, Arabic and Urdu, in the Shabnam font.">
-      <Example title="A Persian paragraph" note={`lang="fa" dir="rtl", Shabnam for the letters.`} code={`<p lang="fa" dir="rtl" style={{ fontFamily: scriptFont(text) }}>{text}</p>`}>
-        <p lang="fa" {...scriptProps(PARAGRAPH)} dir="rtl" className="text-base leading-loose">
-          {PARAGRAPH}
-        </p>
-      </Example>
-      <Example title="English inside Persian" note="dir=auto reads the first letter. Latin words keep the system font." code={`<ScriptText>{name}</ScriptText>`}>
-        <div className="space-y-2 text-base">
-          <div>
-            <ScriptText>{MIXED}</ScriptText>
+    <Section title="Right to left" intro="Farsi and Arabic read right to left. English words and numbers inside them don't.">
+      <div className="grid gap-4">
+        <Example title="English inside Farsi" note="Each line takes the direction of its first letter." code={`<ScriptText>{name}</ScriptText>`}>
+          <div className="space-y-2 text-base">
+            <ScriptText className="block">{MIXED}</ScriptText>
+            <ScriptText className="block">Made with سپیده’s voice</ScriptText>
           </div>
-          <div>
-            <ScriptText>Made with سپیده’s voice</ScriptText>
-          </div>
-        </div>
-      </Example>
-      <Example title="Pills in right-to-left text" note="A pause, a size or a shortcut still reads left to right." code={`<LtrPill>1 s</LtrPill>`}>
-        <p {...scriptProps(PARAGRAPH)} className="text-base leading-loose">
-          سلام <PausePill seconds={1} /> دنیا،
-          حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <LtrPill><Keys combo="mod+enter" /></LtrPill>
-        </p>
-      </Example>
-      <Example title="A right-to-left field" note="dir=auto on anything people type: it turns as they write." code={`<Input dir="auto" value={value} />`}>
-        <Input dir="auto" value={value} onChange={(e) => setValue(e.target.value)} style={{ fontFamily: scriptFont(value), maxWidth: 360 }} />
-      </Example>
-      <Section title="The rules">
-        <ul className="text-ink-dull list-disc space-y-1 pl-5 text-sm">
-          <li>Persian and Arabic letters get Shabnam, with the system font after it.</li>
-          <li>The font's unicode-range keeps it to those letters, so Latin words don't change.</li>
-          <li>Anything people type or name gets dir="auto".</li>
-          <li>Text you know is Persian gets lang="fa" and dir="rtl".</li>
-          <li>Pills, sizes and keys inside it read left to right, isolated, on one line.</li>
-          <li>Shabnam ships with the package and loads only when Persian is on screen. Use font-persian (var(--tangi-font-persian)).</li>
-        </ul>
-      </Section>
-    </Page>
+        </Example>
+        <Example title="Pills in right-to-left text" note="A pause, a size or a shortcut still reads left to right." code={`<LtrPill>1 s</LtrPill>`}>
+          <p {...scriptProps(PARAGRAPH)} className="text-base leading-loose">
+            سلام <PausePill seconds={1} /> دنیا،
+            حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <LtrPill><Keys combo="mod+enter" /></LtrPill>
+          </p>
+        </Example>
+        <Example title="A right-to-left field" note="It turns as people type." code={`<Input dir="auto" value={value} />`}>
+          <Input dir="auto" value={value} onChange={(e) => setValue(e.target.value)} style={{ fontFamily: scriptFont(value), maxWidth: 360 }} />
+        </Example>
+      </div>
+    </Section>
   );
 }

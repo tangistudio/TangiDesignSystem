@@ -2,6 +2,7 @@ import { useState } from "react";
 import { tokens } from "@tangi/design/tokens";
 import { Button, Panel } from "@tangi/design/react";
 import { Example, Page, Section, usedBy } from "../ui";
+import { RightToLeft } from "./catalog";
 
 
 /** Every size in the scale, with the weight it's used at and real examples. Styles are just a size and a weight. */
@@ -95,6 +96,7 @@ export function Type() {
           ))}
         </div>
       </Section>
+      <RightToLeft />
     </Page>
   );
 }

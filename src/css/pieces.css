@@ -492,6 +492,10 @@
     gap: 4px;
     padding: 0 6px 0 5px;
   }
+  /* "1 s" reads left to right even inside Farsi or Arabic. */
+  .tg-pause-pill {
+    direction: ltr;
+  }
   .tg-feeling-pill--emoji {
     padding: 0 4px;
   }

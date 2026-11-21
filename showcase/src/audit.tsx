@@ -94,7 +94,7 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   tree: ["Tree"],
   splits: ["Split"],
   code: ["CodeBlock"],
-  rtl: ["ScriptText", "LtrPill"],
+  type: ["ScriptText", "LtrPill"],
 };
 
 /** Inconsistencies found on Nov 17: things that disagree with each other or with GUIDELINES, by page id. */
