@@ -127,7 +127,7 @@
       "nospace-offline-toast-light.jpg"
     ],
     "status": "still open",
-    "note": "Package-level: .tg-toast is fit-content, but wrapped text fills the 600 px max. Needs a balance/shrink rule in the package.",
+    "note": "In Voice's Design options: today vs a toast that hugs its longest line.",
     "who": "todo"
   },
   {
@@ -175,9 +175,8 @@
       "speak-footer-light.jpg",
       "speak-text-dark.jpg"
     ],
-    "status": "still open",
-    "note": "Sepideh's call: the tangerine peeking over the pill is deliberate.",
-    "who": "you"
+    "status": "kept",
+    "note": "Sepideh's call: on purpose. The face peeks out of the pill."
   },
   {
     "id": "voice-picker-footer-action",
@@ -208,7 +207,7 @@
       "speak-feelings-menu-hover-light.jpg"
     ],
     "status": "still open",
-    "note": "The 'AI voices' fold row is still Voice's own. Picker now has foldable groups, so the voice picker can move to it (a bigger swap).",
+    "note": "In Voice's Design options: today vs the package's menu title (13 px, faint, 600) with a caret.",
     "who": "todo"
   },
   {
@@ -426,8 +425,8 @@
       "opening-record-started-dark.jpg"
     ],
     "status": "still open",
-    "note": "Waits on the open Design option 'Recording problems' (Box today, or Toast).",
-    "who": "you"
+    "note": "In Voice's Design options for Sepideh to compare: today's card, a red Notice, a problem toast.",
+    "who": "todo"
   },
   {
     "id": "walkthrough-lines-copy",
@@ -442,8 +441,8 @@
       "opening-walkthrough-dark.jpg"
     ],
     "status": "still open",
-    "note": "Outlines are accent-bright per the package rule (Nov 18). The tile line breaks need Sepideh's eye.",
-    "who": "you"
+    "note": "Hand-drawn outlines stay. In Design options: doodles in ink with one brand-tangerine accent, like the empty states. Copy fixes too.",
+    "who": "todo"
   },
   {
     "id": "opening-two-ways-back",
@@ -457,9 +456,8 @@
       "opening-record-light.jpg",
       "opening-click-system-light.jpg"
     ],
-    "status": "still open",
-    "note": "Sepideh's decision: Home top-centre (Nov 18) plus Back beside the main button.",
-    "who": "you"
+    "status": "kept",
+    "note": "Sepideh's call: kept. Home leaves the flow, Back goes one step. Now the step-flow pattern in GUIDELINES."
   },
   {
     "id": "first-run-pickers-differ-from-settings",
@@ -490,8 +488,8 @@
       "nospace-nearly-dark.jpg"
     ],
     "status": "still open",
-    "note": "For Sepideh: the free-space bar still looks like a progress bar.",
-    "who": "you"
+    "note": "In Voice's Design options for Sepideh to compare a few ways to show free space.",
+    "who": "todo"
   },
   {
     "id": "copy-computer-vs-mac",
@@ -521,8 +519,8 @@
       "tv-settings-3-light.jpg"
     ],
     "status": "still open",
-    "note": "Sepideh's call against the package's 'never cheesy' rule: Voices subtitle, Built by two tangerines, 'Psst… name me first!'.",
-    "who": "you"
+    "note": "In Voice's Design options: a couple of helpful rewrites per line.",
+    "who": "todo"
   },
   {
     "id": "hello-audio-warnings",

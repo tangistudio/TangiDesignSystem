@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Step flows pattern** in GUIDELINES: a quiet Home link at the top centre leaves the flow, Back beside the main button goes one step back (as in Tangi Voice's first run). Nothing to change in projects.
 - **Showcase: Type page tidied.** App fonts (the Mac / Windows / Linux table) come first, then one row of cards for the fonts the package ships (Bricolage Grotesque, DM Sans, Pangolin). Nothing to change in projects.
 - **Showcase: Voice & words regrouped** into Less text, Tone, Messages and Punctuation. Every rule is a title, one line and a Say / Not example. Nothing to change in projects.
 - **System fonts on each computer, written down.** `font-sans` is SF Pro on a Mac, Segoe UI on Windows and the desktop's font on Linux; `font-mono` adds DejaVu Sans Mono and Liberation Mono so Linux gets a known code font. The Type page shows a table of them. Nothing to change in projects.
