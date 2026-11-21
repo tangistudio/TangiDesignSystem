@@ -1104,8 +1104,6 @@ export declare const tokens: {
     "enter": string;
     "loop-fast": string;
     "loop": string;
-    "stagger": string;
-    "spring": string;
   };
   "motionMeta": {
     "ease": string;
@@ -1119,8 +1117,6 @@ export declare const tokens: {
     "enter": string;
     "loop-fast": string;
     "loop": string;
-    "stagger": string;
-    "spring": string;
   };
   "contrast": {
     "level": string;

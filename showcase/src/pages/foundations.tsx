@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { tokens } from "@tangi/design/tokens";
 import { Button, Panel } from "@tangi/design/react";
-import { Callout, Code, Example, Page, Section, usedBy } from "../ui";
+import { Example, Page, Section, usedBy } from "../ui";
 
 
 /** Every size in the scale, with the weight it's used at and real examples. Styles are just a size and a weight. */
@@ -152,10 +152,10 @@ export function Motion() {
   const [open, setOpen] = useState(false);
   const notes = tokens.motionMeta as Record<string, string>;
   return (
-    <Page title="Motion" intro="Calm and quick. The tangerines do the playful moving.">
+    <Page title="Motion">
       <Section title="Tokens">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(tokens.motion).map(([n, v]) => (
+          {Object.entries(tokens.motion).filter(([n]) => n !== "ease-out").map(([n, v]) => (
             <div key={n} className="ds-card text-sm">
               <div className="font-medium">motion-{n}</div>
               <code className="text-ink-dull text-tiny">{v}</code>
@@ -170,7 +170,7 @@ export function Motion() {
           <p className="text-ink-dull max-w-md text-sm">
             One curve for most things: starts quickly, settles gently. <code>var(--tangi-motion-ease)</code>, Tailwind <code>ease-tangi</code>.
             <br />
-            Three more for special moments: <code>ease-pop</code> for toasts, <code>ease-out</code> for settling, <code>ease-in</code> for leaving.
+            Two more for special moments: <code>ease-pop</code> for things that pop in, <code>ease-in</code> for leaving.
           </p>
         </div>
       </Section>
@@ -182,7 +182,7 @@ export function Motion() {
               <Button>Or me</Button>
             </div>
           </Example>
-          <Example title="Enter · slow + stagger" note="Fade up 10 px, 70 ms apart.">
+          <Example title="Enter · slow" note="Fade up 10 px, one after another.">
             <div key={run} className="space-y-2">
               {[0, 1, 2].map((i) => (
                 <div key={i} className="bg-app-box border-app-line rounded-xl border px-3 py-2 text-sm" style={{ animation: `tg-enter var(--tangi-motion-slow) var(--tangi-motion-ease) ${i * 70}ms backwards` }}>
@@ -209,8 +209,6 @@ export function Motion() {
           </Example>
         </div>
       </Section>
-      <Callout tone="blue">Honour prefers-reduced-motion: swap movement for a fade, or nothing. The components and the mascot already do.</Callout>
-      <Code>{`.thing { transition: background-color var(--tangi-motion-base) var(--tangi-motion-ease); }\n.enter { animation: tg-enter var(--tangi-motion-slow) var(--tangi-motion-ease) backwards; }`}</Code>
     </Page>
   );
 }

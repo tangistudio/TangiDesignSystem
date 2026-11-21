@@ -1109,29 +1109,25 @@ export const tokens = {
     "base": "150ms",
     "slow": "350ms",
     "ease-pop": "cubic-bezier(0.34, 1.45, 0.64, 1)",
-    "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "ease-out": "var(--tangi-motion-ease)",
     "ease-in": "cubic-bezier(0.4, 0, 1, 1)",
     "exit": "200ms",
     "enter": "520ms",
     "loop-fast": "0.8s",
-    "loop": "1.6s",
-    "stagger": "70ms",
-    "spring": "420 30"
+    "loop": "1.6s"
   },
   "motionMeta": {
-    "ease": "Default ease for things entering.",
+    "ease": "Most things: starts quickly, settles gently. Hovers, things entering, a height changing.",
     "fast": "Button colour changes.",
     "base": "Hovers, icon fills, overlays fading.",
     "slow": "Content entering the screen.",
     "ease-pop": "A little overshoot for things that pop in: toasts, confirm cards.",
-    "ease-out": "Settling: a height or size change coming to rest.",
+    "ease-out": "Old name for ease. Use ease.",
     "ease-in": "Leaving: things that slide away.",
     "exit": "Things leaving the screen: a toast or popover going away.",
     "enter": "Things that pop in with ease-pop: toasts.",
     "loop-fast": "Quick loops: spinners, loading bars, waiting dots.",
-    "loop": "Slow loops: breathing skeletons, the resting recording bars.",
-    "stagger": "Gap between items entering in turn.",
-    "spring": "Dialogs and popovers: spring stiffness 420, damping 30 (Framer Motion), or the ease below in CSS."
+    "loop": "Slow loops: breathing skeletons, the resting recording bars."
   },
   "contrast": {
     "level": "AA",

@@ -532,7 +532,7 @@
     transition:
       transform var(--tangi-motion-enter) var(--tangi-motion-ease-pop),
       opacity var(--tangi-motion-exit) ease-out,
-      height var(--tangi-motion-slow) var(--tangi-motion-ease-out);
+      height var(--tangi-motion-slow) var(--tangi-motion-ease);
     pointer-events: auto;
     animation: tg-toast-in var(--tangi-motion-enter) var(--tangi-motion-ease-pop);
   }
