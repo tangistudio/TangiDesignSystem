@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Writing rules: "Calm and helpful about problems" merged into "Toasts and problems"** in GUIDELINES.md (they said the same thing). Showcase: each rule card on Voice & words is one short line, except Toasts and problems and Sentence case. No code changes needed.
+
 - **Farsi in every font, and a fonts-only stylesheet.** Shabnam now sits in every Tangi font stack (`font-sans` first; before the generic fallback in `note`, `hand`, `display` and `landing`). Its files have no Latin letters and a `unicode-range`, so English text doesn't change and it only downloads when Farsi is on screen. Dialog titles, menus, toasts and handwriting get it without wrapping. Arabic, Urdu and the other Arabic-script languages (`:lang(ar)` …) keep the system font. The `@font-face` rules and the Arabic-script rule are in `fonts.css` (still inside `styles.css` and `tailwind.css`); apps that load neither can import `@tangi/design/fonts.css`. `scriptFont()` now returns `"inherit"` and `scriptProps()` only sets `dir`, so handwriting stays handwriting. **Migration:** delete your own Shabnam `@font-face`, `persianFontFace()` calls and any `--tangi-font-*` overrides that add a Farsi font; use `ScriptText` / `scriptProps` for direction only. `font-persian` is an old name for `font-sans`.
 
 - **`Table` columns can wrap.** Add `wrap: true` to a column whose text is a note or a sentence: it runs onto more lines instead of ending in "…". Showcase: Voice & words now shows each writing rule as a card with an example (the same card as Principles), and Say this, not that uses `Table`. No code changes needed.

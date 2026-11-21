@@ -178,11 +178,10 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **Second person, active.** "Write a line first." "Talk like you're chatting with a friend."
 - **Helpful, not cute.** Every line tells people something they need. No jokes or puns; the tangerines bring the fun.
 - **The same words everywhere.** One name for each thing, in every app. See the table below.
-- **Calm and helpful about problems.** Say what happened and what to do: "The original recording for this voice wasn't kept."
 - **One sentence per line**, short enough to fit. No em dashes and no comma before "and" or "or".
-- **Toasts:** what happened and, if needed, one thing to do. Problems start with "Couldn't…" and the reason.
-- **Sentence case everywhere**, including buttons ("Start recording", "Make it"). Use real ellipses (…) for in-progress states: "Generating…".
 - **Say privacy plainly:** "No accounts, no cloud, no tracking."
+- **Toasts and problems:** what happened and, if needed, one thing to do, said calmly. Problems start with "Couldn't…" and the reason.
+- **Sentence case everywhere**, including buttons ("Start recording", "Make it"). Use real ellipses (…) for in-progress states: "Generating…".
 
 Words we use, consistently across every app:
 

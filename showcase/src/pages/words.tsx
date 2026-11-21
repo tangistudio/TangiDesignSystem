@@ -21,19 +21,12 @@ const md = (s: string) => s.replace(/`([^`]+)`/g, "$1").replace(/\*\*([^*]+)\*\*
 /** Each rule in short lines with a picture, by its name in GUIDELINES.md. A rule missing here shows its GUIDELINES words. */
 const EXAMPLES: Record<string, { lines: string[]; picture: ReactNode }> = {
   "Short and plain": { lines: ["As few plain words as you can."], picture: <SayNot say="Type. Pick a voice. Go." not="Enter your text and initiate generation." /> },
-  "Second person, active": { lines: ["Talk to people: say \"you\" and use active verbs."], picture: <SayNot say="Write a line first." not="A line must be entered first." /> },
-  "Helpful, not cute": { lines: ["Every line tells people something they need.", "No jokes or puns. The tangerines bring the fun."], picture: <SayNot say="Your clip is ready." not="Ta-da! Fresh-squeezed audio!" /> },
-  "The same words everywhere": { lines: ["One name for each thing, in every app.", "The full list is below."], picture: <SayNot say="Make a voice" not="Train a voice model" /> },
-  "Calm and helpful about problems": {
-    lines: ["Say what happened and what to do."],
-    picture: (
-      <div className="whitespace-nowrap">
-        <Toast kind="error">The original recording wasn't kept.</Toast>
-      </div>
-    ),
-  },
-  "One sentence per line": { lines: ["Short enough to fit.", "No em dashes, no comma before \"and\" or \"or\"."], picture: <SayNot say="Your clip is ready." not="Your clip is ready — find it in History." /> },
-  Toasts: {
+  "Second person, active": { lines: ["Say \"you\" and use active verbs."], picture: <SayNot say="Write a line first." not="A line must be entered first." /> },
+  "Helpful, not cute": { lines: ["Every line says something people need, never a joke."], picture: <SayNot say="Your clip is ready." not="Ta-da! Fresh-squeezed audio!" /> },
+  "The same words everywhere": { lines: ["One name for each thing, in every app."], picture: <SayNot say="Make a voice" not="Train a voice model" /> },
+  "One sentence per line": { lines: ["Short, no em dashes, no comma before \"and\"."], picture: <SayNot say="Your clip is ready." not="Your clip is ready — find it in History." /> },
+  "Say privacy plainly": { lines: ["A few plain words, no legal tone."], picture: <SayNot say="No accounts, no cloud, no tracking." not="We value your privacy." /> },
+  "Toasts and problems": {
     lines: ["What happened and, if needed, one thing to do.", "Problems start with \"Couldn't…\" and the reason."],
     picture: (
       <div className="whitespace-nowrap">
@@ -44,7 +37,6 @@ const EXAMPLES: Record<string, { lines: string[]; picture: ReactNode }> = {
     ),
   },
   "Sentence case everywhere": { lines: ["Buttons too.", "A real ellipsis (…) while something runs: \"Generating…\""], picture: <SayNot say={<Button size="sm">Start recording</Button>} not="Start Recording" /> },
-  "Say privacy plainly": { lines: ["A few plain words, no legal tone."], picture: <SayNot say="No accounts, no cloud, no tracking." not="We value your privacy." /> },
 };
 
 type Row = string[];
