@@ -189,19 +189,19 @@ export function RightToLeft() {
   return (
     <Section title="Right to left" intro="Farsi and Arabic read right to left. English words and numbers inside them don't.">
       <div className="grid gap-4">
-        <Example title="English inside Farsi" note="Each line takes the direction of its first letter." code={`<ScriptText>{name}</ScriptText>`}>
+        <Example title="English inside Farsi" note="Each line takes the direction of its first letter.">
           <div className="space-y-2 text-base">
             <ScriptText className="block">{MIXED}</ScriptText>
             <ScriptText className="block">Made with سپیده’s voice</ScriptText>
           </div>
         </Example>
-        <Example title="Pills in right-to-left text" note="A pause, a size or a shortcut still reads left to right." code={`<LtrPill>1 s</LtrPill>`}>
+        <Example title="Pills in right-to-left text" note="A pause, a size or a shortcut still reads left to right.">
           <p {...scriptProps(PARAGRAPH)} className="text-base leading-loose">
             سلام <PausePill seconds={1} /> دنیا،
             حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <LtrPill><Keys combo="mod+enter" /></LtrPill>
           </p>
         </Example>
-        <Example title="A right-to-left field" note="It turns as people type." code={`<Input dir="auto" value={value} />`}>
+        <Example title="A right-to-left field" note="It turns as people type.">
           <Input dir="auto" value={value} onChange={(e) => setValue(e.target.value)} style={{ fontFamily: scriptFont(value), maxWidth: 360 }} />
         </Example>
       </div>
