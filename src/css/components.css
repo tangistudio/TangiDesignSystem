@@ -486,9 +486,9 @@
   :where(.tangi-dark, [data-theme="dark"]) .tg-toast {
     background-color: var(--tangi-app-light-box);
   }
-  /* In dark the toast is the lightest surface on screen, so secondary's usual dip (the page colour) nearly vanished
+  /* In dark, toasts and everything floating sit on the lightest surface, so secondary's usual dip (the page colour) nearly vanished
      on it (1.2:1). There it's a lighter pill instead: a little ink into the toast colour, a little more on hover. */
-  :where(.tangi-dark, [data-theme="dark"]) .tg-toast :is(.tg-button--secondary, .tg-button--soft) {
+  :where(.tangi-dark, [data-theme="dark"]) :is(.tg-toast, .tg-dialog, .tg-popover, .tg-confirm__card) :is(.tg-button--secondary, .tg-button--soft) {
     background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
   }
   :where(.tangi-dark, [data-theme="dark"]) .tg-toast :is(.tg-button--secondary, .tg-button--soft):hover:not(:disabled) {

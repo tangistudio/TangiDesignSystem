@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Secondary buttons show on floating surfaces in dark.** In dark, dialogs, menus, popovers and the confirm dialog sit on `app-light-box`, where a secondary button ("Keep it") almost vanished; it gets the same lighter fill toasts already had. No code changes needed. Showcase: Voice check now shows what's still open (your call / to do) and what's done.
+
 - **Three picture styles.** GUIDELINES now names them: flat (tangerines, friends, icons), soft 3D like clay (illustrations), drawings (doodle outlines for empty pages and landing-page touches). Showcase: the Illustrations page shows only illustrations; the painted pair, the logos, the fruit friends and the cast are on their own pages. No code changes needed.
 
 - **Words that change with the computer.** New `OS`, `computer` ("Mac" / "PC" / "computer"), `fileManager` (Finder / File Explorer / Files), `micSettings`, plus `COMPUTER_WORDS` and `wordsFor(os)` for all of them. `Keys` and `keyLabel` take `os` to show another computer's keys, and spell out Shift and Backspace on Windows and Linux. Showcase: a Mac / Windows / Linux switch on Shortcuts and a table on Voice & words. **Migration:** delete your own platform words file and import these from `@tangi/design/react`.
