@@ -32,7 +32,7 @@ import data from "../voice-vs/colours.json";
 
 type Mode = "light" | "dark";
 type Snap = { theme: string; mode: Mode; greys: string; tokens: Record<string, string> };
-type Pick = "voice" | "ds" | "accent" | "deeper";
+type Pick = "voice" | "ds" | "accent" | "deeper" | "two";
 
 const SNAPS = data.snapshots as Snap[];
 const snap = (theme: string, mode: Mode, greys = "soft") => SNAPS.find((s) => s.theme === theme && s.mode === mode && s.greys === greys)!;
@@ -214,18 +214,24 @@ const ErrorPreview = () => (
   </div>
 );
 
-/** Option 3 for status: the same palette greens and reds, one step deeper in light (600) and one brighter in dark (400). */
-const DEEPER: Record<Mode, CSSProperties> = {
-  light: { "--tangi-status-success": "var(--tangi-green-600)", "--tangi-status-error": "var(--tangi-red-600)" } as CSSProperties,
-  dark: { "--tangi-status-success": "var(--tangi-green-400)", "--tangi-status-error": "var(--tangi-red-400)" } as CSSProperties,
+/** Status options from the palette: one or two steps stronger than the soft green and red (light 600/700, dark 400/300). */
+const STRONGER: Record<"one" | "two", Record<Mode, CSSProperties>> = {
+  one: {
+    light: { "--tangi-status-success": "var(--tangi-green-600)", "--tangi-status-error": "var(--tangi-red-600)" } as CSSProperties,
+    dark: { "--tangi-status-success": "var(--tangi-green-400)", "--tangi-status-error": "var(--tangi-red-400)" } as CSSProperties,
+  },
+  two: {
+    light: { "--tangi-status-success": "var(--tangi-green-700)", "--tangi-status-error": "var(--tangi-red-700)" } as CSSProperties,
+    dark: { "--tangi-status-success": "var(--tangi-green-300)", "--tangi-status-error": "var(--tangi-red-300)" } as CSSProperties,
+  },
 };
 function Thrice({ children }: { children: ReactNode }) {
   return (
     <div className="grid gap-2 md:grid-cols-3">
       {(["light", "dark"] as Mode[]).flatMap((m) => [
         <Frame key={`v${m}`} who="Voice (not from the palette)" mode={m} vars={voiceVars(snap("classic", m).tokens)}>{children}</Frame>,
-        <Frame key={`d${m}`} who="Design system (palette)" mode={m}>{children}</Frame>,
-        <Frame key={`p${m}`} who="Palette, one step stronger" mode={m} vars={DEEPER[m]}>{children}</Frame>,
+        <Frame key={`o${m}`} who="Palette, one step stronger" mode={m} vars={STRONGER.one[m]}>{children}</Frame>,
+        <Frame key={`t${m}`} who="Palette, two steps stronger" mode={m} vars={STRONGER.two[m]}>{children}</Frame>,
       ])}
     </div>
   );
@@ -414,8 +420,8 @@ const DECIDED: [string, string][] = [
 const DONE = new Set(["picker-trigger", "picker-open"]);
 
 const ROWS: Row[] = [
-  { id: "success", group: "Status", title: "Success", note: "Voice's green isn't from the palette: it's a stock bright green. The third option uses the palette's own green, one step stronger.", tokens: ["status-success"], show: <SuccessPreview /> },
-  { id: "error", group: "Status", title: "Problem", note: "Voice's red isn't from the palette either. The third option uses the palette's red, one step stronger.", tokens: ["status-error"], show: <ErrorPreview /> },
+  { id: "success", group: "Status", title: "Success", note: "Voice's green is a stock bright green, not from the palette. The other two are the palette's own green, one or two steps stronger.", tokens: ["status-success"], show: <SuccessPreview /> },
+  { id: "error", group: "Status", title: "Problem", note: "Voice's red is a stock bright red, not from the palette. The other two are the palette's own red, one or two steps stronger.", tokens: ["status-error"], show: <ErrorPreview /> },
   { id: "dark-shadow", group: "Floating things in dark", title: "Menus, pickers and dialogs in dark mode", note: "A black shadow barely shows on a near-black page. Two ways to lift them.", show: <DarkShadows />, isNew: true },
   ...crops.filter((c) => !DONE.has(c.id)).map((c) => ({ id: `c-${c.id}`, group: "Components", title: c.label, note: c.note ?? "", show: <CropPair id={c.id} /> })),
 ];
@@ -429,8 +435,12 @@ function PickSwitch({ value, onChange, isNew, extra }: { value: Pick; onChange: 
       onChange={onChange}
       options={[
         { value: "voice", label: "Voice" },
-        { value: "ds", label: isNew ? "Leave out" : "Design system" },
-        ...(extra ? [{ value: (extra === "One step stronger" ? "deeper" : "accent") as Pick, label: extra }] : []),
+        ...(extra === "status"
+          ? [
+              { value: "deeper" as Pick, label: "One step stronger" },
+              { value: "two" as Pick, label: "Two steps stronger" },
+            ]
+          : [{ value: "ds" as Pick, label: isNew ? "Leave out" : "Design system" }]),
       ]}
     />
   );
@@ -489,10 +499,10 @@ export function VoiceVs() {
                         </div>
                         <div className="text-ink-dull text-sm">{r.note}</div>
                       </div>
-                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} extra={r.group === "Status" ? "One step stronger" : undefined} />
+                      <PickSwitch value={picks[r.id] ?? "voice"} onChange={(p) => set([r.id], p)} isNew={r.isNew} extra={r.group === "Status" ? "status" : undefined} />
                     </div>
                     {r.group === "Status" ? <Thrice>{r.show}</Thrice> : r.group === "Components" || r.isNew ? r.show : <Twice>{r.show}</Twice>}
-                    {r.tokens && <Values names={r.tokens} />}
+                    {r.tokens && r.group !== "Status" && <Values names={r.tokens} />}
                   </div>
                 );
               })}
