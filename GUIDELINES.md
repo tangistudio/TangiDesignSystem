@@ -178,6 +178,14 @@ The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is t
 
 Casual and clear, like a helpful friend. Never cheesy.
 
+**Less text.** Every screen shows as little text as it can. People see what's there; don't say it again.
+
+- **A page header is a title and one line under it.** No small label above the title. Merge two describing lines into one ("Full-detail SVGs for 249 countries and territories.").
+- **Don't repeat what's on screen.** No count next to a search when the header already says it. No line under controls that explains what their labels already say. No "Click a flag to copy it" hints: if clicking does it, people find out.
+- **Don't add a button for what a click already does** (a Copy button when clicking the thing copies it).
+- **Button labels are the action only.** "Download all flags", not "Download all flags (.zip)".
+- **The default option comes first** in any row of choices.
+
 - **Short and plain.** "Type. Pick a voice. Go." Not "Enter your text, select a voice model and initiate generation."
 - **Second person, active.** "Write a line first." "Talk like you're chatting with a friend."
 - **Helpful, not cute.** Every line tells people something they need. No jokes or puns; the tangerines bring the fun.

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **New rule: less text.** GUIDELINES (Voice and words) and the AGENTS.md block: a page header is a title and one line; never repeat what's on screen (counts, hints, lines explaining controls); no button for what a click already does; button labels are the action only; the default option first. **Migration:** go through each screen and remove text that repeats what people can already see.
+
 - **`PauseLengthField` is easier to use with a menu under it.** Leaving the field without changing the length no longer ends the edit, and `commitOnBlur={false}` turns off finishing on blur. `ControlPopover`'s body should be the bare control (the popover shows the name and value). **Migration:** drop any onMouseDown workaround and no-op `onCancel` you added for this.
 
 - **FieldPopover: a field that opens any popover.** `FieldPopover` is the `field` trigger (44 px, `app-box` fill, fully round; `size="sm"` 36 px) with an accent `icon`, the `value` and a caret, opening a popover under it as wide as the field (or `width`, at least `minWidth`), capped to the room on its side (`max` 460) so its body scrolls; Esc or a click outside closes it, arrow keys move between `MenuRow`s inside. The body is any content, or a function that gets `close`. `useAnchoredMenu` takes `minWidth`; the open field keeps its hover fill. **Migration:** replace Speak's `TuneMenu` (Loved sentences, Pronunciations) with `<FieldPopover label icon value minWidth={320}>{…}</FieldPopover>`, keeping your label above and hint below it.
