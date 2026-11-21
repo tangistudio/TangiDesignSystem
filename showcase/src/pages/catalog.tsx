@@ -181,7 +181,7 @@ const font = (f: string) => new URL(`../../../assets/fonts/${f}`, import.meta.ur
 const FACES = persianFontFace({ regular: font("Shabnam-WOL.woff2"), medium: font("Shabnam-Medium-WOL.woff2"), bold: font("Shabnam-Bold-WOL.woff2") });
 
 const PARAGRAPH = "صداشون خیلی قشنگه، ولی حوصله ندارن. هر جمله رو یک بار بنویس و تنگی برات می‌خونه.";
-const MIXED = "صدای Serena رو با Tangi Voice ساختم";
+const MIXED = "صدای Serena رو با Tangi Voice ساختم، فایلش 4.5 GB شد";
 
 /** The right-to-left examples, shown on the Type page under Other languages. */
 export function RightToLeft() {
@@ -195,7 +195,7 @@ export function RightToLeft() {
   return (
     <Section title="Right to left" intro="Farsi and Arabic read right to left. English words and numbers inside them don't.">
       <div className="grid gap-4">
-        <Example title="English inside Farsi" note="Each line takes the direction of its first letter.">
+        <Example title="English inside Farsi" note="Each line takes the direction of its first letter. Sizes like 4.5 GB stay in order.">
           <div className="space-y-2 text-base">
             <ScriptText className="block">{MIXED}</ScriptText>
             <ScriptText className="block">Made with سپیده’s voice</ScriptText>

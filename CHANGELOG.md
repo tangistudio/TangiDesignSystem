@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Sizes stay in order inside typed Farsi text.** New `keepNumbersLtr(text)`: shows text with every number-and-unit ("4.5 GB", "12 MB", "1 min", "50%") kept left to right, so it doesn't flip to "GB 4.5". `ScriptText` does it on its own. It only changes how text looks; copying, saving and speaking use the text as typed. **Migration:** where you show text people typed with `scriptProps`, render `{keepNumbersLtr(text)}` inside it.
+
 - **`Dialog` dims the whole window.** It now renders into `<body>`, like `ConfirmDialog` and menus, so a scrolling or rounded parent can't cut off its dimmed, blurred backdrop. No code changes needed.
 
 - **Shortcut keys stay left to right inside Farsi or Arabic** on their own, like pause pills (`.tg-keys`). `LtrPill` is now only for a size or number with a unit that the app puts into Farsi text ("4.5 GB", not "GB 4.5"). No code changes needed.

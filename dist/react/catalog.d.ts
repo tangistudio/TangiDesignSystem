@@ -71,7 +71,13 @@ export declare function scriptProps(text: string, { lang }?: {
 };
 /** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
 export declare const ltrPill: CSSProperties;
-/** Text that may be Persian, with the direction and font worked out for it. */
+/**
+ * Shown text with every number-and-unit ("4.5 GB", "12 MB") kept together left to right, so it doesn't flip to
+ * "GB 4.5" inside Farsi or Arabic. For text people typed, where you can't wrap pieces by hand. Only changes how it
+ * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is.
+ */
+export declare function keepNumbersLtr(text: string): ReactNode;
+/** Text that may be Persian: the direction worked out for it, and sizes like "4.5 GB" kept in order. */
 export declare function ScriptText({ children, lang, className, style }: {
     children: string;
     lang?: string;

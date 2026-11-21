@@ -187,12 +187,38 @@ export function scriptProps(text: string, { lang }: { lang?: string } = {}): { d
 /** For a pill, chip or number inside right-to-left text ("1 s", "4.5 GB"): it reads left to right and doesn't break. */
 export const ltrPill: CSSProperties = { direction: "ltr", unicodeBidi: "isolate", whiteSpace: "nowrap", display: "inline-block" };
 
-/** Text that may be Persian, with the direction and font worked out for it. */
+// A number with its unit: "4.5 GB", "12 MB", "1 min", "3s", "50%".
+const NUMBER_WITH_UNIT = /\d+(?:[.,]\d+)*(?:\s?%|\s?[A-Za-z]{1,4}\b)/g;
+
+/**
+ * Shown text with every number-and-unit ("4.5 GB", "12 MB") kept together left to right, so it doesn't flip to
+ * "GB 4.5" inside Farsi or Arabic. For text people typed, where you can't wrap pieces by hand. Only changes how it
+ * looks: the text itself (copying, saving, speaking) stays the same. Text with no right-to-left letters comes back as is.
+ */
+export function keepNumbersLtr(text: string): ReactNode {
+  if (!hasRtl(text)) return text;
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(NUMBER_WITH_UNIT)) {
+    if (m.index! > last) out.push(text.slice(last, m.index));
+    out.push(
+      <span key={m.index} dir="ltr" style={ltrPill}>
+        {m[0]}
+      </span>,
+    );
+    last = m.index! + m[0].length;
+  }
+  if (!out.length) return text;
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+/** Text that may be Persian: the direction worked out for it, and sizes like "4.5 GB" kept in order. */
 export function ScriptText({ children, lang, className, style }: { children: string; lang?: string; className?: string; style?: CSSProperties }) {
   const p = scriptProps(children, { lang });
   return (
     <span dir={p.dir} lang={p.lang} className={className} style={{ ...p.style, ...style }}>
-      {children}
+      {keepNumbersLtr(children)}
     </span>
   );
 }
