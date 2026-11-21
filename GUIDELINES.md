@@ -158,7 +158,7 @@ An explicit `size` means "this is an exception"; anything else stays at the defa
 The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is the "plain notes" one: no outlines, curved leaf veins, peel dots.
 
 - Use them for first runs, empty states, loading and celebrations, not as decoration on every screen.
-- Scenes: `idle` (default; eyes follow the pointer), `watch` (loading), `listen` (reacting to a level), `cheer` (done!), `record` (with the mic).
+- Scenes: `idle` (default; eyes follow the pointer), `watch` (while something works), `record` (while recording), `cheer` (done!). The look is the plain-notes default (no outlines, curved veins, peel dots); don't change it per app. (`listen` still works but no app uses it.)
 - They talk in `SpeechBubble`s in the handwriting font: short, one idea per bubble, taking turns.
 - Keep their own colours: the mascot is illustration and doesn't follow the theme. It's hidden from screen readers and respects reduced motion by default.
 - Avatars are fruit and vegetable friends drawn in the same style (`@tangi/design/assets/avatars/`). Don't draw new characters in another style.
