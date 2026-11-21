@@ -93,6 +93,24 @@ const shortcutColumns = [
   { key: "note", label: "Note", wrap: true, render: (s: CatalogShortcut) => <span className="text-ink-dull">{s.note}</span> },
 ];
 
+/** Each app's tone from the Tangi palette, for its little mark. */
+const APP_TONE: Record<TangiApp, string> = { "Tangi Voice": "orange", "Tangi Tweak": "blue", "Tangi Downloader": "green", "Moosh Planner": "purple" };
+
+/** A small round mark with the app's first letter, in its tone. Hover shows the name. */
+function AppMark({ app }: { app: TangiApp }) {
+  const tone = APP_TONE[app];
+  return (
+    <Tooltip label={app}>
+      <span
+        className="inline-grid size-6 place-items-center rounded-full text-tiny font-semibold"
+        style={{ background: `var(--tangi-${tone}-faint)`, color: `var(--tangi-${tone}-ink)` }}
+      >
+        {short(app)[0]}
+      </span>
+    </Tooltip>
+  );
+}
+
 /** The apps listed on the Shortcuts page, in order. Moosh Planner is left out for now. */
 const SHORTCUT_APPS: TangiApp[] = ["Tangi Voice", "Tangi Tweak", "Tangi Downloader"];
 
@@ -102,7 +120,7 @@ export function ShortcutsPage() {
   const apps = (combo: string) => [...new Set(usedBy(combo).map((s) => short(s.app)))];
   const sharedColumns = [
     { key: "combo", label: "Keys", width: 140, render: (s: SharedShortcut) => <Keys combo={s.combo} /> },
-    { key: "action", label: "What it does", render: (s: SharedShortcut) => s.action },
+    { key: "action", label: "What it does", wrap: true, render: (s: SharedShortcut) => s.action },
     { key: "note", label: "Note", wrap: true, render: (s: SharedShortcut) => <span className="text-ink-dull">{s.note}</span> },
     {
       key: "used",
@@ -110,16 +128,18 @@ export function ShortcutsPage() {
       width: 160,
       render: (s: SharedShortcut) =>
         apps(s.combo).length ? (
-          <Button variant="link" onClick={() => setOpen(s)}>
-            {apps(s.combo).join(", ")}
-          </Button>
+          <button type="button" className="flex cursor-pointer gap-1" onClick={() => setOpen(s)} aria-label={`Used in ${apps(s.combo).join(", ")}`}>
+            {[...new Set(usedBy(s.combo).map((x) => x.app))].map((a) => (
+              <AppMark key={a} app={a} />
+            ))}
+          </button>
         ) : (
           <span className="text-ink-faint">Not used yet</span>
         ),
     },
   ];
   const whereColumns = [
-    { key: "app", label: "App", width: 140, render: (s: CatalogShortcut) => s.app },
+    { key: "app", label: "App", width: 180, render: (s: CatalogShortcut) => (<span className="flex items-center gap-2"><AppMark app={s.app} />{s.app}</span>) },
     { key: "where", label: "Where", width: 200, render: (s: CatalogShortcut) => (s.scope === "global" ? "Anywhere" : s.where) },
     { key: "action", label: "What it does", render: (s: CatalogShortcut) => s.action },
   ];
