@@ -118,10 +118,12 @@ export function Menu({ trigger, children, align = "start", label, width = 220, }
                 }) }), open && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => rectOf(host.current?.firstElementChild ?? null), ignore: () => host.current, side: "bottom", align: align, onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: children }) }))] }));
 }
 /** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
+/** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look. */
 export function ContextMenu({ children, menu, label, width = 220 }) {
     const [at, setAt] = useState(null);
     const close = () => setAt(null);
     return (_jsxs(_Fragment, { children: [cloneElement(children, {
+                "data-open": at ? "" : children.props["data-open"],
                 onContextMenu: (e) => {
                     children.props.onContextMenu?.(e);
                     e.preventDefault();

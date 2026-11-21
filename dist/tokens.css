@@ -288,7 +288,7 @@
   --tangi-app-dark-box: #252120;
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
-  --tangi-scrim: #3c1e0a47;
+  --tangi-scrim: #00000080;
   --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
   --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);

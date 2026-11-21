@@ -35,10 +35,12 @@ export declare function Menu({ trigger, children, align, label, width, }: {
     width?: number;
 }): import("react").JSX.Element;
 /** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
+/** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look. */
 export declare function ContextMenu({ children, menu, label, width }: {
     children: ReactElement<{
         onContextMenu?: (e: React.MouseEvent) => void;
         onKeyDown?: (e: React.KeyboardEvent) => void;
+        "data-open"?: string;
     }>;
     menu: ReactNode;
     label: string;

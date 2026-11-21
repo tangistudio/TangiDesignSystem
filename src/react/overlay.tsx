@@ -248,12 +248,14 @@ export function Menu({
 }
 
 /** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
-export function ContextMenu({ children, menu, label, width = 220 }: { children: ReactElement<{ onContextMenu?: (e: React.MouseEvent) => void; onKeyDown?: (e: React.KeyboardEvent) => void }>; menu: ReactNode; label: string; width?: number }) {
+/** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look. */
+export function ContextMenu({ children, menu, label, width = 220 }: { children: ReactElement<{ onContextMenu?: (e: React.MouseEvent) => void; onKeyDown?: (e: React.KeyboardEvent) => void; "data-open"?: string }>; menu: ReactNode; label: string; width?: number }) {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const close = () => setAt(null);
   return (
     <>
       {cloneElement(children, {
+        "data-open": at ? "" : children.props["data-open"],
         onContextMenu: (e: React.MouseEvent) => {
           children.props.onContextMenu?.(e);
           e.preventDefault();

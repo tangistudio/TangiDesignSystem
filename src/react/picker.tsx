@@ -8,6 +8,9 @@ import { CaretDown } from "./icons.js";
  *  `description` adds a second, quieter line ("Dynamic, with real rhythm · English"); with it the picture grows to 32 px. */
 export type PickerOption<T extends string> = { value: T; label: string; icon?: ReactNode; avatar?: string; description?: ReactNode };
 
+/** A titled group of rows in a Picker ("Your voices", "AI voices"). `foldable` starts it folded with a count, unless it holds the pick. */
+export type PickerGroup<T extends string> = { title: ReactNode; options: PickerOption<T>[]; foldable?: boolean };
+
 const GAP = 8;
 const EDGE = 16; // Same as menus (overlay.tsx): 16 px from the window edges.
 
@@ -27,9 +30,13 @@ export function Picker<T extends string>({
   menuWidth = 256,
   footer,
   title,
+  groups,
 }: {
   value: T;
+  /** The rows. Leave empty when you pass `groups`. */
   options: PickerOption<T>[];
+  /** Rows in titled groups instead of one list; a `foldable` group folds open with its title. */
+  groups?: PickerGroup<T>[];
   onChange: (v: T) => void;
   /** What's being picked, for screen readers ("Microphone"). */
   label: string;
@@ -52,7 +59,10 @@ export function Picker<T extends string>({
   const hidden: CSSProperties = { position: "fixed", left: 0, top: 0, width: menuWidth, visibility: "hidden" };
   const [style, setStyle] = useState<CSSProperties>(hidden);
   const listId = useId();
-  const current = options.find((o) => o.value === value) ?? options[0];
+  const all = groups ? groups.flatMap((g) => g.options) : options;
+  const current = all.find((o) => o.value === value) ?? all[0];
+  const [unfolded, setUnfolded] = useState<Set<number>>(new Set());
+  const isOpen = (i: number, g: PickerGroup<T>) => !g.foldable || unfolded.has(i) || g.options.some((o) => o.value === value);
   const close = (refocus = true) => {
     setOpen(false);
     setStyle(hidden);
@@ -122,8 +132,22 @@ export function Picker<T extends string>({
         createPortal(
           <div ref={menu} className="tg-popover tg-picker__menu" style={style} onKeyDown={move}>
             {title && <div className="tg-menu__title">{title}</div>}
-            <div id={listId} role="listbox" aria-label={label} className="tg-picker__list">
-              {options.map((o) => {
+            {(groups ?? [{ title: null, options }]).map((g, gi) => (
+              <div key={gi} className="tg-picker__group">
+                {g.title &&
+                  (g.foldable ? (
+                    <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={isOpen(gi, g)} onClick={() => setUnfolded((u) => new Set(u.has(gi) ? [...u].filter((x) => x !== gi) : [...u, gi]))}>
+                      <span>
+                        {g.title} <span className="tg-picker__count">· {g.options.length}</span>
+                      </span>
+                      <CaretDown className="tg-picker__caret" data-open={isOpen(gi, g) || undefined} />
+                    </button>
+                  ) : (
+                    <div className="tg-menu__title">{g.title}</div>
+                  ))}
+                {isOpen(gi, g) && (
+                  <div id={gi === 0 ? listId : undefined} role="listbox" aria-label={typeof g.title === "string" ? g.title : label} className="tg-picker__list">
+                    {g.options.map((o) => {
                 const on = o.value === value;
                 return (
                   <button
@@ -157,7 +181,10 @@ export function Picker<T extends string>({
                   </button>
                 );
               })}
-            </div>
+                  </div>
+                )}
+              </div>
+            ))}
             {footer && <div className="tg-picker__footer">{footer(() => close())}</div>}
           </div>,
           document.body,

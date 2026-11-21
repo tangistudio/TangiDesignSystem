@@ -121,7 +121,7 @@ export function Tooltip({ label, combo, children, className, style }: { label: R
 
 /** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one. */
 export function TitleTips() {
-  const [tip, setTip] = useState<{ text: string; target: DOMRect }>();
+  const [tip, setTip] = useState<{ text: string; keys?: string; target: DOMRect }>();
   useEffect(() => {
     let el: HTMLElement | null = null;
     let timer: number | undefined;
@@ -143,7 +143,8 @@ export function TitleTips() {
       el = next;
       el.dataset.tgTitle = text;
       el.removeAttribute("title");
-      timer = window.setTimeout(() => el && setTip({ text, target: el.getBoundingClientRect() }), delay);
+      const keys = next.dataset.keys || undefined;
+      timer = window.setTimeout(() => el && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
     };
     const over = (e: PointerEvent) => start(e.target, tipDelay());
     const out = (e: PointerEvent) => el && !el.contains(e.relatedTarget as Node) && restore();
@@ -167,5 +168,10 @@ export function TitleTips() {
       window.removeEventListener("scroll", restore, true);
     };
   }, []);
-  return tip ? <Floating target={tip.target}>{tip.text}</Floating> : null;
+  return tip ? (
+    <Floating target={tip.target}>
+      {tip.text}
+      {tip.keys && <TipKeys combo={tip.keys} />}
+    </Floating>
+  ) : null;
 }

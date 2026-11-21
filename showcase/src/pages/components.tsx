@@ -340,23 +340,37 @@ function VoicePickerExample() {
   const [voice, setVoice] = useState("serena");
   return (
     <Example
-      title="Picker with a title and pictures"
-      note="A title on top when the list needs one. Rows lead with an 18 px icon or a 28 px picture."
+      title="Picker with groups, pictures and two lines"
+      note="Your voices first; the AI voices fold open. Each row has a picture and what it sounds like."
       use="Picking a voice, a person or anything with a face."
-      code={`<Picker label="Voice" title="Your voices" value={voice} onChange={setVoice}\n  options={[{ value: "serena", label: "Serena", avatar: serenaUrl }, …]} />`}
+      code={`<Picker label="Voice" value={voice} onChange={setVoice} options={[]}
+  groups={[{ title: "Your voices", options: mine }, { title: "AI voices", options: ai, foldable: true }]}
+  footer={(close) => <button className="tg-picker__action" onClick={close}>New voice</button>} />`}
     >
       <Picker
         label="Voice"
-        title="Your voices"
         value={voice}
         onChange={setVoice}
         align="start"
-        menuWidth={260}
-        options={[
-          { value: "serena", label: "Serena", avatar: AV("tangerine-cool") },
-          { value: "pear", label: "Pear", avatar: AV("pear") },
-          { value: "plum", label: "Plum", avatar: AV("plum") },
+        variant="outline"
+        menuWidth={320}
+        options={[]}
+        groups={[
+          { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: AV("tangerine-cool"), description: "Recorded Nov 12 · English" }] },
+          {
+            title: "AI voices",
+            foldable: true,
+            options: [
+              { value: "pear", label: "Ryan", avatar: AV("pear"), description: "Dynamic, with real rhythm · English" },
+              { value: "plum", label: "Aiden", avatar: AV("plum"), description: "Sunny and clear · American English" },
+            ],
+          },
         ]}
+        footer={(close) => (
+          <button type="button" className="tg-picker__action" onClick={close}>
+            New voice<small>Record or upload about 30 seconds.</small>
+          </button>
+        )}
       />
     </Example>
   );

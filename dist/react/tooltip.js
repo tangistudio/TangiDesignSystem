@@ -111,7 +111,8 @@ export function TitleTips() {
             el = next;
             el.dataset.tgTitle = text;
             el.removeAttribute("title");
-            timer = window.setTimeout(() => el && setTip({ text, target: el.getBoundingClientRect() }), delay);
+            const keys = next.dataset.keys || undefined;
+            timer = window.setTimeout(() => el && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
         };
         const over = (e) => start(e.target, tipDelay());
         const out = (e) => el && !el.contains(e.relatedTarget) && restore();
@@ -135,5 +136,5 @@ export function TitleTips() {
             window.removeEventListener("scroll", restore, true);
         };
     }, []);
-    return tip ? _jsx(Floating, { target: tip.target, children: tip.text }) : null;
+    return tip ? (_jsxs(Floating, { target: tip.target, children: [tip.text, tip.keys && _jsx(TipKeys, { combo: tip.keys })] })) : null;
 }

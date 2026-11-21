@@ -1738,6 +1738,27 @@
   .tg-picker__caret[data-open] {
     transform: rotate(180deg);
   }
+  /* Groups: titled lists; a foldable group's title is a button with a count and a caret. */
+  .tg-picker__group + .tg-picker__group {
+    margin-top: 4px;
+  }
+  .tg-picker__fold {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    border-radius: var(--tangi-radius-lg);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+  .tg-picker__fold:hover {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-picker__count {
+    font-weight: 400;
+  }
   .tg-picker__menu {
     padding: 8px;
   }

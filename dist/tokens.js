@@ -134,7 +134,7 @@ export const tokens = {
       "app-dark-box": "#252120",
       "sidebar": "#1e1b1a",
       "brown": "#292625",
-      "scrim": "#3c1e0a47",
+      "scrim": "#00000080",
       "app-hover": "#f59a6817",
       "app-card-hover": "#f59a681f",
       "app-selected": "#f59a682e",
@@ -335,7 +335,7 @@ export const tokens = {
     "scrim": {
       "group": "Surfaces",
       "kind": "core",
-      "use": "Dims the window behind a confirm dialog: a warm brown at 28%, with a 2 px blur."
+      "use": "Dims the window behind a confirm dialog: a warm brown at 28% in light, a plain black at 50% in dark (a brown wash looked muddy there), with a 2 px blur."
     },
     "app-hover": {
       "group": "States",

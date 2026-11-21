@@ -26,7 +26,7 @@ export function Card({ className, ...rest }) {
 }
 /** One title + subtitle style for every screen. */
 export function PageHeader({ title, description, actions, className }) {
-    return (_jsxs("div", { className: className, style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
+    return (_jsxs("div", { className: className, style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { style: { minWidth: 0, flex: "1 1 20rem" }, children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
 }
 /** Friendly placeholder with the tangerines hanging out. */
 export function EmptyState({ title, children, action, mascot = true }) {

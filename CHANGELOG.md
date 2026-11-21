@@ -4,6 +4,12 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Picker groups.** `Picker` takes `groups` (`{ title, options, foldable }`) for rows in titled groups; a `foldable` group ("AI voices · 9") folds open from its title and starts open when it holds the pick. Works with `footer`. No code changes needed; a voice picker can now be the package `Picker`.
+- **Title tooltips show shortcuts.** `TitleTips` reads `data-keys="mod+1"` next to `title` and shows the keycaps, like `Tooltip combo`. No code changes needed.
+- **Right-click menus keep the card lit.** `ContextMenu` sets `data-open` on the thing it belongs to while it's open, so `.tg-card-hover` cards keep their hover look. No code changes needed.
+- **A plain dark dim behind confirm dialogs in dark.** `scrim` is black at 50% in dark (the warm brown looked muddy). **Migration:** remove your own dark scrim override.
+- **Page headers wrap.** `PageHeader`'s actions move under the title on narrow pages instead of squeezing it. No code changes needed.
+
 - **Grey tones: Hint is gone.** It was too close to Soft. The tones are Soft, Neutral and Warm. **Migration:** change `data-tangi-greys="hint"` to `"soft"`.
 
 - **Showcase: a simpler tangerines page.** Only the scenes the apps use (idle, watch, record, cheer), no look switches and no code lines; the friends page says how many there are. `listen` still works but no app uses it. No code changes needed.

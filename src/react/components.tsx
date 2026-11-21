@@ -63,8 +63,8 @@ export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
 /** One title + subtitle style for every screen. */
 export function PageHeader({ title, description, actions, className }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; className?: string }) {
   return (
-    <div className={className} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }}>
-      <div>
+    <div className={className} style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }}>
+      <div style={{ minWidth: 0, flex: "1 1 20rem" }}>
         <h1 className="tg-page-title">{title}</h1>
         {description && <p className="tg-page-subtitle" style={{ marginTop: 8 }}>{description}</p>}
       </div>
