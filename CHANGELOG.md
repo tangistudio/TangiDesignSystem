@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Table rows have room:** every cell keeps 12 px above and below (4 px in `tg-dense`), so two-line cells and buttons never touch the lines; rows are at least 48 px. Nothing to change in projects.
 - **Showcase: Buttons page cleaned up.** Kinds and Sizes are tables (each kind plain, with an icon and disabled, in lined-up columns), short one-line uses, no code blocks, and the in-context examples are centred in their cards. Nothing to change in projects.
 - **Showcase: one card style.** The picture area inside a showcase card no longer has its own outline, the same as the cards on Voice & words and Illustrations. Nothing to change in projects.
 - **Showcase: Icons page tidied.** One line on top, the sizes as cards (12 tiny glyphs, 18 everywhere, 20 navigation, 22 rails, 24 tile pictures), no import line and no icon count; the toggles and the Stroke / Filled / Both switch sit on the right of the search. Nothing to change in projects.

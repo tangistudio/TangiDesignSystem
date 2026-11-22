@@ -1527,7 +1527,7 @@
   }
   .tg-table th {
     height: 40px;
-    padding: 0 16px;
+    padding: 10px 16px;
     border-bottom: 1px solid var(--tangi-app-line);
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
@@ -1535,9 +1535,10 @@
     text-align: left;
     white-space: nowrap;
   }
+  /* Every row keeps 12 px above and below its content, so a two-line cell or a button never touches the lines. */
   .tg-table td {
-    height: 44px;
-    padding: 0 16px;
+    height: 48px;
+    padding: 12px 16px;
     font-weight: 500;
     border-bottom: 1px solid var(--tangi-app-line-soft);
     white-space: nowrap;
@@ -1559,13 +1560,12 @@
     background-color: var(--tangi-app-box);
   }
   .tg-dense .tg-table :is(th, td) {
-    padding: 0 12px;
+    padding: 4px 12px;
   }
   .tg-dense .tg-table th {
     height: 32px;
   }
   .tg-table td[data-wrap] {
-    padding-block: 10px;
     white-space: normal;
     overflow: visible;
     max-width: none;
