@@ -6,10 +6,10 @@ const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg",
   .map(([path, url]) => [path.split("/").pop()!.replace(".svg", ""), url] as const)
   .filter(([name]) => !/^(opening-|review-|tangi-pair)/.test(name));
 
-/** Only the scenes the apps use (Nov 21): idle everywhere, watch while working, record in Voice's onboarding, cheer when done. */
+/** Only the moves the apps use (Nov 22): idle everywhere, record in Voice's first recording, cheer on the first splash.
+ *  "watch" still exists in TangiPair; no app uses it. */
 const SCENES: [Scene, string][] = [
   ["idle", "Resting. Eyes follow the pointer."],
-  ["watch", "While something works."],
   ["record", "While recording."],
   ["cheer", "Done!"],
 ];
@@ -29,9 +29,9 @@ function Scene({ scene, note }: { scene: Scene; note: string }) {
 
 export function Mascot() {
   return (
-    <Page title="The tangerines">
-      <Section title="Scenes">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Page title="Tangis & friends">
+      <Section title="Moves">
+        <div className="grid gap-4 sm:grid-cols-3">
           {SCENES.map(([s, n]) => (
             <Scene key={s} scene={s} note={n} />
           ))}
@@ -56,6 +56,7 @@ export function Mascot() {
           </Example>
         </div>
       </Section>
+      <Avatars />
     </Page>
   );
 }
@@ -96,11 +97,11 @@ function AvatarKinds() {
   );
 }
 
-export function Avatars() {
+function Avatars() {
   const [q, setQ] = useState("");
   const list = AVATARS.filter(([n]) => n.includes(q.toLowerCase()));
   return (
-    <Page title="Fruit & vegetable friends" intro={`${AVATARS.length} friends in the tangerines' style.`}>
+    <Section title="Friends" intro={`${AVATARS.length} fruit and vegetable friends in the Tangis' style.`}>
       <AvatarKinds />
       <input className="tg-input max-w-xs" placeholder="Find a friend…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
@@ -111,6 +112,6 @@ export function Avatars() {
           </figure>
         ))}
       </div>
-    </Page>
+      </Section>
   );
 }

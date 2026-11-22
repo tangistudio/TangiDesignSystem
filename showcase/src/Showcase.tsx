@@ -8,6 +8,7 @@ import {
   CursorPointer01Icon,
   DashboardSquare01Icon,
   GridIcon,
+  Image01Icon,
   InputTextIcon,
   Menu01Icon,
   Notification02Icon,
@@ -35,7 +36,8 @@ import { Motion, Shape, Type } from "./pages/foundations";
 import { Brand, Interface, Palette } from "./pages/colour";
 import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tiles, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
-import { Avatars, Mascot } from "./pages/mascot";
+import { Mascot } from "./pages/mascot";
+import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
@@ -217,20 +219,29 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
+  { id: "friends", section: "Brand", label: "Tangis & friends", blurb: "The Tangis, their moves and their fruit friends.", art: TANGI, pages: [{ id: "mascot", label: "Tangis & friends", page: Mascot }] },
   {
-    id: "friends",
+    id: "illustrations",
     section: "Brand",
     label: "Illustrations",
-    blurb: "The tangerines, fruit friends and the illustration styles.",
-    art: TANGI,
+    blurb: "Clay scenes and drawings.",
+    icon: Image01Icon,
     pages: [
-      { id: "mascot", label: "The tangerines", page: Mascot },
-      { id: "avatars", label: "Fruit friends", page: Avatars },
       { id: "illustrations", label: "Library", page: Illustrations },
       { id: "cast", label: "Cast (exploring)", page: Cast },
     ],
   },
-  { id: "icons", section: "Brand", label: "Icons", blurb: "About 6,000 icons, with our filled versions.", icon: GridIcon, pages: [{ id: "icons", label: "Icons", page: Icons }] },
+  {
+    id: "icons",
+    section: "Brand",
+    label: "Icons",
+    blurb: "About 6,000 icons and our app icons.",
+    icon: GridIcon,
+    pages: [
+      { id: "icons", label: "Icons", page: Icons },
+      { id: "app-icons", label: "App icons", page: AppIcons },
+    ],
+  },
 
 ];
 const SECTIONS: Section[] = ["Docs", "Brand", "Components"];

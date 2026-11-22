@@ -13,8 +13,8 @@ const TIP_NAMES: TipDoodleName[] = ["script", "quiet-door-stop", "friend", "soft
 type Style = "flat" | "3d" | "drawing";
 /** Each group with its style; "how it works" are app screenshots, so they only show under All. */
 const GROUPS: [string, string, string, Style | null][] = [
-  ["The tangerines · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "3d"],
-  ["Tangi Studio · the three of us", "The landing page's tangerines: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "3d"],
+  ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "3d"],
+  ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "3d"],
   ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/", "3d"],
   ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/", "3d"],
   ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange (also with a faint wood grain), pale.", "tangi-studio/surfaces/", "3d"],
@@ -32,7 +32,7 @@ const sample = (src?: string, cls = "") => src && <img src={src} alt="" classNam
 
 /** The three picture styles (Nov 21), in the same card as Principles and Voice & words. */
 const STYLES: { id: Style; title: string; lines: [string, string]; picture: () => React.ReactNode }[] = [
-  { id: "flat", title: "Flat", lines: ["The tangerines, friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
+  { id: "flat", title: "Flat", lines: ["The Tangis, friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
   { id: "3d", title: "Soft 3D, like clay", lines: ["Illustrations and scenes.", "Peel texture and gentle light."], picture: () => sample(pic("illustrations/tangi-pair-3d.png")) },
   { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one theme-colour touch."], picture: () => <ClipJarArt height={80} /> },
 ];
@@ -99,7 +99,7 @@ export function Illustrations() {
         onChange={setFilter}
         options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
       />
-      {filter === "flat" && <p className="text-ink-dull text-sm">The flat pieces live on their own pages: The tangerines, Fruit friends and Icons.</p>}
+      {filter === "flat" && <p className="text-ink-dull text-sm">The flat pieces live on their own pages: Tangis & friends and Icons.</p>}
       {(filter === "all" || filter === "drawing") && (
         <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
           <div className="grid gap-3 sm:grid-cols-3">

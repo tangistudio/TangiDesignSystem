@@ -281,7 +281,7 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
       </List>
     ),
   },
-  { href: "#/friends/avatars", label: "Fruit friends", kind: "Brand", classes: ["avatar"], preview: <img src={pear} width={48} height={48} className="tg-avatar tg-avatar--fruit" alt="" /> },
+  { href: "#/friends/mascot", label: "Tangis & friends", kind: "Brand", classes: ["avatar"], preview: <img src={pear} width={48} height={48} className="tg-avatar tg-avatar--fruit" alt="" /> },
 ];
 
 /** The pages whose components use any of these tg-* classes. */
