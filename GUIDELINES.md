@@ -185,6 +185,7 @@ Casual and clear, like a helpful friend. Never cheesy.
 
 **Less text.** Every screen shows as little text as it can. People see what's there; don't say it again.
 
+- **A page header's buttons sit in the middle** of the title and its line, on the right (`PageHeader` `actions`).
 - **A page header is a title and one line under it.** No small label above the title. Merge two describing lines into one ("Full-detail SVGs for 249 countries and territories.").
 - **Don't repeat what's on screen.** No count next to a search when the header already says it. No line under controls that explains what their labels already say. No "Click a flag to copy it" hints: if clicking does it, people find out.
 - **Don't add a button for what a click already does** (a Copy button when clicking the thing copies it).

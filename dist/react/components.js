@@ -27,7 +27,7 @@ export function Card({ className, ...rest }) {
 }
 /** One title + subtitle style for every screen. */
 export function PageHeader({ title, description, actions, className }) {
-    return (_jsxs("div", { className: className, style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { style: { minWidth: 0, flex: "1 1 20rem" }, children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
+    return (_jsxs("div", { className: className, style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { style: { minWidth: 0, flex: "1 1 20rem" }, children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
 }
 /** A screen with nothing in it yet: art on top (the tangerines hanging out, or your own `art`), a title, a line or two,
  *  one action. Centred in the page's height; `inline` sits inside a section of a page instead (80 px above and below).

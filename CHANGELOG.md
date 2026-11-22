@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`PageHeader` actions are centred** on the title and its line (were level with the line). **Migration:** delete any local alignment on header buttons.
 - **A number stays with its unit** (GUIDELINES): a non-breaking space between them ("16 GB"), so it never splits across lines. **Migration:** use `\u00a0` in your size and time formatting.
 - **Menus with a second level:** every row that opens one shows the ›, the picked row too (tick, then ›), and the second level opens 8 px from the menu (was 16), the same gap as a menu from its trigger. Nothing to change in projects.
 - **Settings card: a line between every two things** on it, custom blocks too (was only between `SettingsRow`s). `SettingsRow stacked` puts a wide control (tiles) under its label. **`Switch` ignores form plugins:** Tailwind forms drew a border and a check mark on it; it now resets those. **Migration:** use `SettingsRow stacked` for tile pickers in settings and replace any home-made toggle with `Switch`.
