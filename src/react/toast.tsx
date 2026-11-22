@@ -276,22 +276,20 @@ export function ToastGallery<M extends Record<string, AnyMessage>>({ messages, c
  */
 export function useToastsAbove(ref: { current: HTMLElement | null }) {
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
     const root = document.documentElement;
+    let last = "";
+    let frame = 0;
+    // Every frame, so a row that moves without resizing (the page settling) is followed too; it only writes on a change.
     const place = () => {
-      const top = el.getBoundingClientRect().top;
-      root.style.setProperty("--tg-toaster-offset", `${Math.max(28, innerHeight - top + 12)}px`);
+      const el = ref.current;
+      const top = el?.isConnected ? el.getBoundingClientRect().top : innerHeight;
+      const next = `${Math.max(28, Math.round(innerHeight - top + 12))}px`;
+      if (next !== last) root.style.setProperty("--tg-toaster-offset", (last = next));
+      frame = requestAnimationFrame(place);
     };
     place();
-    const ro = new ResizeObserver(place);
-    ro.observe(el);
-    addEventListener("resize", place);
-    addEventListener("scroll", place, true);
     return () => {
-      ro.disconnect();
-      removeEventListener("resize", place);
-      removeEventListener("scroll", place, true);
+      cancelAnimationFrame(frame);
       root.style.removeProperty("--tg-toaster-offset");
     };
   }, [ref]);

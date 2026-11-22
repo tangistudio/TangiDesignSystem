@@ -599,6 +599,10 @@
     background-color: var(--tangi-app-hover);
     color: var(--tangi-ink);
   }
+  /* useToastsAbove also lifts Sonner's toaster, for apps that show Tangi toasts through Sonner. */
+  html[style*="--tg-toaster-offset"] [data-sonner-toaster][data-y-position="bottom"] {
+    --offset-bottom: var(--tg-toaster-offset) !important;
+  }
   .tg-toaster {
     position: fixed;
     left: 0;
