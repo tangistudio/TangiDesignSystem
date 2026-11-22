@@ -1313,13 +1313,23 @@ export function Walkthrough({
   inline?: boolean;
 }) {
   const got = useRef<HTMLButtonElement>(null);
+  // Fades out like ConfirmDialog (Got it, Esc and the scrim), then calls onDone.
+  const [closing, setClosing] = useState(false);
+  const done = () => {
+    if (inline) return onDone();
+    if (closing) return;
+    setClosing(true);
+    window.setTimeout(onDone, 150);
+  };
+  const doneRef = useRef(done);
+  doneRef.current = done;
   useEffect(() => {
     if (inline) return;
     got.current?.focus();
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onDone();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && doneRef.current();
     addEventListener("keydown", esc);
     return () => removeEventListener("keydown", esc);
-  }, [inline, onDone]);
+  }, [inline]);
   const card = (
     <div
       role="dialog"
@@ -1345,7 +1355,7 @@ export function Walkthrough({
       </ul>
       <div className="tg-tips__end">
         {onHide && <OptionCheck checked={!!hide} onChange={onHide} title={hideLabel} style={{ width: "fit-content" }} />}
-        <Button ref={got} variant="primary" onClick={onDone}>
+        <Button ref={got} variant="primary" onClick={done}>
           {doneLabel}
         </Button>
       </div>
@@ -1353,8 +1363,8 @@ export function Walkthrough({
   );
   if (inline) return card;
   return createPortal(
-    <div className="tg-confirm">
-      <div className="tg-confirm__scrim" onClick={onDone} />
+    <div className="tg-confirm" data-closing={closing || undefined}>
+      <div className="tg-confirm__scrim" onClick={done} />
       {card}
     </div>,
     document.body,

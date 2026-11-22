@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Walkthrough fades out** like `ConfirmDialog` (Got it, Esc and the scrim), then calls `onDone`. **Migration:** delete your own closing delay around it.
 - **Tooltips have no tail.** The little pointer under `Tooltip` / `TitleTips` is gone; the tip is just the soft outlined box. Nothing to change in projects.
 - **`PersonalUse` is an info icon** (`ink-faint`) with "Free for personal use only. Not for work you sell." in its tooltip, instead of an amber "Personal use" chip. Its `children` prop is gone. **Migration:** drop any text you passed to `PersonalUse`.
 - **Pause and feeling pills have more room on the sides** (6 px; feeling 6 / 8 px), so the words don't touch the edges.

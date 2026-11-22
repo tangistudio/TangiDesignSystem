@@ -485,16 +485,28 @@ function DrawnTip({ seed, children }) {
  *  just the card in place (for a design page). */
 export function Walkthrough({ title = "Before you start", tips, hide, onHide, onDone, doneLabel = "Got it", hideLabel = "Don't show this again", inline = false, }) {
     const got = useRef(null);
+    // Fades out like ConfirmDialog (Got it, Esc and the scrim), then calls onDone.
+    const [closing, setClosing] = useState(false);
+    const done = () => {
+        if (inline)
+            return onDone();
+        if (closing)
+            return;
+        setClosing(true);
+        window.setTimeout(onDone, 150);
+    };
+    const doneRef = useRef(done);
+    doneRef.current = done;
     useEffect(() => {
         if (inline)
             return;
         got.current?.focus();
-        const esc = (e) => e.key === "Escape" && onDone();
+        const esc = (e) => e.key === "Escape" && doneRef.current();
         addEventListener("keydown", esc);
         return () => removeEventListener("keydown", esc);
-    }, [inline, onDone]);
-    const card = (_jsxs("div", { role: "dialog", "aria-modal": inline ? undefined : true, "aria-label": typeof title === "string" ? title : undefined, className: "tg-confirm__card tg-tips", style: inline ? { animation: "none", boxShadow: "none" } : undefined, children: [_jsx("h2", { className: "tg-confirm__title", children: title }), _jsx("ul", { className: "tg-tips__grid", children: tips.map((t, i) => (_jsxs(DrawnTip, { seed: i + 1, children: [_jsx("span", { className: "tg-tips__art", "aria-hidden": true, children: t.art }), _jsx("span", { className: "tg-tips__words", children: t.lines.map((l) => (_jsx("span", { children: l }, l))) })] }, t.lines.join(" ")))) }), _jsxs("div", { className: "tg-tips__end", children: [onHide && _jsx(OptionCheck, { checked: !!hide, onChange: onHide, title: hideLabel, style: { width: "fit-content" } }), _jsx(Button, { ref: got, variant: "primary", onClick: onDone, children: doneLabel })] })] }));
+    }, [inline]);
+    const card = (_jsxs("div", { role: "dialog", "aria-modal": inline ? undefined : true, "aria-label": typeof title === "string" ? title : undefined, className: "tg-confirm__card tg-tips", style: inline ? { animation: "none", boxShadow: "none" } : undefined, children: [_jsx("h2", { className: "tg-confirm__title", children: title }), _jsx("ul", { className: "tg-tips__grid", children: tips.map((t, i) => (_jsxs(DrawnTip, { seed: i + 1, children: [_jsx("span", { className: "tg-tips__art", "aria-hidden": true, children: t.art }), _jsx("span", { className: "tg-tips__words", children: t.lines.map((l) => (_jsx("span", { children: l }, l))) })] }, t.lines.join(" ")))) }), _jsxs("div", { className: "tg-tips__end", children: [onHide && _jsx(OptionCheck, { checked: !!hide, onChange: onHide, title: hideLabel, style: { width: "fit-content" } }), _jsx(Button, { ref: got, variant: "primary", onClick: done, children: doneLabel })] })] }));
     if (inline)
         return card;
-    return createPortal(_jsxs("div", { className: "tg-confirm", children: [_jsx("div", { className: "tg-confirm__scrim", onClick: onDone }), card] }), document.body);
+    return createPortal(_jsxs("div", { className: "tg-confirm", "data-closing": closing || undefined, children: [_jsx("div", { className: "tg-confirm__scrim", onClick: done }), card] }), document.body);
 }
