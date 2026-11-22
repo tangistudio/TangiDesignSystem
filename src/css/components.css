@@ -1592,6 +1592,13 @@
     color: var(--tangi-ink-faint);
     text-align: center;
   }
+  /* An EmptyState as a table's empty row: normal colours and wrapping, inside the table's frame. */
+  .tg-table td.tg-table__empty:has(.tg-empty) {
+    color: var(--tangi-ink);
+    white-space: normal;
+    max-width: none;
+    overflow: visible;
+  }
 
   /* Log level tags and search highlights. */
   .tg-level {

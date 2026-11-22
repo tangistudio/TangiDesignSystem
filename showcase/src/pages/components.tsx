@@ -260,6 +260,20 @@ export function Cards() {
           <EmptyState inline art={<BlankFlagArt />} title="No match" />
         </div>
       </Example>
+      <Example title="Empty table" note="Inside the table's frame, under its headers. One primary action.">
+        <Table
+          label="Flags"
+          rows={[] as { code: string }[]}
+          rowKey={(r) => r.code}
+          columns={[
+            { key: "name", label: "Country / territory" },
+            { key: "size", label: "Size", align: "right", width: 100 },
+            { key: "s16", label: "16 px", align: "center", width: 80 },
+            { key: "s48", label: "48 px", align: "center", width: 80 },
+          ]}
+          empty={<EmptyState inline art={<BlankFlagArt />} title="No flag called “xyz”." action={<Button variant="primary">Ask for it</Button>} />}
+        />
+      </Example>
     </Page>
   );
 }

@@ -190,8 +190,9 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **A page header is a title and one line under it.** No small label above the title. Merge two describing lines into one ("Full-detail SVGs for 249 countries and territories.").
 - **Don't repeat what's on screen.** No count next to a search when the header already says it. No line under controls that explains what their labels already say. No "Click a flag to copy it" hints: if clicking does it, people find out.
 - **Don't add a button for what a click already does** (a Copy button when clicking the thing copies it).
+- **A sentence that ends in a link has no full stop:** "Missing a flag? Let us know", "Your Mac is almost full. Open settings". The link is the action, like a button label.
 - **Button labels are the action only.** "Download all flags", not "Download all flags (.zip)".
-- **A search with no match** shows one quiet line where the list was (`tg-menu__empty`): No language called “Klingon”. The thing, then what was typed in curly quotes, with the full stop after the closing quote. No picture, no tips, no "try another word". A search with no match that empties a whole table or page uses `EmptyState inline` with a doodle (`BlankFlagArt`), the same line as its title and one action ("Ask for it").
+- **A search with no match** shows one quiet line where the list was (`tg-menu__empty`): No language called “Klingon”. The thing, then what was typed in curly quotes, with the full stop after the closing quote. No picture, no tips, no "try another word". A search with no match that empties a table uses `EmptyState inline` as the `Table`'s `empty`, inside the table's frame with its headers still showing: a doodle (`BlankFlagArt`), the same line as a section-size title and one primary action ("Ask for it"). A table with no data yet does the same with its own doodle.
 - **The default option comes first** in any row of choices.
 
 - **Short and plain.** "Type. Pick a voice. Go." Not "Enter your text, select a voice model and initiate generation."

@@ -75,7 +75,7 @@ export function PageHeader({ title, description, actions, className }: { title: 
 }
 
 /** A screen with nothing in it yet: art on top (the tangerines hanging out, or your own `art`), a title, a line or two,
- *  one action. Centred in the page's height; `inline` sits inside a section of a page instead (80 px above and below).
+ *  one action. Centred in the page's height; `inline` sits inside a section or a table instead (80 px above and below, a section-size title).
  *  `mascot={false}` drops the art. */
 export function EmptyState({ title, children, action, mascot = true, art, inline = false }: { title: ReactNode; children?: ReactNode; action?: ReactNode; mascot?: boolean; art?: ReactNode; inline?: boolean }) {
   return (
@@ -84,7 +84,7 @@ export function EmptyState({ title, children, action, mascot = true, art, inline
       style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }}
     >
       {mascot && (art ?? <TangiPair height={110} followPointer={false} />)}
-      <h2 className="tg-page-title" style={{ marginTop: 20 }}>{title}</h2>
+      <h2 className={inline ? "tg-section-title" : "tg-page-title"} style={{ marginTop: 20 }}>{title}</h2>
       {children && <p className="tg-page-subtitle" style={{ marginTop: 8, maxWidth: "24rem" }}>{children}</p>}
       {action && <div style={{ marginTop: 20 }}>{action}</div>}
     </div>

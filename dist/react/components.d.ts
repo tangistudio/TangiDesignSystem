@@ -43,7 +43,7 @@ export declare function PageHeader({ title, description, actions, className }: {
     className?: string;
 }): import("react").JSX.Element;
 /** A screen with nothing in it yet: art on top (the tangerines hanging out, or your own `art`), a title, a line or two,
- *  one action. Centred in the page's height; `inline` sits inside a section of a page instead (80 px above and below).
+ *  one action. Centred in the page's height; `inline` sits inside a section or a table instead (80 px above and below, a section-size title).
  *  `mascot={false}` drops the art. */
 export declare function EmptyState({ title, children, action, mascot, art, inline }: {
     title: ReactNode;

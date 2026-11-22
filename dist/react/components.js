@@ -30,10 +30,10 @@ export function PageHeader({ title, description, actions, className }) {
     return (_jsxs("div", { className: className, style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 24 }, children: [_jsxs("div", { style: { minWidth: 0, flex: "1 1 20rem" }, children: [_jsx("h1", { className: "tg-page-title", children: title }), description && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8 }, children: description })] }), actions] }));
 }
 /** A screen with nothing in it yet: art on top (the tangerines hanging out, or your own `art`), a title, a line or two,
- *  one action. Centred in the page's height; `inline` sits inside a section of a page instead (80 px above and below).
+ *  one action. Centred in the page's height; `inline` sits inside a section or a table instead (80 px above and below, a section-size title).
  *  `mascot={false}` drops the art. */
 export function EmptyState({ title, children, action, mascot = true, art, inline = false }) {
-    return (_jsxs("div", { className: "tg-empty", style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }, children: [mascot && (art ?? _jsx(TangiPair, { height: 110, followPointer: false })), _jsx("h2", { className: "tg-page-title", style: { marginTop: 20 }, children: title }), children && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8, maxWidth: "24rem" }, children: children }), action && _jsx("div", { style: { marginTop: 20 }, children: action })] }));
+    return (_jsxs("div", { className: "tg-empty", style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }, children: [mascot && (art ?? _jsx(TangiPair, { height: 110, followPointer: false })), _jsx("h2", { className: inline ? "tg-section-title" : "tg-page-title", style: { marginTop: 20 }, children: title }), children && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8, maxWidth: "24rem" }, children: children }), action && _jsx("div", { style: { marginTop: 20 }, children: action })] }));
 }
 /** Mascot speech bubble, in the thin handwriting font. */
 export function SpeechBubble({ className, ...rest }) {
