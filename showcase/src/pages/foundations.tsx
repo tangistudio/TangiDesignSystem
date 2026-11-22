@@ -135,17 +135,19 @@ export function Shape() {
           ))}
         </div>
       </Section>
-      <Section title="Elevation" intro="Two kinds: on the page or above it.">
+      <Section title="Elevation" intro="Two levels. Nothing else gets a shadow.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
-            Flat
+            On the page
             <br />
-            <span className="text-ink-faint text-xs">Panels, cards, settings groups. A line, no shadow.</span>
+            <span className="text-ink-faint text-xs">Panels, cards, settings, tooltips. A line, no shadow.</span>
+            <code className="text-ink-faint mt-2 block text-tiny">border app-line</code>
           </div>
-          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
-            Floating
+          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-float)" }}>
+            Above the page
             <br />
-            <span className="text-ink-faint text-xs">Menus, dialogs, toasts. A shadow, because they sit above the page.</span>
+            <span className="text-ink-faint text-xs">Menus, pickers, popovers, dialogs, toasts, a card being dragged.</span>
+            <code className="text-ink-faint mt-2 block text-tiny">shadow-float</code>
           </div>
         </div>
       </Section>

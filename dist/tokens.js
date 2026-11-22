@@ -1024,14 +1024,14 @@ export const tokens = {
       "card": "0 0 0 1px rgba(90, 50, 20, 0.08)",
       "dialog": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)",
       "confirm": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)",
-      "toast": "0 14px 36px -14px rgba(40, 20, 5, 0.45), 0 2px 8px -4px rgba(40, 20, 5, 0.18)"
+      "toast": "0 24px 48px -24px rgba(90, 50, 20, 0.35), 0 2px 10px -4px rgba(90, 50, 20, 0.18)"
     },
     "dark": {
       "float": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
       "card": "0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.7)",
       "dialog": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
       "confirm": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)",
-      "toast": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.7)"
+      "toast": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.6), 0 2px 10px -4px rgba(0, 0, 0, 0.4)"
     }
   },
   "brand": {

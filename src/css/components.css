@@ -545,7 +545,7 @@
     font-size: var(--tangi-text-sm);
     line-height: 1.375;
     text-align: left;
-    box-shadow: var(--tangi-shadow-toast);
+    box-shadow: var(--tangi-shadow-float);
     cursor: default;
   }
   :where(.tangi-dark, [data-theme="dark"]) .tg-toast {

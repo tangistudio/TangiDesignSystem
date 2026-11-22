@@ -122,7 +122,7 @@ export default function Icons() {
       </section>
 
       {picked && (
-        <aside className="bg-app-box border-app-line fixed right-6 bottom-6 z-30 w-80 rounded-3xl border p-5" style={{ boxShadow: "var(--tangi-shadow-dialog)" }}>
+        <aside className="bg-app-box border-app-line fixed right-6 bottom-6 z-30 w-80 rounded-3xl border p-5" style={{ boxShadow: "var(--tangi-shadow-float)" }}>
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="truncate font-semibold">{picked.name}</div>
