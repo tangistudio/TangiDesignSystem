@@ -152,8 +152,8 @@ export function ToastGallery({ messages, className }) {
         }) }));
 }
 /**
- * Keeps toasts above an element at the bottom of the page (a step's Back and Start recording buttons), so a toast never
- * covers them. Pass a ref to that element; while it's on screen the toaster sits 12 px above it.
+ * Keeps toasts off an element at the bottom of the page (a step's Back and Start recording buttons). Pass a ref to that
+ * element: when a toast would cover it, the toaster sits 12 px above it; otherwise toasts stay at the bottom.
  */
 export function useToastsAbove(ref) {
     useEffect(() => {
@@ -161,10 +161,17 @@ export function useToastsAbove(ref) {
         let last = "";
         let frame = 0;
         // Every frame, so a row that moves without resizing (the page settling) is followed too; it only writes on a change.
+        // Lifts only when the row would be covered at the usual 28 px (by the tallest toast showing, or a one-line one).
         const place = () => {
             const el = ref.current;
-            const top = el?.isConnected ? el.getBoundingClientRect().top : innerHeight;
-            const next = `${Math.max(28, Math.round(innerHeight - top + 12))}px`;
+            let next = "28px";
+            if (el?.isConnected) {
+                const r = el.getBoundingClientRect();
+                const toasts = document.querySelectorAll(".tg-toaster__item, [data-sonner-toast]");
+                const tall = Math.max(56, ...[...toasts].map((t) => t.offsetHeight));
+                if (r.bottom + 12 > innerHeight - 28 - tall && r.top < innerHeight)
+                    next = `${Math.round(innerHeight - r.top + 12)}px`;
+            }
             if (next !== last)
                 root.style.setProperty("--tg-toaster-offset", (last = next));
             frame = requestAnimationFrame(place);

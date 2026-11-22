@@ -86,8 +86,8 @@ export declare function ToastGallery<M extends Record<string, AnyMessage>>({ mes
     className?: string;
 }): import("react").JSX.Element;
 /**
- * Keeps toasts above an element at the bottom of the page (a step's Back and Start recording buttons), so a toast never
- * covers them. Pass a ref to that element; while it's on screen the toaster sits 12 px above it.
+ * Keeps toasts off an element at the bottom of the page (a step's Back and Start recording buttons). Pass a ref to that
+ * element: when a toast would cover it, the toaster sits 12 px above it; otherwise toasts stay at the bottom.
  */
 export declare function useToastsAbove(ref: {
     current: HTMLElement | null;
