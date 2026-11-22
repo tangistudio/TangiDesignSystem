@@ -2285,6 +2285,16 @@
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-dark-box);
   }
+  /* In dark, app-dark-box is barely darker than the page, so the track takes the line colour. */
+  :where(.tangi-dark, [data-theme="dark"]) .tg-progress {
+    background-color: var(--tangi-app-line);
+  }
+  .tg-progress[data-size="lg"] {
+    height: 8px;
+  }
+  .tg-progress[data-glide="off"] > span {
+    transition: none;
+  }
   /* Progress always says how far along it is: the bar can't do it alone (its fill is too close to the track). */
   .tg-progress-row {
     display: flex;

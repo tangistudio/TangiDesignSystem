@@ -62,10 +62,11 @@ export const SearchField = forwardRef(function SearchField({ className, placehol
 });
 /** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
  *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
-export function Progress({ value, max = 1, tone, label, text, className }) {
+/** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */
+export function Progress({ value, max = 1, tone, label, text, size, glide = true, className }) {
     const pct = Math.max(0, Math.min(100, (value / max) * 100));
     const words = text === undefined ? `${Math.round(pct)}%` : text;
-    const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, className: cx("tg-progress", words === null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
+    const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, "data-size": size, "data-glide": glide ? undefined : "off", className: cx("tg-progress", words === null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
     return words === null ? (bar) : (_jsxs("div", { className: cx("tg-progress-row", className), children: [bar, _jsx("span", { className: "tg-progress-row__text", children: words })] }));
 }
 /** A week (or any run) of days to pick from, e.g. the planner's week strip. */
