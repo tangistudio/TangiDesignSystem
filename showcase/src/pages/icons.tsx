@@ -5,7 +5,7 @@ import { Icon, filledParts, type IconData } from "@tangi/design/icons";
 import { Button, DownloadSimple, Segmented, SearchField, Switch, Tooltip, X } from "@tangi/design/react";
 import inUse from "../icons-in-use.json";
 import apps from "../../../scripts/apps.json";
-import { Code, Page } from "../ui";
+import { Code, Page, Section } from "../ui";
 
 type Entry = { name: string; data: IconData; apps?: string[] };
 const USED = inUse as Record<string, string[]>;
@@ -41,6 +41,15 @@ function download(e: Entry, filled: boolean) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+/** Where each icon size is used, shown at that size. */
+const SIZES: [number, string, IconData][] = [
+  [12, "Tiny glyphs", All.Tick02Icon],
+  [18, "Everywhere", All.Mic02Icon],
+  [20, "Navigation", All.Home01Icon],
+  [22, "Rails", All.AudioWave01Icon],
+  [24, "Tile pictures", All.Folder01Icon],
+];
+
 export default function Icons() {
   const [q, setQ] = useState("");
   const [variant, setVariant] = useState<"stroke" | "filled" | "both">("both");
@@ -59,44 +68,42 @@ export default function Icons() {
   const reset = () => setShown(PAGE);
 
   return (
-    <Page
-      title="Icons"
-      intro={
-        <>
-          {LIBRARY.length.toLocaleString()} icons from{" "}
-          <a className="text-accent underline-offset-4 hover:underline" href="https://hugeicons.com" target="_blank" rel="noreferrer">
-            Hugeicons
-          </a>{" "}
-          Stroke Rounded (free, MIT), all part of the Tangi set.
-          <br />
-          Filled versions added by Tangi Studio.
-          <br />
-          <span className="text-ink-faint">18 px everywhere · nav 20, rails 22 · tiny glyphs 12 · tile pictures 24</span>
-        </>
-      }
-    >
-      <Code>{`import { Icon, Calendar03Icon } from "@tangi/design/icons";\n<Icon icon={Calendar03Icon} variant="filled" />`}</Code>
+    <Page title="Icons" intro="Hugeicons Stroke Rounded, with our own filled versions.">
+      <Section title="Sizes">
+        <div className="grid gap-3 sm:grid-cols-5">
+          {SIZES.map(([px, where, data]) => (
+            <div key={where} className="ds-card text-center">
+              <div className="ds-card__stage flex h-24 items-center justify-center">
+                <Icon icon={data} size={px} />
+              </div>
+              <div className="ds-card__body text-sm font-medium">{px} px</div>
+              <p className="text-ink-dull text-xs">{where}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       <section>
         <div className="bg-app/90 sticky top-0 z-10 -mx-2 mb-3 flex flex-wrap items-center gap-3 px-2 py-2 backdrop-blur">
-          <SearchField className="w-56" placeholder="Search icons…" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
-          <Segmented
-            label="Variant"
-            value={variant}
-            onChange={setVariant}
-            options={[
-              { value: "stroke", label: "Stroke" },
-              { value: "filled", label: "Filled" },
-              { value: "both", label: "Both" },
-            ]}
-          />
-          <label className="text-ink-dull flex items-center gap-2 text-sm">
-            <Switch checked={ours} onChange={(e) => (setOurs(e.target.checked), reset())} /> In our apps
-          </label>
-          <label className="text-ink-dull flex items-center gap-2 text-sm">
-            <Switch checked={lineOnly} onChange={(e) => (setLineOnly(e.target.checked), reset())} /> Line only
-          </label>
-          <span className="text-ink-faint ml-auto text-sm">{matches.length.toLocaleString()}</span>
+          <SearchField className="w-56" placeholder="Search icons" aria-label="Search icons" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
+          <div className="ml-auto flex flex-wrap items-center gap-4">
+            <label className="text-ink-dull flex items-center gap-2 text-sm">
+              <Switch checked={ours} onChange={(e) => (setOurs(e.target.checked), reset())} /> In our apps
+            </label>
+            <label className="text-ink-dull flex items-center gap-2 text-sm">
+              <Switch checked={lineOnly} onChange={(e) => (setLineOnly(e.target.checked), reset())} /> Line only
+            </label>
+            <Segmented
+              label="Variant"
+              value={variant}
+              onChange={setVariant}
+              options={[
+                { value: "stroke", label: "Stroke" },
+                { value: "filled", label: "Filled" },
+                { value: "both", label: "Both" },
+              ]}
+            />
+          </div>
         </div>
         <div className="grid grid-cols-4 gap-1 sm:grid-cols-6 lg:grid-cols-8">
           {matches.slice(0, shown).map((e) => (
