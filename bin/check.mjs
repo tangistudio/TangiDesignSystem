@@ -18,6 +18,7 @@ const RULES = {
   "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
   "font-size": "Font size outside the Tangi type scale. Use a text token (Tailwind text-xs|sm|md|base|lg|xl…; CSS var(--tangi-text-…)). Relative sizes (em, %) are fine.",
+  shadow: "A shadow that isn't Tangi's. Things on the page get a line, no shadow; everything that floats uses var(--tangi-shadow-float) (Tailwind shadow-float).",
   wording: "Words people read break the Tangi punctuation rules: no em dashes (use a full stop or a comma) and no comma before \"and\", \"or\" or \"but\".",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
@@ -131,6 +132,9 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
         for (const m of line.matchAll(/font-size\s*:\s*(\d*\.?\d+)(px|rem)\b/gi)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
         for (const m of line.matchAll(/fontSize\s*:\s*(?:(\d*\.?\d+)(?=\s*[,}])|["'`](\d*\.?\d+)(px|rem)["'`])/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1] ?? m[2], m[3])) });
         for (const m of line.matchAll(/(?<![\w-])text-\[(\d*\.?\d+)(px|rem)\]/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
+        for (const m of line.matchAll(/(?<![\w-])(?:[a-z-]+:)*shadow-(?:sm|md|lg|xl|2xl|inner|\[[^\]]+\])(?![\w-])/g)) findings.push({ rule: "shadow", ...at, detail: m[0] });
+        const bs = line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/);
+        if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
         if (!isStyle && !wasInComment) {
           const words = line.replace(/\s\/\/\s.*$|\/\*.*?(\*\/|$)/g, "");
           for (const m of words.matchAll(/[\p{L}\p{N}.!?”"')]\s*—\s*[\p{L}\p{N}“"']|[\p{L}\p{N})”"'],\s+(?:and|or|but)\s+[\p{L}\p{N}“"']/gu)) findings.push({ rule: "wording", ...at, detail: "…" + words.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim() + "…" });
