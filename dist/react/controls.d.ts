@@ -59,7 +59,10 @@ export declare function Field({ label, optional, hint, error, children, classNam
     children: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
-export declare const SearchField: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & import("react").RefAttributes<HTMLInputElement>>;
+/** A search box. While it has text, a × clears it in one click (and Escape does too); the field keeps focus. */
+export declare const SearchField: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
+    onClear?: () => void;
+} & import("react").RefAttributes<HTMLInputElement>>;
 /** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
  *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
 /** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */

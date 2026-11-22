@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { createPortal } from "react-dom";
-import { forwardRef, useEffect, useId, useRef, } from "react";
+import { forwardRef, useEffect, useId, useRef, useState, } from "react";
 import { cx, Button } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
 const toneVars = (tone) => tone ? { "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } : undefined;
@@ -61,8 +61,33 @@ function FieldControl({ id, children }) {
     }, [id]);
     return (_jsx("div", { ref: ref, style: { display: "contents" }, children: children }));
 }
-export const SearchField = forwardRef(function SearchField({ className, placeholder = "Find…", ...rest }, ref) {
-    return (_jsxs("span", { className: cx("tg-search", className), children: [_jsx(MagnifyingGlass, {}), _jsx("input", { ref: ref, type: "search", placeholder: placeholder, "aria-label": rest["aria-label"] ?? placeholder, ...rest })] }));
+/** A search box. While it has text, a × clears it in one click (and Escape does too); the field keeps focus. */
+export const SearchField = forwardRef(function SearchField({ className, placeholder = "Find…", onClear, onKeyDown, ...rest }, ref) {
+    const inner = useRef(null);
+    const [filled, setFilled] = useState(() => String(rest.value ?? rest.defaultValue ?? "") !== "");
+    const has = rest.value !== undefined ? String(rest.value) !== "" : filled;
+    const clear = () => {
+        const el = inner.current;
+        if (!el)
+            return;
+        // Set the value the way typing does, so a controlled field's onChange runs too.
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, "");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        setFilled(false);
+        onClear?.();
+        el.focus();
+    };
+    return (_jsxs("span", { className: cx("tg-search", has && "tg-search--filled", className), children: [_jsx(MagnifyingGlass, {}), _jsx("input", { ref: (el) => {
+                    inner.current = el;
+                    if (typeof ref === "function")
+                        ref(el);
+                    else if (ref)
+                        ref.current = el;
+                }, type: "search", placeholder: placeholder, "aria-label": rest["aria-label"] ?? placeholder, ...rest, onInput: (e) => (setFilled(e.currentTarget.value !== ""), rest.onInput?.(e)), onKeyDown: (e) => {
+                    if (e.key === "Escape" && e.currentTarget.value)
+                        (e.preventDefault(), clear());
+                    onKeyDown?.(e);
+                } }), has && (_jsx("button", { type: "button", className: "tg-search__clear", "aria-label": "Clear", title: "Clear", onClick: clear, children: _jsx(X, { size: 14 }) }))] }));
 });
 /** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
  *  `text={null}` drops the words, only where they're shown somewhere else nearby. */

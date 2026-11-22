@@ -1593,6 +1593,12 @@
     text-align: center;
   }
   /* An EmptyState as a table's empty row: normal colours and wrapping, inside the table's frame. */
+  /* An empty table's row is not a row: no hover, no pointer. */
+  .tg-table tbody tr:has(> .tg-table__empty),
+  .tg-table tbody tr:has(> .tg-table__empty):hover {
+    background: transparent !important;
+    cursor: default;
+  }
   .tg-table td.tg-table__empty:has(.tg-empty) {
     color: var(--tangi-ink);
     white-space: normal;
@@ -2323,6 +2329,28 @@
   }
   .tg-search > input::-webkit-search-cancel-button {
     appearance: none;
+  }
+  .tg-search--filled > input {
+    padding-right: 34px;
+  }
+  .tg-search__clear {
+    position: absolute;
+    right: 6px;
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-faint);
+    cursor: pointer;
+  }
+  .tg-search__clear:hover {
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    color: var(--tangi-ink);
   }
   .tg-search > input::placeholder {
     color: var(--tangi-ink-faint);

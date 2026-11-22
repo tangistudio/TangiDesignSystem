@@ -4,6 +4,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
   type CSSProperties,
   type HTMLAttributes,
@@ -158,11 +159,48 @@ function FieldControl({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-export const SearchField = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type">>(function SearchField({ className, placeholder = "Find…", ...rest }, ref) {
+/** A search box. While it has text, a × clears it in one click (and Escape does too); the field keeps focus. */
+export const SearchField = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { onClear?: () => void }>(function SearchField(
+  { className, placeholder = "Find…", onClear, onKeyDown, ...rest },
+  ref,
+) {
+  const inner = useRef<HTMLInputElement | null>(null);
+  const [filled, setFilled] = useState(() => String(rest.value ?? rest.defaultValue ?? "") !== "");
+  const has = rest.value !== undefined ? String(rest.value) !== "" : filled;
+  const clear = () => {
+    const el = inner.current;
+    if (!el) return;
+    // Set the value the way typing does, so a controlled field's onChange runs too.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, "");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    setFilled(false);
+    onClear?.();
+    el.focus();
+  };
   return (
-    <span className={cx("tg-search", className)}>
+    <span className={cx("tg-search", has && "tg-search--filled", className)}>
       <MagnifyingGlass />
-      <input ref={ref} type="search" placeholder={placeholder} aria-label={rest["aria-label"] ?? placeholder} {...rest} />
+      <input
+        ref={(el) => {
+          inner.current = el;
+          if (typeof ref === "function") ref(el);
+          else if (ref) ref.current = el;
+        }}
+        type="search"
+        placeholder={placeholder}
+        aria-label={rest["aria-label"] ?? placeholder}
+        {...rest}
+        onInput={(e) => (setFilled(e.currentTarget.value !== ""), rest.onInput?.(e))}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && e.currentTarget.value) (e.preventDefault(), clear());
+          onKeyDown?.(e);
+        }}
+      />
+      {has && (
+        <button type="button" className="tg-search__clear" aria-label="Clear" title="Clear" onClick={clear}>
+          <X size={14} />
+        </button>
+      )}
     </span>
   );
 });
