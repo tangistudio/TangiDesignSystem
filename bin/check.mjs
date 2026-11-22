@@ -134,7 +134,7 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
         for (const m of line.matchAll(/(?<![\w-])text-\[(\d*\.?\d+)(px|rem)\]/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
         for (const m of line.matchAll(/(?<![\w-])(?:[a-z-]+:)*shadow-(?:sm|md|lg|xl|2xl|inner|\[[^\]]+\])(?![\w-])/g)) findings.push({ rule: "shadow", ...at, detail: m[0] });
         const bs = line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/);
-        if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
+        if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b|0 0 0 \d)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
         if (!isStyle && !wasInComment) {
           const words = line.replace(/\s\/\/\s.*$|\/\*.*?(\*\/|$)/g, "");
           for (const m of words.matchAll(/[\p{L}\p{N}.!?”"')]\s*—\s*[\p{L}\p{N}“"']|[\p{L}\p{N})”"'],\s+(?:and|or|but)\s+[\p{L}\p{N}“"']/gu)) findings.push({ rule: "wording", ...at, detail: "…" + words.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim() + "…" });
