@@ -34,7 +34,7 @@ const sample = (src?: string, cls = "") => src && <img src={src} alt="" classNam
 const STYLES: { id: Style; title: string; lines: [string, string]; picture: () => React.ReactNode }[] = [
   { id: "flat", title: "Flat", lines: ["The tangerines, friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
   { id: "3d", title: "Soft 3D, like clay", lines: ["Illustrations and scenes.", "Peel texture and gentle light."], picture: () => sample(pic("illustrations/tangi-pair-3d.png")) },
-  { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one tangerine touch."], picture: () => <ClipJarArt height={80} /> },
+  { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one theme-colour touch."], picture: () => <ClipJarArt height={80} /> },
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");
@@ -101,7 +101,7 @@ export function Illustrations() {
       />
       {filter === "flat" && <p className="text-ink-dull text-sm">The flat pieces live on their own pages: The tangerines, Fruit friends and Icons.</p>}
       {(filter === "all" || filter === "drawing") && (
-        <Section title="Doodles" intro="Ink lines with one tangerine touch. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
+        <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="ds-card__stage flex h-40 items-center justify-center"><ClipJarArt /></div>
             <div className="ds-card__stage flex h-40 items-center justify-center"><TwoTangerinesMicArt /></div>

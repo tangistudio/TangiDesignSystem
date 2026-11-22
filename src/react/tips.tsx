@@ -7,7 +7,7 @@ export type TipDoodleName = keyof typeof TIP_DOODLES;
 const mask = (src: string): CSSProperties => ({ mask: `url(${src}) center / contain no-repeat`, WebkitMask: `url(${src}) center / contain no-repeat` });
 
 /**
- * A "Before you start" doodle: ink lines with one element in the brand tangerine (like the empty-state doodles).
+ * A "Before you start" doodle: ink lines with one element in the theme's accent (like the empty-state doodles).
  * The two parts are separate images that never overlap, so the colour has no dark rim. Set --tg-art-accent to recolour it.
  */
 export function TipDoodle({ name, size = 76, className, style }: { name: TipDoodleName; size?: number; className?: string; style?: CSSProperties }) {
@@ -15,7 +15,7 @@ export function TipDoodle({ name, size = 76, className, style }: { name: TipDood
   return (
     <span aria-hidden className={className} style={{ position: "relative", display: "block", width: size, height: size, flexShrink: 0, ...style }}>
       <span style={{ position: "absolute", inset: 0, backgroundColor: "var(--tangi-ink)", ...mask(ink) }} />
-      <span style={{ position: "absolute", inset: 0, backgroundColor: "var(--tg-art-accent, var(--tangi-accent-bright))", ...mask(accent) }} />
+      <span style={{ position: "absolute", inset: 0, backgroundColor: "var(--tg-art-accent, var(--tangi-accent))", ...mask(accent) }} />
     </span>
   );
 }

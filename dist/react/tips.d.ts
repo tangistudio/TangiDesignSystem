@@ -3,7 +3,7 @@ import { TIP_DOODLES } from "./tipDoodles.js";
 import type { WalkthroughTip } from "./pieces.js";
 export type TipDoodleName = keyof typeof TIP_DOODLES;
 /**
- * A "Before you start" doodle: ink lines with one element in the brand tangerine (like the empty-state doodles).
+ * A "Before you start" doodle: ink lines with one element in the theme's accent (like the empty-state doodles).
  * The two parts are separate images that never overlap, so the colour has no dark rim. Set --tg-art-accent to recolour it.
  */
 export declare function TipDoodle({ name, size, className, style }: {

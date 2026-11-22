@@ -699,7 +699,7 @@ export function WalkthroughPage() {
       </Example>
       <Example
         title="2. Before you start"
-        note="Six short tips, each with an ink doodle and one tangerine touch, in hand-drawn boxes. Break each tip's lines by hand."
+        note="Six short tips, each with an ink doodle and one touch in the theme colour, in hand-drawn boxes. Break each tip's lines by hand."
         use="Before a first recording."
         avoid="Steps people must follow. Put those on the page itself."
         code={`<Walkthrough tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={start} />\n// your own: { art: <TipDoodle name="friend" />, lines: ["Talk like you're", "telling a friend."] }`}
