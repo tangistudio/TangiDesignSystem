@@ -191,7 +191,7 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **Don't repeat what's on screen.** No count next to a search when the header already says it. No line under controls that explains what their labels already say. No "Click a flag to copy it" hints: if clicking does it, people find out.
 - **Don't add a button for what a click already does** (a Copy button when clicking the thing copies it).
 - **Button labels are the action only.** "Download all flags", not "Download all flags (.zip)".
-- **A search with no match** shows one quiet line where the list was (`tg-menu__empty`): No language called “Klingon”. The thing, then what was typed in curly quotes, with the full stop after the closing quote. No picture, no tips, no "try another word". A whole empty page or section uses `EmptyState` instead.
+- **A search with no match** shows one quiet line where the list was (`tg-menu__empty`): No language called “Klingon”. The thing, then what was typed in curly quotes, with the full stop after the closing quote. No picture, no tips, no "try another word". A search with no match that empties a whole table or page uses `EmptyState inline` with a doodle, the same line as its title and one action ("Ask for it").
 - **The default option comes first** in any row of choices.
 
 - **Short and plain.** "Type. Pick a voice. Go." Not "Enter your text, select a voice model and initiate generation."

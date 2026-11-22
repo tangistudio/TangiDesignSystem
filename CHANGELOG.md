@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **A search that empties a whole table or page** shows `EmptyState inline` with a doodle, "No … called “x”." as its title and one action. Menus keep the one quiet line. **Migration:** give full-page and table searches an empty state.
 - **`Table` columns can be centred** (`align: "center"`), and right-aligned columns use tabular figures. GUIDELINES: left for words, centre for one same-size thing per cell, right for numbers. Nothing to change in projects.
 - **Table rows have room:** every cell keeps 12 px above and below (4 px in `tg-dense`), so two-line cells and buttons never touch the lines; rows are at least 48 px. Nothing to change in projects.
 - **Showcase: Buttons page cleaned up.** Kinds and Sizes are tables (each kind plain, with an icon and disabled, in lined-up columns), short one-line uses, no code blocks, and the in-context examples are centred in their cards. Nothing to change in projects.
