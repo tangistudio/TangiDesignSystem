@@ -101,6 +101,17 @@ export declare const pauseLabel: (s: number) => string;
 /** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
  *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave.
  *  `editing` hides it (keeping its room) while a `PauseLengthField` drawn over it takes its place. */
+/**
+ * One space each side of a pill, like a word. Pass the character just before and after the pill ("" at a line's start
+ * or end, null for another pill). Spread the result on the pill: a side gets data-gap-before / -after when no space
+ * was typed there. Between two touching pills only the first gets the gap, so it's never two.
+ */
+export declare const pillGaps: (prev: string | null, next: string | null) => {
+    "data-gap-before": string | undefined;
+    "data-gap-after": string | undefined;
+};
+/** pillGaps for pills already in an editable box: sets both attributes from what's beside each pill. Run it after every change. */
+export declare function markPillGaps(root: HTMLElement): void;
 export declare function pausePillHtml(seconds: number, { open, still, small, editing }?: {
     open?: boolean;
     still?: boolean;

@@ -355,6 +355,46 @@ const escapeHtml = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
 /** A pause pill as an HTML string, for an editor that builds its HTML itself (a contenteditable box). Looks the same as
  *  `PausePill`. `open` lights it while its menu is open; `still` for text you can't change; `small` on a clip's wave.
  *  `editing` hides it (keeping its room) while a `PauseLengthField` drawn over it takes its place. */
+/**
+ * One space each side of a pill, like a word. Pass the character just before and after the pill ("" at a line's start
+ * or end, null for another pill). Spread the result on the pill: a side gets data-gap-before / -after when no space
+ * was typed there. Between two touching pills only the first gets the gap, so it's never two.
+ */
+export const pillGaps = (prev: string | null, next: string | null) => ({
+  "data-gap-before": prev !== null && prev !== "" && !/\s/.test(prev) ? "" : undefined,
+  "data-gap-after": next !== "" && (next === null || !/\s/.test(next)) ? "" : undefined,
+});
+
+/** pillGaps for pills already in an editable box: sets both attributes from what's beside each pill. Run it after every change. */
+export function markPillGaps(root: HTMLElement) {
+  const PILL = ".tg-pause-pill, .tg-feeling-pill";
+  const pills = [...root.querySelectorAll<HTMLElement>(PILL)];
+  if (!pills.length) return;
+  const isPill = (n: Node | null) => n instanceof HTMLElement && n.matches(PILL);
+  const block = (n: Node) => n instanceof HTMLElement && getComputedStyle(n).display === "block";
+  const side = (pill: HTMLElement, dir: -1 | 1): string | null => {
+    let n: Node | null = pill;
+    for (;;) {
+      let sib: Node | null = dir < 0 ? n!.previousSibling : n!.nextSibling;
+      while (!sib) {
+        n = n!.parentNode;
+        if (!n || n === root || block(n)) return "";
+        sib = dir < 0 ? n.previousSibling : n.nextSibling;
+      }
+      if (isPill(sib)) return null;
+      if (sib.nodeName === "BR" || block(sib)) return "";
+      const t = sib.textContent ?? "";
+      if (t) return dir < 0 ? t.slice(-1) : t[0];
+      n = sib;
+    }
+  };
+  for (const p of pills) {
+    const g = pillGaps(side(p, -1), side(p, 1));
+    p.toggleAttribute("data-gap-before", g["data-gap-before"] !== undefined);
+    p.toggleAttribute("data-gap-after", g["data-gap-after"] !== undefined);
+  }
+}
+
 export function pausePillHtml(seconds: number, { open, still, small, editing }: { open?: boolean; still?: boolean; small?: boolean; editing?: boolean } = {}) {
   const cls = cx("tg-pause-pill", still && "tg-pause-pill--still", small && "tg-pause-pill--small");
   return `<span contenteditable="false" dir="ltr" class="${cls}" data-seconds="${escapeHtml(String(seconds))}"${open ? " data-open" : ""}${editing ? " data-editing" : ""}>${escapeHtml(pauseLabel(seconds))}</span>`;

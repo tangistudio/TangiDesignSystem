@@ -492,6 +492,26 @@
     gap: 4px;
     padding: 0 8px;
   }
+  /* One space each side, like a word: where no space was typed beside a pill, the app marks that side (pillGaps /
+     markPillGaps) and the margin grows by about a space. Left and right follow the text's direction. */
+  :is(.tg-pause-pill, .tg-feeling-pill)[data-gap-before] {
+    margin-left: calc(2px + 0.25em);
+  }
+  :is(.tg-pause-pill, .tg-feeling-pill)[data-gap-after] {
+    margin-right: calc(2px + 0.25em);
+  }
+  [dir="rtl"] :is(.tg-pause-pill, .tg-feeling-pill)[data-gap-before] {
+    margin-left: 2px;
+    margin-right: calc(2px + 0.25em);
+  }
+  [dir="rtl"] :is(.tg-pause-pill, .tg-feeling-pill)[data-gap-after] {
+    margin-right: 2px;
+    margin-left: calc(2px + 0.25em);
+  }
+  [dir="rtl"] :is(.tg-pause-pill, .tg-feeling-pill)[data-gap-before][data-gap-after] {
+    margin-left: calc(2px + 0.25em);
+    margin-right: calc(2px + 0.25em);
+  }
   /* "1 s" reads left to right even inside Farsi or Arabic. */
   .tg-pause-pill {
     direction: ltr;

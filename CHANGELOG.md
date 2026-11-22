@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- **Pills in text keep the same gap** (GUIDELINES): one space on each side of every pause and feeling pill, like a word. **Migration:** an editor that draws pills adds a space where people didn't type one next to a pill, and never shows two.
+- **Pills in text keep the same gap** (GUIDELINES): one space on each side of every pause and feeling pill, like a word. `pillGaps(prev, next)` and `markPillGaps(box)` mark the sides with no typed space (`data-gap-before` / `-after`) and the pill CSS draws a space's width there, mirrored in right-to-left text. **Migration:** call `pillGaps` when rendering pills and `markPillGaps` in an editable box after every change; delete your own copies.
 - **Walkthrough fades out** like `ConfirmDialog` (Got it, Esc and the scrim), then calls `onDone`. **Migration:** delete your own closing delay around it.
 - **Tooltips have no tail.** The little pointer under `Tooltip` / `TitleTips` is gone; the tip is just the soft outlined box. Nothing to change in projects.
 - **`PersonalUse` is an info icon** (`ink-faint`) with "Free for personal use only." in its tooltip, instead of an amber "Personal use" chip. Its `children` prop is gone. **Migration:** drop any text you passed to `PersonalUse`.
