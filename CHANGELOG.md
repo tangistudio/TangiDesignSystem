@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- **Picker footer action is a secondary button.** `tg-picker__action` (e.g. "New voice") is now a full-width secondary button, like `PopoverFooter`'s, instead of orange text. A `<small>` hint still fits under the label, but leave it out where the label says enough. Nothing to change in projects.
+- **Picker footer action is a secondary button.** `tg-picker__action` (e.g. "New voice") is now a full-width secondary button, like `PopoverFooter`'s, instead of orange text. A `<small>` hint (in `ink-dull`, so it reads on the button's fill in dark) still fits under the label, but leave it out where the label says enough. Nothing to change in projects.
 - **Two-line toasts hug their words.** When a toast's two sentences need two lines, the second starts on its own line and the toast is only as wide as the longer sentence (no empty strip on the right). `Toast` does it for plain-text words; `ToastSentences` is exported for apps that build their own toast words. **Migration:** delete your own sentence-splitting toast code and pass the text to `Toast`, or wrap it in `ToastSentences`.
 - **Picker: a folding group title** now looks like every menu title (13 px, `ink-faint`, weight 600), the same as a group that doesn't fold. It was 16 px. **Migration:** delete any local override on `.tg-picker__fold`.
 - **Empty-state doodles:** their leaf and sparkle colour can be changed with `--tg-art-accent` (default `accent-bright`, the brand tangerine). Being tried: the theme's `accent`.

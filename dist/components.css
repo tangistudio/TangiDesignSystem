@@ -1978,7 +1978,7 @@
   .tg-picker__action small {
     display: block;
     width: 100%;
-    color: var(--tangi-ink-faint);
+    color: var(--tangi-ink-dull);
     font-size: var(--tangi-text-xs);
     font-weight: 400;
     letter-spacing: 0;
