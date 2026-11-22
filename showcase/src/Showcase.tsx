@@ -220,13 +220,13 @@ const AREAS: Area[] = [
   {
     id: "friends",
     section: "Brand",
-    label: "Tangerines & illustrations",
+    label: "Illustrations",
     blurb: "The tangerines, fruit friends and the illustration styles.",
     art: TANGI,
     pages: [
       { id: "mascot", label: "The tangerines", page: Mascot },
       { id: "avatars", label: "Fruit friends", page: Avatars },
-      { id: "illustrations", label: "Illustrations", page: Illustrations },
+      { id: "illustrations", label: "Library", page: Illustrations },
       { id: "cast", label: "Cast (exploring)", page: Cast },
     ],
   },
