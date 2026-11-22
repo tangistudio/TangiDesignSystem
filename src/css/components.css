@@ -1584,7 +1584,7 @@
     flex-shrink: 0;
     min-width: 40px;
     padding: 0 8px;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     font-size: var(--tangi-text-xs);
     font-weight: 500;
     line-height: 22px;
@@ -2098,7 +2098,7 @@
     height: 22px;
     padding: 0 8px;
     border: 0;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-chip-bg);
     color: var(--tg-chip-ink);
     font: inherit;
@@ -2126,7 +2126,7 @@
     min-width: 20px;
     height: 22px;
     padding: 0 8px;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-dark-box);
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);

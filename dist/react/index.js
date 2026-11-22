@@ -1,5 +1,6 @@
 export * from "./components.js";
 export * from "./emptyArt.js";
+export * from "./tips.js";
 export * from "./controls.js";
 export * from "./confirm.js";
 export * from "./tooltip.js";

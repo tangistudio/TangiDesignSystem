@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Button, Dialog, DownloadSimple, Segmented, TangiPair, Tooltip } from "@tangi/design/react";
+import { ArrowLeft, ArrowRight, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, TangiPair, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
 import { Page, Section } from "../ui";
 
-const files = import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+// The tips' ink and colour halves and the empty-state SVGs only make sense put together, so they show as the doodles below.
+const files = Object.fromEntries(
+  Object.entries(import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>).filter(([p]) => !/\/(tips|empty-states)\//.test(p)),
+);
+
+const TIP_NAMES: TipDoodleName[] = ["script", "quiet-door-stop", "friend", "soft", "time-30", "keep-going"];
 
 type Style = "flat" | "3d" | "drawing";
 /** Each group with its style; "how it works" are app screenshots, so they only show under All. */
@@ -29,7 +34,7 @@ const sample = (src?: string, cls = "") => src && <img src={src} alt="" classNam
 const STYLES: { id: Style; title: string; lines: [string, string]; picture: () => React.ReactNode }[] = [
   { id: "flat", title: "Flat", lines: ["The tangerines, friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
   { id: "3d", title: "Soft 3D, like clay", lines: ["Illustrations and scenes.", "Peel texture and gentle light."], picture: () => sample(pic("illustrations/tangi-pair-3d.png")) },
-  { id: "drawing", title: "Drawings", lines: ["Empty pages and little touches.", "Sketchy doodle outlines."], picture: () => sample(pic("tangi-voice/sketches/face-asleep.webp"), "ds-line-drawing") },
+  { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one tangerine touch."], picture: () => <ClipJarArt height={80} /> },
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");
@@ -95,6 +100,20 @@ export function Illustrations() {
         options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
       />
       {filter === "flat" && <p className="text-ink-dull text-sm">The flat pieces live on their own pages: The tangerines, Fruit friends and Icons.</p>}
+      {(filter === "all" || filter === "drawing") && (
+        <Section title="Doodles" intro="Ink lines with one tangerine touch. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="ds-card__stage flex h-40 items-center justify-center"><ClipJarArt /></div>
+            <div className="ds-card__stage flex h-40 items-center justify-center"><TwoTangerinesMicArt /></div>
+            <div className="ds-card__stage flex h-40 items-center justify-center"><FolderScriptArt /></div>
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+            {TIP_NAMES.map((n) => (
+              <div key={n} className="ds-card__stage flex h-28 items-center justify-center"><TipDoodle name={n} /></div>
+            ))}
+          </div>
+        </Section>
+      )}
       {GROUPS.map(([title, intro, key, style]) => {
         const list = Object.entries(files).filter(([p]) => {
           if (used.has(p)) return false;

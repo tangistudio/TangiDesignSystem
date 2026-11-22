@@ -573,7 +573,7 @@
   .tg-said-pill {
     display: inline-block;
     padding: 1px 6px;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     background-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
     color: color-mix(in srgb, var(--tangi-accent) 72%, black);
     font-size: 12px;
@@ -846,7 +846,7 @@
     height: 22px;
     align-items: center;
     padding: 0 8px;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-amber-faint);
     color: var(--tangi-amber-ink);
     font-size: var(--tangi-text-xs);
@@ -881,8 +881,7 @@
     position: absolute;
     inset: 0;
     overflow: visible;
-    color: var(--tangi-accent-bright);
-    opacity: 0.45;
+    color: var(--tangi-app-line);
     pointer-events: none;
   }
   .tg-tips__art {
@@ -890,7 +889,7 @@
     height: 76px;
     align-items: center;
     justify-content: center;
-    color: var(--tangi-accent-bright);
+    color: var(--tangi-ink);
   }
   .tg-tips__words > span {
     display: block;
