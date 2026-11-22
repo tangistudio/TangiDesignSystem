@@ -94,15 +94,25 @@ export function Dot({ tone, color, className, style }: { tone?: Tone; color?: st
 
 export type SegmentedOption<T extends string> = { value: T; label: ReactNode; icon?: IconLike };
 /** A few views of the same content (By project / By day / Board). */
-export function Segmented<T extends string>({ options, value, onChange, label, className }: { options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; label: string; className?: string }) {
-  return (
-    <div role="group" aria-label={label} className={cx("tg-segmented", className)}>
+/** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
+export function Segmented<T extends string>({ options, value, onChange, label, showLabel = false, className }: { options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; label: string; showLabel?: boolean; className?: string }) {
+  const group = (
+    <div role="group" aria-label={label} className={cx("tg-segmented", !showLabel && className)}>
       {options.map(({ value: v, label: l, icon: I }) => (
         <button key={v} type="button" className="tg-segmented__option" aria-pressed={v === value} onClick={() => onChange(v)}>
           {I && <I />}
           {l}
         </button>
       ))}
+    </div>
+  );
+  if (!showLabel) return group;
+  return (
+    <div className={cx("tg-labelled", className)}>
+      <span className="tg-labelled__label" aria-hidden>
+        {label}
+      </span>
+      {group}
     </div>
   );
 }

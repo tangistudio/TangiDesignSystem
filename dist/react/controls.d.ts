@@ -34,11 +34,13 @@ export type SegmentedOption<T extends string> = {
     icon?: IconLike;
 };
 /** A few views of the same content (By project / By day / Board). */
-export declare function Segmented<T extends string>({ options, value, onChange, label, className }: {
+/** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
+export declare function Segmented<T extends string>({ options, value, onChange, label, showLabel, className }: {
     options: SegmentedOption<T>[];
     value: T;
     onChange: (v: T) => void;
     label: string;
+    showLabel?: boolean;
     className?: string;
 }): import("react").JSX.Element;
 /** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists

@@ -29,8 +29,12 @@ export function Dot({ tone, color, className, style }) {
     return _jsx("span", { "aria-hidden": true, className: cx("tg-dot", className), style: { "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } });
 }
 /** A few views of the same content (By project / By day / Board). */
-export function Segmented({ options, value, onChange, label, className }) {
-    return (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", className), children: options.map(({ value: v, label: l, icon: I }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, onClick: () => onChange(v), children: [I && _jsx(I, {}), l] }, v))) }));
+/** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
+export function Segmented({ options, value, onChange, label, showLabel = false, className }) {
+    const group = (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", !showLabel && className), children: options.map(({ value: v, label: l, icon: I }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, onClick: () => onChange(v), children: [I && _jsx(I, {}), l] }, v))) }));
+    if (!showLabel)
+        return group;
+    return (_jsxs("div", { className: cx("tg-labelled", className), children: [_jsx("span", { className: "tg-labelled__label", "aria-hidden": true, children: label }), group] }));
 }
 /** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
  *  inside forms where the system menu helps (countries, time zones). */

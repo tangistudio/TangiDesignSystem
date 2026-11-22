@@ -514,6 +514,9 @@ export function Pickers() {
     return { date: d, dots: [3, 3, 3, 2, 2, 0, 0][i], caption: i === 0 ? "Today" : i > 4 ? "Breathe" : `${[3, 3, 3, 2, 2][i]} tasks` };
   });
   const [day, setDay] = useState<Date>(start);
+  const [shape, setShape] = useState("tiles");
+  const [corner, setCorner] = useState("4");
+  const [outline, setOutline] = useState("pale");
   return (
     <Page title="Choices" intro="Choosing a view, a day or one thing from a list.">
       <PickerExample />
@@ -535,6 +538,18 @@ export function Pickers() {
             { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
           ]}
         />
+      </Example>
+      <Example
+        title="Segmented controls with their labels"
+        note="A few settings on one row, each label beside its control."
+        use="A tool's look settings."
+        code={`<div className="tg-labelled-row">\n  <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={…} />\n  …\n</div>`}
+      >
+        <div className="tg-labelled-row">
+          <Segmented showLabel label="Shape" value={shape} onChange={setShape} options={[{ value: "tiles", label: "Tiles" }, { value: "original", label: "Original" }]} />
+          <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={["0", "4", "8", "16"].map((v) => ({ value: v, label: v }))} />
+          <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
+        </div>
       </Example>
       <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted." code={`<DayPicker days={week} value={day} onChange={setDay} today={new Date()} />`}>
         <Panel>

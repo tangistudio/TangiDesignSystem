@@ -2145,6 +2145,23 @@
   }
 
   /* Segmented control: a few views of the same thing (By project / By day / Board). */
+  /* A control with its label beside it, on one line. Several sit in a wrapping row (tg-labelled-row). */
+  .tg-labelled {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tg-labelled__label {
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-sm);
+    white-space: nowrap;
+  }
+  .tg-labelled-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+  }
   .tg-segmented {
     display: inline-flex;
     gap: 2px;
