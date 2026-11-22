@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: one card style.** The picture area inside a showcase card no longer has its own outline, the same as the cards on Voice & words and Illustrations. Nothing to change in projects.
 - **Showcase: Icons page tidied.** One line on top, the sizes as cards (12 tiny glyphs, 18 everywhere, 20 navigation, 22 rails, 24 tile pictures), no import line and no icon count; the toggles and the Stroke / Filled / Both switch sit on the right of the search. Nothing to change in projects.
 - **Showcase: Brand is now Visuals** (Tangis, Illustrations, Icons). Section controls (the Library's style filter) sit on the right, in the middle of the section's title and line, like a page header's buttons. Nothing to change in projects.
 - **Showcase: Tangis page** shows the pair (together, big, small, centred) and their moves; the fruit friends moved to the Library under Flat. Nothing to change in projects.
