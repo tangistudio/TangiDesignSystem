@@ -134,7 +134,8 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
         for (const m of line.matchAll(/fontSize\s*:\s*(?:(\d*\.?\d+)(?=\s*[,}])|["'`](\d*\.?\d+)(px|rem)["'`])/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1] ?? m[2], m[3])) });
         for (const m of line.matchAll(/(?<![\w-])text-\[(\d*\.?\d+)(px|rem)\]/g)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });
         for (const m of line.matchAll(/(?<![\w-])(?:[a-z-]+:)*shadow-(?:sm|md|lg|xl|2xl|inner|\[[^\]]+\])(?![\w-])/g)) findings.push({ rule: "shadow", ...at, detail: m[0] });
-        const bs = line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/);
+        // A value on the next lines (box-shadow:\n  0 1px …) counts too.
+        const bs = (line.match(/box-?[sS]hadow\s*:\s*$/) ? [line.trim(), (lines[i + 1] ?? "").trim()] : line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/));
         if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b|0 0 0 \d)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
         if (!isStyle && !wasInComment) {
           for (const m of line.matchAll(/(?:<Tooltip[^>]*?\slabel|\s(?:title|tooltip|disabledReason))=(?:"([^"]{33,})"|\{["'`]([^"'`]{33,})["'`]\})/g)) findings.push({ rule: "tooltip-length", ...at, detail: (m[1] ?? m[2]).slice(0, 60) });
