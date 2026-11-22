@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Heads-up toasts use the status warning colour** (`status-warning`, the amber in the Status colours) for their icon, instead of the darker `amber-ink`. Nothing to change in projects.
 - **`Segmented` `showLabel`:** the label sits beside the control on one line; put several in a `tg-labelled-row` to keep a few settings on one row. Nothing to change in projects.
 - **Pills in text keep the same gap** (GUIDELINES): one space on each side of every pause and feeling pill, like a word. `pillGaps(prev, next)` and `markPillGaps(box)` mark the sides with no typed space (`data-gap-before` / `-after`) and the pill CSS draws a space's width there, mirrored in right-to-left text. **Migration:** call `pillGaps` when rendering pills and `markPillGaps` in an editable box after every change; delete your own copies.
 - **Walkthrough fades out** like `ConfirmDialog` (Got it, Esc and the scrim), then calls `onDone`. **Migration:** delete your own closing delay around it.

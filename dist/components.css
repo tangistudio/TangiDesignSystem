@@ -570,7 +570,7 @@
     color: var(--tangi-status-error);
   }
   .tg-toast[data-kind="heads-up"] .tg-toast__icon {
-    color: var(--tangi-amber-ink);
+    color: var(--tangi-status-warning);
   }
   /* The words can be selected (clicking a toast doesn't close it). */
   .tg-toast__words {
