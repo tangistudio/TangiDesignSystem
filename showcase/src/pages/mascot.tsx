@@ -27,6 +27,11 @@ function Scene({ scene, note }: { scene: Scene; note: string }) {
   );
 }
 
+/** The fruit friends in use (Figma "Tangi Studio Landing Page", Nov 22), in her order. */
+const FRIENDS = Object.entries(import.meta.glob("../../../assets/friends/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, url]) => [path.split("/").pop()!.replace(/^\d+-|\.svg$/g, ""), url] as const);
+
 export function Mascot() {
   return (
     <Page title="Tangis & friends">
@@ -39,21 +44,17 @@ export function Mascot() {
       </Section>
       <Section title="On their own">
         <div className="grid gap-4 sm:grid-cols-3">
-          <Example title="Big">
-            <div className="flex justify-center">
-              <TangiPair only="big" height={80} followPointer={false} />
-            </div>
-          </Example>
-          <Example title="Small">
-            <div className="flex justify-center">
-              <TangiPair only="small" height={64} followPointer={false} />
-            </div>
-          </Example>
-          <Example title="As another fruit">
-            <div className="flex justify-center">
-              <TangiPair fruit={AVATARS.find(([n]) => n === "pear")?.[1]} height={80} />
-            </div>
-          </Example>
+          {(
+            [
+              ["Big", <TangiPair key="b" only="big" height={80} followPointer={false} />],
+              ["Small", <TangiPair key="s" only="small" height={80} followPointer={false} />],
+              ["As another fruit", <TangiPair key="f" fruit={FRIENDS.find(([n]) => n === "pomegranate")?.[1]} height={80} followPointer={false} />],
+            ] as const
+          ).map(([title, pair]) => (
+            <Example key={title} title={title}>
+              <div className="flex h-24 items-end justify-center">{pair}</div>
+            </Example>
+          ))}
         </div>
       </Section>
       <Avatars />
@@ -97,11 +98,6 @@ export function AvatarKinds() {
     </Example>
   );
 }
-
-/** The fruit friends in use (Figma "Tangi Studio Landing Page", Nov 22), in her order. */
-const FRIENDS = Object.entries(import.meta.glob("../../../assets/friends/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, url]) => [path.split("/").pop()!.replace(/^\d+-|\.svg$/g, ""), url] as const);
 
 function Avatars() {
   return (
