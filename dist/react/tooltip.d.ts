@@ -12,5 +12,6 @@ export declare function Tooltip({ label, combo, children, className, style }: {
     className?: string;
     style?: CSSProperties;
 }): import("react").JSX.Element;
-/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one. */
+/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one.
+ *  `data-keys` adds the shortcut; on a labelled button, `data-keys` alone (no title) shows just the keys. */
 export declare function TitleTips(): import("react").JSX.Element | null;

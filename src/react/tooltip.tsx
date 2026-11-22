@@ -119,7 +119,8 @@ export function Tooltip({ label, combo, children, className, style }: { label: R
   );
 }
 
-/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one. */
+/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one.
+ *  `data-keys` adds the shortcut; on a labelled button, `data-keys` alone (no title) shows just the keys. */
 export function TitleTips() {
   const [tip, setTip] = useState<{ text: string; keys?: string; target: DOMRect }>();
   useEffect(() => {
@@ -135,15 +136,18 @@ export function TitleTips() {
       setTip((t) => (t && markHidden(), undefined));
     };
     const start = (target: EventTarget | null, delay: number) => {
-      const next = (target as Element | null)?.closest?.<HTMLElement>("[title]");
+      // A title, or just data-keys on a button that already says what it does (then the tip shows only the keys).
+      const next = (target as Element | null)?.closest?.<HTMLElement>("[title], [data-keys]");
       if (!next || next === el) return;
       restore();
-      const text = next.getAttribute("title");
-      if (!text) return;
-      el = next;
-      el.dataset.tgTitle = text;
-      el.removeAttribute("title");
+      const text = next.getAttribute("title") ?? "";
       const keys = next.dataset.keys || undefined;
+      if (!text && !keys) return;
+      el = next;
+      if (next.hasAttribute("title")) {
+        el.dataset.tgTitle = text;
+        el.removeAttribute("title");
+      }
       timer = window.setTimeout(() => el && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
     };
     const over = (e: PointerEvent) => start(e.target, tipDelay());
@@ -170,7 +174,7 @@ export function TitleTips() {
   }, []);
   return tip ? (
     <Floating target={tip.target}>
-      {tip.text}
+      {tip.text || null}
       {tip.keys && <TipKeys combo={tip.keys} />}
     </Floating>
   ) : null;

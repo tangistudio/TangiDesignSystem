@@ -85,7 +85,8 @@ export function Tooltip({ label, combo, children, className, style }) {
     useEffect(() => () => clearTimeout(timer.current), []);
     return (_jsxs("span", { ref: host, className: className, style: { display: "inline-flex", ...style }, onPointerEnter: () => show(tipDelay()), onPointerLeave: hide, onPointerDown: hide, onFocus: (e) => e.target.matches?.(":focus-visible") && show(0), onBlur: hide, children: [children, target && (_jsxs(Floating, { target: target, children: [label, combo && _jsx(TipKeys, { combo: combo })] }))] }));
 }
-/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one. */
+/** Mount once near the app root: every plain `title="…"` then shows the Tangi tooltip instead of the browser's grey one.
+ *  `data-keys` adds the shortcut; on a labelled button, `data-keys` alone (no title) shows just the keys. */
 export function TitleTips() {
     const [tip, setTip] = useState();
     useEffect(() => {
@@ -101,17 +102,20 @@ export function TitleTips() {
             setTip((t) => (t && markHidden(), undefined));
         };
         const start = (target, delay) => {
-            const next = target?.closest?.("[title]");
+            // A title, or just data-keys on a button that already says what it does (then the tip shows only the keys).
+            const next = target?.closest?.("[title], [data-keys]");
             if (!next || next === el)
                 return;
             restore();
-            const text = next.getAttribute("title");
-            if (!text)
+            const text = next.getAttribute("title") ?? "";
+            const keys = next.dataset.keys || undefined;
+            if (!text && !keys)
                 return;
             el = next;
-            el.dataset.tgTitle = text;
-            el.removeAttribute("title");
-            const keys = next.dataset.keys || undefined;
+            if (next.hasAttribute("title")) {
+                el.dataset.tgTitle = text;
+                el.removeAttribute("title");
+            }
             timer = window.setTimeout(() => el && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
         };
         const over = (e) => start(e.target, tipDelay());
@@ -136,5 +140,5 @@ export function TitleTips() {
             window.removeEventListener("scroll", restore, true);
         };
     }, []);
-    return tip ? (_jsxs(Floating, { target: tip.target, children: [tip.text, tip.keys && _jsx(TipKeys, { combo: tip.keys })] })) : null;
+    return tip ? (_jsxs(Floating, { target: tip.target, children: [tip.text || null, tip.keys && _jsx(TipKeys, { combo: tip.keys })] })) : null;
 }
