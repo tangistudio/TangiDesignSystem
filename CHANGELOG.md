@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **"Ask us to add it":** when a search finds something we don't have yet, the empty state's button says "Ask us to add it" in every app. Replace "Ask for it" or similar labels.
 - **`SearchField` clears in one click:** while it has text, a × at its end empties it (Escape too) and keeps focus; `onClear` runs after. A table's empty row never shows hover. Nothing to change in projects; delete any clear button of your own.
 - **Empty tables:** pass `<EmptyState inline … />` as `Table`'s `empty`; it sits in the table's frame under its headers. `EmptyState inline` now has a section-size title (was page-size). GUIDELINES: a sentence that ends in a link has no full stop. **Migration:** put table empty states in `Table empty`, and drop the full stop after a trailing link.
 - **`BlankFlagArt`:** a Tangi holding a blank flag, for a search with no match (94 px; ink with the leaf in the theme accent). SVG in `assets/illustrations/empty-states/`. **Migration:** use it as `EmptyState` `art` for a table or page search with no match.

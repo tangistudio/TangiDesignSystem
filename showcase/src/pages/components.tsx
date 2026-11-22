@@ -271,7 +271,7 @@ export function Cards() {
             { key: "s16", label: "16 px", align: "center", width: 80 },
             { key: "s48", label: "48 px", align: "center", width: 80 },
           ]}
-          empty={<EmptyState inline art={<BlankFlagArt />} title="No flag called “xyz”." action={<Button variant="primary">Ask for it</Button>} />}
+          empty={<EmptyState inline art={<BlankFlagArt />} title="No flag called “xyz”." action={<Button variant="primary">Ask us to add it</Button>} />}
         />
       </Example>
     </Page>
