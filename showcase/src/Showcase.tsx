@@ -62,7 +62,7 @@ const Icons = lazy(() => import("./pages/icons"));
 type Leaf = { id: string; label: string; page: ComponentType };
 /** A category in the menu (and a box on the home page). Opening one shows its pages. */
 type Area = { id: string; label: string; blurb: string; icon?: IconData; art?: string; section: Section; pages: Leaf[] };
-type Section = "Docs" | "Components" | "Brand";
+type Section = "Docs" | "Components" | "Visuals";
 
 const TANGI = "/tangi-small.svg";
 /** Several pages shown one after another, as one page. */
@@ -219,10 +219,10 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
-  { id: "friends", section: "Brand", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
+  { id: "friends", section: "Visuals", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
   {
     id: "illustrations",
-    section: "Brand",
+    section: "Visuals",
     label: "Illustrations",
     blurb: "Flat friends, clay scenes and drawings.",
     icon: Image01Icon,
@@ -233,7 +233,7 @@ const AREAS: Area[] = [
   },
   {
     id: "icons",
-    section: "Brand",
+    section: "Visuals",
     label: "Icons",
     blurb: "About 6,000 icons and our app icons.",
     icon: GridIcon,
@@ -244,8 +244,8 @@ const AREAS: Area[] = [
   },
 
 ];
-const SECTIONS: Section[] = ["Docs", "Brand", "Components"];
-const SECTION_ICON: Record<Section, IconData> = { Docs: BookOpen01Icon, Brand: PaintBoardIcon, Components: CursorPointer01Icon };
+const SECTIONS: Section[] = ["Docs", "Visuals", "Components"];
+const SECTION_ICON: Record<Section, IconData> = { Docs: BookOpen01Icon, Visuals: PaintBoardIcon, Components: CursorPointer01Icon };
 const href = (a: Area, p?: Leaf) => `#/${a.id}/${(p ?? a.pages[0]).id}`;
 const firstOf = (s: Section) => AREAS.find((a) => a.section === s)!;
 

@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: Brand is now Visuals** (Tangis, Illustrations, Icons). Section controls (the Library's style filter) sit on the right, in the middle of the section's title and line, like a page header's buttons. Nothing to change in projects.
 - **Showcase: Tangis page** shows the pair (together, big, small, centred) and their moves; the fruit friends moved to the Library under Flat. Nothing to change in projects.
 - **The fruit friends in use:** twelve friends from the Tangi Studio Figma, each with one name: Chef Tom, Tangi, Pom, Mel, Berry, Blu, Lemmy, Pumpkin, Peachy, Brock, Avo and Carrie ship in `assets/friends/`. The Tangis & friends page shows only these. The older set stays in `assets/avatars/` so nothing breaks. **Migration:** pick fruit friends from `assets/friends/`.
 - **Showcase Brand pages reorganised:** Tangis & friends (their moves, then the fruit friends; the unused Watch move is no longer shown), Illustrations (Library and Cast) and Icons (Icons and the new App icons page). The apps' icons ship in `assets/app-icons/`. The mascot pair is called the Tangis. Nothing to change in projects.

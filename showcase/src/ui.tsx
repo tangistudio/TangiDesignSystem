@@ -16,16 +16,19 @@ export function Page({ title, intro, children }: { title: string; intro?: ReactN
 }
 
 export function Section({ title, intro, actions, children }: { title?: string; intro?: ReactNode; actions?: ReactNode; children: ReactNode }) {
+  // Like PageHeader: a section's controls sit on the right, in the middle of its title and intro.
   return (
     <section>
-      {title && (
-        <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="tg-section-title">{title}</h2>
+      {(title || intro || actions) && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            {title && <h2 className="tg-section-title">{title}</h2>}
+            {intro && <p className="text-ink-dull mt-1 max-w-3xl text-sm">{intro}</p>}
+          </div>
           {actions}
         </div>
       )}
-      {intro && <p className="text-ink-dull mb-4 max-w-3xl text-sm">{intro}</p>}
-      <div className={title || intro ? "mt-4" : ""}>{children}</div>
+      <div>{children}</div>
     </section>
   );
 }

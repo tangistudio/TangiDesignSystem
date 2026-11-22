@@ -87,19 +87,24 @@ export function Illustrations() {
   const [filter, setFilter] = useState<Style | "all">("all");
   return (
     <Page title="Illustrations">
-      <Section title="Style" intro="Three styles, each with its job.">
+      <Section
+        title="Style"
+        intro="Three styles, each with its job."
+        actions={
+          <Segmented<Style | "all">
+            label="Style"
+            value={filter}
+            onChange={setFilter}
+            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
+          />
+        }
+      >
         <div className="grid gap-3 sm:grid-cols-3">
           {STYLES.map((st) => (
             <ExampleCard key={st.id} title={st.title} lines={st.lines} picture={st.picture()} />
           ))}
         </div>
       </Section>
-      <Segmented<Style | "all">
-        label="Style"
-        value={filter}
-        onChange={setFilter}
-        options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
-      />
       {(filter === "all" || filter === "flat") && <Avatars />}
       {(filter === "all" || filter === "drawing") && (
         <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
