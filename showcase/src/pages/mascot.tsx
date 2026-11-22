@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Avatar, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
+import { Avatar, SearchField, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
@@ -64,11 +64,12 @@ export function Mascot() {
 const COVER = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4bd99"/><stop offset="1" stop-color="#aa8dde"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="22" cy="24" r="10" fill="#fff" opacity=".35"/></svg>')}`;
 const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f6eadf"/><circle cx="32" cy="26" r="11" fill="#b49886"/><rect x="14" y="40" width="36" height="24" rx="12" fill="#b49886"/></svg>')}`;
 
-function AvatarKinds() {
+/** The Avatar component's kinds, shown on Content → Lists. */
+export function AvatarKinds() {
   const [playing, setPlaying] = useState(true);
   const pear = AVATARS.find(([n]) => n === "pear")?.[1] ?? "";
   return (
-    <Example>
+    <Example title="Avatar" note="A voice's picture: an AI cover, a photo, a fruit friend or an orb. Playing adds the glow." code={`<Avatar kind="fruit" src={pear} size={48} playing />`}>
       <div className="flex flex-wrap items-center gap-8 text-sm">
         {(
           [
@@ -101,9 +102,11 @@ function Avatars() {
   const [q, setQ] = useState("");
   const list = AVATARS.filter(([n]) => n.includes(q.toLowerCase()));
   return (
-    <Section title="Friends" intro={`${AVATARS.length} fruit and vegetable friends in the Tangis' style.`}>
-      <AvatarKinds />
-      <input className="tg-input max-w-xs" placeholder="Find a friend…" value={q} onChange={(e) => setQ(e.target.value)} />
+    <Section
+      title="Friends"
+      intro={`${AVATARS.length} fruit and vegetable friends in the Tangis' style.`}
+      actions={<SearchField aria-label="Find a friend" placeholder="Find a friend" value={q} onChange={(e) => setQ(e.target.value)} className="w-56" />}
+    >
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
         {list.map(([name, url]) => (
           <figure key={name} className="hover:bg-app-hover m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
