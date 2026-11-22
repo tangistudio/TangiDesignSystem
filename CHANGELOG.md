@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **The fruit friends in use:** twelve friends from the Tangi Studio Figma (tomato chef, orange, pomegranate, watermelon beach, strawberry picnic, blueberry pancakes, lemon lemonade, pumpkin witch, peach sundae, broccoli bird, avocado, carrot glasses) ship in `assets/friends/`. The Tangis & friends page shows only these. The older set stays in `assets/avatars/` so nothing breaks. **Migration:** pick fruit friends from `assets/friends/`.
 - **Showcase Brand pages reorganised:** Tangis & friends (their moves, then the fruit friends; the unused Watch move is no longer shown), Illustrations (Library and Cast) and Icons (Icons and the new App icons page). The apps' icons ship in `assets/app-icons/`. The mascot pair is called the Tangis. Nothing to change in projects.
 - **Doodles follow the theme:** the empty-state and tip doodles' one coloured part is now the theme's `accent` (was the brand tangerine), so it turns blue in Blue and so on. `--tg-art-accent` still overrides it. **Migration:** delete any `--tg-art-accent` you set to the theme accent.
 - **`PageHeader` actions are centred** on the title and its line (were level with the line). **Migration:** delete any local alignment on header buttons.

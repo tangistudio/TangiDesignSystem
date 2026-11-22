@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Avatar, SearchField, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
+import { Avatar, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
@@ -98,23 +98,22 @@ export function AvatarKinds() {
   );
 }
 
+/** The fruit friends in use (Figma "Tangi Studio Landing Page", Nov 22), in her order. */
+const FRIENDS = Object.entries(import.meta.glob("../../../assets/friends/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, url]) => [path.split("/").pop()!.replace(/^\d+-|\.svg$/g, ""), url] as const);
+
 function Avatars() {
-  const [q, setQ] = useState("");
-  const list = AVATARS.filter(([n]) => n.includes(q.toLowerCase()));
   return (
-    <Section
-      title="Friends"
-      intro={`${AVATARS.length} fruit and vegetable friends in the Tangis' style.`}
-      actions={<SearchField aria-label="Find a friend" placeholder="Find a friend" value={q} onChange={(e) => setQ(e.target.value)} className="w-56" />}
-    >
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
-        {list.map(([name, url]) => (
-          <figure key={name} className="hover:bg-app-hover m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
-            <img src={url} alt={name} width={64} height={64} />
-            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name}</figcaption>
+    <Section title="Friends">
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+        {FRIENDS.map(([name, url]) => (
+          <figure key={name} className="m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
+            <img src={url} alt={name} width={72} height={72} />
+            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name.replace(/-/g, " ")}</figcaption>
           </figure>
         ))}
       </div>
-      </Section>
+    </Section>
   );
 }
