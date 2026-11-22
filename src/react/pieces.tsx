@@ -21,7 +21,7 @@ import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
-import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 
 const Hourglass = icon(HourglassIcon, "Hourglass");
@@ -751,10 +751,11 @@ export type ModelOption = { id: string; name: string; by?: string; size?: string
 /** A titled part of a second level; a `disabled` group's rows are greyed and can't be picked ("Coming soon"). */
 export type ModelGroup = { title?: ReactNode; options: ModelOption[]; disabled?: boolean };
 
-const FLYOUT_GAP = 16;
+/** The same 8 px as a menu from its trigger, so the second level reads as attached to its row. */
+const FLYOUT_GAP = GAP;
 
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
- *  room. Its ::before bridges the 16 px gap so moving across it doesn't close it. */
+ *  room. Its ::before bridges the gap so moving across it doesn't close it. */
 function Flyout({ row, label, width, children }: { row: { current: HTMLElement | null }; label: string; width: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<CSSProperties>({ visibility: "hidden" });
@@ -833,7 +834,7 @@ function QualityRow({
             {o.cost != null && !o.disabled && <span className="tg-menu__cost">{o.cost}</span>}
           </>
         }
-        caret={hasLevel && !picked}
+        caret={hasLevel}
         onClick={onClick}
       >
         {o.title}
@@ -870,7 +871,7 @@ function QualityRow({
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
  *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
- *  `PersonalUse`. The picked row shows the tick; the others a ›. */
+ *  `PersonalUse`. The picked row shows the tick and the ›, like every row with a second level. */
 export const QualityMenu = forwardRef<
   HTMLDivElement,
   {

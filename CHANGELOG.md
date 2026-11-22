@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Menus with a second level:** every row that opens one shows the ›, the picked row too (tick, then ›), and the second level opens 8 px from the menu (was 16), the same gap as a menu from its trigger. Nothing to change in projects.
 - **Settings card: a line between every two things** on it, custom blocks too (was only between `SettingsRow`s). `SettingsRow stacked` puts a wide control (tiles) under its label. **`Switch` ignores form plugins:** Tailwind forms drew a border and a check mark on it; it now resets those. **Migration:** use `SettingsRow stacked` for tile pickers in settings and replace any home-made toggle with `Switch`.
 - **`shadow-bar`:** a third elevation level for a bar that floats over content all the time (the dock, a clip bar): a little more lift than `shadow-float`, less than the old dock shadow. Tailwind `shadow-bar`. **Migration:** docks and always-on floating bars use `shadow-bar`.
 - **`TitleTips` shows keys-only tips:** an element with `data-keys` and no `title` gets a tip with just its shortcut (a labelled rail button: ⌘1). `tooltip-length` now reads `title` only on HTML elements, so component headings (`Card title`, `Dialog title`) don't count. **Migration:** on labelled buttons, drop `title` and keep `data-keys`.

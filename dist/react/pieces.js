@@ -8,7 +8,7 @@ import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
-import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 const Hourglass = icon(HourglassIcon, "Hourglass");
 /** One colour theme as a tiny window: a top bar, a card with two lines, the soft dot beside the strong button.
@@ -307,9 +307,10 @@ export function ColonMenu({ items, active = 0, onActive, onPick, className }) {
 export function PersonalUse({ note = "Free for personal use only." }) {
     return (_jsx(Tooltip, { label: note, children: _jsx("span", { className: "tg-personal-use", role: "img", "aria-label": note, children: _jsx(Info, { size: 18 }) }) }));
 }
-const FLYOUT_GAP = 16;
+/** The same 8 px as a menu from its trigger, so the second level reads as attached to its row. */
+const FLYOUT_GAP = GAP;
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
- *  room. Its ::before bridges the 16 px gap so moving across it doesn't close it. */
+ *  room. Its ::before bridges the gap so moving across it doesn't close it. */
 function Flyout({ row, label, width, children }) {
     const ref = useRef(null);
     const [pos, setPos] = useState({ visibility: "hidden" });
@@ -346,13 +347,13 @@ function Flyout({ row, label, width, children }) {
 function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWidth, onEnter, onClick, onPickModel, }) {
     const row = useRef(null);
     const picked = o.id === value && !o.disabled;
-    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel && !picked, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title && _jsx(MenuTitle, { children: g.title }), g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
+    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title && _jsx(MenuTitle, { children: g.title }), g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
 }
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
  *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
- *  `PersonalUse`. The picked row shows the tick; the others a ›. */
+ *  `PersonalUse`. The picked row shows the tick and the ›, like every row with a second level. */
 export const QualityMenu = forwardRef(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth = 320, className, style }, ref) {
     const [peek, setPeek] = useState();
     const shown = open ?? peek;

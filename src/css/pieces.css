@@ -772,7 +772,7 @@
     top: 0;
     right: 100%;
     bottom: 0;
-    width: 16px;
+    width: 8px;
     content: "";
   }
   .tg-quality__flyout[data-side="left"]::before {
@@ -858,9 +858,8 @@
   .tg-menu-pair {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 8px;
   }
-  /* A licence limit on one option: a small chip that says it, not a lone warning icon. */
   /* A licence limit: a quiet info icon; the words are in its tooltip. */
   .tg-personal-use {
     display: inline-flex;

@@ -266,7 +266,7 @@ export type ModelGroup = {
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
  *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
- *  `PersonalUse`. The picked row shows the tick; the others a ›. */
+ *  `PersonalUse`. The picked row shows the tick and the ›, like every row with a second level. */
 export declare const QualityMenu: import("react").ForwardRefExoticComponent<{
     options: QualityOption[];
     value?: string;
