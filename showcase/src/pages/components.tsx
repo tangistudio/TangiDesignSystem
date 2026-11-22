@@ -429,14 +429,13 @@ function FieldPickerExample() {
 
 function PickerExample() {
   const [mic, setMic] = useState("default");
-  const [named, setNamed] = useState(false);
   const [mood, setMood] = useState("all");
-  const mics = named ? ["MacBook Pro Microphone", "AirPods Pro"] : ["Microphone 1", "Microphone 2"];
+  const mics = ["MacBook Pro Microphone", "AirPods Pro"];
   return (
     <Example
       title="Picker" use="Choosing one of many." avoid="Two or three choices. Use segmented."
       note="Choose one of many. Use it instead of the browser's select. Outline when it sits straight on the page."
-      code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]}\n  footer={(close) => (\n    <button className="tg-picker__action" onClick={() => reveal().then(close)}>\n      Show mic names<small>Asks your Mac to let Tangi use the mic once.</small>\n    </button>\n  )} />`}
+      code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]} />`}
     >
       <div className="flex flex-wrap items-center gap-8">
         <div className="flex items-center gap-3 text-sm">
@@ -448,16 +447,6 @@ function PickerExample() {
             options={[{ value: "default", label: "System default" }, ...mics.map((m, i) => ({ value: `m${i}`, label: m }))]}
             className="max-w-64"
             menuWidth={288}
-            footer={
-              named
-                ? undefined
-                : (close) => (
-                    <button type="button" className="tg-picker__action" onClick={() => (setNamed(true), close())}>
-                      Show mic names
-                      <small>Asks your Mac to let Tangi use the mic once.</small>
-                    </button>
-                  )
-            }
           />
         </div>
         <Picker

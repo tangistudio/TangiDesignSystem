@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Ask for permissions when they're needed** (GUIDELINES): e.g. the mic list asks for the mic the first time it opens, instead of a "Show mic names" button. A "no" keeps the app working with no problem shown. **Migration:** replace any "allow" or "show names" step with asking at the moment it's used.
 - **Picker footer action is a secondary button.** `tg-picker__action` (e.g. "New voice") is now a full-width secondary button, like `PopoverFooter`'s, instead of orange text. A `<small>` hint (in `ink-dull`, so it reads on the button's fill in dark) still fits under the label, but leave it out where the label says enough. Nothing to change in projects.
 - **Two-line toasts hug their words.** When a toast's two sentences need two lines, the second starts on its own line and the toast is only as wide as the longer sentence (no empty strip on the right). `Toast` does it for plain-text words; `ToastSentences` is exported for apps that build their own toast words. **Migration:** delete your own sentence-splitting toast code and pass the text to `Toast`, or wrap it in `ToastSentences`.
 - **Picker: a folding group title** now looks like every menu title (13 px, `ink-faint`, weight 600), the same as a group that doesn't fold. It was 16 px. **Migration:** delete any local override on `.tg-picker__fold`.
