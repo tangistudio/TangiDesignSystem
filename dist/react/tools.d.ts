@@ -59,11 +59,12 @@ export declare function StatusItem({ icon: I, tone, children, onClick, title }: 
     title?: string;
 }): import("react").JSX.Element;
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
+/** `align`: left for words and things of different widths, center for one same-size thing per cell (a flag, an icon), right for numbers you compare. */
 export type Column<R> = {
     key: string;
     label: ReactNode;
     width?: number | string;
-    align?: "left" | "right";
+    align?: "left" | "center" | "right";
     mono?: boolean;
     wrap?: boolean;
     render?: (row: R) => ReactNode;

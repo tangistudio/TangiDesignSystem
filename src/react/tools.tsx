@@ -251,7 +251,8 @@ export function StatusItem({ icon: I, tone, children, onClick, title }: { icon?:
 // ---------- Table, log levels, highlight ----------
 
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
-export type Column<R> = { key: string; label: ReactNode; width?: number | string; align?: "left" | "right"; mono?: boolean; wrap?: boolean; render?: (row: R) => ReactNode };
+/** `align`: left for words and things of different widths, center for one same-size thing per cell (a flag, an icon), right for numbers you compare. */
+export type Column<R> = { key: string; label: ReactNode; width?: number | string; align?: "left" | "center" | "right"; mono?: boolean; wrap?: boolean; render?: (row: R) => ReactNode };
 
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
 export function Table<R>({
@@ -305,7 +306,7 @@ export function Table<R>({
                 onKeyDown={onRowClick && ((e) => e.key === "Enter" && onRowClick(r))}
               >
                 {columns.map((c) => (
-                  <td key={c.key} style={{ textAlign: c.align }} data-mono={c.mono || undefined} data-wrap={c.wrap || undefined}>
+                  <td key={c.key} style={{ textAlign: c.align, fontVariantNumeric: c.align === "right" ? "tabular-nums" : undefined }} data-mono={c.mono || undefined} data-wrap={c.wrap || undefined}>
                     {c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}
                   </td>
                 ))}
