@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Two-line toasts hug their words.** When a toast's two sentences need two lines, the second starts on its own line and the toast is only as wide as the longer sentence (no empty strip on the right). `Toast` does it for plain-text words; `ToastSentences` is exported for apps that build their own toast words. **Migration:** delete your own sentence-splitting toast code and pass the text to `Toast`, or wrap it in `ToastSentences`.
+- **Picker: a folding group title** now looks like every menu title (13 px, `ink-faint`, weight 600), the same as a group that doesn't fold. It was 16 px. **Migration:** delete any local override on `.tg-picker__fold`.
+- **Empty-state doodles:** their leaf and sparkle colour can be changed with `--tg-art-accent` (default `accent-bright`, the brand tangerine). Being tried: the theme's `accent`.
 - **Step flows pattern** in GUIDELINES: a quiet Home link at the top centre leaves the flow, Back beside the main button goes one step back (as in Tangi Voice's first run). Nothing to change in projects.
 - **Showcase: Type page tidied.** App fonts (the Mac / Windows / Linux table) come first, then one row of cards for the fonts the package ships (Bricolage Grotesque, DM Sans, Pangolin). Nothing to change in projects.
 - **Showcase: Voice & words regrouped** into Less text, Tone, Messages and Punctuation. Every rule is a title, one line and a Say / Not example. Nothing to change in projects.

@@ -1875,7 +1875,8 @@
     border: 0;
     border-radius: var(--tangi-radius-lg);
     background: transparent;
-    font: inherit;
+    /* Only the family: the title's size and weight (tg-menu__title) must win, like a group that doesn't fold. */
+    font-family: inherit;
     cursor: pointer;
   }
   .tg-picker__fold:hover {

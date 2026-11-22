@@ -26,6 +26,13 @@ export declare function Toast({ kind, icon, action, onClose, className, children
     className?: string;
     children: ReactNode;
 }): import("react").JSX.Element;
+/**
+ * What happened, then what to do: when a toast needs two lines, the second starts with the second sentence, and the
+ * toast is only as wide as the longer sentence (no empty strip on the right). Toast does this for plain-text words.
+ */
+export declare function ToastSentences({ text }: {
+    text: string;
+}): import("react").JSX.Element;
 /** Shows a toast in <Toaster />. Prefer notify(id, …) from your app's message catalog over calling this directly. */
 /** Default stay: problems until closed, heads-up 8 s, done 4 s (6 s with an action), information 4 s. */
 export declare const toastDuration: (kind: ToastKind, action?: ToastAction) => number;

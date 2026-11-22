@@ -1,4 +1,4 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Button, cx } from "./components.js";
@@ -12,7 +12,25 @@ const ICONS = { success: CheckCircle, error: WarningCircle, "heads-up": Warning 
 export function Toast({ kind = "info", icon, action, onClose, className, children, }) {
     const showIcon = icon ?? toastWantsIcon(kind, children);
     const I = kind === "info" ? null : ICONS[kind];
-    return (_jsxs("div", { role: kind === "error" ? "alert" : "status", className: cx("tg-toast", className), "data-kind": kind, children: [showIcon && I && (_jsx("span", { className: "tg-toast__icon", children: _jsx(I, {}) })), _jsx("span", { className: "tg-toast__words", children: children }), action && (_jsx(Button, { size: "sm", className: "tg-toast__action", onClick: () => (action.onClick(), onClose?.()), children: action.label })), onClose && (_jsx("button", { type: "button", className: "tg-toast__close", "aria-label": "Close", title: "Close", onClick: onClose, children: _jsx(X, { size: 14 }) }))] }));
+    return (_jsxs("div", { role: kind === "error" ? "alert" : "status", className: cx("tg-toast", className), "data-kind": kind, children: [showIcon && I && (_jsx("span", { className: "tg-toast__icon", children: _jsx(I, {}) })), _jsx("span", { className: "tg-toast__words", children: typeof children === "string" ? _jsx(ToastSentences, { text: children }, children) : children }), action && (_jsx(Button, { size: "sm", className: "tg-toast__action", onClick: () => (action.onClick(), onClose?.()), children: action.label })), onClose && (_jsx("button", { type: "button", className: "tg-toast__close", "aria-label": "Close", title: "Close", onClick: onClose, children: _jsx(X, { size: 14 }) }))] }));
+}
+/**
+ * What happened, then what to do: when a toast needs two lines, the second starts with the second sentence, and the
+ * toast is only as wide as the longer sentence (no empty strip on the right). Toast does this for plain-text words.
+ */
+export function ToastSentences({ text }) {
+    const parts = text.match(/^(.+?[.!?\u2026])\s+(\S[\s\S]*)$/);
+    const first = useRef(null);
+    const second = useRef(null);
+    const [stacked, setStacked] = useState(false);
+    useLayoutEffect(() => {
+        if (!stacked && first.current && second.current && second.current.offsetTop > first.current.offsetTop)
+            setStacked(true);
+    }, [stacked]);
+    if (!parts)
+        return _jsx(_Fragment, { children: text });
+    const style = stacked ? { display: "block" } : { display: "inline-block", maxWidth: "100%" };
+    return (_jsxs(_Fragment, { children: [_jsx("span", { ref: first, style: style, children: parts[1] }), " ", _jsx("span", { ref: second, style: style, children: parts[2] })] }));
 }
 let items = [];
 let nextId = 1;

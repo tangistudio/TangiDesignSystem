@@ -49,7 +49,7 @@ export function Toast({
           <I />
         </span>
       )}
-      <span className="tg-toast__words">{children}</span>
+      <span className="tg-toast__words">{typeof children === "string" ? <ToastSentences key={children} text={children} /> : children}</span>
       {action && (
         <Button size="sm" className="tg-toast__action" onClick={() => (action.onClick(), onClose?.())}>
           {action.label}
@@ -61,6 +61,27 @@ export function Toast({
         </button>
       )}
     </div>
+  );
+}
+
+/**
+ * What happened, then what to do: when a toast needs two lines, the second starts with the second sentence, and the
+ * toast is only as wide as the longer sentence (no empty strip on the right). Toast does this for plain-text words.
+ */
+export function ToastSentences({ text }: { text: string }) {
+  const parts = text.match(/^(.+?[.!?\u2026])\s+(\S[\s\S]*)$/);
+  const first = useRef<HTMLSpanElement>(null);
+  const second = useRef<HTMLSpanElement>(null);
+  const [stacked, setStacked] = useState(false);
+  useLayoutEffect(() => {
+    if (!stacked && first.current && second.current && second.current.offsetTop > first.current.offsetTop) setStacked(true);
+  }, [stacked]);
+  if (!parts) return <>{text}</>;
+  const style = stacked ? { display: "block" } : { display: "inline-block", maxWidth: "100%" };
+  return (
+    <>
+      <span ref={first} style={style}>{parts[1]}</span> <span ref={second} style={style}>{parts[2]}</span>
+    </>
   );
 }
 
