@@ -48,7 +48,7 @@ export function Mascot() {
             [
               ["Big", <TangiPair key="b" only="big" height={80} followPointer={false} />],
               ["Small", <TangiPair key="s" only="small" height={80} followPointer={false} />],
-              ["As another fruit", <TangiPair key="f" fruit={FRIENDS.find(([n]) => n === "pomegranate")?.[1]} height={80} followPointer={false} />],
+              ["As another fruit", <TangiPair key="f" fruit={FRIENDS.find(([n]) => n === "pom")?.[1]} height={80} followPointer={false} />],
             ] as const
           ).map(([title, pair]) => (
             <Example key={title} title={title}>
@@ -106,7 +106,7 @@ function Avatars() {
         {FRIENDS.map(([name, url]) => (
           <figure key={name} className="m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
             <img src={url} alt={name} width={72} height={72} />
-            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name.replace(/-/g, " ")}</figcaption>
+            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}</figcaption>
           </figure>
         ))}
       </div>
