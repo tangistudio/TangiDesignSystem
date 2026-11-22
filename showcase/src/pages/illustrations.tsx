@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, TangiPair, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
+import { Avatars } from "./mascot";
 import { Page, Section } from "../ui";
 
 // The tips' ink and colour halves and the empty-state SVGs only make sense put together, so they show as the doodles below.
@@ -32,7 +33,7 @@ const sample = (src?: string, cls = "") => src && <img src={src} alt="" classNam
 
 /** The three picture styles (Nov 21), in the same card as Principles and Voice & words. */
 const STYLES: { id: Style; title: string; lines: [string, string]; picture: () => React.ReactNode }[] = [
-  { id: "flat", title: "Flat", lines: ["The Tangis, friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
+  { id: "flat", title: "Flat", lines: ["The Tangis, their friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
   { id: "3d", title: "Soft 3D, like clay", lines: ["Illustrations and scenes.", "Peel texture and gentle light."], picture: () => sample(pic("illustrations/tangi-pair-3d.png")) },
   { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one theme-colour touch."], picture: () => <ClipJarArt height={80} /> },
 ];
@@ -99,7 +100,7 @@ export function Illustrations() {
         onChange={setFilter}
         options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
       />
-      {filter === "flat" && <p className="text-ink-dull text-sm">The flat pieces live on their own pages: Tangis & friends and Icons.</p>}
+      {(filter === "all" || filter === "flat") && <Avatars />}
       {(filter === "all" || filter === "drawing") && (
         <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
           <div className="grid gap-3 sm:grid-cols-3">

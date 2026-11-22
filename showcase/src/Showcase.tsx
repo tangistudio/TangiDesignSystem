@@ -219,12 +219,12 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
-  { id: "friends", section: "Brand", label: "Tangis & friends", blurb: "The Tangis, their moves and their fruit friends.", art: TANGI, pages: [{ id: "mascot", label: "Tangis & friends", page: Mascot }] },
+  { id: "friends", section: "Brand", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
   {
     id: "illustrations",
     section: "Brand",
     label: "Illustrations",
-    blurb: "Clay scenes and drawings.",
+    blurb: "Flat friends, clay scenes and drawings.",
     icon: Image01Icon,
     pages: [
       { id: "illustrations", label: "Library", page: Illustrations },

@@ -18,7 +18,7 @@ function Scene({ scene, note }: { scene: Scene; note: string }) {
   const t0 = useRef(performance.now());
   return (
     <div className="ds-card text-center">
-      <div className="ds-card__stage h-36 place-items-center">
+      <div className="ds-card__stage flex h-36 items-center justify-center">
         <TangiPair scene={scene} height={88} getLevel={() => 0.5 + 0.5 * Math.sin((performance.now() - t0.current) / 180)} />
       </div>
       <div className="ds-card__body text-sm font-medium">{scene[0].toUpperCase() + scene.slice(1)}</div>
@@ -34,7 +34,23 @@ const FRIENDS = Object.entries(import.meta.glob("../../../assets/friends/*.svg",
 
 export function Mascot() {
   return (
-    <Page title="Tangis & friends">
+    <Page title="Tangis">
+      <Section title="The pair">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {(
+            [
+              ["Together", <TangiPair key="t" height={88} followPointer={false} />],
+              ["Big", <TangiPair key="b" only="big" height={88} followPointer={false} />],
+              ["Small", <TangiPair key="s" only="small" height={88} followPointer={false} />],
+            ] as const
+          ).map(([title, pair]) => (
+            <div key={title} className="ds-card text-center">
+              <div className="ds-card__stage flex h-36 items-center justify-center">{pair}</div>
+              <div className="ds-card__body text-sm font-medium">{title}</div>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section title="Moves">
         <div className="grid gap-4 sm:grid-cols-3">
           {SCENES.map(([s, n]) => (
@@ -42,22 +58,6 @@ export function Mascot() {
           ))}
         </div>
       </Section>
-      <Section title="On their own">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {(
-            [
-              ["Big", <TangiPair key="b" only="big" height={80} followPointer={false} />],
-              ["Small", <TangiPair key="s" only="small" height={80} followPointer={false} />],
-              ["As another fruit", <TangiPair key="f" fruit={FRIENDS.find(([n]) => n === "pom")?.[1]} height={80} followPointer={false} />],
-            ] as const
-          ).map(([title, pair]) => (
-            <Example key={title} title={title}>
-              <div className="flex h-24 items-end justify-center">{pair}</div>
-            </Example>
-          ))}
-        </div>
-      </Section>
-      <Avatars />
     </Page>
   );
 }
@@ -99,7 +99,9 @@ export function AvatarKinds() {
   );
 }
 
-function Avatars() {
+
+/** The fruit friends, for the Library's Flat style. */
+export function Avatars() {
   return (
     <Section title="Friends">
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
