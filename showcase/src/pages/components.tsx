@@ -37,6 +37,7 @@ import {
   Switch,
   TangiPair,
   Textarea,
+  Table,
   Tile,
   Waveform,
   Option,
@@ -74,89 +75,63 @@ import { AvatarKinds } from "./mascot";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
-const KINDS: { v: "primary" | "secondary" | "outline" | "ghost" | "link" | "danger"; name: string; use: string; label: string; icon: ReactNode }[] = [
-  { v: "primary", name: "Primary", use: "The one next step on a screen. Stop recording too.", label: "Start recording", icon: <Microphone /> },
+type Kind = { v: "primary" | "secondary" | "outline" | "ghost" | "link" | "danger"; name: string; use: string; label: string; icon: ReactNode };
+const KINDS: Kind[] = [
+  { v: "primary", name: "Primary", use: "The one main action.", label: "Start recording", icon: <Microphone /> },
   { v: "secondary", name: "Secondary", use: "Everything else.", label: "Go back", icon: <ArrowLeft /> },
-  { v: "outline", name: "Outline", use: "A quieter choice straight on the page.", label: "Export", icon: <DownloadSimple /> },
-  { v: "ghost", name: "Ghost", use: "Toolbars and icon buttons, where many sit together.", label: "Rename", icon: <PencilSimple /> },
-  { v: "link", name: "Link", use: "An action inside a sentence.", label: "Open settings", icon: null },
+  { v: "outline", name: "Outline", use: "A quieter choice on the page.", label: "Export", icon: <DownloadSimple /> },
+  { v: "ghost", name: "Ghost", use: "Icon buttons in a toolbar.", label: "Rename", icon: <PencilSimple /> },
+  { v: "link", name: "Link", use: "An action in a sentence.", label: "Open settings", icon: null },
   { v: "danger", name: "Danger", use: "Deleting, in a confirm.", label: "Delete", icon: <Trash /> },
+];
+const kindColumns = [
+  {
+    key: "kind",
+    label: "Kind",
+    width: 230,
+    render: (k: Kind) => (
+      <div>
+        <div>{k.name}</div>
+        <div className="text-ink-dull text-xs font-normal">{k.use}</div>
+      </div>
+    ),
+  },
+  { key: "plain", label: "Plain", width: 200, render: (k: Kind) => <Button variant={k.v}>{k.label}</Button> },
+  { key: "icon", label: "With an icon", width: 220, render: (k: Kind) => k.icon && <Button variant={k.v}>{k.icon} {k.label}</Button> },
+  { key: "off", label: "Disabled", render: (k: Kind) => <Button variant={k.v} disabled>{k.label}</Button> },
+];
+
+const SIZES: { size: "lg" | "md" | "sm" | "xs"; icon: "icon-lg" | "icon" | "icon-sm" | "icon-xs"; label: string; px: number }[] = [
+  { size: "lg", icon: "icon-lg", label: "Large", px: 36 },
+  { size: "md", icon: "icon", label: "Medium", px: 34 },
+  { size: "sm", icon: "icon-sm", label: "Small", px: 30 },
+  { size: "xs", icon: "icon-xs", label: "Extra small", px: 24 },
 ];
 
 export function Buttons() {
   return (
-    <Page title="Buttons" intro="Flat pills. One primary per screen.">
+    <Page title="Buttons">
       <Section title="Kinds">
-        <div className="divide-app-line border-app-line divide-y rounded-3xl border">
-          {KINDS.map((k) => (
-            <div key={k.v} className="grid items-center gap-4 px-5 py-4 md:grid-cols-[200px_1fr]">
-              <div>
-                <div className="text-sm font-semibold">{k.name}</div>
-                <div className="text-ink-dull text-xs">{k.use}</div>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Button variant={k.v}>{k.label}</Button>
-                {k.icon && (
-                  <Button variant={k.v}>
-                    {k.icon} {k.label}
-                  </Button>
-                )}
-                <Button variant={k.v} disabled>
-                  {k.label}
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="text-ink-dull mt-3 text-sm">Each kind comes plain, with an icon and disabled. There are no other kinds.</p>
+        <Table label="Button kinds" columns={kindColumns} rows={KINDS} rowKey={(k) => k.v} />
       </Section>
 
-      <Example
-        title="Icon before or after"
-        note="Before the words by default. After only for an arrow or caret that means next or opens."
-        code={`<Button variant="primary"><Microphone /> Start recording</Button>\n<Button variant="primary">Make it <ArrowRight /></Button>`}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="primary">
-            <Microphone /> Start recording
-          </Button>
-          <Button>
-            <Copy /> Copy path
-          </Button>
-          <Button variant="primary">
-            Make it <ArrowRight />
-          </Button>
-          <Button variant="outline">
-            Next <ArrowRight />
-          </Button>
-        </div>
-      </Example>
-
-      <Example title="Sizes" code={`<Button size="lg" />  // default, 36 px\n<Button size="md" />  // 34  <Button size="sm" />  // 30  <Button size="xs" />  // 24\n<Button size="icon-xs | icon-sm | icon | icon-lg" aria-label="…" />  // 24, 28, 30, 38`}>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button>Large</Button>
-          <Button size="md">Medium</Button>
-          <Button size="sm">Small</Button>
-          <Button size="xs">Extra small</Button>
-          <Button size="icon-lg" aria-label="Play">
-            <Play />
-          </Button>
-          <Button size="icon" aria-label="Play">
-            <Play />
-          </Button>
-          <Button size="icon-sm" aria-label="Play">
-            <Play />
-          </Button>
-          <Button size="icon-xs" aria-label="Play">
-            <Play />
-          </Button>
-        </div>
-      </Example>
+      <Section title="Sizes">
+        <Table
+          label="Button sizes"
+          rows={SIZES}
+          rowKey={(r) => r.size}
+          columns={[
+            { key: "size", label: "Size", width: 230, render: (r) => <div>{r.label}<div className="text-ink-dull text-xs font-normal">{r.px} px</div></div> },
+            { key: "text", label: "With words", width: 200, render: (r) => <Button size={r.size}>{r.label}</Button> },
+            { key: "icon", label: "Icon only", render: (r) => <Button size={r.icon} aria-label="Play"><Play /></Button> },
+          ]}
+        />
+      </Section>
 
       <Section title="In context">
         <div className="grid gap-4 md:grid-cols-2">
-          <Example title="Two buttons together" note="The main one last, on the right. The other one first." use="Dialogs, pop-ups and the end of a form." code={`<Button>Later</Button>\n<Button variant="primary">Update now</Button>`}>
-            <div className="flex min-h-40 items-end justify-end">
+          <Example title="Two buttons together" note="The other one first, the main one last.">
+            <div className="flex min-h-40 items-center justify-center">
               <div className="bg-app-box w-80 rounded-3xl p-5">
                 <div className="font-semibold">A new Tangi Voice is ready</div>
                 <div className="text-ink-dull mt-1 text-sm">It takes a minute and keeps your voices.</div>
@@ -167,9 +142,19 @@ export function Buttons() {
               </div>
             </div>
           </Example>
-          <Example title="Ghost in a toolbar" use="Many small actions side by side." avoid="The main action. Use primary." code={`<Button size="icon" variant="ghost" aria-label="Copy"><Copy /></Button>`}>
-            <div className="bg-app-box flex min-h-40 flex-col justify-center rounded-3xl p-4">
-              <div className="flex items-center gap-3">
+          <Example title="Icon before or after" note="Before the words. After only for an arrow that means next.">
+            <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
+              <Button variant="primary">
+                <Microphone /> Start recording
+              </Button>
+              <Button variant="primary">
+                Make it <ArrowRight />
+              </Button>
+            </div>
+          </Example>
+          <Example title="Ghost in a toolbar" note="Many small actions side by side.">
+            <div className="flex min-h-40 items-center justify-center">
+              <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
                 <Button size="icon" aria-label="Play">
                   <Play />
                 </Button>
@@ -189,19 +174,8 @@ export function Buttons() {
               </div>
             </div>
           </Example>
-          <Example title="Link in a sentence" use="An action that reads like part of the text." code={`Your Mac is full. <Button variant="link">Open settings</Button>`}>
-            <p className="text-ink-dull text-sm">
-              Your Mac is almost full. <Button variant="link">Open settings</Button>
-            </p>
-          </Example>
-          <Example
-            title="Button group"
-            use="A few separate actions on the same thing."
-            avoid="Picking one of a few. Use a segmented control."
-            code={`<ButtonGroup>\n  <Button variant="outline">Archive</Button>\n  <Button variant="outline">Report</Button>\n  <Button variant="outline">Snooze</Button>\n</ButtonGroup>`}
-          >
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-ink-dull text-sm">3 clips picked</span>
+          <Example title="Button group" note="A few actions on the same thing.">
+            <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
               <ButtonGroup>
                 <Button variant="outline">
                   <DownloadSimple /> Export
@@ -215,6 +189,15 @@ export function Buttons() {
               </ButtonGroup>
             </div>
           </Example>
+          <div className="md:col-span-2">
+          <Example title="Link in a sentence" note="An action that reads as part of the text.">
+            <div className="flex min-h-24 items-center justify-center">
+              <p className="text-ink-dull m-0 text-sm">
+                Your Mac is almost full. <Button variant="link">Open settings</Button>
+              </p>
+            </div>
+          </Example>
+          </div>
         </div>
       </Section>
     </Page>
