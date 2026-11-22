@@ -6,9 +6,10 @@ import { cx } from "./components.js";
 export function SettingsGroup({ title, description, children, className }) {
     return (_jsxs("section", { className: cx("tg-settings", className), children: [(title || description) && (_jsxs("header", { className: "tg-settings__header", children: [title && _jsx("h2", { className: "tg-settings__title", children: title }), description && _jsx("p", { className: "tg-settings__description", children: description })] })), _jsx("div", { className: "tg-settings__card", children: children })] }));
 }
-/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two. */
-export function SettingsRow({ label, hint, children, htmlFor, className }) {
-    return (_jsxs("div", { className: cx("tg-settings__row", className), children: [_jsxs("div", { className: "tg-settings__text", children: [htmlFor ? (_jsx("label", { htmlFor: htmlFor, className: "tg-settings__label", children: label })) : (_jsx("div", { className: "tg-settings__label", children: label })), hint && _jsx("div", { className: "tg-settings__hint", children: hint })] }), children && _jsx("div", { className: "tg-settings__control", children: children })] }));
+/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two.
+ *  `stacked` puts a wide control (theme or layout tiles) under the label instead. */
+export function SettingsRow({ label, hint, children, htmlFor, stacked = false, className }) {
+    return (_jsxs("div", { className: cx("tg-settings__row", stacked && "tg-settings__row--stacked", className), children: [_jsxs("div", { className: "tg-settings__text", children: [htmlFor ? (_jsx("label", { htmlFor: htmlFor, className: "tg-settings__label", children: label })) : (_jsx("div", { className: "tg-settings__label", children: label })), hint && _jsx("div", { className: "tg-settings__hint", children: hint })] }), children && _jsx("div", { className: "tg-settings__control", children: children })] }));
 }
 const rovingKeys = (e, items, current, pick, vertical = false) => {
     const i = items.indexOf(current);

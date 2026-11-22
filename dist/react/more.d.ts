@@ -7,12 +7,14 @@ export declare function SettingsGroup({ title, description, children, className 
     children: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
-/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two. */
-export declare function SettingsRow({ label, hint, children, htmlFor, className }: {
+/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two.
+ *  `stacked` puts a wide control (theme or layout tiles) under the label instead. */
+export declare function SettingsRow({ label, hint, children, htmlFor, stacked, className }: {
     label: ReactNode;
     hint?: ReactNode;
     children?: ReactNode;
     htmlFor?: string;
+    stacked?: boolean;
     className?: string;
 }): import("react").JSX.Element;
 export type Tab<T extends string> = {

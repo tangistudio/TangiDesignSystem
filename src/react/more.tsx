@@ -18,10 +18,11 @@ export function SettingsGroup({ title, description, children, className }: { tit
   );
 }
 
-/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two. */
-export function SettingsRow({ label, hint, children, htmlFor, className }: { label: ReactNode; hint?: ReactNode; children?: ReactNode; htmlFor?: string; className?: string }) {
+/** One setting: a label and a short hint on the left, its control on the right. One sentence of hint, never two.
+ *  `stacked` puts a wide control (theme or layout tiles) under the label instead. */
+export function SettingsRow({ label, hint, children, htmlFor, stacked = false, className }: { label: ReactNode; hint?: ReactNode; children?: ReactNode; htmlFor?: string; stacked?: boolean; className?: string }) {
   return (
-    <div className={cx("tg-settings__row", className)}>
+    <div className={cx("tg-settings__row", stacked && "tg-settings__row--stacked", className)}>
       <div className="tg-settings__text">
         {htmlFor ? (
           <label htmlFor={htmlFor} className="tg-settings__label">

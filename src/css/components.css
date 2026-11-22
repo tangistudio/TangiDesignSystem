@@ -1101,8 +1101,16 @@
     min-height: 64px;
     padding: 14px 20px;
   }
-  .tg-settings__row + .tg-settings__row {
+  /* A line between every two things on the card, rows or custom blocks alike. */
+  .tg-settings__card > * + * {
     border-top: 1px solid var(--tangi-app-line-soft);
+  }
+  /* A setting whose control needs the whole width (tiles under the label). */
+  .tg-settings__row--stacked {
+    display: block;
+  }
+  .tg-settings__row--stacked > .tg-settings__control {
+    margin-top: 12px;
   }
   .tg-settings__text {
     min-width: 0;
@@ -2063,6 +2071,20 @@
   }
 
   /* Switch: a checkbox with role="switch". */
+  /* The resets keep form plugins (Tailwind forms) from drawing a border and a check mark on it. */
+  .tg-switch,
+  .tg-switch:checked,
+  .tg-switch:focus,
+  .tg-switch:checked:hover,
+  .tg-switch:checked:focus {
+    border: 0;
+    background-image: none;
+    box-shadow: none;
+    outline-offset: 2px;
+  }
+  .tg-switch:focus-visible {
+    outline: 2px solid var(--tangi-accent);
+  }
   .tg-switch {
     appearance: none;
     flex-shrink: 0;
@@ -2070,6 +2092,8 @@
     width: 36px;
     height: 22px;
     margin: 0;
+    padding: 0;
+    vertical-align: middle;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
     cursor: pointer;
@@ -2086,7 +2110,9 @@
     background-color: var(--tangi-app-box);
     transition: transform var(--tangi-motion-base) var(--tangi-motion-ease);
   }
-  .tg-switch:checked {
+  .tg-switch:checked,
+  .tg-switch:checked:hover,
+  .tg-switch:checked:focus {
     background-color: var(--tangi-accent);
   }
   .tg-switch:checked::after {
