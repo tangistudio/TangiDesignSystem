@@ -137,7 +137,7 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
         const bs = line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/);
         if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b|0 0 0 \d)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
         if (!isStyle && !wasInComment) {
-          for (const m of line.matchAll(/(?:<Tooltip[^>]*?\slabel|\stitle)=(?:"([^"]{33,})"|\{["'`]([^"'`]{33,})["'`]\})/g)) findings.push({ rule: "tooltip-length", ...at, detail: (m[1] ?? m[2]).slice(0, 60) });
+          for (const m of line.matchAll(/(?:<Tooltip[^>]*?\slabel|\s(?:title|tooltip|disabledReason))=(?:"([^"]{33,})"|\{["'`]([^"'`]{33,})["'`]\})/g)) findings.push({ rule: "tooltip-length", ...at, detail: (m[1] ?? m[2]).slice(0, 60) });
         }
         if (!isStyle && !wasInComment) {
           const words = line.replace(/\s\/\/\s.*$|\/\*.*?(\*\/|$)/g, "");
