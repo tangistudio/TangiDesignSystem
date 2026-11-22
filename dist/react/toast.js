@@ -105,7 +105,7 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }) {
     const shown = [...all].reverse(); // newest first
     const front = shown[0] ? heights[shown[0].id] : undefined;
     let lift = 0;
-    return createPortal(_jsx("section", { className: "tg-toaster", "aria-live": "polite", "aria-label": "Notifications", style: { bottom: offset }, children: shown.map((t, i) => {
+    return createPortal(_jsx("section", { className: "tg-toaster", "aria-live": "polite", "aria-label": "Notifications", style: { bottom: `var(--tg-toaster-offset, ${offset}px)` }, children: shown.map((t, i) => {
             const y = hover ? -lift : -i * 10;
             lift += (heights[t.id] ?? 0) + gap;
             const behind = !hover && i > 0;
@@ -150,4 +150,31 @@ export function ToastGallery({ messages, className }) {
             const text = m.text(...(m.sample ?? []));
             return (_jsxs("figure", { className: "tg-toast-gallery__item", children: [_jsx(Toast, { kind: m.kind, icon: m.icon, onClose: m.kind === "error" ? () => { } : undefined, children: text }), _jsxs("figcaption", { children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }, id));
         }) }));
+}
+/**
+ * Keeps toasts above an element at the bottom of the page (a step's Back and Start recording buttons), so a toast never
+ * covers them. Pass a ref to that element; while it's on screen the toaster sits 12 px above it.
+ */
+export function useToastsAbove(ref) {
+    useEffect(() => {
+        const el = ref.current;
+        if (!el)
+            return;
+        const root = document.documentElement;
+        const place = () => {
+            const top = el.getBoundingClientRect().top;
+            root.style.setProperty("--tg-toaster-offset", `${Math.max(28, innerHeight - top + 12)}px`);
+        };
+        place();
+        const ro = new ResizeObserver(place);
+        ro.observe(el);
+        addEventListener("resize", place);
+        addEventListener("scroll", place, true);
+        return () => {
+            ro.disconnect();
+            removeEventListener("resize", place);
+            removeEventListener("scroll", place, true);
+            root.style.removeProperty("--tg-toaster-offset");
+        };
+    }, [ref]);
 }
