@@ -1110,6 +1110,8 @@
     display: block;
   }
   .tg-settings__row--stacked > .tg-settings__control {
+    display: block;
+    width: 100%;
     margin-top: 12px;
   }
   .tg-settings__text {
