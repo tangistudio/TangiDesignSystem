@@ -1937,29 +1937,51 @@
     padding: 8px 8px 0;
     border-top: 1px solid var(--tangi-app-line);
   }
+  /* The footer's one action (New voice): a full-width secondary button, like PopoverFooter's. */
   .tg-picker__action {
-    display: block;
+    display: flex;
     width: 100%;
-    padding: 8px 12px;
+    min-height: 36px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 12px;
     border: 0;
-    border-radius: var(--tangi-radius-lg);
-    background: transparent;
-    color: var(--tangi-accent);
+    border-radius: var(--tangi-radius-xl);
+    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    color: var(--tangi-ink);
     font: inherit;
-    font-size: var(--tangi-text-sm);
+    font-size: var(--tangi-text-base);
     font-weight: 500;
-    text-align: left;
+    letter-spacing: 0.025em;
     cursor: pointer;
   }
-  .tg-picker__action:is(:hover, :focus-visible) {
-    background-color: var(--tangi-app-hover);
-    outline: none;
+  :where(.tangi-dark, [data-theme="dark"]) .tg-picker__action {
+    background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
+  }
+  .tg-picker__action:hover {
+    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-picker__action:hover {
+    background-color: color-mix(in srgb, var(--tangi-ink) 20%, var(--tangi-app-light-box));
+  }
+  .tg-picker__action:focus-visible {
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
+  }
+  /* A hint under the label: the button grows into a two-line card. */
+  .tg-picker__action:has(small) {
+    border-radius: var(--tangi-radius-lg);
+    padding: 8px 12px;
   }
   .tg-picker__action small {
     display: block;
+    width: 100%;
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
     font-weight: 400;
+    letter-spacing: 0;
   }
 
   /* The picked mark: a little orange dot with a white tick. */

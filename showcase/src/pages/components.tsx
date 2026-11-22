@@ -396,7 +396,7 @@ function VoicePickerExample() {
         ]}
         footer={(close) => (
           <button type="button" className="tg-picker__action" onClick={close}>
-            New voice<small>Record or upload about 30 seconds.</small>
+            <Plus /> New voice
           </button>
         )}
       />
