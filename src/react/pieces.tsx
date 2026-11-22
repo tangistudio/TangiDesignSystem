@@ -681,7 +681,7 @@ export function ColonMenu({ items, active = 0, onActive, onPick, className }: { 
 }
 
 /** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
-export function PersonalUse({ note = "Free for personal use only. Not for work you sell." }: { note?: string }) {
+export function PersonalUse({ note = "Free for personal use only." }: { note?: string }) {
   return (
     <Tooltip label={note}>
       <span className="tg-personal-use" role="img" aria-label={note}>

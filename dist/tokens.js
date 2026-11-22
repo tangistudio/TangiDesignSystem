@@ -1090,7 +1090,7 @@ export const tokens = {
   },
   "radius": {
     "sm": "4px",
-    "tag": "6px",
+    "tag": "10px",
     "md": "12px",
     "lg": "16px",
     "xl": "22px",
@@ -1100,7 +1100,7 @@ export const tokens = {
   },
   "radiusMeta": {
     "sm": "Checkboxes and tiny drawings.",
-    "tag": "Every small boxed word: tags (Chip), counts, log tags, feeling and pause pills.",
+    "tag": "The pause and feeling pills inside text. Labels on their own (chips, counts) are fully round.",
     "md": "Inputs, selects, segmented controls, nav items, key caps.",
     "lg": "Board cards and day buttons.",
     "xl": "Buttons (a pill at 36 px) and tile icon wells.",

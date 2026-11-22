@@ -261,7 +261,7 @@ export function ColonMenu({ items, active = 0, onActive, onPick, className }) {
     return (_jsxs(MenuPanel, { className: className, "aria-label": "Feelings and pauses", children: [feelings.length > 0 && _jsx(MenuTitle, { children: "Feelings" }), feelings.map((f, i) => row(f, i)), pauses.length > 0 && _jsx(MenuTitle, { children: "Pause" }), pauses.map((p, i) => row(p, feelings.length + i))] }));
 }
 /** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
-export function PersonalUse({ note = "Free for personal use only. Not for work you sell." }) {
+export function PersonalUse({ note = "Free for personal use only." }) {
     return (_jsx(Tooltip, { label: note, children: _jsx("span", { className: "tg-personal-use", role: "img", "aria-label": note, children: _jsx(Info, { size: 18 }) }) }));
 }
 const FLYOUT_GAP = 16;
