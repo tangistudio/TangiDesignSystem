@@ -98,7 +98,7 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
         ["Tag", <Chip tone="green">Done</Chip>, "22 px, 13 px text, 6 px corners."],
         ["Count", <Count>0/7</Count>, "Now the same as a tag (was 20 px)."],
         ["Log tag", <LevelTag level="error" />, "Now the same as a tag (was 18 px, 11 px bold)."],
-        ["Personal use", <PersonalUse />, "Now the same as a tag (was 20 px)."],
+        ["Personal use", <PersonalUse />, "An info icon; the words are in its tooltip."],
         [
           "Pills in text",
           <span className="text-base">

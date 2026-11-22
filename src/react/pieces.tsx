@@ -18,7 +18,8 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button, type IconLike } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Stop, icon } from "./icons.js";
+import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
+import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
 import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
@@ -679,12 +680,14 @@ export function ColonMenu({ items, active = 0, onActive, onPick, className }: { 
   );
 }
 
-/** A licence limit on one option ("Personal use"), as a small chip with the full words in its tooltip. */
-export function PersonalUse({ children = "Personal use", note = "Free for personal use only. Not for work you sell." }: { children?: ReactNode; note?: string }) {
+/** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
+export function PersonalUse({ note = "Free for personal use only. Not for work you sell." }: { note?: string }) {
   return (
-    <span className="tg-personal-use" title={note} aria-label={note}>
-      {children}
-    </span>
+    <Tooltip label={note}>
+      <span className="tg-personal-use" role="img" aria-label={note}>
+        <Info size={18} />
+      </span>
+    </Tooltip>
   );
 }
 

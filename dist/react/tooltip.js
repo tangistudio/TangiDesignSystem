@@ -54,7 +54,6 @@ function Floating({ target, children }) {
             position: "fixed",
             left,
             top: down ? target.bottom + TIP_GAP : target.top - TIP_GAP - height,
-            ["--tg-tip-arrow"]: `${cx - (left + width / 2)}px`,
         });
     }, [target]);
     return createPortal(_jsx("span", { ref: tip, role: "tooltip", className: "tg-tip", "data-side": below ? "bottom" : "top", style: style, children: children }), document.body);

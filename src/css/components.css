@@ -2473,8 +2473,7 @@
     text-align: center;
   }
 
-  /* Tooltip ("Cosy"): cream with a thin outline and no shadow, a touch smaller than a button, a little outlined tail in
-     the middle (nudged by --tg-tip-arrow when the tip shifts to stay on screen, so it still points at the target's centre).
+  /* Tooltip ("Cosy"): cream with a thin outline and no shadow, a touch smaller than a button, and no pointer tail.
      Drawn on <body>, position: fixed, above everything (toasts from other toasters such as Sonner sit at 999999999,
      and a tooltip on a toast's own button must still show in front of it). */
   .tg-tip {
@@ -2497,29 +2496,6 @@
     letter-spacing: 0;
     pointer-events: none;
     animation: tg-fade-in var(--tangi-motion-base) ease;
-  }
-  .tg-tip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: calc(50% + var(--tg-tip-arrow, 0px));
-    width: 9px;
-    height: 9px;
-    box-sizing: border-box;
-    background: inherit;
-    border-right: 1px solid var(--tangi-app-line);
-    border-bottom: 1px solid var(--tangi-app-line);
-    border-radius: 0 0 3px 0;
-    transform: translate(-50%, -50%) rotate(45deg) skew(8deg, 8deg);
-  }
-  .tg-tip[data-side="bottom"]::after {
-    top: auto;
-    bottom: 100%;
-    border: 0;
-    border-top: 1px solid var(--tangi-app-line);
-    border-left: 1px solid var(--tangi-app-line);
-    border-radius: 3px 0 0 0;
-    transform: translate(-50%, 50%) rotate(45deg) skew(8deg, 8deg);
   }
   /* Flat keycaps: 20 px tall, radius 7, 12 px glyphs, no lip. */
   .tg-tip__keys {

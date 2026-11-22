@@ -216,9 +216,8 @@ export declare function ColonMenu({ items, active, onActive, onPick, className }
     onPick: (item: ColonItem) => void;
     className?: string;
 }): import("react").JSX.Element;
-/** A licence limit on one option ("Personal use"), as a small chip with the full words in its tooltip. */
-export declare function PersonalUse({ children, note }: {
-    children?: ReactNode;
+/** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
+export declare function PersonalUse({ note }: {
     note?: string;
 }): import("react").JSX.Element;
 export type QualityOption = {

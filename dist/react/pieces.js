@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Stop, icon } from "./icons.js";
+import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
+import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
@@ -259,9 +260,9 @@ export function ColonMenu({ items, active = 0, onActive, onPick, className }) {
     const row = (item, i) => (_jsx(MenuRow, { role: "menuitem", active: i === active, media: item.kind === "feeling" ? item.feeling.emoji : _jsx(Hourglass, { size: 18 }), onPointerEnter: () => onActive?.(i), onClick: () => onPick(item), children: item.kind === "feeling" ? item.feeling.name : item.seconds > 0 ? `Pause ${pauseLabel(item.seconds)}` : "No pause" }, item.kind === "feeling" ? item.feeling.id : `p${item.seconds}`));
     return (_jsxs(MenuPanel, { className: className, "aria-label": "Feelings and pauses", children: [feelings.length > 0 && _jsx(MenuTitle, { children: "Feelings" }), feelings.map((f, i) => row(f, i)), pauses.length > 0 && _jsx(MenuTitle, { children: "Pause" }), pauses.map((p, i) => row(p, feelings.length + i))] }));
 }
-/** A licence limit on one option ("Personal use"), as a small chip with the full words in its tooltip. */
-export function PersonalUse({ children = "Personal use", note = "Free for personal use only. Not for work you sell." }) {
-    return (_jsx("span", { className: "tg-personal-use", title: note, "aria-label": note, children: children }));
+/** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
+export function PersonalUse({ note = "Free for personal use only. Not for work you sell." }) {
+    return (_jsx(Tooltip, { label: note, children: _jsx("span", { className: "tg-personal-use", role: "img", "aria-label": note, children: _jsx(Info, { size: 18 }) }) }));
 }
 const FLYOUT_GAP = 16;
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with

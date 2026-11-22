@@ -63,7 +63,6 @@ function Floating({ target, children }: { target: DOMRect; children: ReactNode }
       position: "fixed",
       left,
       top: down ? target.bottom + TIP_GAP : target.top - TIP_GAP - height,
-      ["--tg-tip-arrow" as string]: `${cx - (left + width / 2)}px`,
     });
   }, [target]);
   return createPortal(
