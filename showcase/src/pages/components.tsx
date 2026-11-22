@@ -20,6 +20,7 @@ import {
   Dot,
   EmptyState,
   ClipJarArt,
+  BlankFlagArt,
   TwoTangerinesMicArt,
   FolderScriptArt,
   Field,
@@ -252,10 +253,11 @@ export function Cards() {
         note="On its own it fills the page's height. Inside a section of a page, use inline. A doodle in art replaces the tangerines; each keeps its own height."
         code={`<EmptyState title="Start your first project" art={<FolderScriptArt />} action={<Button variant="primary">…</Button>}>…</EmptyState>\n<EmptyState inline art={<ClipJarArt />} title="No clips" />`}
       >
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           <EmptyState inline art={<ClipJarArt />} title="No clips" />
           <EmptyState inline art={<TwoTangerinesMicArt />} title="No voices" />
           <EmptyState inline art={<FolderScriptArt />} title="No projects" />
+          <EmptyState inline art={<BlankFlagArt />} title="No match" />
         </div>
       </Example>
     </Page>

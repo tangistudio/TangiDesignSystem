@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`BlankFlagArt`:** a Tangi holding a blank flag, for a search with no match (94 px; ink with the leaf in the theme accent). SVG in `assets/illustrations/empty-states/`. **Migration:** use it as `EmptyState` `art` for a table or page search with no match.
 - **A search that empties a whole table or page** shows `EmptyState inline` with a doodle, "No … called “x”." as its title and one action. Menus keep the one quiet line. **Migration:** give full-page and table searches an empty state.
 - **`Table` columns can be centred** (`align: "center"`), and right-aligned columns use tabular figures. GUIDELINES: left for words, centre for one same-size thing per cell, right for numbers. Nothing to change in projects.
 - **Table rows have room:** every cell keeps 12 px above and below (4 px in `tg-dense`), so two-line cells and buttons never touch the lines; rows are at least 48 px. Nothing to change in projects.

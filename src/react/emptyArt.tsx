@@ -34,3 +34,13 @@ export function FolderScriptArt({ height = 106, className, style }: ArtProps) {
     </svg>
   );
 }
+
+/** A search with no match (Tangi Flags): a Tangi holding a blank flag. Default 94 px tall. */
+export function BlankFlagArt({ height = 94, className, style }: ArtProps) {
+  return (
+    <svg viewBox="12 7 109 94" height={height} className={className} style={{ width: "auto", flexShrink: 0, ...style }} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path stroke="var(--tangi-ink, #2B211A)" strokeWidth={3.5} d="M47 42.9001C46.7 38.4001 43.9 35.6 41.3 34.1M70.2 65.6C69.3 52.4 58.4 42.5001 44.7 42.9001C27.8 43.3001 16.2 53.7 15.3 69.7C14.2 86.4 26 97.3 42.8 97.8C56.7 98.6 67.1 91 69.5 80.5M42 64.5H42.35M57.8 61.2001H58.15M47.9 73.4001C51.5 76.7001 55.3 75.1001 57.3 71.4001M68.5 74.2C74.9 76.3 79.1 71.2001 84.7 67.8001M85.7 9.80005C85.1 36.2 85.6 65.2 85.3 94.5M85.6 17.4C95.2 12.7 106.2 20.5 118.9 17.9C117.7 27.7 118.4 38.2001 118.5 46.4001C106.4 49.2001 96.8 40.7 85.4 45.1" />
+      <path stroke="var(--tg-art-accent, var(--tangi-accent))" strokeWidth={3.5} d="M47.1 40.8C48 32.6 56.1 29.8 62.4 31.4C60 37.6 54.3 41 47.1 40.8Z" />
+    </svg>
+  );
+}

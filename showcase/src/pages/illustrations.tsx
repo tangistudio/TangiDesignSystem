@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, TangiPair, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
+import { ArrowLeft, ArrowRight, Button, BlankFlagArt, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, TangiPair, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
 import { Avatars } from "./mascot";
 import { Page, Section } from "../ui";
@@ -107,11 +107,12 @@ export function Illustrations() {
       </Section>
       {(filter === "all" || filter === "flat") && <Avatars />}
       {(filter === "all" || filter === "drawing") && (
-        <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt and TipDoodle.">
-          <div className="grid gap-3 sm:grid-cols-3">
+        <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt, BlankFlagArt and TipDoodle.">
+          <div className="grid gap-3 sm:grid-cols-4">
             <div className="ds-card__stage flex h-40 items-center justify-center"><ClipJarArt /></div>
             <div className="ds-card__stage flex h-40 items-center justify-center"><TwoTangerinesMicArt /></div>
             <div className="ds-card__stage flex h-40 items-center justify-center"><FolderScriptArt /></div>
+            <div className="ds-card__stage flex h-40 items-center justify-center"><BlankFlagArt /></div>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
             {TIP_NAMES.map((n) => (
