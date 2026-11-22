@@ -1009,6 +1009,7 @@ export declare const tokens: {
   };
   "shadow": {
     "light": {
+      "bar": string;
       "float": string;
       "card": string;
       "dialog": string;
@@ -1016,6 +1017,7 @@ export declare const tokens: {
       "toast": string;
     };
     "dark": {
+      "bar": string;
       "float": string;
       "card": string;
       "dialog": string;

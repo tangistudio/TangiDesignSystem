@@ -92,7 +92,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 - Spacing follows Tailwind's 4 px scale. Panels pad 20 px; dialogs 24 px; screens 24–32 px.
 - Centre focused flows (onboarding, empty states) in a column of `max-w-2xl`–`max-w-3xl`. Lists and settings can use `max-w-5xl`.
 - **Step flows** (first run, recording): a quiet **Home** link at the top centre leaves the flow; **Back** sits beside the main button and goes one step back.
-- **Elevation has two levels.** On the page: a line, no shadow (panels, cards, settings, tooltips, buttons). Above the page: `shadow-float`, the one shadow for everything that floats (menus, pickers, popovers, dialogs, toasts, a card being dragged). Never a second shadow; `shadow-dialog`, `shadow-confirm` and `shadow-toast` are old names for float.
+- **Elevation has three levels.** On the page: a line, no shadow (panels, cards, settings, tooltips, buttons). Above the page: `shadow-float` for everything that opens and closes (menus, pickers, popovers, dialogs, toasts, a card being dragged). Always over content: `shadow-bar`, a little more lift, for a bar that stays over the page (the dock, a clip bar). No other shadows; `shadow-dialog`, `shadow-confirm` and `shadow-toast` are old names for float.
 
 ## 5. Components
 

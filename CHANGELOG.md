@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`shadow-bar`:** a third elevation level for a bar that floats over content all the time (the dock, a clip bar): a little more lift than `shadow-float`, less than the old dock shadow. Tailwind `shadow-bar`. **Migration:** docks and always-on floating bars use `shadow-bar`.
 - **`TitleTips` shows keys-only tips:** an element with `data-keys` and no `title` gets a tip with just its shortcut (a labelled rail button: ⌘1). `tooltip-length` now reads `title` only on HTML elements, so component headings (`Card title`, `Dialog title`) don't count. **Migration:** on labelled buttons, drop `title` and keep `data-keys`.
 - **Outline buttons and pickers hover in neutral grey** (secondary's fill under the line) instead of the accent wash, so they no longer turn blue or orange with the theme. Nothing to change in projects.
 - **Tooltips are short** (GUIDELINES): one line, 32 characters at most, never repeating the button's own words. `tangi-design check` has a `tooltip-length` rule for `title` and `Tooltip label` text. **Migration:** run check and shorten each finding; check tooltips built from pieces by hand.

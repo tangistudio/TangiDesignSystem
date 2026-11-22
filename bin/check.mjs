@@ -18,7 +18,7 @@ const RULES = {
   "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
   "font-size": "Font size outside the Tangi type scale. Use a text token (Tailwind text-xs|sm|md|base|lg|xl…; CSS var(--tangi-text-…)). Relative sizes (em, %) are fine.",
-  shadow: "A shadow that isn't Tangi's. Things on the page get a line, no shadow; everything that floats uses var(--tangi-shadow-float) (Tailwind shadow-float).",
+  shadow: "A shadow that isn't Tangi's. Things on the page get a line, no shadow; everything that floats uses var(--tangi-shadow-float) (Tailwind shadow-float); a bar always over content (a dock) uses shadow-bar.",
   "tooltip-length": "A tooltip longer than one short line. Keep it to a few words on one line (32 characters at most), and don't repeat the button's own words.",
   wording: "Words people read break the Tangi punctuation rules: no em dashes (use a full stop or a comma) and no comma before \"and\", \"or\" or \"but\".",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
@@ -136,7 +136,7 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
         for (const m of line.matchAll(/(?<![\w-])(?:[a-z-]+:)*shadow-(?:sm|md|lg|xl|2xl|inner|\[[^\]]+\])(?![\w-])/g)) findings.push({ rule: "shadow", ...at, detail: m[0] });
         // A value on the next lines (box-shadow:\n  0 1px …) counts too.
         const bs = (line.match(/box-?[sS]hadow\s*:\s*$/) ? [line.trim(), (lines[i + 1] ?? "").trim()] : line.match(/box-?[sS]hadow\s*:\s*["'`]?([^;"'`}]*)/));
-        if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-float\)|inset\b|0 0 0 \d)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
+        if (bs && bs[1].trim() && !/^(none|inherit|initial|unset|var\(--tangi-shadow-(?:float|bar)\)|inset\b|0 0 0 \d)/.test(bs[1].trim())) findings.push({ rule: "shadow", ...at, detail: bs[0].trim().slice(0, 60) });
         if (!isStyle && !wasInComment) {
           for (const m of line.matchAll(/(?:<Tooltip[^>]*?\slabel|<[a-z][\w-]*\b[^>]*?\stitle|\s(?:tooltip|disabledReason))=(?:"([^"]{33,})"|\{["'`]([^"'`]{33,})["'`]\})/g)) findings.push({ rule: "tooltip-length", ...at, detail: (m[1] ?? m[2]).slice(0, 60) });
         }

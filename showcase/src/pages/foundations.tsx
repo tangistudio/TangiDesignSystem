@@ -135,8 +135,8 @@ export function Shape() {
           ))}
         </div>
       </Section>
-      <Section title="Elevation" intro="Two levels. Nothing else gets a shadow.">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <Section title="Elevation" intro="Three levels. Nothing else gets a shadow.">
+        <div className="grid gap-4 sm:grid-cols-3">
           <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
             On the page
             <br />
@@ -148,6 +148,12 @@ export function Shape() {
             <br />
             <span className="text-ink-faint text-xs">Menus, pickers, popovers, dialogs, toasts, a card being dragged.</span>
             <code className="text-ink-faint mt-2 block text-tiny">shadow-float</code>
+          </div>
+          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-bar)" }}>
+            Always over the page
+            <br />
+            <span className="text-ink-faint text-xs">The dock, a clip bar. A little more lift.</span>
+            <code className="text-ink-faint mt-2 block text-tiny">shadow-bar</code>
           </div>
         </div>
       </Section>

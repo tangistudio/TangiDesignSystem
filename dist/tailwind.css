@@ -252,6 +252,7 @@
   --radius-card: var(--tangi-radius-card);
   --radius-pill: var(--tangi-radius-pill);
   --shadow-float: var(--tangi-shadow-float);
+  --shadow-bar: var(--tangi-shadow-bar);
   --shadow-card: var(--tangi-shadow-card);
   --shadow-dialog: var(--tangi-shadow-dialog);
   --shadow-confirm: var(--tangi-shadow-confirm);

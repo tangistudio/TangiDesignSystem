@@ -217,6 +217,7 @@ ${tw("text-", "text")}
 ${Object.entries(t.text).filter(([, v]) => v.leading).map(([k, v]) => `  --text-${k}--line-height: ${v.leading};`).join("\n")}
 ${tw("radius-", "radius")}
   --shadow-float: var(--tangi-shadow-float);
+  --shadow-bar: var(--tangi-shadow-bar);
   --shadow-card: var(--tangi-shadow-card);
   --shadow-dialog: var(--tangi-shadow-dialog);
   --shadow-confirm: var(--tangi-shadow-confirm);
