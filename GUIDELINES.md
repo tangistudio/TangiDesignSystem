@@ -196,6 +196,7 @@ Casual and clear, like a helpful friend. Never cheesy.
 - **Second person, active.** "Write a line first." "Talk like you're chatting with a friend."
 - **Helpful, not cute.** Every line tells people something they need. No jokes or puns; the tangerines bring the fun.
 - **The same words everywhere.** One name for each thing, in every app. See the table below.
+- **A number stays with its unit:** join them with a non-breaking space ("16\u00a0GB", "0.5\u00a0s"), so a line never ends on the number.
 - **One sentence per line**, short enough to fit. No em dashes (use a full stop or a comma). No comma before "and", "or" or "but": "Play it back or save it as one recording." `npx tangi-design check` flags both.
 - **Say privacy plainly:** "No accounts, no cloud, no tracking."
 - **Toasts and problems:** what happened and, if needed, one thing to do, said calmly. Problems start with "Couldn't…" and the reason.
