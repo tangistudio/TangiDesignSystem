@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Where Tangi lives (GUIDELINES §7):** the logo and app icons are the simple tangerine with no face (each app's object in front, the tangerine behind); hand-drawn doodles are for empty states and decorations; soft 3D clay is for the main pictures; Tangi with a face only says hi and plays (Voice's recording, small guides on websites). Don't put the face on new icons, toolbars, buttons, menus or settings.
 - **"Ask us to add it":** when a search finds something we don't have yet, the empty state's button says "Ask us to add it" in every app. Replace "Ask for it" or similar labels.
 - **`SearchField` clears in one click:** while it has text, a × at its end empties it (Escape too) and keeps focus; `onClear` runs after. A table's empty row never shows hover. Nothing to change in projects; delete any clear button of your own.
 - **Empty tables:** pass `<EmptyState inline … />` as `Table`'s `empty`; it sits in the table's frame under its headers. `EmptyState inline` now has a section-size title (was page-size). GUIDELINES: a sentence that ends in a link has no full stop. **Migration:** put table empty states in `Table empty`, and drop the full stop after a trailing link.
