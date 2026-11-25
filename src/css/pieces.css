@@ -336,6 +336,14 @@
     justify-content: center;
     padding: 8px;
   }
+  /* A colour with no name is one dot on the plain pill: no tinted well. Hover and picked are the pill's own. */
+  .tg-start-pill--swatch.tg-start-pill--well-only .tg-start-pill__well {
+    background-color: transparent;
+  }
+  .tg-start-pill--well-only .tg-start-pill__dot {
+    width: 28px;
+    height: 28px;
+  }
   /* Well-only pills (colours with no names) stay on one line. */
   .tg-start-pills:has(> .tg-start-pill--well-only) {
     flex-wrap: nowrap;

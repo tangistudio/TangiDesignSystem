@@ -74,8 +74,8 @@ export const RailButton = forwardRef(function RailButton({ label, current, class
  *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
  *    the picked one takes the selected row colour and its icon fills.
  *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it.
- *  - `hideLabel`: only the round well shows (a 56 px circle); the label becomes its name and tooltip. A row of these
- *    stays on one line. */
+ *  - `hideLabel`: a 56 px circle with no words; the label becomes its name and tooltip. With `swatch` it is one
+ *    28 px dot on the plain pill (no tinted well). A row of these stays on one line. */
 export const StartPill = forwardRef(function StartPill({ icon: I, swatch, label, selected, hideLabel, className, style, type = "button", ...rest }, ref) {
     const name = typeof label === "string" ? label : undefined;
     const choice = selected !== undefined;
