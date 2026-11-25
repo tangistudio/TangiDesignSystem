@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type ComponentType,
   type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -233,24 +234,38 @@ export const RailButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
 
 // ---------- Start pill ----------
 
-/** A first step with a few ways in (Record / System audio / Upload): a white pill with a tinted round icon well and a
- *  short label. No subtitle. Put them in `StartPills`. */
-export const StartPill = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: IconLike; label: ReactNode }>(function StartPill(
-  { icon: I, label, className, type = "button", ...rest },
-  ref,
-) {
+/** A white pill with a tinted round well and a short label. No subtitle. Put them in `StartPills`.
+ *  - A way in (Record / System audio / Upload): `icon` and `onClick`.
+ *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
+ *    the picked one takes the selected row colour and its icon fills.
+ *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it. */
+export const StartPill = forwardRef<
+  HTMLButtonElement,
+  ButtonHTMLAttributes<HTMLButtonElement> & { icon?: ComponentType<{ size?: number; weight?: "regular" | "bold" | "fill" }>; swatch?: string; label: ReactNode; selected?: boolean }
+>(function StartPill({ icon: I, swatch, label, selected, className, style, type = "button", ...rest }, ref) {
+  const choice = selected !== undefined;
+  const vars = swatch ? ({ "--tg-swatch": swatch, ...style } as CSSProperties) : style;
   return (
-    <button ref={ref} type={type} className={cx("tg-start-pill", className)} {...rest}>
-      <span className="tg-start-pill__well">
-        <I size={20} />
+    <button
+      ref={ref}
+      type={type}
+      role={choice ? "radio" : undefined}
+      aria-checked={choice ? selected : undefined}
+      className={cx("tg-start-pill", swatch && "tg-start-pill--swatch", className)}
+      style={vars}
+      {...rest}
+    >
+      <span className="tg-start-pill__well" aria-hidden>
+        {swatch ? <span className="tg-start-pill__dot" /> : I && <I size={20} weight={selected ? "fill" : "regular"} />}
       </span>
       {label}
     </button>
   );
 });
 
-export function StartPills({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("tg-start-pills", className)} {...rest} />;
+/** A row of `StartPill`s. Give it `label` when the pills are choices, so it reads as one radio group. */
+export function StartPills({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & { label?: string }) {
+  return <div role={label ? "radiogroup" : undefined} aria-label={label} className={cx("tg-start-pills", className)} {...rest} />;
 }
 
 // ---------- Story card ----------

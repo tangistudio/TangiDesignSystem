@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type ComponentType, type CSSProperties, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { type IconLike } from "./components.js";
 import { type PickerVariant } from "./picker.js";
 /** A theme's two colours: `strong` (its buttons) and `soft` (its light tint; defaults to strong mixed into the card). */
@@ -56,13 +56,24 @@ export declare const RailButton: import("react").ForwardRefExoticComponent<Butto
     label: string;
     current?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
-/** A first step with a few ways in (Record / System audio / Upload): a white pill with a tinted round icon well and a
- *  short label. No subtitle. Put them in `StartPills`. */
+/** A white pill with a tinted round well and a short label. No subtitle. Put them in `StartPills`.
+ *  - A way in (Record / System audio / Upload): `icon` and `onClick`.
+ *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
+ *    the picked one takes the selected row colour and its icon fills.
+ *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it. */
 export declare const StartPill: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
-    icon: IconLike;
+    icon?: ComponentType<{
+        size?: number;
+        weight?: "regular" | "bold" | "fill";
+    }>;
+    swatch?: string;
     label: ReactNode;
+    selected?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
-export declare function StartPills({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
+/** A row of `StartPill`s. Give it `label` when the pills are choices, so it reads as one radio group. */
+export declare function StartPills({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+    label?: string;
+}): import("react").JSX.Element;
 /** A script someone reads aloud: centred 18 px lines on a soft sunken card. New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */

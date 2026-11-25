@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **First-run choices are `StartPill`s:** `StartPill` takes `selected` (a radio; the picked one fills its icon) and `swatch` (a colour dot instead of an icon); `StartPills label` makes the row a radio group. Use them for the first run's theme and colour steps instead of a hand-made tile or `ThemeTile`s, which stay for Settings.
+- **Tangi on the first-run steps:** not above the title; Tangi peeks from behind the app drawing while people choose, then on Done the Tangis go up together above the next screen's title.
+- **The mark:** `assets/tangi-mark.svg`, the tangerine with no face. Showcase: new Visuals → Brand page.
 - **Where Tangi lives (GUIDELINES §7):** the logo and app icons are the simple tangerine with no face (each app's object in front, the tangerine behind); hand-drawn doodles are for empty states and decorations; soft 3D clay is for the main pictures; Tangi with a face only says hi and plays (Voice's recording, small guides on websites). Don't put the face on new icons, toolbars, buttons, menus or settings.
 - **"Ask us to add it":** when a search finds something we don't have yet, the empty state's button says "Ask us to add it" in every app. Replace "Ask for it" or similar labels.
 - **`SearchField` clears in one click:** while it has text, a × at its end empties it (Escape too) and keeps focus; `onClear` runs after. A table's empty row never shows hover. Nothing to change in projects; delete any clear button of your own.

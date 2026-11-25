@@ -33,6 +33,8 @@ import {
   LayoutTile,
   LayoutTiles,
   Laptop,
+  Moon,
+  Sun,
   Microphone,
   PausePill,
   Picker,
@@ -181,6 +183,8 @@ export function PickTilesPage() {
   const [theme, setTheme] = useState("Tangi");
   const [layout, setLayout] = useState<LayoutKind>("side");
   const [start, setStart] = useState("");
+  const [mode, setMode] = useState("System");
+  const [colour, setColour] = useState("Tangi");
   return (
     <Page title="Theme & layout tiles" intro="Choices you see before you pick.">
       <Example
@@ -224,6 +228,28 @@ export function PickTilesPage() {
           <StartPill icon={UploadSimple} label="Upload" onClick={() => setStart("Upload")} />
         </StartPills>
         <p className="text-ink-dull mt-4 mb-0 text-center text-sm">{start ? `You picked ${start}.` : "Pick one."}</p>
+      </Example>
+      <Example
+        title="Choice pills"
+        note="The same pills as a radio group. Theme shows its icon, colour shows a dot."
+        use="A first run's few choices, one per step."
+        avoid="Settings, where there's room for the drawn tiles."
+        code={`<StartPills label="Pick your theme.">\n  <StartPill icon={Laptop} label="System" selected={mode === "system"} onClick={…} />\n</StartPills>\n<StartPills label="Pick your colours.">\n  <StartPill swatch={accent} label="Tangi" selected={colour === "tangi"} onClick={…} />\n</StartPills>`}
+      >
+        <BothThemes>
+          <div className="flex flex-col items-center gap-4">
+            <StartPills label="Pick your theme.">
+              {([["System", Laptop], ["Light", Sun], ["Dark", Moon]] as const).map(([name, I]) => (
+                <StartPill key={name} icon={I} label={name} selected={mode === name} onClick={() => setMode(name)} />
+              ))}
+            </StartPills>
+            <StartPills label="Pick your colours.">
+              {THEMES.map(([name, strong]) => (
+                <StartPill key={name} swatch={strong} label={name} selected={colour === name} onClick={() => setColour(name)} />
+              ))}
+            </StartPills>
+          </div>
+        </BothThemes>
       </Example>
     </Page>
   );

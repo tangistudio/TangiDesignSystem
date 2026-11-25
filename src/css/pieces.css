@@ -322,6 +322,15 @@
     background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
     color: var(--tangi-accent);
   }
+  .tg-start-pill--swatch .tg-start-pill__well {
+    background-color: color-mix(in srgb, var(--tg-swatch) 18%, transparent);
+  }
+  .tg-start-pill__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tg-swatch);
+  }
   .tg-start-pills {
     display: flex;
     flex-wrap: wrap;

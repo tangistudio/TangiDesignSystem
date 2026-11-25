@@ -36,6 +36,7 @@ import { Motion, Shape, Type } from "./pages/foundations";
 import { Brand, Interface, Palette } from "./pages/colour";
 import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tiles, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
+import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
 import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
@@ -219,6 +220,7 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
+  { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
   { id: "friends", section: "Visuals", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
   {
     id: "illustrations",
