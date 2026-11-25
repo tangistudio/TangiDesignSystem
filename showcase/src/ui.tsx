@@ -86,10 +86,10 @@ export function Example({ title, note, use, avoid, code, children, pad = true }:
   );
 }
 
-/** Light and dark side by side, using subtree theming. */
-export function BothThemes({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** Light and dark side by side, using subtree theming. `stack` puts them one above the other, for wide rows. */
+export function BothThemes({ children, className = "", stack = false }: { children: ReactNode; className?: string; stack?: boolean }) {
   return (
-    <div className={`grid gap-3 md:grid-cols-2 ${className}`}>
+    <div className={`grid gap-3 ${stack ? "" : "md:grid-cols-2"} ${className}`}>
       {(["tangi-light", "tangi-dark"] as const).map((cls) => (
         <div key={cls} className={`${cls} bg-app text-ink border-app-line rounded-3xl border p-5`}>
           <div className="tg-label mb-3">{cls === "tangi-light" ? "Light" : "Dark"}</div>

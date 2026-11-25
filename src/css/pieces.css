@@ -288,7 +288,7 @@
     gap: 12px;
     padding: 8px 20px 8px 8px;
     border: 0;
-    border-radius: var(--tangi-radius-card);
+    border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
     font: inherit;
@@ -318,7 +318,7 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: var(--tangi-radius-xl);
+    border-radius: var(--tangi-radius-pill);
     background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
     color: var(--tangi-accent);
   }
@@ -330,6 +330,15 @@
     height: 18px;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-swatch);
+  }
+  .tg-start-pill--well-only {
+    width: 56px;
+    justify-content: center;
+    padding: 8px;
+  }
+  /* Well-only pills (colours with no names) stay on one line. */
+  .tg-start-pills:has(> .tg-start-pill--well-only) {
+    flex-wrap: nowrap;
   }
   .tg-start-pills {
     display: flex;

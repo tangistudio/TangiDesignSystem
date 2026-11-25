@@ -231,12 +231,12 @@ export function PickTilesPage() {
       </Example>
       <Example
         title="Choice pills"
-        note="The same pills as a radio group. Theme shows its icon, colour shows a dot."
+        note="The same pills as a radio group. Theme shows its icon, colour just its dot."
         use="A first run's few choices, one per step."
         avoid="Settings, where there's room for the drawn tiles."
-        code={`<StartPills label="Pick your theme.">\n  <StartPill icon={Laptop} label="System" selected={mode === "system"} onClick={…} />\n</StartPills>\n<StartPills label="Pick your colours.">\n  <StartPill swatch={accent} label="Tangi" selected={colour === "tangi"} onClick={…} />\n</StartPills>`}
+        code={`<StartPills label="Pick your theme.">\n  <StartPill icon={Laptop} label="System" selected={mode === "system"} onClick={…} />\n</StartPills>\n<StartPills label="Pick your colours.">\n  <StartPill swatch={accent} label="Tangi" hideLabel selected={colour === "tangi"} onClick={…} />\n</StartPills>`}
       >
-        <BothThemes>
+        <BothThemes stack>
           <div className="flex flex-col items-center gap-4">
             <StartPills label="Pick your theme.">
               {([["System", Laptop], ["Light", Sun], ["Dark", Moon]] as const).map(([name, I]) => (
@@ -245,7 +245,7 @@ export function PickTilesPage() {
             </StartPills>
             <StartPills label="Pick your colours.">
               {THEMES.map(([name, strong]) => (
-                <StartPill key={name} swatch={strong} label={name} selected={colour === name} onClick={() => setColour(name)} />
+                <StartPill key={name} swatch={strong} label={name} hideLabel selected={colour === name} onClick={() => setColour(name)} />
               ))}
             </StartPills>
           </div>

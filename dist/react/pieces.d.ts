@@ -60,7 +60,9 @@ export declare const RailButton: import("react").ForwardRefExoticComponent<Butto
  *  - A way in (Record / System audio / Upload): `icon` and `onClick`.
  *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
  *    the picked one takes the selected row colour and its icon fills.
- *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it. */
+ *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it.
+ *  - `hideLabel`: only the round well shows (a 56 px circle); the label becomes its name and tooltip. A row of these
+ *    stays on one line. */
 export declare const StartPill: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     icon?: ComponentType<{
         size?: number;
@@ -69,6 +71,7 @@ export declare const StartPill: import("react").ForwardRefExoticComponent<Button
     swatch?: string;
     label: ReactNode;
     selected?: boolean;
+    hideLabel?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
 /** A row of `StartPill`s. Give it `label` when the pills are choices, so it reads as one radio group. */
 export declare function StartPills({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & {

@@ -238,11 +238,14 @@ export const RailButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
  *  - A way in (Record / System audio / Upload): `icon` and `onClick`.
  *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
  *    the picked one takes the selected row colour and its icon fills.
- *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it. */
+ *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it.
+ *  - `hideLabel`: only the round well shows (a 56 px circle); the label becomes its name and tooltip. A row of these
+ *    stays on one line. */
 export const StartPill = forwardRef<
   HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement> & { icon?: ComponentType<{ size?: number; weight?: "regular" | "bold" | "fill" }>; swatch?: string; label: ReactNode; selected?: boolean }
->(function StartPill({ icon: I, swatch, label, selected, className, style, type = "button", ...rest }, ref) {
+  ButtonHTMLAttributes<HTMLButtonElement> & { icon?: ComponentType<{ size?: number; weight?: "regular" | "bold" | "fill" }>; swatch?: string; label: ReactNode; selected?: boolean; hideLabel?: boolean }
+>(function StartPill({ icon: I, swatch, label, selected, hideLabel, className, style, type = "button", ...rest }, ref) {
+  const name = typeof label === "string" ? label : undefined;
   const choice = selected !== undefined;
   const vars = swatch ? ({ "--tg-swatch": swatch, ...style } as CSSProperties) : style;
   return (
@@ -251,14 +254,16 @@ export const StartPill = forwardRef<
       type={type}
       role={choice ? "radio" : undefined}
       aria-checked={choice ? selected : undefined}
-      className={cx("tg-start-pill", swatch && "tg-start-pill--swatch", className)}
+      className={cx("tg-start-pill", swatch && "tg-start-pill--swatch", hideLabel && "tg-start-pill--well-only", className)}
       style={vars}
+      aria-label={hideLabel ? name : undefined}
+      title={hideLabel ? name : undefined}
       {...rest}
     >
       <span className="tg-start-pill__well" aria-hidden>
         {swatch ? <span className="tg-start-pill__dot" /> : I && <I size={20} weight={selected ? "fill" : "regular"} />}
       </span>
-      {label}
+      {!hideLabel && label}
     </button>
   );
 });

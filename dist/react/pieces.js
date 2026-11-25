@@ -73,11 +73,14 @@ export const RailButton = forwardRef(function RailButton({ label, current, class
  *  - A way in (Record / System audio / Upload): `icon` and `onClick`.
  *  - One of a few choices (the first run's theme and colour): add `selected` (true or false) and it becomes a radio;
  *    the picked one takes the selected row colour and its icon fills.
- *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it. */
-export const StartPill = forwardRef(function StartPill({ icon: I, swatch, label, selected, className, style, type = "button", ...rest }, ref) {
+ *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it.
+ *  - `hideLabel`: only the round well shows (a 56 px circle); the label becomes its name and tooltip. A row of these
+ *    stays on one line. */
+export const StartPill = forwardRef(function StartPill({ icon: I, swatch, label, selected, hideLabel, className, style, type = "button", ...rest }, ref) {
+    const name = typeof label === "string" ? label : undefined;
     const choice = selected !== undefined;
     const vars = swatch ? { "--tg-swatch": swatch, ...style } : style;
-    return (_jsxs("button", { ref: ref, type: type, role: choice ? "radio" : undefined, "aria-checked": choice ? selected : undefined, className: cx("tg-start-pill", swatch && "tg-start-pill--swatch", className), style: vars, ...rest, children: [_jsx("span", { className: "tg-start-pill__well", "aria-hidden": true, children: swatch ? _jsx("span", { className: "tg-start-pill__dot" }) : I && _jsx(I, { size: 20, weight: selected ? "fill" : "regular" }) }), label] }));
+    return (_jsxs("button", { ref: ref, type: type, role: choice ? "radio" : undefined, "aria-checked": choice ? selected : undefined, className: cx("tg-start-pill", swatch && "tg-start-pill--swatch", hideLabel && "tg-start-pill--well-only", className), style: vars, "aria-label": hideLabel ? name : undefined, title: hideLabel ? name : undefined, ...rest, children: [_jsx("span", { className: "tg-start-pill__well", "aria-hidden": true, children: swatch ? _jsx("span", { className: "tg-start-pill__dot" }) : I && _jsx(I, { size: 20, weight: selected ? "fill" : "regular" }) }), !hideLabel && label] }));
 });
 /** A row of `StartPill`s. Give it `label` when the pills are choices, so it reads as one radio group. */
 export function StartPills({ label, className, ...rest }) {

@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`StartPill` is fully round** (pill and well), and **`hideLabel`** shows only the well as a 56 px circle, with the label as its name and tooltip; a row of these stays on one line. First-run colours use `swatch` + `hideLabel`.
 - **First-run choices are `StartPill`s:** `StartPill` takes `selected` (a radio; the picked one fills its icon) and `swatch` (a colour dot instead of an icon); `StartPills label` makes the row a radio group. Use them for the first run's theme and colour steps instead of a hand-made tile or `ThemeTile`s, which stay for Settings.
 - **Tangi on the first-run steps:** not above the title; Tangi peeks from behind the app drawing while people choose, then on Done the Tangis go up together above the next screen's title.
 - **The mark:** `assets/tangi-mark.svg`, the tangerine with no face. Showcase: new Visuals → Brand page.
