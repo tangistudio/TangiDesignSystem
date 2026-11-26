@@ -6,10 +6,10 @@
   .tg-frame {
     background-color: var(--tangi-app);
   }
+  /* The page beside the nav: the page colour, rounded, no edge (decided Nov 26, like Tangi Voice). */
   .tg-page-panel {
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tangi-app-divider) 38%, transparent);
   }
 
   /* ---------- Type ---------- */

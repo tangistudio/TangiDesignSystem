@@ -184,7 +184,7 @@ export function Interface() {
           </div>
         </div>
       </BothThemes>
-      <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with a faint edge and cards sit on it.</p>
+      <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with no edge and cards sit on it.</p>
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
         <Section key={g} title={g} intro={INTRO[g]}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
