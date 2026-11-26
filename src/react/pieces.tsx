@@ -748,7 +748,8 @@ export const ColonMenu = forwardRef<
       key={item.kind === "feeling" ? item.feeling.id : `p${item.seconds}`}
       role={rowRole}
       active={i === active}
-      selected={rowRole === "option" ? i === active : undefined}
+      // The highlight isn't a choice: say it to screen readers, but draw no Picked tick.
+      aria-selected={rowRole === "option" ? i === active : undefined}
       media={item.kind === "feeling" ? item.feeling.emoji : <Hourglass size={18} />}
       onPointerEnter={() => onActive?.(i)}
       onMouseDown={rowRole === "option" ? (e) => e.preventDefault() : undefined}
