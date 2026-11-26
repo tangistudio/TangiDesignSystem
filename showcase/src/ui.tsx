@@ -87,9 +87,9 @@ export function Example({ title, note, use, avoid, code, children, pad = true }:
 }
 
 /** Light and dark side by side, using subtree theming. `stack` puts them one above the other, for wide rows. */
-export function BothThemes({ children, className = "", stack = false }: { children: ReactNode; className?: string; stack?: boolean }) {
+export function BothThemes({ children, className = "", stack = false, themeId }: { children: ReactNode; className?: string; stack?: boolean; themeId?: string }) {
   return (
-    <div className={`grid gap-3 ${stack ? "" : "md:grid-cols-2"} ${className}`}>
+    <div data-tangi-theme={themeId} className={`grid gap-3 ${stack ? "" : "md:grid-cols-2"} ${className}`}>
       {(["tangi-light", "tangi-dark"] as const).map((cls) => (
         <div key={cls} className={`${cls} bg-app text-ink border-app-line rounded-3xl border p-5`}>
           <div className="tg-label mb-3">{cls === "tangi-light" ? "Light" : "Dark"}</div>
@@ -251,23 +251,12 @@ export function Tokens({ items }: { items: [string, string][] }) {
   );
 }
 
-/** The showcase's colour theme and grey tone, set on <html> like an app would (data-tangi-theme, data-tangi-greys). */
-const THEME_KEY = "tangi-showcase:colour-theme";
-const GREYS_KEY = "tangi-showcase:greys";
-export function applyShowcaseTheme(theme = localStorage.getItem(THEME_KEY) ?? "tangi", greys = localStorage.getItem(GREYS_KEY) ?? "") {
+/** The showcase always shows Tangi's own theme; the Interface page previews the others in place. Clears any theme an
+ *  older showcase saved on <html>. */
+export function applyShowcaseTheme() {
   const r = document.documentElement;
-  if (theme === "tangi") delete r.dataset.tangiTheme;
-  else r.dataset.tangiTheme = theme;
-  if (greys) r.dataset.tangiGreys = greys;
-  else delete r.dataset.tangiGreys;
-}
-export function useShowcaseTheme() {
-  const [theme, setThemeState] = useState(() => localStorage.getItem(THEME_KEY) ?? "tangi");
-  const [greys, setGreysState] = useState(() => localStorage.getItem(GREYS_KEY) ?? "");
-  useEffect(() => {
-    localStorage.setItem(THEME_KEY, theme);
-    localStorage.setItem(GREYS_KEY, greys);
-    applyShowcaseTheme(theme, greys);
-  }, [theme, greys]);
-  return { theme, setTheme: setThemeState, greys, setGreys: setGreysState };
+  delete r.dataset.tangiTheme;
+  delete r.dataset.tangiGreys;
+  localStorage.removeItem("tangi-showcase:colour-theme");
+  localStorage.removeItem("tangi-showcase:greys");
 }

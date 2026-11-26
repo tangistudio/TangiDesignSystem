@@ -7,7 +7,7 @@
 // Works from a project's node_modules (`npx tangi-design …`) or straight from the design system repo
 // (`node "/path/to/Tangi Design System/bin/tangi-design.mjs" check` inside a project that isn't connected yet).
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -178,7 +178,11 @@ function check() {
   const newest = latest(spec);
   const synced = syncedVersion();
   const tokensPath = [join(installedPath(), "dist/tokens.json"), join(newest.dir ?? here, "dist/tokens.json"), join(here, "dist/tokens.json")].find(existsSync);
-  const result = scan(cwd, { tokens: tokensPath ? readJson(tokensPath) : null, ignore: pkg.tangiDesign?.ignore ?? [] });
+  const reactDir = tokensPath ? join(dirname(tokensPath), "react") : null;
+  const exports = reactDir && existsSync(reactDir)
+    ? readdirSync(reactDir).filter((f) => f.endsWith(".d.ts")).flatMap((f) => [...readFileSync(join(reactDir, f), "utf8").matchAll(/export declare (?:function|const) ([A-Z][A-Za-z0-9]*)/g)].map((m) => m[1]))
+    : [];
+  const result = scan(cwd, { tokens: tokensPath ? readJson(tokensPath) : null, exports, ignore: pkg.tangiDesign?.ignore ?? [] });
 
   const status = [];
   let behind = false;

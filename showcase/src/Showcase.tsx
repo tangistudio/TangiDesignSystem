@@ -33,7 +33,7 @@ import * as C8 from "../../src/react/overlay";
 import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
-import { Brand, Interface, Palette } from "./pages/colour";
+import { Interface, Palette } from "./pages/colour";
 import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tiles, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
@@ -87,7 +87,7 @@ const page = (title: string, ...parts: ComponentType[]): ComponentType => () => 
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus",
-  "toasts-apps": "messages/toasts", rail: "navigation/navigation", pills: "content/chips", little: "messages/notices",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/notices",
 };
 
 const AREAS: Area[] = [
@@ -106,7 +106,6 @@ const AREAS: Area[] = [
     blurb: "Brand colours, interface roles and the palette.",
     icon: PaintBoardIcon,
     pages: [
-      { id: "brand", label: "Brand", page: Brand },
       { id: "interface", label: "Interface", page: Interface },
       { id: "palette", label: "Palette", page: Palette },
     ],
@@ -127,6 +126,30 @@ const AREAS: Area[] = [
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
   // Temporary (Nov 17): remove with pages/voiceCheck.tsx and voice-check/ once the issues are fixed.
   { id: "voice-check", section: "Docs", label: "Voice check", blurb: "Issues in Tangi Voice's finished screens. Temporary.", icon: TaskDaily01Icon, pages: [{ id: "voice-check", label: "Voice check", page: VoiceCheck }] },
+  { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
+  { id: "friends", section: "Visuals", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
+  {
+    id: "illustrations",
+    section: "Visuals",
+    label: "Illustrations",
+    blurb: "Flat friends, clay scenes and drawings.",
+    icon: Image01Icon,
+    pages: [
+      { id: "illustrations", label: "Library", page: Illustrations },
+      { id: "cast", label: "Cast (exploring)", page: Cast },
+    ],
+  },
+  {
+    id: "icons",
+    section: "Visuals",
+    label: "Icons",
+    blurb: "About 6,000 icons and our app icons.",
+    icon: GridIcon,
+    pages: [
+      { id: "icons", label: "Icons", page: Icons },
+      { id: "app-icons", label: "App icons", page: AppIcons },
+    ],
+  },
   {
     id: "buttons",
     section: "Components",
@@ -220,30 +243,6 @@ const AREAS: Area[] = [
       { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
-  { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
-  { id: "friends", section: "Visuals", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
-  {
-    id: "illustrations",
-    section: "Visuals",
-    label: "Illustrations",
-    blurb: "Flat friends, clay scenes and drawings.",
-    icon: Image01Icon,
-    pages: [
-      { id: "illustrations", label: "Library", page: Illustrations },
-      { id: "cast", label: "Cast (exploring)", page: Cast },
-    ],
-  },
-  {
-    id: "icons",
-    section: "Visuals",
-    label: "Icons",
-    blurb: "About 6,000 icons and our app icons.",
-    icon: GridIcon,
-    pages: [
-      { id: "icons", label: "Icons", page: Icons },
-      { id: "app-icons", label: "App icons", page: AppIcons },
-    ],
-  },
 
 ];
 const SECTIONS: Section[] = ["Docs", "Visuals", "Components"];
@@ -256,7 +255,7 @@ type Route = { area: Area; page: Leaf } | null;
 const readRoute = (): Route => {
   let parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (!parts.length) return null;
-  const moved = MOVED[parts[parts.length - 1]];
+  const moved = MOVED[parts.join("/")] ?? MOVED[parts[parts.length - 1]];
   if (moved) parts = moved.split("/");
   const area = AREAS.find((a) => a.id === parts[0]);
   if (area) return { area, page: area.pages.find((p) => p.id === parts[1]) ?? area.pages[0] };

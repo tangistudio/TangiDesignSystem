@@ -21,6 +21,8 @@ const RULES = {
   shadow: "A shadow that isn't Tangi's. Things on the page get a line, no shadow; everything that floats uses var(--tangi-shadow-float) (Tailwind shadow-float); a bar always over content (a dock) uses shadow-bar.",
   "tooltip-length": "A tooltip longer than one short line. Keep it to a few words on one line (32 characters at most), and don't repeat the button's own words.",
   wording: "Words people read break the Tangi punctuation rules: no em dashes (use a full stop or a comma) and no comma before \"and\", \"or\" or \"but\".",
+  "tg-copy": "A tg-* style defined in this project. Those classes belong to the package: load its CSS (@tangi/design/styles.css) and delete the local copy. To change one, run npx tangi-design propose.",
+  "component-copy": "A component with the same name as one in @tangi/design, defined in this project. Import the package one and delete the copy; if it's missing something, run npx tangi-design propose instead of keeping a local version.",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
 
@@ -66,7 +68,7 @@ function tokenIndex(tokens) {
 
 const expandHex = (h) => (h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h.slice(0, 7)).toLowerCase();
 
-export function scan(cwd, { tokens, ignore = [] } = {}) {
+export function scan(cwd, { tokens, exports = [], ignore = [] } = {}) {
   const ignoreRe = ignore.map(globToRegExp);
   const roots = ["src", "app", "pages", "components", "lib", "styles"].filter((d) => existsSync(join(cwd, d)));
   const files = roots.length ? roots.flatMap((d) => walk(join(cwd, d), cwd, ignoreRe, [])) : walk(cwd, cwd, ignoreRe, []);
@@ -87,11 +89,19 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
   const twPalette = new RegExp(`(?<![\\w-])(?:[a-z-]+:)*(?:${TW_PREFIX})-(?:${TW_PALETTE})-(?:50|[1-9]00|950)(?:\\/\\d+)?(?![\\w-])`, "g");
   const iconImport = new RegExp(`(?:from\\s+|import\\s+|require\\()\\s*["'](${OTHER_ICON_LIBS.map((l) => l.replace(/[/@-]/g, (m) => `\\${m}`)).join("|")})(?:/[^"']*)?["']`);
   const hugeImport = /from\s+["']@hugeicons\/(?:react|core-free-icons)["']/;
+  // Components the package exports, so a local function or const with the same name is a copy.
+  const names = exports.filter((n) => /^[A-Z][A-Za-z0-9]{2,}$/.test(n));
+  const componentDef = names.length ? new RegExp(`^\\s*(?:export\\s+)?(?:default\\s+)?(?:function\\s+(${names.join("|")})\\b|const\\s+(${names.join("|")})\\s*(?::[^=]+)?=\\s*(?:forwardRef|memo|\\(|function))`) : null;
 
   for (const file of files) {
     const text = readFileSync(join(cwd, file), "utf8");
     const lines = text.split("\n");
+    // A wrapper that imports the package component under another name (LanguagePicker as Picker) isn't a copy.
+    const wraps = new Set([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@tangi\/design[^"']*["']/g)].flatMap((m) => [...m[1].matchAll(/\b([A-Z]\w*)\s+as\b/g)].map((x) => x[1])));
     const isStyle = /\.(css|scss|sass|less)$/.test(file);
+    // CSS inside a page's <style> counts as style too (Flags kept its own copy of the package's CSS there).
+    const hasStyleTags = /\.(html|astro|vue|svelte)$/.test(file);
+    let inStyleTag = false;
     let inTangiBlock = false;
     let inBlockComment = false;
     lines.forEach((line, i) => {
@@ -99,6 +109,9 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
       if (/tangi-design-ignore-start/.test(line)) inTangiBlock = true;
       if (/tangi-design-ignore-end/.test(line)) inTangiBlock = false;
       if (inTangiBlock) return;
+      if (hasStyleTags && /<style\b/i.test(line)) inStyleTag = true;
+      const css = isStyle || inStyleTag;
+      if (hasStyleTags && /<\/style>/i.test(line)) inStyleTag = false;
       const at = { file, line: i + 1 };
       const wasInComment = inBlockComment;
       const opens = line.lastIndexOf("/*"), closes = line.lastIndexOf("*/");
@@ -127,7 +140,12 @@ export function scan(cwd, { tokens, ignore = [] } = {}) {
           findings.push({ rule: "tailwind-palette", ...at, detail: m[0] });
         }
         for (const m of line.matchAll(/(?<![\w-])(--tangi-[\w-]+)(["'`]?)\s*:(?!:)|setProperty\(\s*["'`](--tangi-[\w-]+)/g)) {
-          if (m[3] || isStyle || m[2]) findings.push({ rule: "tangi-copy", ...at, detail: m[1] ?? m[3] });
+          if (m[3] || css || m[2]) findings.push({ rule: "tangi-copy", ...at, detail: m[1] ?? m[3] });
+        }
+        if (css) for (const m of line.matchAll(/(?:^|[\s,}>+~])\.(tg-[\w-]+)[^{};]*\{/g)) findings.push({ rule: "tg-copy", ...at, detail: "." + m[1] });
+        if (componentDef && /\.(tsx|jsx|ts|js)$/.test(file)) {
+          const c = line.match(componentDef);
+          if (c && !wraps.has(c[1] ?? c[2])) findings.push({ rule: "component-copy", ...at, detail: c[1] ?? c[2] });
         }
         const px = (n, unit) => +n * (unit === "rem" ? 16 : 1);
         for (const m of line.matchAll(/font-size\s*:\s*(\d*\.?\d+)(px|rem)\b/gi)) findings.push({ rule: "font-size", ...at, detail: sizeHint(m[0], px(m[1], m[2])) });

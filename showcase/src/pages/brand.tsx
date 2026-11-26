@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BlankFlagArt, ClipJarArt, SpeechBubble, TangiPair } from "@tangi/design/react";
 import { Page, Section } from "../ui";
+import { BrandColour } from "./colour";
 
 /** Decided Nov 24, after GitHub's brand toolkit: the tangerine on the outside, Tangi inside. GUIDELINES §7. */
 function Place({ title, note, children }: { title: string; note: string; children: ReactNode }) {
@@ -28,6 +29,7 @@ export function Brand() {
           </div>
         </div>
       </Section>
+      <BrandColour />
       <Section title="Where Tangi lives">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Place title="Logo and app icons" note="The tangerine, no face.">
