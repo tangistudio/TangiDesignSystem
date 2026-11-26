@@ -19,7 +19,7 @@ function Scene({ scene, note }: { scene: Scene; note: string }) {
   return (
     <div className="ds-card text-center">
       <div className="ds-card__stage flex h-36 items-center justify-center">
-        <TangiPair scene={scene} height={88} getLevel={() => 0.5 + 0.5 * Math.sin((performance.now() - t0.current) / 180)} />
+        <TangiPair scene={scene} mic={scene === "record"} height={88} getLevel={() => 0.5 + 0.5 * Math.sin((performance.now() - t0.current) / 180)} />
       </div>
       <div className="ds-card__body text-sm font-medium">{scene[0].toUpperCase() + scene.slice(1)}</div>
       <p className="text-ink-dull text-xs">{note}</p>
