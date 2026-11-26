@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Every app is scanned:** `scripts/apps.json` now lists Tangi Flags, Tangi Cue and Tangi Studio too, so "In our apps" counts them. Nothing to change in projects.
 - **The page panel has no edge:** `.tg-page-panel` drops its faint hairline, like Tangi Voice. If a project draws its own page panel, remove its edge too.
 - **Showcase, Interface:** themes are picked with the same colour circles as the first run (`StartPill swatch hideLabel`), with grey tones on the right. Tangi offers Tangi's own, Soft and Neutral; the other themes Soft, Neutral and Warm. Nothing to change in projects.
 - **A flat tangerine for page ends:** `assets/illustrations/tangi-studio/flat/tangerine-rising.svg`, one big, low, flat tangerine (`tangerine` body, `leaf-dark` stem and leaf) rising from the bottom edge, cut off by it, its stem a third of the way across and thinning to a hairline at the top so it can carry on a divider line above it. Tangi Studio's plain landing page ends on it. Showcase: Illustrations → Tangi Studio · flat.
