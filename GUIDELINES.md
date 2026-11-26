@@ -166,6 +166,8 @@ An explicit `size` means "this is an exception"; anything else stays at the defa
 
 The Tangi pair (`<TangiPair />`) is the face of the brand. The default look is the "plain notes" one: no outlines, curved leaf veins, peel dots.
 
+- **The release look is the default:** Sepideh's Figma redraw (big #FF9043, small #FEAC4D, face #723E14), drawn as in Figma, the small one's pupils a little bigger, today's face, the handheld mic. Use it as is. To try other looks (a Design options panel), wrap the app in `<TangiLookProvider art="classic" | shape | smallFace | face | mic>`; `useTangiLook()` reads it, and a component's `face` or `look` prop overrides it for one pair. Drawing the two separately with `only`? Place them with `usePairLayout(height)` so they sit like `<TangiPair>`.
+
 - Use them to say hi (a welcome) and in moments where something happens to the person: Tangi Voice's recording, where they jump down to listen, and celebrations. Not as decoration on every screen, and never in toolbars, buttons, menus or settings. Empty states use the hand-drawn doodles, not the pair.
 - Scenes: `idle` (default; eyes follow the pointer), `watch` (while something works), `record` (while recording), `cheer` (done!). The look is the plain-notes default (no outlines, curved veins, peel dots); don't change it per app. (`listen` still works but no app uses it.)
 - They talk in `SpeechBubble`s in the handwriting font: short, one idea per bubble, taking turns.

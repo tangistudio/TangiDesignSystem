@@ -2,6 +2,9 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import { FruitRig } from "./FruitRig.js";
 import { micOnBig, Tangi, type Pose, type Rig, type Veins } from "./Tangi.js";
 import type { VoiceLink } from "./VoiceBars.js";
+import type { Face } from "./face.js";
+import { figPair } from "./artFigma.js";
+import { useTangiLook, type TangiLook } from "./TangiLook.js";
 
 export type Scene = "idle" | "watch" | "listen" | "cheer" | "record";
 
@@ -30,6 +33,10 @@ type Props = {
   leafOutline?: boolean;
   veins?: Veins;
   dots?: boolean;
+  /** Which face (FACES); the TangiLookProvider's (or the release look's) when not given. */
+  face?: Face;
+  /** Any other part of the look (art, shape, smallFace, mic) for this pair, over the TangiLookProvider's. */
+  look?: Partial<TangiLook>;
 };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -57,6 +64,18 @@ function jump(u: number) {
   return { lift: 0, sq: 0, air: false };
 }
 
+/** Where each tangerine sits in the pair, in px for a pair `height` tall: today's drawings (675 × 403 units, the big
+ *  one 398 wide, the small one 325 × 325 at 350), or the Figma ones for the chosen shape. Everything that draws the two
+ *  separately (a splash, a hover, `only`) uses this, so they match <TangiPair>. `look` as on <TangiPair>. */
+export function usePairLayout(height: number, look?: Partial<TangiLook>) {
+  const { art, shape } = useTangiLook(look);
+  const figma = art === "figma";
+  const P = figma ? figPair(shape) : { w: 675, bigW: 398, h: 403, smallH: 325, smallW: 325, smallLeft: 350 };
+  const k = height / P.h;
+  const smallH = P.smallH * k, smallLeft = P.smallLeft * k;
+  return { W: P.w * k, bigW: P.bigW * k, smallH, smallW: P.smallW * k, smallLeft, smallCx: smallLeft + (P.smallW * k) / 2, smallCy: height - smallH / 2 };
+}
+
 /**
  * The tangerine pair. Scenes:
  * - idle: calm breathing and blinking, with one short eased "moment" at a time (look, nod, lean, hop, leaf flick...)
@@ -66,7 +85,8 @@ function jump(u: number) {
  * - record: the big one pulls out a microphone, glides to the middle and sings along with `getLevel`;
  *   the small one is gone (it hops into the voice bars, see VoiceBars)
  */
-export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = false, speaker = null, link, followPointer = true, className = "", fruit, outline = false, leafOutline = outline, veins = "curved", dots = true }: Props) {
+export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = false, speaker = null, link, followPointer = true, className = "", fruit, outline = false, leafOutline = outline, veins = "curved", dots = true, face, look: lookProp }: Props) {
+  const look = face ? { ...lookProp, face } : lookProp;
   const big = useRef<Rig>(null);
   const small = useRef<Rig>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -410,28 +430,27 @@ export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = 
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const W = (675 / 403) * height;
-  const smallH = height * (325 / 403);
-  const smallLeft = (350 / 675) * W;
-  dims.current = { W, bigW: (398 / 403) * height };
+  const figma = useTangiLook(look).art === "figma";
+  const { W, bigW, smallH, smallW, smallLeft } = usePairLayout(height, look);
+  dims.current = { W, bigW };
   // The microphone drawing is taller than the plain one (the mic hangs below the body), so it sits a bit lower.
   // With a custom look the mic one is the plain big tangerine plus arms, so it keeps the plain size and place.
-  const micArt = mic && !micOnBig({ outline, leafOutline, veins, dots });
+  const micArt = mic && !figma && !micOnBig({ outline, leafOutline, veins, dots });
   const bigH = micArt ? height * (435 / 403) : height;
   const bigDrop = micArt ? -height * (30 / 403) : 0;
   const bigKind = mic ? "mic" : "big";
 
   if (only === "small") {
     return (
-      <div ref={root} className={className} style={{ position: "relative", width: smallH, height: smallH }}>
-        <Tangi ref={small} kind="small" height={smallH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} />
+      <div ref={root} className={className} style={{ position: "relative", width: smallW, height: smallH }}>
+        <Tangi ref={small} kind="small" height={smallH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} look={look} />
       </div>
     );
   }
   if (only === "big") {
     return (
-      <div ref={root} className={className} style={{ position: "relative", width: (398 / 403) * height, height }}>
-        <Tangi ref={big} kind={bigKind} height={bigH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} />
+      <div ref={root} className={className} style={{ position: "relative", width: bigW, height }}>
+        <Tangi ref={big} kind={bigKind} height={bigH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} look={look} />
       </div>
     );
   }
@@ -453,10 +472,10 @@ export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = 
   return (
     <div ref={root} className={className} style={{ position: "relative", width: W, height }}>
       <div ref={bigWrap} style={{ position: "absolute", left: 0, bottom: bigDrop }}>
-        <Tangi ref={big} kind={bigKind} height={bigH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} />
+        <Tangi ref={big} kind={bigKind} height={bigH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} look={look} />
       </div>
       <div ref={smallWrap} style={{ position: "absolute", bottom: 0, left: smallLeft }}>
-        <Tangi ref={small} kind="small" height={smallH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} />
+        <Tangi ref={small} kind="small" height={smallH} outline={outline} leafOutline={leafOutline} veins={veins} dots={dots} look={look} />
       </div>
     </div>
   );

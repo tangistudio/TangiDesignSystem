@@ -2,6 +2,14 @@ export type Part = {
     ball: string;
     pupil: string;
     c: [number, number];
+    /** The white's centre and radius and the pupil's (as drawn, before any glance): glances stop before the pupil leaves
+     *  the white, keeping a rim. Only the Figma art has it (its pupils nearly fill the whites). */
+    fit?: {
+        bc: [number, number];
+        R: number;
+        pc: [number, number];
+        r: number;
+    };
 };
 export type Art = {
     viewBox: string;
@@ -14,6 +22,8 @@ export type Art = {
     front?: string;
     prop?: string;
     propC?: [number, number];
+    /** How much the prop follows the voice (1: a held mic; less for one standing on its own). */
+    propSway?: number;
     body: string;
     leaves: string;
     stem: string;
@@ -26,6 +36,8 @@ export type Art = {
     browsC: [number, number];
     bottom: number;
     cx: number;
+    /** The smile the mouth was drawn at (the Figma art: 0.45, the resting smile), so at rest it shows at its drawn size. */
+    smileRest?: number;
 };
 export declare const BIG: Art;
 export declare const SMALL: Art;

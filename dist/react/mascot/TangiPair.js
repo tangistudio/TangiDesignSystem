@@ -2,6 +2,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef } from "react";
 import { FruitRig } from "./FruitRig.js";
 import { micOnBig, Tangi } from "./Tangi.js";
+import { figPair } from "./artFigma.js";
+import { useTangiLook } from "./TangiLook.js";
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = (u) => u * u * (3 - 2 * u);
@@ -25,6 +27,17 @@ function jump(u) {
         return { lift: 0, sq: 0.22 * (1 - (u - 0.8) / 0.12), air: false };
     return { lift: 0, sq: 0, air: false };
 }
+/** Where each tangerine sits in the pair, in px for a pair `height` tall: today's drawings (675 × 403 units, the big
+ *  one 398 wide, the small one 325 × 325 at 350), or the Figma ones for the chosen shape. Everything that draws the two
+ *  separately (a splash, a hover, `only`) uses this, so they match <TangiPair>. `look` as on <TangiPair>. */
+export function usePairLayout(height, look) {
+    const { art, shape } = useTangiLook(look);
+    const figma = art === "figma";
+    const P = figma ? figPair(shape) : { w: 675, bigW: 398, h: 403, smallH: 325, smallW: 325, smallLeft: 350 };
+    const k = height / P.h;
+    const smallH = P.smallH * k, smallLeft = P.smallLeft * k;
+    return { W: P.w * k, bigW: P.bigW * k, smallH, smallW: P.smallW * k, smallLeft, smallCx: smallLeft + (P.smallW * k) / 2, smallCy: height - smallH / 2 };
+}
 /**
  * The tangerine pair. Scenes:
  * - idle: calm breathing and blinking, with one short eased "moment" at a time (look, nod, lean, hop, leaf flick...)
@@ -34,7 +47,8 @@ function jump(u) {
  * - record: the big one pulls out a microphone, glides to the middle and sings along with `getLevel`;
  *   the small one is gone (it hops into the voice bars, see VoiceBars)
  */
-export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = false, speaker = null, link, followPointer = true, className = "", fruit, outline = false, leafOutline = outline, veins = "curved", dots = true }) {
+export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = false, speaker = null, link, followPointer = true, className = "", fruit, outline = false, leafOutline = outline, veins = "curved", dots = true, face, look: lookProp }) {
+    const look = face ? { ...lookProp, face } : lookProp;
     const big = useRef(null);
     const small = useRef(null);
     const root = useRef(null);
@@ -379,21 +393,20 @@ export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = 
         raf = requestAnimationFrame(loop);
         return () => cancelAnimationFrame(raf);
     }, []);
-    const W = (675 / 403) * height;
-    const smallH = height * (325 / 403);
-    const smallLeft = (350 / 675) * W;
-    dims.current = { W, bigW: (398 / 403) * height };
+    const figma = useTangiLook(look).art === "figma";
+    const { W, bigW, smallH, smallW, smallLeft } = usePairLayout(height, look);
+    dims.current = { W, bigW };
     // The microphone drawing is taller than the plain one (the mic hangs below the body), so it sits a bit lower.
     // With a custom look the mic one is the plain big tangerine plus arms, so it keeps the plain size and place.
-    const micArt = mic && !micOnBig({ outline, leafOutline, veins, dots });
+    const micArt = mic && !figma && !micOnBig({ outline, leafOutline, veins, dots });
     const bigH = micArt ? height * (435 / 403) : height;
     const bigDrop = micArt ? -height * (30 / 403) : 0;
     const bigKind = mic ? "mic" : "big";
     if (only === "small") {
-        return (_jsx("div", { ref: root, className: className, style: { position: "relative", width: smallH, height: smallH }, children: _jsx(Tangi, { ref: small, kind: "small", height: smallH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots }) }));
+        return (_jsx("div", { ref: root, className: className, style: { position: "relative", width: smallW, height: smallH }, children: _jsx(Tangi, { ref: small, kind: "small", height: smallH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots, look: look }) }));
     }
     if (only === "big") {
-        return (_jsx("div", { ref: root, className: className, style: { position: "relative", width: (398 / 403) * height, height }, children: _jsx(Tangi, { ref: big, kind: bigKind, height: bigH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots }) }));
+        return (_jsx("div", { ref: root, className: className, style: { position: "relative", width: bigW, height }, children: _jsx(Tangi, { ref: big, kind: bigKind, height: bigH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots, look: look }) }));
     }
     if (fruit) {
         // Fruit pictures are square and fill their box, so they are drawn a little smaller than the tangerines.
@@ -401,5 +414,5 @@ export function TangiPair({ scene = "idle", height = 200, only, getLevel, mic = 
         const fs = smallH * 0.92;
         return (_jsxs("div", { ref: root, className: className, style: { position: "relative", width: W, height }, children: [_jsx("div", { ref: bigWrap, style: { position: "absolute", bottom: 0, left: 0 }, children: _jsx(FruitRig, { ref: big, src: fruit, height: fb, units: 403 }) }), _jsx("div", { ref: smallWrap, style: { position: "absolute", bottom: 0, left: W - fs }, children: _jsx(FruitRig, { ref: small, src: fruit, height: fs, units: 325 }) })] }));
     }
-    return (_jsxs("div", { ref: root, className: className, style: { position: "relative", width: W, height }, children: [_jsx("div", { ref: bigWrap, style: { position: "absolute", left: 0, bottom: bigDrop }, children: _jsx(Tangi, { ref: big, kind: bigKind, height: bigH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots }) }), _jsx("div", { ref: smallWrap, style: { position: "absolute", bottom: 0, left: smallLeft }, children: _jsx(Tangi, { ref: small, kind: "small", height: smallH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots }) })] }));
+    return (_jsxs("div", { ref: root, className: className, style: { position: "relative", width: W, height }, children: [_jsx("div", { ref: bigWrap, style: { position: "absolute", left: 0, bottom: bigDrop }, children: _jsx(Tangi, { ref: big, kind: bigKind, height: bigH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots, look: look }) }), _jsx("div", { ref: smallWrap, style: { position: "absolute", bottom: 0, left: smallLeft }, children: _jsx(Tangi, { ref: small, kind: "small", height: smallH, outline: outline, leafOutline: leafOutline, veins: veins, dots: dots, look: look }) })] }));
 }

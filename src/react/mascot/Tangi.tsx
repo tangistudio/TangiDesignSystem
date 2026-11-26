@@ -1,6 +1,11 @@
-import { forwardRef, useId, useImperativeHandle, useRef } from "react";
+import { forwardRef, useId, useImperativeHandle, useMemo, useRef } from "react";
 import { BIG, BIG_MIC, FACE, SMALL, type Art } from "./art.js";
 import { curvedVeins, noDots, noLeafOutline, noOutline, noVeins, type Veins } from "./look.js";
+import { FACES, type Face } from "./face.js";
+import { FIGMA } from "./tangerines.js";
+import { figArt } from "./artFigma.js";
+import { MIC_LOOKS, studioMicArt } from "./micArt.js";
+import { useTangiLook, type TangiLook } from "./TangiLook.js";
 export type { Veins };
 
 export type Pose = {
@@ -35,6 +40,8 @@ export type Pose = {
 
 export type Rig = { apply: (p: Pose) => void; el: SVGSVGElement | null };
 export type Kind = "big" | "small" | "mic" | "face";
+/** The white left around a pupil at the end of a glance (art units; the Figma art only). */
+const RIM = 4;
 
 export const ART: Record<Kind, Art> = { big: BIG, small: SMALL, mic: BIG_MIC, face: FACE };
 
@@ -45,16 +52,16 @@ const TO_MIC = { a: 0.9146, d: 0.9149, e: 2.0, f: 37.81 };
 const toBig = ([x, y]: [number, number]): [number, number] => [(x - TO_MIC.e) / TO_MIC.a, (y - TO_MIC.f) / TO_MIC.d];
 const FROM_MIC = `matrix(${1 / TO_MIC.a} 0 0 ${1 / TO_MIC.d} ${-TO_MIC.e / TO_MIC.a} ${-TO_MIC.f / TO_MIC.d})`;
 const inBig = (svg?: string) => svg && `<g transform="${FROM_MIC}">${svg}</g>`;
-const MIC_ON_BIG: Art = {
-  ...BIG,
-  back: inBig(BIG_MIC.back),
-  front: inBig(BIG_MIC.front),
-  prop: inBig(BIG_MIC.prop),
-  propC: BIG_MIC.propC && toBig(BIG_MIC.propC),
+const onBig = (mic: Art, big: Art = BIG): Art => {
+  // Another big tangerine (the Figma one is wider): the arms and mic stretched across, so the hand meets its side.
+  const sx = big.w / BIG.w;
+  const fit = (svg?: string) => svg && (sx === 1 ? inBig(svg) : `<g transform="scale(${sx} 1)">${inBig(svg)}</g>`);
+  const c = mic.propC && toBig(mic.propC);
+  return { ...big, back: fit(mic.back), front: fit(mic.front), prop: fit(mic.prop), propC: c && [c[0] * sx, c[1]], propSway: mic.propSway };
 };
 /** Whether the mic tangerine is drawn from the plain big one (any look other than the original drawing). */
 export const micOnBig = (look: { outline?: boolean; leafOutline?: boolean; veins?: Veins; dots?: boolean }) => {
-  const { outline = true, leafOutline = outline, veins = "straight", dots = true } = look;
+  const { outline = false, leafOutline = outline, veins = "curved", dots = true } = look;
   return !outline || !leafOutline || veins !== "straight" || !dots;
 };
 
@@ -62,11 +69,25 @@ export const micOnBig = (look: { outline?: boolean; leafOutline?: boolean; veins
  *  `outline` unless set) does the same for the leaves (the veins stay); `veins` is the line down the middle of each leaf: as drawn
  *  ("straight"), gently bowed ("curved") or gone ("none");
  *  `dots: false` takes the little dots off the peel. */
-type Props = { kind: Kind; height: number; className?: string; outline?: boolean; leafOutline?: boolean; veins?: Veins; dots?: boolean };
+type Props = { kind: Kind; height: number; className?: string; outline?: boolean; leafOutline?: boolean; veins?: Veins; dots?: boolean;
+  /** Which face (FACES); the TangiLookProvider's (or the release look's) when not given. */
+  face?: Face;
+  /** Any other part of the look (art, shape, smallFace, mic) for this one tangerine, over the TangiLookProvider's. */
+  look?: Partial<TangiLook> };
 
 /** One tangerine. Poses are applied imperatively through the ref so animation loops don't re-render React. */
-export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, className, outline = true, leafOutline = outline, veins = "straight", dots = true }, ref) {
-  const art = kind === "mic" && micOnBig({ outline, leafOutline, veins, dots }) ? MIC_ON_BIG : ART[kind];
+export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, className, outline = false, leafOutline = outline, veins = "curved", dots = true, face: faceProp, look: lookProp }, ref) {
+  const { art: tangerines, shape, smallFace: smallFaceLook, face: faceName, mic: micLook } = useTangiLook(faceProp ? { ...lookProp, face: faceProp } : lookProp);
+  const faceLook = FACES[faceName] ?? FACES.today;
+  const figma = tangerines === "figma";
+  const custom = micOnBig({ outline, leafOutline, veins, dots });
+  // The Figma art is her tangerine-style redraw, the release look; the mic one is today's handheld mic or the landing
+  // page's studio mic, its arms and mic fitted onto the big one (Nov 24: it had none).
+  const art = useMemo(() => {
+    const micArt = kind === "mic" ? (micLook in MIC_LOOKS && micLook !== "handheld" ? studioMicArt(micLook) : BIG_MIC) : undefined;
+    const fig = figma ? (figArt(shape, smallFaceLook) as Record<Kind, Art>) : undefined;
+    return fig ? (micArt ? onBig(micArt, fig.big) : fig[kind]) : micArt ? (custom ? onBig(micArt) : micArt) : ART[kind];
+  }, [kind, micLook, figma, shape, smallFaceLook, custom]);
   const prefix = useId().replace(/[^a-zA-Z0-9]/g, "");
   const fix = (s: string) => s.replaceAll("__P__", `${prefix}_`);
 
@@ -106,7 +127,8 @@ export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, class
         const e = arms <= 0 ? 0 : arms >= 1 ? 1 : 1 + 2.2 * Math.pow(arms - 1, 3) + 1.2 * Math.pow(arms - 1, 2);
         const vis = Math.min(1, arms * 4);
         const [px, py] = art.propC;
-        prop.current?.setAttribute("transform", `translate(${propX} ${propY + (1 - e) * 60}) translate(${px} ${py}) rotate(${pr}) scale(${0.7 + 0.3 * e}) translate(${-px} ${-py})`);
+        const sw = art.propSway ?? 1;
+        prop.current?.setAttribute("transform", `translate(${propX * sw} ${propY * sw + (1 - e) * 60}) translate(${px} ${py}) rotate(${pr * sw}) scale(${0.7 + 0.3 * e}) translate(${-px} ${-py})`);
         prop.current?.setAttribute("opacity", String(vis));
         back.current?.setAttribute("opacity", String(vis));
         front.current?.setAttribute("opacity", String(vis));
@@ -115,11 +137,22 @@ export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, class
       const k = 1 - blink * 0.93;
       eyeA.current?.setAttribute("transform", `translate(${cxA} ${cyA}) scale(1 ${k}) translate(${-cxA} ${-cyA})`);
       eyeB.current?.setAttribute("transform", `translate(${cxB} ${cyB}) scale(1 ${k}) translate(${-cxB} ${-cyB})`);
-      const pv = `translate(${lookX * 7} ${lookY * 6})`;
-      pupilA.current?.setAttribute("transform", pv);
-      pupilB.current?.setAttribute("transform", pv);
+      // A glance moves the pupil; with `fit`, it stops before the pupil leaves the white (a rim of RIM stays).
+      const glance = (e: typeof art.eyeA) => {
+        let dx = lookX * 7, dy = lookY * 6;
+        if (e.fit) {
+          const { bc, R, pc, r } = e.fit;
+          const vx = pc[0] - bc[0] + dx, vy = pc[1] - bc[1] + dy;
+          const d = Math.hypot(vx, vy), lim = R - r - RIM;
+          if (d > lim) [dx, dy] = [(vx * lim) / d - (pc[0] - bc[0]), (vy * lim) / d - (pc[1] - bc[1])];
+        }
+        return `translate(${dx} ${dy})`;
+      };
+      pupilA.current?.setAttribute("transform", glance(art.eyeA));
+      pupilB.current?.setAttribute("transform", glance(art.eyeB));
 
-      mouth.current?.setAttribute("transform", `translate(${mx} ${my}) scale(${1 + 0.4 * smile} ${1 + 0.55 * smile}) translate(${-mx} ${-my})`);
+      const r = art.smileRest ?? 0;
+      mouth.current?.setAttribute("transform", `translate(${mx} ${my}) scale(${(1 + 0.4 * smile) / (1 + 0.4 * r)} ${(1 + 0.55 * smile) / (1 + 0.55 * r)}) translate(${-mx} ${-my})`);
       const key = m.toFixed(3);
       if (key !== last.current) {
         last.current = key;
@@ -147,6 +180,12 @@ export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, class
     },
   }));
 
+  // Calmer faces: the whole face shrinks together around its middle, and bead eyes lose their whites.
+  const fcx = (cxA + cxB) / 2;
+  const fcy = ((cyA + cyB) / 2) * 0.65 + my * 0.35;
+  const faceT = faceLook.scale === 1 ? undefined : `translate(${fcx} ${fcy}) scale(${faceLook.scale}) translate(${-fcx} ${-fcy})`;
+  const beadT = (cx: number, cy: number) => (faceLook.bead ? `translate(${cx} ${cy}) scale(0.6) translate(${-cx} ${-cy})` : undefined);
+
   const w = (height * art.w) / art.h;
   return (
     <svg ref={svg} viewBox={art.viewBox} width={w} height={height} className={className} style={{ overflow: "visible", display: "block" }} fill="none" aria-hidden>
@@ -154,28 +193,36 @@ export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, class
         {art.back && <g ref={back} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.back) }} />}
         <g dangerouslySetInnerHTML={{ __html: fix((d => (dots ? d : noDots(d)))(outline ? art.body : noOutline(art.body))) }} />
         <g ref={leaves} dangerouslySetInnerHTML={{ __html: fix(
-              veins === "straight"
+              figma
+                ? art.leaves
+                : veins === "straight"
                 ? leafOutline
                   ? art.leaves
                   : noLeafOutline(art.leaves)
                 : noVeins(art.leaves) + (veins === "curved" ? curvedVeins(kind.startsWith("small") ? "small" : "big") : "")) }} />
         <g dangerouslySetInnerHTML={{ __html: fix(art.stem) }} />
+        <g transform={faceT}>
         <g ref={mouth} dangerouslySetInnerHTML={{ __html: fix(art.mouth) }} />
         <g ref={talk} opacity="0">
           <clipPath id={`${prefix}_mclip`}>
             <ellipse ref={clipShape} cx={mx} cy={my} rx={rx} ry="4" />
           </clipPath>
-          <ellipse ref={talkShape} cx={mx} cy={my} rx={rx} ry="4" fill="#722F00" />
+          <ellipse ref={talkShape} cx={mx} cy={my} rx={rx} ry="4" fill={figma ? FIGMA.ink : "#722F00"} />
           <ellipse ref={tongue} cx={mx} cy={my} rx={rx * 0.55} ry="4" fill="#FF9E5B" clipPath={`url(#${prefix}_mclip)`} />
         </g>
         <g ref={brows} dangerouslySetInnerHTML={{ __html: fix(art.brows) }} />
-        <g ref={eyeA}>
-          <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeA.ball : noOutline(art.eyeA.ball)) }} />
-          <g ref={pupilA} dangerouslySetInnerHTML={{ __html: fix(art.eyeA.pupil) }} />
+        <g transform={beadT(cxA, cyA)}>
+          <g ref={eyeA}>
+            {!faceLook.bead && <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeA.ball : noOutline(art.eyeA.ball)) }} />}
+            <g ref={pupilA} dangerouslySetInnerHTML={{ __html: fix(art.eyeA.pupil) }} />
+          </g>
         </g>
-        <g ref={eyeB}>
-          <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeB.ball : noOutline(art.eyeB.ball)) }} />
-          <g ref={pupilB} dangerouslySetInnerHTML={{ __html: fix(art.eyeB.pupil) }} />
+        <g transform={beadT(cxB, cyB)}>
+          <g ref={eyeB}>
+            {!faceLook.bead && <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeB.ball : noOutline(art.eyeB.ball)) }} />}
+            <g ref={pupilB} dangerouslySetInnerHTML={{ __html: fix(art.eyeB.pupil) }} />
+          </g>
+        </g>
         </g>
         {art.front && <g ref={front} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.front) }} />}
         {art.prop && <g ref={prop} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.prop) }} />}

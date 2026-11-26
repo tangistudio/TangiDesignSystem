@@ -1,5 +1,7 @@
 import { type Art } from "./art.js";
 import { type Veins } from "./look.js";
+import { type Face } from "./face.js";
+import { type TangiLook } from "./TangiLook.js";
 export type { Veins };
 export type Pose = {
     /** Offsets in the character's own drawing units (the big tangerine is ~400 tall). */
@@ -55,6 +57,10 @@ type Props = {
     leafOutline?: boolean;
     veins?: Veins;
     dots?: boolean;
+    /** Which face (FACES); the TangiLookProvider's (or the release look's) when not given. */
+    face?: Face;
+    /** Any other part of the look (art, shape, smallFace, mic) for this one tangerine, over the TangiLookProvider's. */
+    look?: Partial<TangiLook>;
 };
 /** One tangerine. Poses are applied imperatively through the ref so animation loops don't re-render React. */
 export declare const Tangi: import("react").ForwardRefExoticComponent<Props & import("react").RefAttributes<Rig>>;

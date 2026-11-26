@@ -1,6 +1,8 @@
 import { type MutableRefObject } from "react";
 import { type Veins } from "./Tangi.js";
 import type { VoiceLink } from "./VoiceBars.js";
+import type { Face } from "./face.js";
+import { type TangiLook } from "./TangiLook.js";
 export type Scene = "idle" | "watch" | "listen" | "cheer" | "record";
 type Props = {
     scene?: Scene;
@@ -27,6 +29,22 @@ type Props = {
     leafOutline?: boolean;
     veins?: Veins;
     dots?: boolean;
+    /** Which face (FACES); the TangiLookProvider's (or the release look's) when not given. */
+    face?: Face;
+    /** Any other part of the look (art, shape, smallFace, mic) for this pair, over the TangiLookProvider's. */
+    look?: Partial<TangiLook>;
+};
+/** Where each tangerine sits in the pair, in px for a pair `height` tall: today's drawings (675 × 403 units, the big
+ *  one 398 wide, the small one 325 × 325 at 350), or the Figma ones for the chosen shape. Everything that draws the two
+ *  separately (a splash, a hover, `only`) uses this, so they match <TangiPair>. `look` as on <TangiPair>. */
+export declare function usePairLayout(height: number, look?: Partial<TangiLook>): {
+    W: number;
+    bigW: number;
+    smallH: number;
+    smallW: number;
+    smallLeft: number;
+    smallCx: number;
+    smallCy: number;
 };
 /**
  * The tangerine pair. Scenes:
@@ -37,5 +55,5 @@ type Props = {
  * - record: the big one pulls out a microphone, glides to the middle and sings along with `getLevel`;
  *   the small one is gone (it hops into the voice bars, see VoiceBars)
  */
-export declare function TangiPair({ scene, height, only, getLevel, mic, speaker, link, followPointer, className, fruit, outline, leafOutline, veins, dots }: Props): import("react").JSX.Element;
+export declare function TangiPair({ scene, height, only, getLevel, mic, speaker, link, followPointer, className, fruit, outline, leafOutline, veins, dots, face, look: lookProp }: Props): import("react").JSX.Element;
 export {};
