@@ -52,6 +52,18 @@ import {
   UserGroupIcon,
   VoiceIcon,
   Download03Icon,
+  Camera01Icon,
+  UploadSquare02Icon,
+  Upload03Icon,
+  FavouriteIcon,
+  FavouriteCircleIcon,
+  FavouriteSquareIcon,
+  StarIcon,
+  Bookmark02Icon,
+  BookmarkCheck02Icon,
+  PinIcon,
+  MagicWand01Icon,
+  PencilEdit01Icon,
 } from "@hugeicons/core-free-icons";
 import type { FillOverride, IconData } from "./fill.js";
 
@@ -61,6 +73,19 @@ const PENCIL_BODY = [
 ] as const;
 
 const OVERRIDES = new Map<unknown, FillOverride>([
+  // From Tangi Voice (Nov 26): its own icons, hand-picked.
+  [Camera01Icon, { fill: [0], knock: [1, 2] }],
+  [UploadSquare02Icon, { fill: [0], knock: [1] }],
+  [Upload03Icon, { fill: [0], knock: [2] }],
+  [FavouriteIcon, { fill: [0] }],
+  [FavouriteCircleIcon, { fill: [0], knock: [1] }],
+  [FavouriteSquareIcon, { fill: [0], knock: [1] }],
+  [StarIcon, { fill: [0] }],
+  [Bookmark02Icon, { fill: [0] }],
+  [BookmarkCheck02Icon, { fill: [0], knock: [1] }],
+  [PinIcon, { fill: [1] }],
+  [MagicWand01Icon, { fill: [0, 1, 2] }],
+  [PencilEdit01Icon, { fill: [0] }],
   // No filled version: the fill reads as a broken blob.
   [AiVoiceIcon, { none: true }],
   [FileExportIcon, { none: true }],

@@ -8,12 +8,25 @@
 //   add:   extra shapes appended to the icon only to be filled (stroke "none"), e.g. a pencil's body.
 // Icons listed here also fill on hover (named icons in @tangi/design/react). Everything else uses the automatic version.
 // Same table as Tangi Voice's src/icons.tsx; keep them in step.
-import { AiVoiceIcon, Alert02Icon, AlertCircleIcon, Book02Icon, CancelCircleIcon, CheckmarkCircle02Icon, CircleArrowDown01Icon, ClapperboardIcon, Clock01Icon, Copy01Icon, CosIcon, CottageIcon, Delete02Icon, Download04Icon, EyeIcon, FileExportIcon, FileMusicIcon, Film01Icon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, HistoryIcon, Home01Icon, Image01Icon, InformationCircleIcon, LaptopIcon, LayoutLeftIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Settings01Icon, Settings02Icon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, UserGroupIcon, VoiceIcon, Download03Icon, } from "@hugeicons/core-free-icons";
+import { AiVoiceIcon, Alert02Icon, AlertCircleIcon, Book02Icon, CancelCircleIcon, CheckmarkCircle02Icon, CircleArrowDown01Icon, ClapperboardIcon, Clock01Icon, Copy01Icon, CosIcon, CottageIcon, Delete02Icon, Download04Icon, EyeIcon, FileExportIcon, FileMusicIcon, Film01Icon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, HistoryIcon, Home01Icon, Image01Icon, InformationCircleIcon, LaptopIcon, LayoutLeftIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Settings01Icon, Settings02Icon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, UserGroupIcon, VoiceIcon, Download03Icon, Camera01Icon, UploadSquare02Icon, Upload03Icon, FavouriteIcon, FavouriteCircleIcon, FavouriteSquareIcon, StarIcon, Bookmark02Icon, BookmarkCheck02Icon, PinIcon, MagicWand01Icon, PencilEdit01Icon, } from "@hugeicons/core-free-icons";
 const PENCIL_BODY = [
     "path",
     { d: "M16.4249 4.60509L17.4149 3.6151C18.2351 2.79497 19.5648 2.79497 20.3849 3.6151C21.205 4.43524 21.205 5.76493 20.3849 6.58507L19.3949 7.57506L12.7356 14.2344C12.228 14.7419 11.5922 15.102 10.8959 15.276L8 16L8.72397 13.1041C8.89804 12.4078 9.25807 11.772 9.76558 11.2644Z", stroke: "none" },
 ];
 const OVERRIDES = new Map([
+    // From Tangi Voice (Nov 26): its own icons, hand-picked.
+    [Camera01Icon, { fill: [0], knock: [1, 2] }],
+    [UploadSquare02Icon, { fill: [0], knock: [1] }],
+    [Upload03Icon, { fill: [0], knock: [2] }],
+    [FavouriteIcon, { fill: [0] }],
+    [FavouriteCircleIcon, { fill: [0], knock: [1] }],
+    [FavouriteSquareIcon, { fill: [0], knock: [1] }],
+    [StarIcon, { fill: [0] }],
+    [Bookmark02Icon, { fill: [0] }],
+    [BookmarkCheck02Icon, { fill: [0], knock: [1] }],
+    [PinIcon, { fill: [1] }],
+    [MagicWand01Icon, { fill: [0, 1, 2] }],
+    [PencilEdit01Icon, { fill: [0] }],
     // No filled version: the fill reads as a broken blob.
     [AiVoiceIcon, { none: true }],
     [FileExportIcon, { none: true }],
