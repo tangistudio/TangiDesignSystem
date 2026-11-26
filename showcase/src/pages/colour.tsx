@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Segmented, Switch, ThemeTile, ThemeTiles, Tile, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, Segmented, StartPill, StartPills, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Page, Section, Swatch, colorNames, meta, useShowcaseTheme } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -130,30 +130,35 @@ const GREYS = tokens.themes.greys;
 
 function ThemePicker() {
   const { theme, setTheme, greys, setGreys } = useShowcaseTheme();
+  // Tangi brings its own warm greys, so it offers Tangi's own instead of Warm.
+  const tones = theme === "tangi" ? ["tangi", "soft", "neutral"] : ["soft", "neutral", "warm"];
+  const tone = theme === "tangi" ? greys || "tangi" : greys || "soft";
+  const pickTheme = (id: string) => {
+    setTheme(id);
+    if (id === "tangi" && greys === "warm") setGreys("");
+  };
   return (
-    <Section
-      title="Themes"
-      intro="A theme changes the accent. Grey tones change the surfaces behind it. Pick one to see every page in it."
-      actions={
+    <Section title="Themes" intro="A theme changes the accent. Grey tones change the surfaces behind it. Pick one to see every page in it.">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <StartPills label="Theme" style={{ justifyContent: "flex-start" }}>
+          {THEMES.map(([id, name]) => (
+            <StartPill
+              key={id}
+              label={name}
+              hideLabel
+              swatch={id === "tangi" ? "var(--tangi-accent-bright)" : tokens.themes.accent[id as keyof typeof tokens.themes.accent].light}
+              selected={theme === id}
+              onClick={() => pickTheme(id)}
+            />
+          ))}
+        </StartPills>
         <Segmented<string>
           label="Grey tones"
-          value={greys || (theme === "tangi" ? "tangi" : "soft")}
+          value={tones.includes(tone) ? tone : tones[0]}
           onChange={(g) => setGreys(g === "tangi" ? "" : g)}
-          options={[...(theme === "tangi" ? [{ value: "tangi", label: "Tangi's own" }] : []), ...GREYS.map((g) => ({ value: g, label: g[0].toUpperCase() + g.slice(1) }))]}
+          options={tones.map((g) => ({ value: g, label: g === "tangi" ? "Tangi's own" : g[0].toUpperCase() + g.slice(1) }))}
         />
-      }
-    >
-      <ThemeTiles style={{ gridTemplateColumns: "repeat(10, minmax(0, 1fr))" }}>
-        {THEMES.map(([id, name]) => (
-          <ThemeTile
-            key={id}
-            name={name}
-            colors={{ strong: id === "tangi" ? "var(--tangi-accent-bright)" : tokens.themes.accent[id as keyof typeof tokens.themes.accent].light }}
-            selected={theme === id}
-            onClick={() => setTheme(id)}
-          />
-        ))}
-      </ThemeTiles>
+      </div>
     </Section>
   );
 }

@@ -15,6 +15,7 @@ type Style = "flat" | "3d" | "drawing";
 /** Each group with its style; "how it works" are app screenshots, so they only show under All. */
 const GROUPS: [string, string, string, Style | null][] = [
   ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "3d"],
+  ["Tangi Studio · flat", "One big, simple tangerine rising from the bottom edge of a page (tangerine, leaf-dark).", "tangi-studio/flat/", "flat"],
   ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "3d"],
   ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/", "3d"],
   ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/", "3d"],

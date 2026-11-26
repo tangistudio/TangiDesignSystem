@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase, Interface:** themes are picked with the same colour circles as the first run (`StartPill swatch hideLabel`), with grey tones on the right. Tangi offers Tangi's own, Soft and Neutral; the other themes Soft, Neutral and Warm. Nothing to change in projects.
+- **A flat tangerine for page ends:** `assets/illustrations/tangi-studio/flat/tangerine-rising.svg`, one big, low, flat tangerine (`tangerine` body, `leaf-dark` stem and leaf) rising from the bottom edge, cut off by it, its stem a third of the way across and thinning to a hairline at the top so it can carry on a divider line above it. Tangi Studio's plain landing page ends on it. Showcase: Illustrations → Tangi Studio · flat.
 - **`StartPill` is fully round** (pill and well), and **`hideLabel`** shows only the well as a 56 px circle, with the label as its name and tooltip; a row of these stays on one line. First-run colours use `swatch` + `hideLabel`: one 28 px dot on the plain pill, no tinted well; picked uses the pill's selected background.
 - **First-run choices are `StartPill`s:** `StartPill` takes `selected` (a radio; the picked one fills its icon) and `swatch` (a colour dot instead of an icon); `StartPills label` makes the row a radio group. Use them for the first run's theme and colour steps instead of a hand-made tile or `ThemeTile`s, which stay for Settings.
 - **Tangi on the first-run steps:** not above the title; Tangi peeks from behind the app drawing while people choose, then on Done the Tangis go up together above the next screen's title.
