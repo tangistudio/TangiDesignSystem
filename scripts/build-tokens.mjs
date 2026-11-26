@@ -114,6 +114,62 @@ const resolve = (name, theme, seen = []) => {
 };
 for (const [name, tok] of Object.entries(colors)) if (tok.kind === "alias") for (const theme of THEMES) tok[theme] = resolve(name, theme);
 
+// ---------- Illustration colours (art): drawings only, never UI ----------
+// Each is a `value`, a `light`/`dark` pair, or a `ref` to brand.{name}, palette.{hue-step} or {group}.{name}, so a colour
+// that already exists isn't copied. `sets` are the data drawings are built from (lists, washes), resolved to hex.
+const ART_IN = t.art ?? { colors: {}, sets: {} };
+const HEX = /^#[0-9a-f]{6}([0-9a-f]{2})?$/;
+const own = (o) => Object.entries(o ?? {}).filter(([k]) => !k.startsWith("$"));
+const artName = (ref) => `art-${ref.replace(".", "-")}`;
+const artTok = (ref) => {
+  const [g, n] = [ref.slice(0, ref.indexOf(".")), ref.slice(ref.indexOf(".") + 1)];
+  if (g === "brand") return t.brand[n] ? { value: t.brand[n].value, css: `var(--tangi-${n})` } : fail(`art: no brand colour "${n}"`);
+  if (g === "palette") return ramps[n] ? { value: ramps[n], css: `var(--tangi-${n})` } : fail(`art: no palette ramp step "${n}"`);
+  const tok = n.startsWith("$") ? undefined : ART_IN.colors[g]?.[n];
+  return tok ?? fail(`art: "${ref}" doesn't exist`);
+};
+/** A colour's value in a theme, following refs. */
+const artValue = (ref, theme, seen = []) => {
+  if (seen.includes(ref)) fail(`art: ref loop ${[...seen, ref].join(" → ")}`);
+  const tok = artTok(ref);
+  return tok.ref ? artValue(tok.ref, theme, [...seen, ref]) : (tok.value ?? tok[theme]);
+};
+const artThemed = (ref) => {
+  const tok = artTok(ref);
+  return tok.ref ? artThemed(tok.ref) : tok.value === undefined;
+};
+const artColors = {};
+for (const [g, set] of Object.entries(ART_IN.colors)) {
+  if (typeof set.$use !== "string") fail(`art.colors.${g} needs a "$use"`);
+  for (const [n, tok] of own(set)) {
+    const ref = `${g}.${n}`;
+    if (typeof tok.use !== "string") fail(`art.colors.${ref} needs a "use"`);
+    if (!tok.ref && !(tok.value ?? (tok.light && tok.dark))) fail(`art.colors.${ref} needs "value", "light" and "dark", or "ref"`);
+    for (const theme of THEMES) if (!HEX.test(artValue(ref, theme))) fail(`art.colors.${ref} isn't a lowercase hex (${artValue(ref, theme)})`);
+    const themed = artThemed(ref);
+    const css = (theme) => (tok.ref ? (artTok(tok.ref).css ?? `var(--tangi-${artName(tok.ref)})`) : (tok.value ?? tok[theme]));
+    artColors[artName(ref)] = { group: g, ref: tok.ref, use: tok.use, themed, css, light: artValue(ref, "light"), dark: artValue(ref, "dark") };
+  }
+}
+const resolveSet = (x, path) =>
+  typeof x === "string"
+    ? artThemed(x)
+      ? fail(`art.sets.${path}: "${x}" changes with the theme; sets need fixed colours`)
+      : artValue(x, "light")
+    : Array.isArray(x)
+      ? x.map((y, i) => resolveSet(y, `${path}[${i}]`))
+      : Object.fromEntries(own(x).map(([k, y]) => [k, resolveSet(y, `${path}.${k}`)]));
+const artSets = Object.fromEntries(own(ART_IN.sets).map(([k, x]) => [k, resolveSet(x, k)]));
+const ART = {
+  colors: Object.fromEntries(
+    Object.keys(ART_IN.colors).map((g) => [
+      g,
+      Object.fromEntries(Object.entries(artColors).filter(([, c]) => c.group === g).map(([n, c]) => [n.slice(`art-${g}-`.length), c.themed ? { light: c.light, dark: c.dark } : c.light])),
+    ]),
+  ),
+  ...artSets,
+};
+
 for (const [name, tok] of Object.entries(t.shadow)) for (const theme of THEMES) if (typeof tok[theme] !== "string") fail(`shadow.${name} is missing "${theme}"`);
 for (const group of Object.keys(STATIC)) for (const [name, tok] of Object.entries(t[group])) if (typeof tok.value !== "string") fail(`${group}.${name} is missing "value"`);
 
@@ -125,10 +181,12 @@ const themeBlock = (theme) =>
   [
     ...Object.entries(colors).map(([n, tok]) => `  ${v("color", n)}: ${cssValue(tok, theme)};`),
     ...Object.entries(t.shadow).map(([n, tok]) => `  ${v("shadow", n)}: ${tok[theme]};`),
+    ...Object.entries(artColors).filter(([, c]) => c.themed).map(([n, c]) => `  --tangi-${n}: ${c.css(theme)};`),
   ].join("\n");
 const staticBlock = [
   ...Object.keys(STATIC).flatMap((g) => Object.entries(t[g]).map(([n, tok]) => `  ${v(g, n)}: ${tok.value};`)),
   ...Object.entries(ramps).map(([n, hex]) => `  --tangi-${n}: ${hex};`),
+  ...Object.entries(artColors).filter(([, c]) => !c.themed).map(([n, c]) => `  --tangi-${n}: ${c.css("light")};`),
 ].join("\n");
 
 const tokensCss = `${banner}
@@ -212,6 +270,7 @@ const tailwindCss = `${banner}
 ${tw("color-", "color", Object.keys(colors))}
 ${Object.keys(ramps).map((n) => `  --color-${n}: var(--tangi-${n});`).join("\n")}
 ${tw("color-", "brand")}
+${Object.keys(artColors).map((n) => `  --color-${n}: var(--tangi-${n});`).join("\n")}
 ${tw("font-", "font")}
 ${tw("text-", "text")}
 ${Object.entries(t.text).filter(([, v]) => v.leading).map(([k, v]) => `  --text-${k}--line-height: ${v.leading};`).join("\n")}
@@ -285,6 +344,13 @@ const data = {
   brand: pick("brand", "value"),
   brandMeta: pick("brand", "use"),
   brandGroup: pick("brand", "group"),
+  art: {
+    colors: { light: Object.fromEntries(Object.entries(artColors).map(([n, c]) => [n, c.light])), dark: Object.fromEntries(Object.entries(artColors).map(([n, c]) => [n, c.dark])) },
+    meta: Object.fromEntries(Object.entries(artColors).map(([n, c]) => [n, { group: c.group, use: c.use, ...(c.ref && { ref: c.ref }) }])),
+    groups: Object.fromEntries(Object.entries(ART_IN.colors).map(([g, set]) => [g, set.$use])),
+    sets: artSets,
+    setsMeta: Object.fromEntries(own(ART_IN.sets).map(([k, x]) => [k, x.$use ?? ""])),
+  },
   font: pick("font", "value"),
   text: pick("text", "value"),
   radius: pick("radius", "value"),
@@ -306,18 +372,30 @@ const data = {
 const json = JSON.stringify(data, null, 2);
 const tokensJs = `${banner.replace("/*", "//").replace(" */", "")}export const tokens = ${json};
 
+/** Illustration colours by artwork, and the data drawings are built from (washes, folder and cover palettes, hearts). Drawings only, never UI. */
+export const ART = ${JSON.stringify(ART, null, 2)};
+
 /** CSS variable for a token, e.g. cssVar("accent") === "var(--tangi-accent)". Follows the active theme. */
 export function cssVar(name) {
   return \`var(--tangi-\${name})\`;
 }
 `;
 const typeOf = (v, pad = "") =>
-  Array.isArray(v) ? `${typeof v[0]}[]` : v && typeof v === "object" ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  ${JSON.stringify(k)}: ${typeOf(x, pad + "  ")};`).join("\n")}\n${pad}}` : typeof v;
+  Array.isArray(v) ? `${Array.isArray(v[0]) ? typeOf(v[0], pad) : typeof v[0]}[]` : v && typeof v === "object" ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  ${JSON.stringify(k)}: ${typeOf(x, pad + "  ")};`).join("\n")}\n${pad}}` : typeof v;
+/** Exact types for ART, so art code gets the names and hexes (readonly tuples for the palettes). */
+const literal = (v, pad = "") =>
+  Array.isArray(v)
+    ? `readonly [${v.map((x) => literal(x, pad)).join(", ")}]`
+    : v && typeof v === "object"
+      ? `{\n${Object.entries(v).map(([k, x]) => `${pad}  readonly ${JSON.stringify(k)}: ${literal(x, pad + "  ")};`).join("\n")}\n${pad}}`
+      : JSON.stringify(v);
 const tokensDts = `export declare const tokens: ${typeOf(data)};
+export declare const ART: ${literal(ART)};
+export type ArtColor = keyof typeof tokens.art.colors.light;
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
 export type PaletteHue = keyof typeof tokens.palette.hues;
-export declare function cssVar(name: ColorToken | BrandToken | \`\${"font" | "text" | "radius" | "motion" | "shadow" | "layout"}-\${string}\`): string;
+export declare function cssVar(name: ColorToken | BrandToken | ArtColor | \`\${"font" | "text" | "radius" | "motion" | "shadow" | "layout"}-\${string}\`): string;
 `;
 
 // Overwrite in place rather than deleting dist/: linked projects' dev servers read these files while we build.
@@ -332,7 +410,7 @@ for (const f of ["fonts.css", "base.css", "components.css", "pieces.css", "icons
 writeFileSync(join(dist, "styles.css"), `${banner}\n/* Plain CSS entry: tokens + base + components. No Tailwind needed. */\n@import "./tokens.css";\n@import "./themes.css";\n@import "./fonts.css";\n@import "./base.css";\n@import "./components.css";\n@import "./pieces.css";\n@import "./icons.css";\n`);
 
 const n = (k) => Object.values(colors).filter((c) => c.kind === k).length;
-console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(ramps).length} ramp, ${Object.keys(t.brand).length} brand, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);
+console.log(`tokens → dist/ (${n("core")} core colours, ${n("alias")} aliases, ${n("palette")} palette, ${Object.keys(ramps).length} ramp, ${Object.keys(t.brand).length} brand, ${Object.keys(artColors).length} art, ${Object.keys(t.radius).length} radii, ${Object.keys(t.motion).length} motion)`);
 if (process.argv.includes("--palette")) {
   for (const hue of Object.keys(hues))
     console.log(

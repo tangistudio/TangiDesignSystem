@@ -181,7 +181,7 @@ export function Interface() {
 }
 
 /** A ramp swatch: hover shows a copy icon, click copies its hex. */
-function CopySwatch({ name, hex, dark, label }: { name: string; hex: string; dark: boolean; label?: string }) {
+function CopySwatch({ name, hex, dark, label, edge }: { name: string; hex: string; dark: boolean; label?: string; edge?: boolean }) {
   const [copied, setCopied] = useState(false);
   const value = hex.toUpperCase();
   return (
@@ -191,7 +191,7 @@ function CopySwatch({ name, hex, dark, label }: { name: string; hex: string; dar
         aria-label={`Copy ${name} ${value}`}
         onClick={() => navigator.clipboard?.writeText(value).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
         className="group relative flex h-10 w-full cursor-pointer items-center justify-center rounded-lg"
-        style={{ background: hex, color: dark ? "#fff" : "#2a160b" }}
+        style={{ background: hex, color: dark ? "#fff" : "#2a160b", boxShadow: edge ? "inset 0 0 0 1px var(--tangi-app-line)" : undefined }}
       >
         {label && (
           <span className={`absolute text-xs font-semibold transition-opacity ${copied ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0"}`}>{label}</span>
@@ -201,6 +201,39 @@ function CopySwatch({ name, hex, dark, label }: { name: string; hex: string; dar
         </span>
       </button>
     </Tooltip>
+  );
+}
+
+const lum = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** The art-* colours by artwork, from tokens.art. */
+function IllustrationColours() {
+  const { colors, meta, groups } = tokens.art;
+  const art = colors.light as Record<string, string>;
+  const info = meta as Record<string, { group: string }>;
+  return (
+    <Section title="Illustration colours" intro="For drawings only, never UI: covers, folders, the Go green washes and hearts. CSS var(--tangi-art-…), JS ART from @tangi/design/tokens.">
+      <div className="space-y-3">
+        {Object.keys(groups).map((g) => (
+          <div key={g} className="grid grid-cols-[80px_1fr] gap-1.5">
+            <span className="pt-2.5 text-sm font-medium">{g}</span>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-x-1.5 gap-y-2">
+              {Object.keys(art)
+                .filter((n) => info[n].group === g)
+                .map((n) => (
+                  <div key={n} className="min-w-0">
+                    <CopySwatch name={n} hex={art[n]} dark={lum(art[n]) < 0.35} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />
+                    <div className="text-ink-faint text-tiny mt-0.5 leading-tight break-words">{n.slice(`art-${g}-`.length)}</div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }
 
@@ -227,6 +260,8 @@ export function Palette() {
           </div>
         ))}
       </div>
+
+      <IllustrationColours />
 
       <Section title="Tags" intro="Each colour as a tag, for labels like Done or Today.">
         <BothThemes>

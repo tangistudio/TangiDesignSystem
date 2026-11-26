@@ -14,7 +14,7 @@ const TW_PREFIX = "bg|text|border|border-[trblxyse]|ring|ring-offset|fill|stroke
 const RULES = {
   "icon-library": "Another icon library. Use the Tangi set: named icons from @tangi/design/react, or <Icon icon={…Icon} /> from @tangi/design/icons.",
   "direct-hugeicons": "Hugeicons imported directly. Import the icon data from @tangi/design/icons and render it with its <Icon>, so size, stroke and the filled variant match.",
-  "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)), or the Tangi palette for tags and charts (bg-green-faint, var(--tangi-blue)).",
+  "hex-colour": "Hard-coded colour. Use a Tangi token (Tailwind bg-app, text-ink-dull…; CSS var(--tangi-…)), or the Tangi palette for tags and charts (bg-green-faint, var(--tangi-blue)). In drawings only, an art-* illustration colour (var(--tangi-art-…), ART from @tangi/design/tokens).",
   "tailwind-palette": "Colour outside the Tangi palette. Use Tangi colour classes (bg-app-box, text-ink-dull, bg-accent), the interface tones (bg-green-faint, text-red-ink) or a Tangi ramp (bg-blue-300; hues red…stone, steps 100–900).",
   "web-font": "Web font or custom font-family. Tangi uses system fonts via var(--tangi-font-sans|mono|note|hand|display).",
   "font-size": "Font size outside the Tangi type scale. Use a text token (Tailwind text-xs|sm|md|base|lg|xl…; CSS var(--tangi-text-…)). Relative sizes (em, %) are fine.",
@@ -63,6 +63,7 @@ function tokenIndex(tokens) {
   };
   for (const theme of ["light", "dark"]) for (const [n, v] of Object.entries(tokens.color?.[theme] ?? {})) add(v, n);
   for (const [n, v] of Object.entries(tokens.brand ?? {})) add(v, n);
+  for (const theme of ["light", "dark"]) for (const [n, v] of Object.entries(tokens.art?.colors?.[theme] ?? {})) add(v, n);
   return idx;
 }
 

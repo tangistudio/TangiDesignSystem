@@ -61,6 +61,8 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 **Interface tones** for tags, projects and categories: `red`, `orange`, `amber`, `green`, `teal`, `blue`, `purple`, `pink`, `cocoa`, `stone`, each in three steps: `{hue}-faint` (tinted background), `{hue}` (fill: dots, bars, chips) and `{hue}-ink` (text and icons, AA on the page, cards and its own faint). Tailwind `bg-green-faint text-green-ink`, CSS `var(--tangi-green)`, React `tone="green"`. They're computed to sit with the brand; never pick a hex instead.
 
+**Illustration colours** (`art-*`) are the colours of Tangi Voice's drawings, shared so every app's art matches: `tangerine` (shading, sparkles, props), `pastels`, `ripe`, the Go green `washes` (each with a `-pith`), `folders`, AI voice `covers` and `hearts`. CSS `var(--tangi-art-ripe-cream)`, Tailwind `bg-art-ripe-cream`; in JS `import { ART } from "@tangi/design/tokens"` gives `ART.colors.{artwork}.{name}` and the data the drawings are built from (`ART.washes`, `ART.folderPalettes`, `ART.coverPalettes`, `ART.hearts`). They're for drawings only, never UI (no text, controls, surfaces or states), and they don't follow the theme.
+
 - Tangerine stays the only action colour. Don't make a button blue or green to make it stand out.
 - `ink-faint` is never used for instructions someone has to read.
 - Both themes must work. Test every screen in light and dark (`class="tangi-dark"` on `<html>`).
