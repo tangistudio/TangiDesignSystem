@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
 import {
+  AppFrame,
+  Segmented,
   ArrowClockwise,
   ArrowRight,
   Button,
@@ -336,6 +338,56 @@ export function RailPage() {
           ))}
         </div>
       </Section>
+    </Page>
+  );
+}
+
+// ---------- App frame ----------
+
+const FRAME_LAYOUTS: { value: LayoutKind; label: string }[] = [
+  { value: "side", label: "Side" },
+  { value: "top", label: "Top" },
+  { value: "dock", label: "Dock" },
+  { value: "floatie", label: "Floatie" },
+];
+const FRAME_PLACES = PLACES.map((p, i) => ({ ...p, keys: `mod+${i + 1}`, badge: p.id === "clips" ? 12 : undefined }));
+const FRAME_SETTINGS = { id: "settings", label: "Settings", icon: Gear, keys: "mod+," };
+
+export function AppFramePage() {
+  const [layout, setLayout] = useState<LayoutKind>("side");
+  const [place, setPlace] = useState("speak");
+  const name = [...FRAME_PLACES, FRAME_SETTINGS].find((p) => p.id === place)?.label;
+  return (
+    <Page title="App frame" intro="The whole app around the page: the menu in one of four layouts, and the page beside it.">
+      <Example
+        title="AppFrame"
+        note="The layouts people pick in Settings → Look. The pill slides to the place you pick; the dock tucks to a small tab while you read."
+        use="Every Tangi app's main window."
+        avoid="Step flows (first run, recording). They have Home and Back instead."
+        code={`<AppFrame\n  layout={layout}            // "side" | "top" | "dock" | "floatie"\n  places={[{ id: "speak", label: "Speak", icon: SpeakWave, keys: "mod+1" }, …]}\n  current={tab}\n  onGo={setTab}\n  settings={{ id: "settings", label: "Settings", icon: Gear, keys: "mod+," }}\n  logo={<img src={logo} alt="" />}\n  name="Tangi Voice"\n>\n  <h1 className="tg-page-title">Good morning!</h1>\n</AppFrame>`}
+      >
+        <div className="mb-4">
+          <Segmented label="Layout" showLabel options={FRAME_LAYOUTS} value={layout} onChange={setLayout} />
+        </div>
+        <BothThemes stack>
+          <div className="border-app-line h-[380px] overflow-hidden rounded-2xl border">
+            <AppFrame
+              layout={layout}
+              places={FRAME_PLACES}
+              current={place}
+              onGo={setPlace}
+              settings={FRAME_SETTINGS}
+              logo={<img src="/tangi-small.svg" alt="" />}
+              name="Tangi Voice"
+              dockTuck="always"
+            >
+              <h1 className="tg-page-title">{place === "speak" ? "Good morning!" : name}</h1>
+              <p className="tg-page-subtitle">What would you like to voice today?</p>
+              <div className="bg-app-box border-app-line mt-6 h-28 rounded-3xl border" />
+            </AppFrame>
+          </div>
+        </BothThemes>
+      </Example>
     </Page>
   );
 }

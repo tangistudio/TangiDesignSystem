@@ -258,6 +258,8 @@
   --shadow-confirm: var(--tangi-shadow-confirm);
   --shadow-toast: var(--tangi-shadow-toast);
   --ease-tangi: var(--tangi-motion-ease);
+  --ease-slide: var(--tangi-motion-ease-slide);
+  --container-page: var(--tangi-layout-page-width);
 }
 
 /* Tailwind-only extras, appended to dist/tailwind.css. Same names Tangi Voice uses. */

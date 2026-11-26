@@ -9,7 +9,7 @@ const dist = join(root, "dist");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const t = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
 
-const STATIC = { brand: "", font: "font-", text: "text-", radius: "radius-", icon: "icon-", motion: "motion-" };
+const STATIC = { brand: "", font: "font-", text: "text-", radius: "radius-", icon: "icon-", motion: "motion-", layout: "layout-" };
 const THEMES = ["light", "dark"];
 const fail = (m) => {
   throw new Error(`tokens.json: ${m}`);
@@ -223,6 +223,8 @@ ${tw("radius-", "radius")}
   --shadow-confirm: var(--tangi-shadow-confirm);
   --shadow-toast: var(--tangi-shadow-toast);
   --ease-tangi: var(--tangi-motion-ease);
+  --ease-slide: var(--tangi-motion-ease-slide);
+  --container-page: var(--tangi-layout-page-width);
 }
 
 ${readFileSync(join(root, "src/css/tailwind-extras.css"), "utf8")}`;
@@ -292,6 +294,8 @@ const data = {
   iconMeta: pick("icon", "use"),
   motion: pick("motion", "value"),
   motionMeta: pick("motion", "use"),
+  layout: pick("layout", "value"),
+  layoutMeta: pick("layout", "use"),
   contrast: { level: "AA", min: 4.5, checks: contrastChecks },
   themes: {
     list: TH.list,
@@ -313,7 +317,7 @@ const tokensDts = `export declare const tokens: ${typeOf(data)};
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
 export type PaletteHue = keyof typeof tokens.palette.hues;
-export declare function cssVar(name: ColorToken | BrandToken | \`\${"font" | "text" | "radius" | "motion" | "shadow"}-\${string}\`): string;
+export declare function cssVar(name: ColorToken | BrandToken | \`\${"font" | "text" | "radius" | "motion" | "shadow" | "layout"}-\${string}\`): string;
 `;
 
 // Overwrite in place rather than deleting dist/: linked projects' dev servers read these files while we build.

@@ -26,3 +26,4 @@ export * from "./scriptLine.js";
 export * from "./catalog.js";
 export * from "./platform.js";
 export * from "./helpers.js";
+export * from "./appFrame.js";

@@ -32,11 +32,13 @@ export declare function LayoutTiles({ label, className, ...rest }: HTMLAttribute
 /** How the chosen place is marked: a peach pill (default), an ink pill, a soft grey pill, an outline, a short line
  *  beside it, a dot under it, or bold only (the icon turns solid). */
 export type RailLook = "peach" | "ink" | "grey" | "outline" | "line" | "dot" | "bold";
+/** `keys`: the place's shortcut (e.g. "mod+1"), shown as a keys-only tip by `TitleTips`. */
 export type RailItem<T extends string = string> = {
     id: T;
     label: string;
     icon: IconLike;
     activeIcon?: IconLike;
+    keys?: string;
 };
 /** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
@@ -50,6 +52,19 @@ export declare function Rail<T extends string>({ items, value, onChange, look, l
     label?: string;
     className?: string;
     style?: CSSProperties;
+}): import("react").JSX.Element;
+/** The chosen place's pill: it slides from the old place to the new one whenever `dep` changes. Its colour comes from
+ *  the nav's `data-look` (--tg-pick). */
+export declare function SlidePill({ id, dep, radius, className }: {
+    id: string;
+    dep: unknown;
+    radius: number;
+    className?: string;
+}): import("react").JSX.Element;
+/** The Line or Dot look's mark beside or under the chosen place; it slides between places too. */
+export declare function SlideMark({ dep, className }: {
+    dep: unknown;
+    className?: string;
 }): import("react").JSX.Element;
 /** An icon-only place in a `Rail` (Settings at the bottom): a 40 px square marked like the rail's items. */
 export declare const RailButton: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {

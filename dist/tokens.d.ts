@@ -1142,6 +1142,9 @@ export declare const tokens: {
     "enter": string;
     "loop-fast": string;
     "loop": string;
+    "slide": string;
+    "ease-slide": string;
+    "tuck": string;
   };
   "motionMeta": {
     "ease": string;
@@ -1155,6 +1158,19 @@ export declare const tokens: {
     "enter": string;
     "loop-fast": string;
     "loop": string;
+    "slide": string;
+    "ease-slide": string;
+    "tuck": string;
+  };
+  "layout": {
+    "page-width": string;
+    "page-padding": string;
+    "page-padding-min": string;
+  };
+  "layoutMeta": {
+    "page-width": string;
+    "page-padding": string;
+    "page-padding-min": string;
   };
   "contrast": {
     "level": string;
@@ -1211,4 +1227,4 @@ export declare const tokens: {
 export type ColorToken = keyof typeof tokens.color.light;
 export type BrandToken = keyof typeof tokens.brand;
 export type PaletteHue = keyof typeof tokens.palette.hues;
-export declare function cssVar(name: ColorToken | BrandToken | `${"font" | "text" | "radius" | "motion" | "shadow"}-${string}`): string;
+export declare function cssVar(name: ColorToken | BrandToken | `${"font" | "text" | "radius" | "motion" | "shadow" | "layout"}-${string}`): string;

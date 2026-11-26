@@ -80,7 +80,7 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   notices: ["SpeechBubble"],
   tooltip: ["TipKeys"],
   walkthrough: ["Walkthrough"],
-  navigation: ["Rail"],
+  navigation: ["Rail", "AppFrame"],
   cards: ["Card"],
   lists: ["List", "ListRow"],
   chips: ["Chip", "Count", "PausePill", "FeelingPill"],

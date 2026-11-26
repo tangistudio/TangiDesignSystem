@@ -10,6 +10,7 @@ import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
+import { useSlide } from "./slide.js";
 const Hourglass = icon(HourglassIcon, "Hourglass");
 /** One colour theme as a tiny window: a top bar, a card with two lines, the soft dot beside the strong button.
  *  Picked, it gets the accent ring and a light tick on the button. Put several in `ThemeTiles`. */
@@ -58,11 +59,22 @@ export function LayoutTiles({ label = "Layout", className, ...rest }) {
 /** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
 export function Rail({ items, value, onChange, look = "peach", logo, footer, label = "Main", className, style, }) {
-    return (_jsxs("nav", { "aria-label": label, "data-look": look, className: cx("tg-rail", className), style: style, children: [logo && _jsx("div", { className: "tg-rail__logo", children: logo }), items.map(({ id, label: name, icon: I, activeIcon }) => {
+    return (_jsxs("nav", { "aria-label": label, "data-look": look, "data-slide-root": "", className: cx("tg-rail", className), style: style, children: [logo && _jsx("div", { className: "tg-rail__logo", children: logo }), items.map(({ id, label: name, icon: I, activeIcon, keys }) => {
                 const on = id === value;
                 const Shown = on && activeIcon ? activeIcon : I;
-                return (_jsxs("button", { type: "button", className: "tg-rail__item", "aria-current": on ? "page" : undefined, onClick: () => onChange(id), children: [_jsx("span", { className: "tg-rail__pill", children: _jsx(Shown, { size: 22 }) }), name] }, id));
+                return (_jsxs("button", { type: "button", className: "tg-rail__item", "aria-current": on ? "page" : undefined, "data-keys": keys, onClick: () => onChange(id), children: [_jsxs("span", { className: "tg-rail__pill", children: [on && _jsx(SlidePill, { id: "rail-pill", dep: value, radius: 18 }), _jsx(Shown, { size: 22 })] }), name, on && (look === "line" || look === "dot") && _jsx(SlideMark, { className: "tg-rail__mark", dep: value })] }, id));
             }), footer && (_jsxs(_Fragment, { children: [_jsx("div", { className: "tg-rail__spacer" }), footer] }))] }));
+}
+/** The chosen place's pill: it slides from the old place to the new one whenever `dep` changes. Its colour comes from
+ *  the nav's `data-look` (--tg-pick). */
+export function SlidePill({ id, dep, radius, className }) {
+    const ref = useSlide(id, dep, radius);
+    return _jsx("span", { ref: ref, "aria-hidden": true, className: cx("tg-slide-pill", className), style: { borderRadius: radius } });
+}
+/** The Line or Dot look's mark beside or under the chosen place; it slides between places too. */
+export function SlideMark({ dep, className }) {
+    const ref = useSlide("nav-mark", dep, 9999);
+    return _jsx("span", { ref: ref, "aria-hidden": true, className: cx("tg-slide-mark", className) });
 }
 /** An icon-only place in a `Rail` (Settings at the bottom): a 40 px square marked like the rail's items. */
 export const RailButton = forwardRef(function RailButton({ label, current, className, type = "button", ...rest }, ref) {

@@ -53,7 +53,7 @@ import { applyShowcaseTheme } from "./ui";
 applyShowcaseTheme();
 
 import { PENDING, Review } from "./pages/review";
-import { PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
+import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
 import smallFriend from "../../assets/illustrations/tangi-painted-small.png";
@@ -199,9 +199,9 @@ const AREAS: Area[] = [
     id: "navigation",
     section: "Components",
     label: "Navigation",
-    blurb: "The sidebar and the icon rail.",
+    blurb: "The sidebar, the icon rail and the app frame.",
     icon: Compass01Icon,
-    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage) }],
+    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage, AppFramePage) }],
   },
   {
     id: "content",

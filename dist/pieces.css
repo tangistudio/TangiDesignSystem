@@ -223,53 +223,77 @@
   .tg-rail:is([data-look="line"], [data-look="dot"], [data-look="bold"]) .tg-rail__item:hover .tg-rail__pill {
     background-color: transparent;
   }
-  /* Peach (default): a peach pill behind an orange icon. */
-  .tg-rail [aria-current="page"]:is(.tg-rail__button),
+  /* How the chosen place is marked (`data-look`), as variables, so the rail, AppFrame's tabs, dock and Settings share
+     them: --tg-pick fills the pill, --tg-pick-on colours its icon, --tg-pick-ring outlines it; --tg-pick-solid is the
+     dock's pill, which is never empty. Peach (default): a peach pill behind an orange icon. */
+  :is(.tg-rail, .tg-app-frame) {
+    --tg-pick: var(--tangi-app-selected);
+    --tg-pick-on: var(--tangi-accent);
+    --tg-pick-ring: 0 0 #0000;
+    --tg-pick-solid: var(--tangi-app-selected);
+  }
+  :is(.tg-rail, .tg-app-frame)[data-look="ink"] {
+    --tg-pick: var(--tangi-ink);
+    --tg-pick-on: var(--tangi-app);
+    --tg-pick-solid: var(--tangi-ink);
+  }
+  :is(.tg-rail, .tg-app-frame)[data-look="grey"] {
+    --tg-pick: color-mix(in srgb, var(--tangi-ink) 10%, transparent);
+    --tg-pick-on: var(--tangi-ink);
+    --tg-pick-solid: var(--tg-pick);
+  }
+  :is(.tg-rail, .tg-app-frame)[data-look="outline"] {
+    --tg-pick: transparent;
+    --tg-pick-on: var(--tangi-ink);
+    --tg-pick-ring: inset 0 0 0 1px color-mix(in srgb, var(--tangi-ink) 35%, transparent);
+    --tg-pick-solid: transparent;
+  }
+  :is(.tg-rail, .tg-app-frame):is([data-look="line"], [data-look="dot"], [data-look="bold"]) {
+    --tg-pick: transparent;
+    --tg-pick-on: var(--tangi-ink);
+  }
+  .tg-rail [aria-current="page"]:is(.tg-rail__button) {
+    background-color: var(--tg-pick);
+    box-shadow: var(--tg-pick-ring);
+    color: var(--tg-pick-on);
+  }
   .tg-rail [aria-current="page"] > .tg-rail__pill {
-    background-color: var(--tangi-app-selected);
-    color: var(--tangi-accent);
+    color: var(--tg-pick-on);
   }
-  .tg-rail[data-look="ink"] [aria-current="page"]:is(.tg-rail__button),
-  .tg-rail[data-look="ink"] [aria-current="page"] > .tg-rail__pill {
-    background-color: var(--tangi-ink);
-    color: var(--tangi-app);
+  .tg-rail__pill {
+    position: relative;
   }
-  .tg-rail[data-look="grey"] [aria-current="page"]:is(.tg-rail__button),
-  .tg-rail[data-look="grey"] [aria-current="page"] > .tg-rail__pill {
-    background-color: color-mix(in srgb, var(--tangi-ink) 10%, transparent);
-    color: var(--tangi-ink);
+  .tg-rail__pill > svg {
+    position: relative;
   }
-  .tg-rail[data-look="outline"] [aria-current="page"]:is(.tg-rail__button),
-  .tg-rail[data-look="outline"] [aria-current="page"] > .tg-rail__pill {
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tangi-ink) 35%, transparent);
-    color: var(--tangi-ink);
+  /* The pill behind the chosen place (SlidePill); it slides from the old place to the new one. */
+  .tg-slide-pill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--tg-pick);
+    box-shadow: var(--tg-pick-ring);
+    will-change: transform;
+    pointer-events: none;
   }
-  .tg-rail:is([data-look="line"], [data-look="dot"], [data-look="bold"]) [aria-current="page"]:is(.tg-rail__button),
-  .tg-rail:is([data-look="line"], [data-look="dot"], [data-look="bold"]) [aria-current="page"] > .tg-rail__pill {
-    background-color: transparent;
-    color: var(--tangi-ink);
-  }
-  .tg-rail:is([data-look="line"], [data-look="dot"]) .tg-rail__item[aria-current="page"]::after {
-    content: "";
+  /* Line and Dot: a short accent line beside the chosen place, or a dot under it (SlideMark); it slides too. */
+  .tg-slide-mark {
     position: absolute;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-accent);
+    will-change: transform;
     pointer-events: none;
   }
-  .tg-rail[data-look="line"] .tg-rail__item[aria-current="page"]::after {
-    top: 50%;
+  .tg-rail[data-look="line"] .tg-rail__mark {
+    top: calc(50% - 10px);
     left: 0;
     width: 3px;
     height: 20px;
-    transform: translateY(-50%);
   }
-  .tg-rail[data-look="dot"] .tg-rail__item[aria-current="page"]::after {
+  .tg-rail[data-look="dot"] .tg-rail__mark {
     bottom: 0;
-    left: 50%;
+    left: calc(50% - 3px);
     width: 6px;
     height: 6px;
-    transform: translateX(-50%);
   }
   /* Bold: no pill or mark; the chosen icon turns solid (icons with a hand-picked fill). */
   .tg-rail[data-look="bold"] [aria-current="page"] .tg-icon-fill {
@@ -277,6 +301,496 @@
   }
   .tg-rail[data-look="bold"] [aria-current="page"] .tg-icon-knock {
     opacity: 0;
+  }
+
+  /* ---------- App frame (AppFrame: Tangi Voice's four layouts) ---------- */
+  /* The nav on the page colour and the page beside it (.tg-page-panel). `data-layout`: side (the rail), top (tabs),
+     dock (floating at the bottom; the page fills the window) or floatie (just the tangerine; the page fills the window). */
+  .tg-app-frame {
+    position: relative;
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    background-color: var(--tangi-app);
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame[data-layout="side"] {
+    padding: 8px;
+  }
+  .tg-app-frame[data-layout="top"] {
+    flex-direction: column;
+    padding: 4px 8px 8px;
+  }
+  .tg-app-frame .tg-rail {
+    padding: 8px 8px 8px 0;
+  }
+  .tg-app-frame .tg-rail__item {
+    line-height: 1.45;
+  }
+  .tg-app-frame button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tg-app-frame :is(.tg-app-frame__logo, .tg-app-frame__tab, .tg-app-frame__dock-item, .tg-app-frame__mini-item, .tg-app-frame__floatie-button, .tg-app-frame__floatie-item):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-app-frame__icon {
+    position: relative;
+    display: flex;
+  }
+  .tg-app-frame [aria-current="page"] > .tg-app-frame__icon {
+    color: var(--tg-pick-on);
+  }
+  .tg-app-frame[data-look="bold"] [aria-current="page"] .tg-icon-fill {
+    opacity: 1;
+  }
+  .tg-app-frame[data-look="bold"] [aria-current="page"] .tg-icon-knock {
+    opacity: 0;
+  }
+  /* The logo leads to the first place: 40 px in the rail, 32 px with the app's name in Top, 36 px as Floatie's button. */
+  .tg-app-frame__logo {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tangi-radius-card);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .tg-app-frame__logo > :where(img, svg) {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .tg-rail .tg-app-frame__logo {
+    padding: 4px;
+  }
+  .tg-rail .tg-app-frame__logo > :where(img, svg) {
+    width: 40px;
+    height: 40px;
+  }
+  .tg-app-frame__name {
+    font-size: var(--tangi-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  /* Settings (a RailButton): round, marked like the places. */
+  .tg-app-frame .tg-app-frame__settings {
+    border-radius: var(--tangi-radius-pill);
+  }
+  .tg-app-frame .tg-app-frame__settings[aria-current="page"] {
+    background-color: var(--tg-pick);
+    box-shadow: var(--tg-pick-ring);
+    color: var(--tg-pick-on);
+  }
+
+  /* The page: the page colour, rounded, no edge (.tg-page-panel), and a container so titles step down under 34 rem.
+     Dock and Floatie: it fills the window. Its column is centred up to 1024 px (or full), padded 64 px, shrinking to
+     7% of the page's width (never under 20 px) on narrow pages. */
+  .tg-app-frame__page {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    container-type: inline-size;
+  }
+  .tg-app-frame__page[data-bare] {
+    border-radius: 0;
+  }
+  .tg-app-frame[data-layout="dock"] .tg-app-frame__page {
+    padding-bottom: 112px;
+  }
+  .tg-app-frame__column {
+    box-sizing: border-box;
+    max-width: var(--tangi-layout-page-width);
+    margin: 0 auto;
+    padding: clamp(var(--tangi-layout-page-padding-min), 7cqw, var(--tangi-layout-page-padding));
+  }
+  .tg-app-frame__column[data-width="full"] {
+    max-width: none;
+  }
+  /* Floatie: the page sits where it does in the other layouts; only when it's narrow enough (or full width) for the
+     tangerine to touch the title does it step down a little. */
+  .tg-app-frame__column[data-width="full"] > .tg-app-frame__clear {
+    padding-top: 24px;
+  }
+  @container (max-width: 67rem) {
+    .tg-app-frame__clear {
+      padding-top: 24px;
+    }
+  }
+
+  /* Top: the logo (and name), the tabs in the middle, Settings at the end. Narrow: the name goes under 50 rem, then
+     the places other than the chosen one show just their icon under 34 rem. */
+  .tg-app-frame__header {
+    display: grid;
+    height: 64px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 12px;
+    container: tg-frame-header / inline-size;
+  }
+  .tg-app-frame__end {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .tg-app-frame__tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tg-app-frame__tab {
+    position: relative;
+    display: flex;
+    height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-dull);
+    font: inherit;
+    font-size: var(--tangi-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-app-frame__tab:hover,
+  .tg-app-frame__tab[aria-current="page"] {
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame__label {
+    position: relative;
+  }
+  .tg-app-frame:not([data-look="peach"]) .tg-app-frame__tab[aria-current="page"] > .tg-app-frame__label {
+    color: var(--tg-pick-on);
+  }
+  .tg-app-frame__mark {
+    bottom: 0;
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 3px;
+  }
+  .tg-app-frame[data-look="dot"] .tg-app-frame__mark {
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+  }
+  @container tg-frame-header (max-width: 50rem) {
+    .tg-app-frame__name {
+      display: none;
+    }
+  }
+  @container tg-frame-header (max-width: 34rem) {
+    .tg-app-frame__tab {
+      padding: 0 12px;
+    }
+    .tg-app-frame__tab:not([aria-current="page"]) > .tg-app-frame__label {
+      display: none;
+    }
+  }
+
+  /* Dock: a floating pill 20 px above the bottom in the toast's colour with the bar shadow. The chosen place shows its
+     name; the dock grows and re-centres in one motion. */
+  .tg-app-frame__dock-row {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 20px;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .tg-app-frame__dock {
+    position: relative;
+    display: flex;
+    padding: 6px;
+    pointer-events: auto;
+  }
+  .tg-app-frame__dock-surface {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-box);
+    box-shadow: var(--tangi-shadow-bar);
+    will-change: transform;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-app-frame__dock-surface {
+    background-color: var(--tangi-app-light-box);
+  }
+  .tg-app-frame__dock-places,
+  .tg-app-frame__mini {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tg-app-frame__dock-item {
+    position: relative;
+    display: flex;
+    height: 48px;
+    align-items: center;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-dull);
+    font: inherit;
+    font-size: var(--tangi-text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-app-frame__dock-item[data-apart] {
+    width: 48px;
+    justify-content: center;
+    padding: 0;
+  }
+  .tg-app-frame__dock-item:hover,
+  .tg-app-frame__dock-item[aria-current="page"] {
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame__dock .tg-slide-pill {
+    background-color: var(--tg-pick-solid);
+  }
+  .tg-app-frame__dock-label {
+    position: relative;
+    padding-left: 8px;
+    white-space: nowrap;
+    animation: tg-app-frame-in var(--tangi-motion-base) var(--tangi-motion-ease) 60ms both;
+  }
+  .tg-app-frame__divider {
+    width: 2px;
+    height: 20px;
+    margin: 0 4px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: color-mix(in srgb, var(--tangi-app-line) 70%, transparent);
+  }
+  /* Tucked ("Mini"): a small tab on the bottom edge, round on top, with every place's icon; the chosen one marked. */
+  .tg-app-frame[data-tucked] .tg-app-frame__dock-row {
+    bottom: 0;
+  }
+  .tg-app-frame[data-tucked] .tg-app-frame__dock {
+    padding: 6px 6px 2px;
+  }
+  .tg-app-frame[data-tucked] .tg-app-frame__dock-surface {
+    border-radius: 20px 20px 4px 4px;
+  }
+  .tg-app-frame__mini .tg-app-frame__divider {
+    height: 14px;
+  }
+  .tg-app-frame__mini,
+  .tg-app-frame__dock-places[data-back] {
+    animation: tg-app-frame-in var(--tangi-motion-base) var(--tangi-motion-ease) var(--tangi-motion-fast) both;
+  }
+  .tg-app-frame__mini-item {
+    display: flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink-dull);
+    cursor: pointer;
+    transition: color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-app-frame__mini-item:hover {
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame__mini-item[aria-current="page"] {
+    background-color: var(--tg-pick-solid);
+    box-shadow: var(--tg-pick-ring);
+    color: var(--tg-pick-on);
+  }
+
+  /* Floatie: the tangerine in the top-left corner; a small menu of places floats out under it (Settings set a little
+     apart), in the toast's colour with the float shadow. */
+  .tg-app-frame__floatie {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 40;
+  }
+  .tg-app-frame__floatie-button {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    color: var(--tangi-ink);
+    cursor: pointer;
+    transition: transform var(--tangi-motion-fast) var(--tangi-motion-ease), background-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-app-frame__floatie-button:hover {
+    background-color: var(--tangi-app-hover);
+  }
+  .tg-app-frame__floatie-button[aria-expanded="true"] {
+    background-color: var(--tangi-app-selected);
+  }
+  .tg-app-frame__floatie-button:active {
+    transform: scale(0.95);
+  }
+  .tg-app-frame__floatie-logo {
+    display: flex;
+    transition: transform var(--tangi-motion-slide) var(--tangi-motion-ease-slide);
+  }
+  .tg-app-frame__floatie-logo > :where(img, svg) {
+    width: 36px;
+    height: 36px;
+  }
+  .tg-app-frame__floatie-button[aria-expanded="true"] > .tg-app-frame__floatie-logo {
+    transform: rotate(-12deg);
+  }
+  .tg-app-frame__floatie-menu {
+    /* A menu's picked row: between the peach selection and the grey hover, nearer the hover (Tangi Voice). */
+    --tg-menu-picked: color-mix(in srgb, var(--tangi-app-selected) 40%, color-mix(in srgb, var(--tangi-ink) 7%, var(--tangi-app-box)));
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: flex;
+    width: 208px;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 6px;
+    border-radius: var(--tangi-radius-card);
+    background-color: var(--tangi-app-box);
+    box-shadow: var(--tangi-shadow-float);
+    transform-origin: 22px -8px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.9);
+    transition: opacity var(--tangi-motion-exit) var(--tangi-motion-ease-in), transform var(--tangi-motion-exit) var(--tangi-motion-ease-in), visibility 0s linear var(--tangi-motion-exit);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-app-frame__floatie-menu {
+    --tg-menu-picked: color-mix(in srgb, var(--tangi-app-selected) 40%, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app-light-box)));
+    background-color: var(--tangi-app-light-box);
+  }
+  .tg-app-frame__floatie-menu[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--tangi-motion-base) var(--tangi-motion-ease), transform var(--tangi-motion-slow) var(--tangi-motion-ease-pop), visibility 0s;
+  }
+  .tg-app-frame__floatie-item {
+    position: relative;
+    display: flex;
+    height: 40px;
+    width: 100%;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--tangi-ink-dull);
+    font: inherit;
+    font-size: var(--tangi-text-sm);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--tangi-motion-base) var(--tangi-motion-ease), background-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-app-frame__floatie-menu[data-open] .tg-app-frame__floatie-item {
+    animation: tg-app-frame-row var(--tangi-motion-base) var(--tangi-motion-ease) calc(var(--tg-i, 0) * 30ms) both;
+  }
+  .tg-app-frame__floatie-item[data-apart] {
+    margin-top: 6px;
+  }
+  .tg-app-frame__floatie-item:hover {
+    background-color: var(--tangi-app-hover);
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame__floatie-item[aria-current="page"] {
+    background-color: transparent;
+    color: var(--tangi-ink);
+  }
+  /* Ink's light icon would vanish on the menu's light picked row. */
+  .tg-app-frame[data-look="ink"] .tg-app-frame__floatie-item[aria-current="page"] > .tg-app-frame__icon {
+    color: var(--tangi-ink);
+  }
+  .tg-app-frame__floatie-menu .tg-slide-pill {
+    background-color: var(--tg-menu-picked);
+    box-shadow: none;
+  }
+  .tg-app-frame__floatie-label {
+    position: relative;
+  }
+  .tg-app-frame__badge,
+  .tg-app-frame__floatie-keys {
+    position: relative;
+    margin-left: auto;
+  }
+  .tg-app-frame__badge {
+    color: var(--tangi-ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .tg-app-frame__floatie-keys {
+    display: none;
+  }
+  .tg-app-frame__badge + .tg-app-frame__floatie-keys {
+    margin-left: 0;
+  }
+  .tg-app-frame__floatie-item:is(:hover, :focus-visible) > .tg-app-frame__floatie-keys {
+    display: inline-block;
+  }
+  .tg-app-frame__floatie-item:is(:hover, :focus-visible) > .tg-app-frame__badge {
+    display: none;
+  }
+  .tg-app-frame__floatie-item:is(:hover, :focus-visible) > .tg-app-frame__badge + .tg-app-frame__floatie-keys {
+    margin-left: auto;
+  }
+  @keyframes tg-app-frame-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes tg-app-frame-row {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+  }
+  /* Reduce motion: nothing moves; things still fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .tg-app-frame__floatie-menu,
+    .tg-app-frame__floatie-menu[data-open] {
+      transform: none;
+    }
+    .tg-app-frame__floatie-menu[data-open] .tg-app-frame__floatie-item {
+      animation-name: tg-app-frame-in;
+      animation-delay: 0s;
+    }
+    .tg-app-frame__floatie-logo,
+    .tg-app-frame__floatie-button {
+      transition: none;
+    }
+    .tg-app-frame__floatie-button[aria-expanded="true"] > .tg-app-frame__floatie-logo,
+    .tg-app-frame__floatie-button:active {
+      transform: none;
+    }
   }
 
   /* ---------- Start pill (Record / System audio / Upload) ---------- */

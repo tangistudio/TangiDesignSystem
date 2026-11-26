@@ -24,6 +24,7 @@ import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
 import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
+import { useSlide } from "./slide.js";
 
 const Hourglass = icon(HourglassIcon, "Hourglass");
 
@@ -174,7 +175,8 @@ export function LayoutTiles({ label = "Layout", className, ...rest }: HTMLAttrib
 /** How the chosen place is marked: a peach pill (default), an ink pill, a soft grey pill, an outline, a short line
  *  beside it, a dot under it, or bold only (the icon turns solid). */
 export type RailLook = "peach" | "ink" | "grey" | "outline" | "line" | "dot" | "bold";
-export type RailItem<T extends string = string> = { id: T; label: string; icon: IconLike; activeIcon?: IconLike };
+/** `keys`: the place's shortcut (e.g. "mod+1"), shown as a keys-only tip by `TitleTips`. */
+export type RailItem<T extends string = string> = { id: T; label: string; icon: IconLike; activeIcon?: IconLike; keys?: string };
 
 /** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
@@ -200,17 +202,19 @@ export function Rail<T extends string>({
   style?: CSSProperties;
 }) {
   return (
-    <nav aria-label={label} data-look={look} className={cx("tg-rail", className)} style={style}>
+    <nav aria-label={label} data-look={look} data-slide-root="" className={cx("tg-rail", className)} style={style}>
       {logo && <div className="tg-rail__logo">{logo}</div>}
-      {items.map(({ id, label: name, icon: I, activeIcon }) => {
+      {items.map(({ id, label: name, icon: I, activeIcon, keys }) => {
         const on = id === value;
         const Shown = on && activeIcon ? activeIcon : I;
         return (
-          <button key={id} type="button" className="tg-rail__item" aria-current={on ? "page" : undefined} onClick={() => onChange(id)}>
+          <button key={id} type="button" className="tg-rail__item" aria-current={on ? "page" : undefined} data-keys={keys} onClick={() => onChange(id)}>
             <span className="tg-rail__pill">
+              {on && <SlidePill id="rail-pill" dep={value} radius={18} />}
               <Shown size={22} />
             </span>
             {name}
+            {on && (look === "line" || look === "dot") && <SlideMark className="tg-rail__mark" dep={value} />}
           </button>
         );
       })}
@@ -222,6 +226,19 @@ export function Rail<T extends string>({
       )}
     </nav>
   );
+}
+
+/** The chosen place's pill: it slides from the old place to the new one whenever `dep` changes. Its colour comes from
+ *  the nav's `data-look` (--tg-pick). */
+export function SlidePill({ id, dep, radius, className }: { id: string; dep: unknown; radius: number; className?: string }) {
+  const ref = useSlide<HTMLSpanElement>(id, dep, radius);
+  return <span ref={ref} aria-hidden className={cx("tg-slide-pill", className)} style={{ borderRadius: radius }} />;
+}
+
+/** The Line or Dot look's mark beside or under the chosen place; it slides between places too. */
+export function SlideMark({ dep, className }: { dep: unknown; className?: string }) {
+  const ref = useSlide<HTMLSpanElement>("nav-mark", dep, 9999);
+  return <span ref={ref} aria-hidden className={cx("tg-slide-mark", className)} />;
 }
 
 /** An icon-only place in a `Rail` (Settings at the bottom): a 40 px square marked like the rail's items. */
