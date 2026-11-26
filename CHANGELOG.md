@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`FeelingsMenu` and `ColonMenu` can replace app copies:** both forward a ref and pass panel props through (role, aria-label, tabIndex, className, style). `FeelingsMenu onRemove` puts a trash button on the picked feeling (`removeLabel`, default "Remove feeling"). `ColonMenu rowRole="option"` makes it a listbox for when the caret stays in the text; the active row carries `data-active`. Delete any local feelings or ":" menu and place these instead.
 - **Every app is scanned:** `scripts/apps.json` now lists Tangi Flags, Tangi Cue and Tangi Studio too, so "In our apps" counts them. Nothing to change in projects.
 - **The page panel has no edge:** `.tg-page-panel` drops its faint hairline, like Tangi Voice. If a project draws its own page panel, remove its edge too.
 - **Showcase, Interface:** themes are picked with the same colour circles as the first run (`StartPill swatch hideLabel`), with grey tones on the right. Tangi offers Tangi's own, Soft and Neutral; the other themes Soft, Neutral and Warm. Nothing to change in projects.

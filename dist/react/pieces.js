@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
+import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
@@ -301,17 +301,24 @@ export const FEELINGS = [
     { id: "cough", name: "Cough", emoji: "😷" },
     { id: "clear throat", name: "Clear throat", emoji: "🗣️" },
 ];
-/** Add or change a feeling: each one with its emoji, the current one picked. */
-export function FeelingsMenu({ title = "Add a feeling", feelings = FEELINGS, value, onPick, className }) {
-    return (_jsx(MenuPanel, { title: title, className: className, children: feelings.map((f) => (_jsx(MenuRow, { media: f.emoji, selected: f.id === value, onClick: () => onPick(f.id), children: f.name }, f.id))) }));
-}
-/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds. */
-export function ColonMenu({ items, active = 0, onActive, onPick, className }) {
+/** Add or change a feeling: each one with its emoji, the current one picked. With `onRemove`, the picked row gets a
+ *  trash button to take the feeling out. Panel props (ref, role, aria-label, tabIndex, className, style) pass through,
+ *  so an app can place it at the caret. */
+export const FeelingsMenu = forwardRef(function FeelingsMenu({ title = "Add a feeling", feelings = FEELINGS, value, onPick, onRemove, removeLabel = "Remove feeling", ...panel }, ref) {
+    return (_jsx(MenuPanel, { ref: ref, title: title, ...panel, children: feelings.map((f) => {
+            const picked = f.id === value;
+            return (_jsx(MenuRow, { media: f.emoji, selected: picked, onClick: () => onPick(f.id), action: picked && onRemove ? (_jsx(MenuRowAction, { label: removeLabel, onClick: onRemove, children: _jsx(Trash, { size: 16 }) })) : undefined, children: f.name }, f.id));
+        }) }));
+});
+/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds
+ *  (marked `data-active`, so it can be scrolled into view). `rowRole="option"` makes it a listbox, for when the caret
+ *  stays in the text. Panel props pass through. */
+export const ColonMenu = forwardRef(function ColonMenu({ items, active = 0, onActive, onPick, rowRole = "menuitem", role, ...panel }, ref) {
     const feelings = items.filter((i) => i.kind === "feeling");
     const pauses = items.filter((i) => i.kind === "pause");
-    const row = (item, i) => (_jsx(MenuRow, { role: "menuitem", active: i === active, media: item.kind === "feeling" ? item.feeling.emoji : _jsx(Hourglass, { size: 18 }), onPointerEnter: () => onActive?.(i), onClick: () => onPick(item), children: item.kind === "feeling" ? item.feeling.name : item.seconds > 0 ? `Pause ${pauseLabel(item.seconds)}` : "No pause" }, item.kind === "feeling" ? item.feeling.id : `p${item.seconds}`));
-    return (_jsxs(MenuPanel, { className: className, "aria-label": "Feelings and pauses", children: [feelings.length > 0 && _jsx(MenuTitle, { children: "Feelings" }), feelings.map((f, i) => row(f, i)), pauses.length > 0 && _jsx(MenuTitle, { children: "Pause" }), pauses.map((p, i) => row(p, feelings.length + i))] }));
-}
+    const row = (item, i) => (_jsx(MenuRow, { role: rowRole, active: i === active, selected: rowRole === "option" ? i === active : undefined, media: item.kind === "feeling" ? item.feeling.emoji : _jsx(Hourglass, { size: 18 }), onPointerEnter: () => onActive?.(i), onMouseDown: rowRole === "option" ? (e) => e.preventDefault() : undefined, onClick: () => onPick(item), children: item.kind === "feeling" ? item.feeling.name : item.seconds > 0 ? `Pause ${pauseLabel(item.seconds)}` : "No pause" }, item.kind === "feeling" ? item.feeling.id : `p${item.seconds}`));
+    return (_jsxs(MenuPanel, { ref: ref, role: role ?? (rowRole === "option" ? "listbox" : "menu"), "aria-label": "Feelings and pauses", ...panel, children: [feelings.length > 0 && _jsx(MenuTitle, { children: "Feelings" }), feelings.map((f, i) => row(f, i)), pauses.length > 0 && _jsx(MenuTitle, { children: "Pause" }), pauses.map((p, i) => row(p, feelings.length + i))] }));
+});
 /** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
 export function PersonalUse({ note = "Free for personal use only." }) {
     return (_jsx(Tooltip, { label: note, children: _jsx("span", { className: "tg-personal-use", role: "img", "aria-label": note, children: _jsx(Info, { size: 18 }) }) }));

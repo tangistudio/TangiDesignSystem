@@ -218,14 +218,18 @@ export type Feeling = {
 };
 /** Tangi Voice's nine feelings. */
 export declare const FEELINGS: Feeling[];
-/** Add or change a feeling: each one with its emoji, the current one picked. */
-export declare function FeelingsMenu({ title, feelings, value, onPick, className }: {
+type PanelProps = Omit<HTMLAttributes<HTMLDivElement>, "title" | "onKeyDown">;
+/** Add or change a feeling: each one with its emoji, the current one picked. With `onRemove`, the picked row gets a
+ *  trash button to take the feeling out. Panel props (ref, role, aria-label, tabIndex, className, style) pass through,
+ *  so an app can place it at the caret. */
+export declare const FeelingsMenu: import("react").ForwardRefExoticComponent<PanelProps & {
     title?: ReactNode;
     feelings?: Feeling[];
     value?: string;
     onPick: (id: string) => void;
-    className?: string;
-}): import("react").JSX.Element;
+    onRemove?: () => void;
+    removeLabel?: string;
+} & import("react").RefAttributes<HTMLDivElement>>;
 export type ColonItem = {
     kind: "feeling";
     feeling: Feeling;
@@ -233,14 +237,16 @@ export type ColonItem = {
     kind: "pause";
     seconds: number;
 };
-/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds. */
-export declare function ColonMenu({ items, active, onActive, onPick, className }: {
+/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds
+ *  (marked `data-active`, so it can be scrolled into view). `rowRole="option"` makes it a listbox, for when the caret
+ *  stays in the text. Panel props pass through. */
+export declare const ColonMenu: import("react").ForwardRefExoticComponent<PanelProps & {
     items: ColonItem[];
     active?: number;
     onActive?: (i: number) => void;
     onPick: (item: ColonItem) => void;
-    className?: string;
-}): import("react").JSX.Element;
+    rowRole?: "menuitem" | "option";
+} & import("react").RefAttributes<HTMLDivElement>>;
 /** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
 export declare function PersonalUse({ note }: {
     note?: string;

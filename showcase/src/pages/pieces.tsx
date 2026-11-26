@@ -645,10 +645,10 @@ export function RichMenusPage() {
         note="An 18 px emoji on each row. The pick is the picker's tint and tick."
         use="Adding or changing a feeling."
         avoid="Actions. Use a normal menu."
-        code={`<FeelingsMenu value={feeling} onPick={setFeeling} />`}
+        code={`<FeelingsMenu value={feeling} onPick={setFeeling} onRemove={removeFeeling} />`}
       >
         <Stage>
-          <FeelingsMenu value={feelingId} onPick={setFeelingId} />
+          <FeelingsMenu value={feelingId} onPick={setFeelingId} onRemove={() => setFeelingId("")} />
         </Stage>
       </Example>
       <Example

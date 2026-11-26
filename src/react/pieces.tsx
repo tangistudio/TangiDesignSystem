@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button, type IconLike } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Info, Stop, icon } from "./icons.js";
+import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
 import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
@@ -699,46 +699,73 @@ export const FEELINGS: Feeling[] = [
   { id: "clear throat", name: "Clear throat", emoji: "🗣️" },
 ];
 
-/** Add or change a feeling: each one with its emoji, the current one picked. */
-export function FeelingsMenu({ title = "Add a feeling", feelings = FEELINGS, value, onPick, className }: { title?: ReactNode; feelings?: Feeling[]; value?: string; onPick: (id: string) => void; className?: string }) {
+type PanelProps = Omit<HTMLAttributes<HTMLDivElement>, "title" | "onKeyDown">;
+
+/** Add or change a feeling: each one with its emoji, the current one picked. With `onRemove`, the picked row gets a
+ *  trash button to take the feeling out. Panel props (ref, role, aria-label, tabIndex, className, style) pass through,
+ *  so an app can place it at the caret. */
+export const FeelingsMenu = forwardRef<
+  HTMLDivElement,
+  PanelProps & { title?: ReactNode; feelings?: Feeling[]; value?: string; onPick: (id: string) => void; onRemove?: () => void; removeLabel?: string }
+>(function FeelingsMenu({ title = "Add a feeling", feelings = FEELINGS, value, onPick, onRemove, removeLabel = "Remove feeling", ...panel }, ref) {
   return (
-    <MenuPanel title={title} className={className}>
-      {feelings.map((f) => (
-        <MenuRow key={f.id} media={f.emoji} selected={f.id === value} onClick={() => onPick(f.id)}>
-          {f.name}
-        </MenuRow>
-      ))}
+    <MenuPanel ref={ref} title={title} {...panel}>
+      {feelings.map((f) => {
+        const picked = f.id === value;
+        return (
+          <MenuRow
+            key={f.id}
+            media={f.emoji}
+            selected={picked}
+            onClick={() => onPick(f.id)}
+            action={picked && onRemove ? (
+              <MenuRowAction label={removeLabel} onClick={onRemove}>
+                <Trash size={16} />
+              </MenuRowAction>
+            ) : undefined}
+          >
+            {f.name}
+          </MenuRow>
+        );
+      })}
     </MenuPanel>
   );
-}
+});
 
 export type ColonItem = { kind: "feeling"; feeling: Feeling } | { kind: "pause"; seconds: number };
 
-/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds. */
-export function ColonMenu({ items, active = 0, onActive, onPick, className }: { items: ColonItem[]; active?: number; onActive?: (i: number) => void; onPick: (item: ColonItem) => void; className?: string }) {
+/** Quick inserts while typing: the feelings and pauses matching what follows a colon. `active` is the row Enter adds
+ *  (marked `data-active`, so it can be scrolled into view). `rowRole="option"` makes it a listbox, for when the caret
+ *  stays in the text. Panel props pass through. */
+export const ColonMenu = forwardRef<
+  HTMLDivElement,
+  PanelProps & { items: ColonItem[]; active?: number; onActive?: (i: number) => void; onPick: (item: ColonItem) => void; rowRole?: "menuitem" | "option" }
+>(function ColonMenu({ items, active = 0, onActive, onPick, rowRole = "menuitem", role, ...panel }, ref) {
   const feelings = items.filter((i) => i.kind === "feeling");
   const pauses = items.filter((i) => i.kind === "pause");
   const row = (item: ColonItem, i: number) => (
     <MenuRow
       key={item.kind === "feeling" ? item.feeling.id : `p${item.seconds}`}
-      role="menuitem"
+      role={rowRole}
       active={i === active}
+      selected={rowRole === "option" ? i === active : undefined}
       media={item.kind === "feeling" ? item.feeling.emoji : <Hourglass size={18} />}
       onPointerEnter={() => onActive?.(i)}
+      onMouseDown={rowRole === "option" ? (e) => e.preventDefault() : undefined}
       onClick={() => onPick(item)}
     >
       {item.kind === "feeling" ? item.feeling.name : item.seconds > 0 ? `Pause ${pauseLabel(item.seconds)}` : "No pause"}
     </MenuRow>
   );
   return (
-    <MenuPanel className={className} aria-label="Feelings and pauses">
+    <MenuPanel ref={ref} role={role ?? (rowRole === "option" ? "listbox" : "menu")} aria-label="Feelings and pauses" {...panel}>
       {feelings.length > 0 && <MenuTitle>Feelings</MenuTitle>}
       {feelings.map((f, i) => row(f, i))}
       {pauses.length > 0 && <MenuTitle>Pause</MenuTitle>}
       {pauses.map((p, i) => row(p, feelings.length + i))}
     </MenuPanel>
   );
-}
+});
 
 /** A licence limit on one option: a quiet info icon, with the words in its tooltip. */
 export function PersonalUse({ note = "Free for personal use only." }: { note?: string }) {
