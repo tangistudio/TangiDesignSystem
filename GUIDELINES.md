@@ -63,6 +63,8 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 
 **Illustration colours** (`art-*`) are the colours of Tangi Voice's drawings, shared so every app's art matches: `tangerine` (shading, sparkles, props), `pastels`, `ripe`, the Go green `washes` (each with a `-pith`), `folders`, AI voice `covers` and `hearts`. CSS `var(--tangi-art-ripe-cream)`, Tailwind `bg-art-ripe-cream`; in JS `import { ART } from "@tangi/design/tokens"` gives `ART.colors.{artwork}.{name}` and the data the drawings are built from (`ART.washes`, `ART.folderPalettes`, `ART.coverPalettes`, `ART.hearts`). They're for drawings only, never UI (no text, controls, surfaces or states), and they don't follow the theme.
 
+**Ready wash** (decided Nov 26, "green 200 is good"): a finished moment that fills the screen with green, like Tangi Voice's "[Name] voice is ready!", uses the palette ramp `var(--tangi-green-200)`, with `var(--tangi-green-100)` as the pale ring ahead and the usual dark heading. It's the same in light and dark. Not the leaf, a leaf mix or the pith. If the package ever ships a ready or celebration wash, it's this colour.
+
 - Tangerine stays the only action colour. Don't make a button blue or green to make it stand out.
 - `ink-faint` is never used for instructions someone has to read.
 - Both themes must work. Test every screen in light and dark (`class="tangi-dark"` on `<html>`).
