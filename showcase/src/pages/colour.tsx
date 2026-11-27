@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Checkbox, Chip, Copy, LayoutTile, Microphone, Progress, StartPill, StartPills, Switch, ThemeTile, Tile, Tooltip, type Tone } from "@tangi/design/react";
+import { useState, type ReactNode } from "react";
+import { Check, Chip, Copy, LayoutTile, StartPill, StartPills, Switch, ThemeTile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -46,19 +46,6 @@ function InUse({ children }: { children: ReactNode }) {
   );
 }
 
-function Strip({ label, t }: { label: string; t: string }) {
-  return (
-    <div className="border-app-line flex items-center gap-3 rounded-2xl border p-3">
-      <span className="border-app-line size-9 rounded-xl border" style={{ background: `var(--tangi-${t})` }} />
-      <div className="text-sm">
-        <div className="font-medium">{label}</div>
-        <code className="text-ink-faint text-tiny">{t}</code>
-      </div>
-    </div>
-  );
-}
-
-
 function Two({ left, right }: { left: ReactNode; right: ReactNode }) {
   return (
     <div className="grid items-stretch gap-3 md:grid-cols-2">
@@ -91,23 +78,11 @@ export function BrandColour() {
 
 function Accent() {
   return (
-    <Section title="Accent" intro="A deeper tangerine for what people must see: ticks, toggles, progress, icons and the ring on a pick.">
-      <Two
-        left={<ColourCard label="Accent" name="Deep tangerine" use="Ticks, toggles, progress and icons." value={tokens.color.light.accent} ink="#ffffff" />}
-        right={
-          <InUse>
-            <Checkbox defaultChecked aria-label="Picked" />
-            <Switch defaultChecked aria-label="On" />
-            <div className="w-24">
-              <Progress value={0.6} label="Progress" text={null} />
-            </div>
-            <Tile icon={Microphone} label="Record" />
-          </InUse>
-        }
-      />
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
-        <Strip label="Hover" t="accent-faint" />
-        <Strip label="Pressed" t="accent-deep" />
+    <Section title="Accent" intro="A deeper tangerine for what people must see.">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {(["accent", "accent-faint", "accent-deep"] as const).map((n) => (
+          <Swatch key={n} name={n} kind="Accent" />
+        ))}
       </div>
     </Section>
   );
@@ -124,48 +99,59 @@ const INTRO: Record<string, string> = {
 /** The colour themes from tokens (data-tangi-theme). Picking one recolours the preview only, not the showcase. */
 const THEMES = tokens.themes.list.map((h) => [h, h[0].toUpperCase() + h.slice(1)]) as [string, string][];
 
-function ThemePicker({ theme, setTheme }: { theme: string; setTheme: (t: string) => void }) {
+function Themes() {
+  const [theme, setTheme] = useState("tangi");
   return (
-    <Section title="Themes" intro="A theme changes the accent. Pick one to see it below.">
-      <StartPills label="Theme" style={{ justifyContent: "flex-start" }}>
-        {THEMES.map(([id, name]) => (
-          <StartPill
-            key={id}
-            label={name}
-            hideLabel
-            swatch={id === "tangi" ? "var(--tangi-accent-bright)" : tokens.themes.accent[id as keyof typeof tokens.themes.accent].light}
-            selected={theme === id}
-            onClick={() => setTheme(id)}
-          />
-        ))}
-      </StartPills>
+    <Section
+      title="Themes"
+      intro="A theme changes the accent."
+      actions={
+        <StartPills label="Theme">
+          {THEMES.map(([id, name]) => (
+            <StartPill
+              key={id}
+              label={name}
+              hideLabel
+              swatch={id === "tangi" ? "var(--tangi-accent-bright)" : tokens.themes.accent[id as keyof typeof tokens.themes.accent].light}
+              selected={theme === id}
+              onClick={() => setTheme(id)}
+            />
+          ))}
+        </StartPills>
+      }
+    >
+      <div className="ds-card" data-tangi-theme={theme === "tangi" ? undefined : theme}>
+        <div className="ds-card__stage md:grid-cols-2">
+          {(["tangi-light", "tangi-dark"] as const).map((t) => (
+            <div key={t} className={`${t} bg-app text-ink p-4`}>
+              <div className="text-ink-faint text-tiny mb-3">{t === "tangi-light" ? "Light" : "Dark"}</div>
+              <div className="flex text-sm">
+                <div className="w-28 space-y-1 py-1 pr-3">
+                  <div className="bg-app-selected rounded-lg px-2 py-1.5">Speak</div>
+                  <div className="bg-app-hover rounded-lg px-2 py-1.5">Voices</div>
+                  <div className="text-ink-dull px-2 py-1.5">Projects</div>
+                </div>
+                <div className="flex-1 space-y-2 p-1">
+                  <div className="font-semibold">Settings</div>
+                  <div className="bg-app-box flex items-center justify-between rounded-xl p-3">
+                    Ready sound
+                    <Switch defaultChecked aria-label="Ready sound" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="ds-card__body text-sm font-medium">{THEMES.find(([id]) => id === theme)?.[1]}</div>
+      </div>
     </Section>
   );
 }
 
 export function Interface() {
-  const [theme, setTheme] = useState("tangi");
   return (
     <Page title="Interface">
-      <ThemePicker theme={theme} setTheme={setTheme} />
-      <BothThemes themeId={theme === "tangi" ? undefined : theme}>
-        <div className="bg-app flex text-sm">
-          <div className="w-28 space-y-1 py-1 pr-3">
-            <div className="bg-app-selected rounded-lg px-2 py-1.5">Speak</div>
-            <div className="bg-app-hover rounded-lg px-2 py-1.5">Voices</div>
-            <div className="text-ink-dull px-2 py-1.5">Projects</div>
-          </div>
-          <div className="tg-page-panel flex-1 space-y-2 p-3">
-            <div className="font-semibold">Settings</div>
-            <div className="text-ink-dull text-xs">How Tangi looks and listens.</div>
-            <div className="bg-app-box rounded-xl p-3">
-              Ready sound
-              <div className="bg-app-dark-box mt-2 h-2 rounded-full" />
-            </div>
-          </div>
-        </div>
-      </BothThemes>
-      <p className="text-ink-dull text-sm">The menu sits on the page colour. The page is a panel with no edge and cards sit on it.</p>
+      <Themes />
       <Accent />
       {(["Text", "Surfaces", "States", "Lines", "Status"] as const).map((g) => (
         <Section key={g} title={g} intro={INTRO[g]}>

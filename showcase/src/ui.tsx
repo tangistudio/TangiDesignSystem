@@ -136,6 +136,9 @@ function useCopied() {
 
 /** One real place each colour is used, shown as a tiny example and named under it. */
 const EXAMPLE: Record<string, { show: string; where: string }> = {
+  accent: { show: "", where: "Ticks, toggles, progress, icons and the ring on a pick." },
+  "accent-faint": { show: "", where: "An accent control on hover." },
+  "accent-deep": { show: "", where: "An accent control while pressed." },
   ink: { show: "Settings", where: "Titles, labels and anything people read first." },
   "ink-dull": { show: "A short hint", where: "The line under a title, hints, descriptions." },
   "ink-faint": { show: "2 min ago", where: "Times, counts and small labels." },
@@ -159,6 +162,17 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
 function Sample({ name, kind }: { name: string; kind?: string }) {
   const c = `var(--tangi-${name})`;
   const show = EXAMPLE[name]?.show;
+  if (kind === "Accent")
+    return (
+      <span className="flex items-center gap-2.5">
+        <span className="text-on-pick grid size-5 place-items-center rounded-md" style={{ background: c }}>
+          <Check size={12} />
+        </span>
+        <span className="flex h-5 w-9 items-center justify-end rounded-full p-0.5" style={{ background: c }}>
+          <span className="bg-app-box size-4 rounded-full" />
+        </span>
+      </span>
+    );
   if (kind === "Text") return <span style={{ color: c }} className="truncate text-sm font-medium">{show || "Aa"}</span>;
   if (kind === "Lines") return <span className="bg-app-box block h-8 w-full rounded-lg" style={{ boxShadow: `0 0 0 1.5px ${c}` }} />;
   if (kind === "States") return <span className="text-ink w-full truncate rounded-lg px-2 py-1 text-xs" style={{ background: c }}>{show || "Row"}</span>;
