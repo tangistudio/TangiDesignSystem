@@ -1,0 +1,1714 @@
+{
+  "checked": "2026-11-27T01:48:20.844Z",
+  "apps": [
+    {
+      "name": "Tangi Voice",
+      "path": "~/Tangi Voice",
+      "icon": "Mic02Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 156,
+      "findings": []
+    },
+    {
+      "name": "Tangi Flags",
+      "path": "~/Tangi Flags",
+      "icon": "Flag02Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 12,
+      "findings": [
+        {
+          "rule": "tg-copy",
+          "file": "design/sheet.html",
+          "line": 73,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "design/sheet.html",
+          "line": 74,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "design/sheet.html",
+          "line": 77,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "design/sheet.html",
+          "line": 88,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "index.html",
+          "line": 73,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "index.html",
+          "line": 74,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "index.html",
+          "line": 77,
+          "detail": ".tg-table__empty"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "index.html",
+          "line": 88,
+          "detail": ".tg-table__empty"
+        }
+      ]
+    },
+    {
+      "name": "Tangi Cue",
+      "path": "~/Tangi Cue",
+      "icon": "Mic01Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 12,
+      "findings": [
+        {
+          "rule": "wording",
+          "file": "src/SettingsPage.tsx",
+          "line": 28,
+          "detail": "…e or F-key with Control, Option, or Command.\"); return; }…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/SettingsPage.tsx",
+          "line": 118,
+          "detail": "…t the completed reply, question, or approval request, then say “Cue…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/SettingsPage.tsx",
+          "line": 143,
+          "detail": "…nt changes, destructive actions, or agent approvals. Missing access…"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 7,
+          "detail": "font-size: 20px → text-xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 11,
+          "detail": "font-size: 28px → text-3xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 12,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 17,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 24,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 28,
+          "detail": "font-size: 14px → text-md"
+        }
+      ]
+    },
+    {
+      "name": "Tangi Downloader",
+      "path": "~/Tangi Downloader",
+      "icon": "Download04Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 11,
+      "findings": [
+        {
+          "rule": "component-copy",
+          "file": "src/Notice.tsx",
+          "line": 32,
+          "detail": "Notice"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Settings.tsx",
+          "line": 38,
+          "detail": "…bel=\"Theme\" hint=\"Creamy, mocha, or whatever your Mac is using.\">…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Settings.tsx",
+          "line": 64,
+          "detail": "…se Get content. Keep everything, or uncheck what you don't need.\" /…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Settings.tsx",
+          "line": 66,
+          "detail": "…s. Tangi never gets around them, and it never uses your accounts.\" /…"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 29,
+          "detail": ".tg-label"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 31,
+          "detail": ".tg-row"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 32,
+          "detail": ".tg-row__meta"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 61,
+          "detail": ".tg-page-subtitle"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 98,
+          "detail": ".tg-page-subtitle"
+        },
+        {
+          "rule": "shadow",
+          "file": "src/style.css",
+          "line": 164,
+          "detail": "box-shadow: var(--tangi-shadow-dialog)"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 180,
+          "detail": ".tg-row"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 181,
+          "detail": ".tg-row__label"
+        },
+        {
+          "rule": "wording",
+          "file": "index.html",
+          "line": 7,
+          "detail": "…<title>Tangi — your content, to keep</title>…"
+        }
+      ]
+    },
+    {
+      "name": "Tangi Planner",
+      "path": "~/Moosh Planner",
+      "icon": "Calendar03Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 9,
+      "findings": [
+        {
+          "rule": "wording",
+          "file": "src/LifeWeeks.tsx",
+          "line": 84,
+          "detail": "…it's headed. Pick a week below, and plan toward it.</p></div>…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/LifeWeeks.tsx",
+          "line": 94,
+          "detail": "…you: this stays on this device, and you can change or clear it any…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 74,
+          "detail": "…Break bigger things into pieces, and move them across a board.</span…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 89,
+          "detail": "…><b>Further out</b><span>Months, or the whole year</span></button>…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 99,
+          "detail": "…Tell me roughly your birth date, and how long you expect to work and…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 99,
+          "detail": "…ong you expect to work and live, and I'll show you the weeks ahead —…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 99,
+          "detail": "…d I'll show you the weeks ahead — so you can plan toward them, no…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/Onboarding.tsx",
+          "line": 99,
+          "detail": "…around them. Entirely optional, and it stays on this device.</p>…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/data.ts",
+          "line": 124,
+          "detail": "…: \"A clearer flow, a fresh demo, and real feedback.\" },…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/data.ts",
+          "line": 160,
+          "detail": "…o sessions on Tuesday, Thursday, and Friday. No sessions today.\"),…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/main.tsx",
+          "line": 241,
+          "detail": "…\"Locked in once the week ended — carrying a task out of it won't…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/main.tsx",
+          "line": 309,
+          "detail": "…sks in this view. Leave it open, or add something small.\"}</p><Butt…"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 17,
+          "detail": "font-size:24px → text-2xl"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 57,
+          "detail": ".tg-page-title"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 131,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 174,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "shadow",
+          "file": "src/style.css",
+          "line": 178,
+          "detail": "box-shadow:var(--tangi-shadow-dialog)"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 185,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "shadow",
+          "file": "src/style.css",
+          "line": 191,
+          "detail": "box-shadow:var(--tangi-shadow-dialog)"
+        },
+        {
+          "rule": "shadow",
+          "file": "src/style.css",
+          "line": 192,
+          "detail": "box-shadow:var(--tangi-shadow-dialog)"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 195,
+          "detail": ".tg-button--secondary"
+        },
+        {
+          "rule": "shadow",
+          "file": "src/style.css",
+          "line": 228,
+          "detail": "box-shadow:var(--tangi-shadow-dialog)"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 231,
+          "detail": ".tg-page-subtitle"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 246,
+          "detail": ".tg-page-title"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 246,
+          "detail": "font-size:20px → text-xl"
+        }
+      ]
+    },
+    {
+      "name": "Tangi Studio (site)",
+      "path": "~/Tangi Studio",
+      "icon": "Home01Icon",
+      "installed": "1.0.0",
+      "newest": "1.0.0",
+      "synced": "1.0.0",
+      "behind": false,
+      "files": 21,
+      "findings": [
+        {
+          "rule": "wording",
+          "file": "src/content.js",
+          "line": 55,
+          "detail": "…them, break them, simplify them, and keep the bits that actually hel…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/content.js",
+          "line": 63,
+          "detail": "…how it works, make it your own, and help it grow.\",…"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 140,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 145,
+          "detail": "font-size: 19px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 172,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 175,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 176,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 177,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 178,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/fresh.css",
+          "line": 179,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/fresh.css",
+          "line": 181,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/fresh.css",
+          "line": 406,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 408,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 437,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 460,
+          "detail": "font-size: 26px → text-2xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 464,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 484,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 516,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/fresh.css",
+          "line": 526,
+          "detail": ".tg-field"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 528,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 540,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 652,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 653,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/fresh.css",
+          "line": 671,
+          "detail": "font-size: 22px → text-xl"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 214,
+          "detail": "…ur voice from a short recording, or pick a built-in one. Paste the…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 230,
+          "detail": "…am, TikTok, YouTube, X and more, and keep its photos and videos on y…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 231,
+          "detail": "…comment: \"for your own, or permission-cleared, public post…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 241,
+          "detail": "…: \"Use the tools, tell a friend, or buy us a bag of tangerines. Spo…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 242,
+          "detail": "…\", a: \"Sepi, a product designer, and Nima, a software engineer. Husb…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 784,
+          "detail": "…<span>Drag us, or our tangerines.</span>…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 834,
+          "detail": "…<p>Ideas, feedback, bugs, or just hello. We read every note.…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/fresh.jsx",
+          "line": 841,
+          "detail": "…<p><span>Ideas, feedback, bugs, or just hello.</span><span>We read…"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 88,
+          "detail": ".tg-slider"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 91,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 189,
+          "detail": ".tg-slider"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 241,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 283,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 309,
+          "detail": ".tg-label"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 311,
+          "detail": ".tg-field"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 313,
+          "detail": ".tg-avatar"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 361,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 362,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop.css",
+          "line": 367,
+          "detail": ".tg-field"
+        },
+        {
+          "rule": "wording",
+          "file": "src/laptop.jsx",
+          "line": 139,
+          "detail": "…ur voice from a short recording, or pick a built-in one. Paste the…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/laptop.jsx",
+          "line": 145,
+          "detail": "…am, TikTok, YouTube, X and more, and keep its photos and videos on y…"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/laptop.jsx",
+          "line": 274,
+          "detail": "Laptop"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/laptop.jsx",
+          "line": 515,
+          "detail": "Keyboard"
+        },
+        {
+          "rule": "wording",
+          "file": "src/laptop.jsx",
+          "line": 841,
+          "detail": "…lNote(\"Sent. We read every note, and we’ll write back.\");…"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 74,
+          "detail": ".tg-slider"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 170,
+          "detail": ".tg-slider"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 239,
+          "detail": ".tg-avatar"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 267,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 268,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 344,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 411,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/laptop2.css",
+          "line": 412,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/laptop2.jsx",
+          "line": 184,
+          "detail": "Laptop"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/laptop2.jsx",
+          "line": 424,
+          "detail": "Keyboard"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 13,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 20,
+          "detail": "font-size: 18px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 30,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 33,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 36,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 41,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 42,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 45,
+          "detail": "font-size: 18px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 46,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 51,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 56,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 59,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 62,
+          "detail": "font-size: 21px → text-xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 63,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 73,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 74,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/logo-explorations.css",
+          "line": 76,
+          "detail": ".tg-button--ghost"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 86,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 90,
+          "detail": "font-size: 10px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 91,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 92,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 94,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 96,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/logo-explorations.css",
+          "line": 111,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/logo-explorations.css",
+          "line": 120,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 76,
+          "detail": "…leaves, a single little droplet, and three different typefaces in th…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 105,
+          "detail": "…ne tiny droplet. No stem, veins, or sharp oversized tips.</p></div>…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 106,
+          "detail": "….</h3><p>Avenir Next, Gill Sans, and Cochin, each with and without t…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 178,
+          "detail": "…t.</h3><p>Keep a few favourites, or switch back to the complete wal…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 186,
+          "detail": "…er gestures, warm landing pages, and a whole family of tools.</p></a…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-explorations.jsx",
+          "line": 187,
+          "detail": "…the script, short honest words, and useful tools made by a designer…"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 11,
+          "detail": "#FF7C21 → tangerine"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 11,
+          "detail": "#FF9E5B"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 11,
+          "detail": "#E9680F → art-tangerine-shade"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 12,
+          "detail": "#719450 → leaf-dark"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 12,
+          "detail": "#A5D07D → leaf / art-washes-leaf"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 12,
+          "detail": "#722F00 → recording / mascot-ink / art-tangerine-sign-ink / art-folders-shadow"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 13,
+          "detail": "#FFF9F5"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 13,
+          "detail": "#FE9D41 → tangerine-light"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 13,
+          "detail": "#F58F2F → art-tangerine-small-shade"
+        },
+        {
+          "rule": "hex-colour",
+          "file": "src/logo-lettering.jsx",
+          "line": 13,
+          "detail": "#FFB36B"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 19,
+          "detail": "…\"beside\", name: \"Before, after, and either side\", note: \"New: the s…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 20,
+          "detail": "…with soft-serif, ribbon, script, and taller letterforms.\" },…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 22,
+          "detail": "…e: \"New: tucked, curved, shared, and sideways. A real second word, n…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 23,
+          "detail": "…h equal personality. Warm, flat, and recognisably Tangi.\" },…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 25,
+          "detail": "…\"Compact stamps, shared strokes, and wordmarks that can travel acros…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 29,
+          "detail": "…rounded leaves. No stem, veins, or pointed tips.\", \"Original puffy…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 35,
+          "detail": "…ith the same perches, leaf pair, and studio placement.\", \"Gill Sans…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 42,
+          "detail": "…and n\", \"D01's two perches stay, but the i now uses the tangerine's…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 42,
+          "detail": "…'s rounded leaves, curved veins, and little stem.\", \"D01 / mascot le…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 47,
+          "detail": "…the n. Leaves sprout from the i, and studio tucks under tan beside t…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 52,
+          "detail": "…rom behind separate letter tops, and the leafy i closes the composit…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 56,
+          "detail": "…pair. A little independent shop, but one that makes useful tools.\",…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/logo-lettering.jsx",
+          "line": 62,
+          "detail": "…The characters watch from above, and the two halves still read as on…"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/main.jsx",
+          "line": 94,
+          "detail": "Waveform"
+        },
+        {
+          "rule": "wording",
+          "file": "src/main.jsx",
+          "line": 849,
+          "detail": "…l us what’s working, what isn’t, or what you wish existed. There ar…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/main.jsx",
+          "line": 873,
+          "detail": "…Help with hosting, maintenance, and time to keep making.</p><Action…"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 123,
+          "detail": ".tg-slider"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 141,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 142,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 144,
+          "detail": ".tg-avatar"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 162,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/plain.css",
+          "line": 180,
+          "detail": ".tg-input"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/plain.jsx",
+          "line": 101,
+          "detail": "Menu"
+        },
+        {
+          "rule": "component-copy",
+          "file": "src/plain.jsx",
+          "line": 331,
+          "detail": "Tile"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 49,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/simple.css",
+          "line": 52,
+          "detail": ".tg-button"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 75,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 104,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 105,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 110,
+          "detail": "font-size: 17px → text-base"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/simple.css",
+          "line": 112,
+          "detail": ".tg-field"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 113,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 114,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/simple.css",
+          "line": 117,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "wording",
+          "file": "src/simple.jsx",
+          "line": 138,
+          "detail": "…of thinking, one kitchen table, and a soft spot for small tools tha…"
+        },
+        {
+          "rule": "wording",
+          "file": "src/simple.jsx",
+          "line": 152,
+          "detail": "…<p>Ideas, feedback, bugs, or just hi. Two real humans read e…"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 30,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 34,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 37,
+          "detail": "font-size: 8px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 50,
+          "detail": "font-size: 18px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 56,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 58,
+          "detail": "font-size: 11px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 60,
+          "detail": "font-size: 9px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 62,
+          "detail": "font-size: 11px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 73,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 74,
+          "detail": "font-size: 11px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 76,
+          "detail": "font-size: 8px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 82,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 84,
+          "detail": "font-size: 11px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 86,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 88,
+          "detail": "font-size: 9px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 89,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 93,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 98,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 100,
+          "detail": ".tg-button--primary"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 101,
+          "detail": ".tg-button--outline"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 102,
+          "detail": ".tg-button--primary"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 103,
+          "detail": ".tg-button--outline"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 111,
+          "detail": "font-size: 8px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 112,
+          "detail": "font-size: 19px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 114,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 117,
+          "detail": "font-size: 9px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 126,
+          "detail": "font-size: 15px → text-sm"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 146,
+          "detail": "font-size: 19px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 149,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 210,
+          "detail": "--tangi-ink"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 210,
+          "detail": "--tangi-ink-dull"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 210,
+          "detail": "--tangi-ink-warning"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 211,
+          "detail": "--tangi-ink"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 211,
+          "detail": "--tangi-ink-dull"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 211,
+          "detail": "--tangi-ink-warning"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 225,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 307,
+          "detail": "--tangi-ink"
+        },
+        {
+          "rule": "tangi-copy",
+          "file": "src/style.css",
+          "line": 307,
+          "detail": "--tangi-ink-dull"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 336,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 338,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 340,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 366,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 371,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 372,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 373,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 374,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 375,
+          "detail": ".tg-picker"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 376,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 383,
+          "detail": ".tg-segmented"
+        },
+        {
+          "rule": "tg-copy",
+          "file": "src/style.css",
+          "line": 384,
+          "detail": ".tg-segmented__option"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 385,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 386,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 399,
+          "detail": "font-size: 34px → text-4xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 403,
+          "detail": "font-size: 54px → text-5xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 416,
+          "detail": "font-size: 22px → text-xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 428,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 433,
+          "detail": "font-size: 19px → text-lg"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 434,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 436,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 437,
+          "detail": "font-size: 10px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 446,
+          "detail": "font-size: 8px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 449,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 453,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 455,
+          "detail": "font-size: 9px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 456,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 457,
+          "detail": "font-size: 16px → text-base"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 460,
+          "detail": "font-size: 32px → text-3xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 461,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 463,
+          "detail": "font-size: 9px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 464,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 469,
+          "detail": "font-size: 14px → text-md"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 470,
+          "detail": "font-size: 6px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 473,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 474,
+          "detail": "font-size: 46px → text-5xl"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 475,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 478,
+          "detail": "font-size: 6px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 481,
+          "detail": "font-size: 13px → text-xs"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 482,
+          "detail": "font-size: 11px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 485,
+          "detail": "font-size: 12px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 486,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 487,
+          "detail": "font-size: 7px → text-tiny"
+        },
+        {
+          "rule": "font-size",
+          "file": "src/style.css",
+          "line": 488,
+          "detail": "font-size: 8px → text-tiny"
+        },
+        {
+          "rule": "wording",
+          "file": "index.html",
+          "line": 9,
+          "detail": "…<title>Tangi Studio — Good things, made together.</ti…"
+        }
+      ]
+    }
+  ]
+}

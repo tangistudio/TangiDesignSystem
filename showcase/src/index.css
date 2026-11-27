@@ -398,6 +398,25 @@
   color: var(--tangi-ink-dull);
 }
 
+/* Apps: one place an app drifted, file:line then what was found. */
+.ds-drift-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--tangi-font-mono);
+  font-size: var(--tangi-text-xs);
+}
+.ds-drift-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) 1fr;
+  gap: 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--tangi-app-line);
+}
+.ds-drift-list li > span {
+  overflow-wrap: anywhere;
+}
+
 /* A soft checkerboard behind pictures, so a clear background shows as clear. */
 .ds-checker {
   background-color: var(--tangi-app);

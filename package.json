@@ -57,7 +57,7 @@
   ],
   "scripts": {
     "build": "node scripts/build-tokens.mjs && tsc -p tsconfig.build.json",
-    "dev": "node scripts/icons-in-use.mjs && pnpm build && vite showcase",
+    "dev": "node scripts/icons-in-use.mjs && node scripts/apps-check.mjs && pnpm build && vite showcase",
     "showcase": "vite showcase",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "pnpm build && pnpm typecheck && vite build showcase --outDir ../.showcase-build --emptyOutDir",

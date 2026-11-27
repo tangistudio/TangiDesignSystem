@@ -53,6 +53,7 @@ import { applyShowcaseTheme } from "./ui";
 applyShowcaseTheme();
 
 import { PENDING, Review } from "./pages/review";
+import { Apps, DRIFTING } from "./pages/apps";
 import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
@@ -369,15 +370,16 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-type View = "changelog" | "review" | null;
-const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : null);
+type View = "changelog" | "review" | "apps" | null;
+const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : /^#\/apps$/.test(location.hash) ? "apps" : null);
+const VIEW_TITLE = { changelog: "Changelog", review: "Review", apps: "Apps" };
 
 function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
       <a href="#/" className="flex items-center gap-2.5 no-underline">
         <img src={TANGI} alt="" className="size-8" />
-        <span className="text-ink text-lg font-bold tracking-tight">Tangi Design System</span>
+        <span className="text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design System</span>
       </a>
       <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
         v{tokens.version}
@@ -389,6 +391,9 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
             {s}
           </a>
         ))}
+        <a href="#/apps" className="ds-tab" aria-current={view === "apps" ? "page" : undefined} title="Where each app drifted from the design system">
+          Apps {DRIFTING > 0 && <Count>{DRIFTING}</Count>}
+        </a>
         {PENDING > 0 && (
           <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined} title="New pieces from the apps, waiting for you">
             Review <Count>{PENDING}</Count>
@@ -662,7 +667,7 @@ export function Showcase() {
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${view === "review" ? "Review" : "Changelog"} · Tangi Design System` : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${VIEW_TITLE[view]} · Tangi Design System` : "Tangi Design System";
     main.current?.scrollTo(0, 0);
   }, [route, view]);
   const Page = route?.page.page;
@@ -678,6 +683,8 @@ export function Showcase() {
             <Changes />
           ) : view === "review" ? (
             <Review />
+          ) : view === "apps" ? (
+            <Apps />
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
