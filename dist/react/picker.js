@@ -16,20 +16,26 @@ export const PickerTrigger = forwardRef(function PickerTrigger({ variant = "seco
         return (_jsx("button", { ref: ref, type: "button", "data-size": size === "sm" ? "sm" : undefined, className: cx("tg-picker tg-picker--field", className), ...rest, children: inside }));
     return (_jsx(Button, { ref: ref, variant: variant, size: size === "sm" ? "sm" : "lg", className: cx("tg-picker", prefix != null && "tg-picker--prefix", className), ...rest, children: inside }));
 });
-/**
- * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
- * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
- * outside closes it too; arrow keys, Home and End move between rows.
- */
-export function Picker({ value, options, onChange, label, align = "end", variant = "secondary", className, menuWidth = 256, footer, title, groups, size = "lg", leading, prefix, tooltip, disabled, disabledReason, }) {
+/** "Headings, Labels +2": the first two picks, then how many more; `none` when nothing is picked. */
+export function pickSummary(labels, none = "None") {
+    if (!labels.length)
+        return none;
+    return labels.slice(0, 2).join(", ") + (labels.length > 2 ? ` +${labels.length - 2}` : "");
+}
+export function Picker(props) {
+    const { options, label, align = "end", variant = "secondary", className, menuWidth = 256, footer, title, groups, size = "lg", leading, prefix, tooltip, disabled, disabledReason, } = props;
+    const picked = props.multiple ? props.value : [props.value];
+    const isPicked = (v) => picked.includes(v);
+    const toggle = (v) => props.multiple ? props.onChange(isPicked(v) ? props.value.filter((x) => x !== v) : [...props.value, v]) : props.onChange(v);
     const [open, setOpen] = useState(false);
     const trigger = useRef(null);
     const menu = useRef(null);
     const listId = useId();
     const all = groups ? groups.flatMap((g) => g.options) : options;
-    const current = all.find((o) => o.value === value) ?? all[0];
+    const current = props.multiple ? undefined : (all.find((o) => o.value === props.value) ?? all[0]);
+    const shown = props.multiple ? (props.summary ?? pickSummary(all.filter((o) => isPicked(o.value)).map((o) => o.label), props.none)) : current?.label;
     const [unfolded, setUnfolded] = useState(new Set());
-    const isOpen = (i, g) => !g.foldable || (g.open ?? unfolded.has(i)) || g.options.some((o) => o.value === value);
+    const isOpen = (i, g) => !g.foldable || (g.open ?? unfolded.has(i)) || g.options.some((o) => isPicked(o.value));
     const fold = (i, g) => {
         const next = !isOpen(i, g);
         g.onOpenChange?.(next);
@@ -62,15 +68,16 @@ export function Picker({ value, options, onChange, label, align = "end", variant
         e.preventDefault();
         rows[(to + rows.length) % rows.length]?.focus();
     };
-    return (_jsxs(_Fragment, { children: [withTip(_jsx(PickerTrigger, { ref: trigger, variant: variant, size: size, prefix: prefix, open: open, disabled: disabled, className: className, "aria-label": `${label}: ${current?.label ?? ""}`, "aria-haspopup": "listbox", "aria-expanded": open, "aria-controls": open ? listId : undefined, onClick: () => setOpen((o) => !o), onKeyDown: (e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true)), leading: leading ?? (current?.avatar ? typeof current.avatar === "string" ? _jsx("img", { className: "tg-picker__avatar", src: current.avatar, alt: "" }) : _jsx("span", { className: "tg-picker__avatar tg-picker__avatar--node", children: current.avatar }) : current?.icon), value: current?.label }), disabled && disabledReason ? disabledReason : tooltip, field), open &&
+    return (_jsxs(_Fragment, { children: [withTip(_jsx(PickerTrigger, { ref: trigger, variant: variant, size: size, prefix: prefix, open: open, disabled: disabled, className: className, "aria-label": `${label}: ${typeof shown === "string" ? shown : ""}`, "aria-haspopup": "listbox", "aria-expanded": open, "aria-controls": open ? listId : undefined, onClick: () => setOpen((o) => !o), onKeyDown: (e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true)), leading: leading ?? (current?.avatar ? typeof current.avatar === "string" ? _jsx("img", { className: "tg-picker__avatar", src: current.avatar, alt: "" }) : _jsx("span", { className: "tg-picker__avatar tg-picker__avatar--node", children: current.avatar }) : current?.icon), value: shown }), disabled && disabledReason ? disabledReason : tooltip, field), open &&
                 createPortal(_jsxs("div", { ref: menu, className: "tg-popover tg-picker__menu", "data-size": size === "sm" ? "sm" : undefined, style: style, onKeyDown: move, children: [title && _jsx("div", { className: "tg-menu__title", children: title }), _jsx("div", { className: "tg-picker__scroll", children: (groups ?? [{ title: null, options }]).map((g, gi) => (_jsxs("div", { className: "tg-picker__group", children: [g.title &&
-                                        (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": isOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !isOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": isOpen(gi, g) || undefined })] })) : (_jsx("div", { className: "tg-menu__title", children: g.title }))), isOpen(gi, g) && (_jsx("div", { id: gi === 0 ? listId : undefined, role: "listbox", "aria-label": typeof g.title === "string" ? g.title : label, className: "tg-picker__list", children: g.options.map((o) => {
-                                            const on = o.value === value;
+                                        (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": isOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !isOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": isOpen(gi, g) || undefined })] })) : (_jsx("div", { className: "tg-menu__title", children: g.title }))), isOpen(gi, g) && (_jsx("div", { id: gi === 0 ? listId : undefined, role: "listbox", "aria-multiselectable": props.multiple || undefined, "aria-label": typeof g.title === "string" ? g.title : label, className: "tg-picker__list", children: g.options.map((o) => {
+                                            const on = isPicked(o.value);
                                             return (_jsxs("button", { type: "button", role: "option", "aria-selected": on, "aria-disabled": o.disabled || undefined, title: o.disabled ? o.disabledReason : undefined, className: "tg-option tg-picker__option", "data-two": o.description ? "" : undefined, onClick: () => {
                                                     if (o.disabled)
                                                         return;
-                                                    onChange(o.value);
-                                                    close();
+                                                    toggle(o.value);
+                                                    if (!props.multiple)
+                                                        close();
                                                 }, children: [o.avatar ? (_jsx("span", { className: cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node"), children: picture(o.avatar) })) : (o.icon && _jsx("span", { className: "tg-menu__media", children: o.icon })), o.description ? (_jsxs("span", { className: "tg-option__label tg-menu__label--two", children: [_jsx("span", { ...scriptProps(o.label), children: o.label }), _jsx("span", { className: "tg-menu__description", children: o.description })] })) : (_jsx("span", { className: "tg-option__label", ...scriptProps(o.label), children: o.label })), o.trailing ?? (on && _jsx(Picked, {}))] }, o.value));
                                         }) }))] }, gi))) }), footer && _jsx("div", { className: "tg-picker__footer", children: footer(() => close()) })] }), document.body)] }));
 }

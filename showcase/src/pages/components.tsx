@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
+  EyeSlash,
   CopyField,
   Notice,
   Slider,
@@ -404,6 +405,38 @@ function VoicePickerExample() {
   );
 }
 
+function ManyPickerExample() {
+  const [left, setLeft] = useState(["headings", "labels"]);
+  return (
+    <Example
+      title="Pick several"
+      note="The same menu, rows and tick as any Picker. Clicking toggles a row and the menu stays open. The trigger sums up the picks."
+      use="Several on/off choices in a toolbar (what to leave out of an import)."
+      avoid="One choice. Use the plain Picker."
+      code={`<Picker multiple label="Leave out" title="Leave out" variant="outline" leading={<EyeSlash />}\n  value={left} onChange={setLeft} options={[{ value: "headings", label: "Headings" }, …]} />`}
+    >
+      <Picker
+        multiple
+        label="Leave out"
+        title="Leave out"
+        variant="outline"
+        align="start"
+        menuWidth={220}
+        leading={<EyeSlash />}
+        none="Nothing"
+        value={left}
+        onChange={setLeft}
+        options={[
+          { value: "headings", label: "Headings" },
+          { value: "labels", label: "Labels" },
+          { value: "captions", label: "Captions" },
+          { value: "footnotes", label: "Footnotes" },
+        ]}
+      />
+    </Example>
+  );
+}
+
 function FieldPickerExample() {
   const [quality, setQuality] = useState("natural");
   const options = [
@@ -520,6 +553,7 @@ export function Pickers() {
   return (
     <Page title="Choices" intro="Choosing a view, a day or one thing from a list.">
       <PickerExample />
+      <ManyPickerExample />
       <FieldPickerExample />
       <VoicePickerExample />
       <OptionList />

@@ -37,12 +37,28 @@ export declare const PickerTrigger: import("react").ForwardRefExoticComponent<Om
     /** Show the caret (on by default). */
     caret?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
+/** "Headings, Labels +2": the first two picks, then how many more; `none` when nothing is picked. */
+export declare function pickSummary(labels: string[], none?: string): string;
+type PickOne<T extends string> = {
+    multiple?: false;
+    value: T;
+    onChange: (v: T) => void;
+};
+/** `multiple`: pick several. Rows toggle and the menu stays open; the trigger sums up the picks (`summary` to word it yourself). */
+type PickMany<T extends string> = {
+    multiple: true;
+    value: T[];
+    onChange: (v: T[]) => void;
+    summary?: ReactNode;
+    none?: string;
+};
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
  * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
- * outside closes it too; arrow keys, Home and End move between rows.
+ * outside closes it too; arrow keys, Home and End move between rows. With `multiple` it picks several: the same menu and
+ * rows, each picked row gets the same fill and single tick, clicking toggles a row and the menu stays open.
  */
-export declare function Picker<T extends string>({ value, options, onChange, label, align, variant, className, menuWidth, footer, title, groups, size, leading, prefix, tooltip, disabled, disabledReason, }: {
+export type PickerProps<T extends string> = {
     /** `sm` for a smaller pill (30 px), e.g. inside a list row. */
     size?: "lg" | "sm";
     /** What leads the trigger instead of the picked option's picture: your own drawing, placed as you like. */
@@ -54,12 +70,10 @@ export declare function Picker<T extends string>({ value, options, onChange, lab
     /** Locks the picker; `disabledReason` says why on hover ("Making your clip…"). */
     disabled?: boolean;
     disabledReason?: string;
-    value: T;
     /** The rows. Leave empty when you pass `groups`. */
     options: PickerOption<T>[];
     /** Rows in titled groups instead of one list; a `foldable` group folds open with its title. */
     groups?: PickerGroup<T>[];
-    onChange: (v: T) => void;
     /** What's being picked, for screen readers ("Microphone"). */
     label: string;
     /** Which edge of the trigger the menu lines up with. */
@@ -74,4 +88,6 @@ export declare function Picker<T extends string>({ value, options, onChange, lab
     title?: ReactNode;
     /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
     footer?: (close: () => void) => ReactNode;
-}): import("react").JSX.Element;
+} & (PickOne<T> | PickMany<T>);
+export declare function Picker<T extends string>(props: PickerProps<T>): import("react").JSX.Element;
+export {};

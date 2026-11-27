@@ -76,30 +76,23 @@ export const PickerTrigger = forwardRef<
   );
 });
 
+/** "Headings, Labels +2": the first two picks, then how many more; `none` when nothing is picked. */
+export function pickSummary(labels: string[], none = "None") {
+  if (!labels.length) return none;
+  return labels.slice(0, 2).join(", ") + (labels.length > 2 ? ` +${labels.length - 2}` : "");
+}
+
+type PickOne<T extends string> = { multiple?: false; value: T; onChange: (v: T) => void };
+/** `multiple`: pick several. Rows toggle and the menu stays open; the trigger sums up the picks (`summary` to word it yourself). */
+type PickMany<T extends string> = { multiple: true; value: T[]; onChange: (v: T[]) => void; summary?: ReactNode; none?: string };
+
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
  * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
- * outside closes it too; arrow keys, Home and End move between rows.
+ * outside closes it too; arrow keys, Home and End move between rows. With `multiple` it picks several: the same menu and
+ * rows, each picked row gets the same fill and single tick, clicking toggles a row and the menu stays open.
  */
-export function Picker<T extends string>({
-  value,
-  options,
-  onChange,
-  label,
-  align = "end",
-  variant = "secondary",
-  className,
-  menuWidth = 256,
-  footer,
-  title,
-  groups,
-  size = "lg",
-  leading,
-  prefix,
-  tooltip,
-  disabled,
-  disabledReason,
-}: {
+export type PickerProps<T extends string> = {
   /** `sm` for a smaller pill (30 px), e.g. inside a list row. */
   size?: "lg" | "sm";
   /** What leads the trigger instead of the picked option's picture: your own drawing, placed as you like. */
@@ -111,12 +104,10 @@ export function Picker<T extends string>({
   /** Locks the picker; `disabledReason` says why on hover ("Making your clip…"). */
   disabled?: boolean;
   disabledReason?: string;
-  value: T;
   /** The rows. Leave empty when you pass `groups`. */
   options: PickerOption<T>[];
   /** Rows in titled groups instead of one list; a `foldable` group folds open with its title. */
   groups?: PickerGroup<T>[];
-  onChange: (v: T) => void;
   /** What's being picked, for screen readers ("Microphone"). */
   label: string;
   /** Which edge of the trigger the menu lines up with. */
@@ -131,15 +122,40 @@ export function Picker<T extends string>({
   title?: ReactNode;
   /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
   footer?: (close: () => void) => ReactNode;
-}) {
+} & (PickOne<T> | PickMany<T>);
+
+export function Picker<T extends string>(props: PickerProps<T>) {
+  const {
+    options,
+    label,
+    align = "end",
+    variant = "secondary",
+    className,
+    menuWidth = 256,
+    footer,
+    title,
+    groups,
+    size = "lg",
+    leading,
+    prefix,
+    tooltip,
+    disabled,
+    disabledReason,
+  } = props;
+  const picked: T[] = props.multiple ? props.value : [props.value];
+  const isPicked = (v: T) => picked.includes(v);
+  const toggle = (v: T) =>
+    props.multiple ? props.onChange(isPicked(v) ? props.value.filter((x) => x !== v) : [...props.value, v]) : props.onChange(v);
+
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const listId = useId();
   const all = groups ? groups.flatMap((g) => g.options) : options;
-  const current = all.find((o) => o.value === value) ?? all[0];
+  const current = props.multiple ? undefined : (all.find((o) => o.value === props.value) ?? all[0]);
+  const shown = props.multiple ? (props.summary ?? pickSummary(all.filter((o) => isPicked(o.value)).map((o) => o.label), props.none)) : current?.label;
   const [unfolded, setUnfolded] = useState<Set<number>>(new Set());
-  const isOpen = (i: number, g: PickerGroup<T>) => !g.foldable || (g.open ?? unfolded.has(i)) || g.options.some((o) => o.value === value);
+  const isOpen = (i: number, g: PickerGroup<T>) => !g.foldable || (g.open ?? unfolded.has(i)) || g.options.some((o) => isPicked(o.value));
   const fold = (i: number, g: PickerGroup<T>) => {
     const next = !isOpen(i, g);
     g.onOpenChange?.(next);
@@ -183,14 +199,14 @@ export function Picker<T extends string>({
           open={open}
           disabled={disabled}
           className={className}
-          aria-label={`${label}: ${current?.label ?? ""}`}
+          aria-label={`${label}: ${typeof shown === "string" ? shown : ""}`}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           onClick={() => setOpen((o) => !o)}
           onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
           leading={leading ?? (current?.avatar ? typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span> : current?.icon)}
-          value={current?.label}
+          value={shown}
         />,
         disabled && disabledReason ? disabledReason : tooltip,
         field,
@@ -214,9 +230,9 @@ export function Picker<T extends string>({
                     <div className="tg-menu__title">{g.title}</div>
                   ))}
                 {isOpen(gi, g) && (
-                  <div id={gi === 0 ? listId : undefined} role="listbox" aria-label={typeof g.title === "string" ? g.title : label} className="tg-picker__list">
+                  <div id={gi === 0 ? listId : undefined} role="listbox" aria-multiselectable={props.multiple || undefined} aria-label={typeof g.title === "string" ? g.title : label} className="tg-picker__list">
                     {g.options.map((o) => {
-                const on = o.value === value;
+                const on = isPicked(o.value);
                 return (
                   <button
                     key={o.value}
@@ -229,8 +245,8 @@ export function Picker<T extends string>({
                     data-two={o.description ? "" : undefined}
                     onClick={() => {
                       if (o.disabled) return;
-                      onChange(o.value);
-                      close();
+                      toggle(o.value);
+                      if (!props.multiple) close();
                     }}
                   >
                     {o.avatar ? (
