@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "./components.js";
+import { pushEscape } from "./escape.js";
 
 const EXIT_MS = 150;
 
@@ -53,17 +54,18 @@ export function ConfirmDialog({
     return () => clearTimeout(t);
   }, [open]);
 
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement as HTMLElement | null;
     keep.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), onClose());
-    window.addEventListener("keydown", onKey);
+    const unEsc = pushEscape(() => closeRef.current());
     return () => {
-      window.removeEventListener("keydown", onKey);
+      unEsc();
       before?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!shown || typeof document === "undefined") return null;
   return createPortal(

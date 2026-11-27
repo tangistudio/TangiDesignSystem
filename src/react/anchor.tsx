@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Tooltip } from "./tooltip.js";
+import { pushEscape } from "./escape.js";
 
 /** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
 export const GAP = 8;
@@ -72,15 +73,14 @@ export function useAnchoredMenu({
       const n = e.target as Node;
       if (!menu.current?.contains(n) && !anchor()?.contains(n)) closeRef.current(false);
     };
-    const key = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), closeRef.current(true));
     const shut = () => closeRef.current(false);
     document.addEventListener("pointerdown", away, true);
-    window.addEventListener("keydown", key);
+    const unEsc = pushEscape(() => closeRef.current(true));
     window.addEventListener("resize", shut);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("pointerdown", away, true);
-      window.removeEventListener("keydown", key);
+      unEsc();
       window.removeEventListener("resize", shut);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

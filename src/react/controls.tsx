@@ -15,6 +15,7 @@ import {
 } from "react";
 import { cx, Button, type IconLike } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
+import { pushEscape } from "./escape.js";
 
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
@@ -326,17 +327,18 @@ export function Dialog({
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement as HTMLElement | null;
     panel.current?.querySelector<HTMLElement>("input, select, textarea, button:not([data-close])")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
+    const unEsc = pushEscape(() => closeRef.current());
     return () => {
-      window.removeEventListener("keydown", onKey);
+      unEsc();
       before?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   // Rendered into <body> so a scrolling or rounded parent can't clip the dimmed backdrop.
   return createPortal(

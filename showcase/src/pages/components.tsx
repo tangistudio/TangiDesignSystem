@@ -843,6 +843,7 @@ function Confirms() {
 
 export function Dialogs() {
   const [open, setOpen] = useState(false);
+  const [project, setProject] = useState("excel");
   return (
     <Page title="Dialogs" intro="Confirm before anything that can't be undone. A task dialog for a focused edit.">
       <Confirms />
@@ -878,9 +879,7 @@ export function Dialogs() {
             </Field>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Project">
-                <Select defaultValue="excel">
-                  <option value="excel">Excel Canvas</option>
-                </Select>
+                <Picker variant="field" label="Project" value={project} onChange={setProject} options={[{ value: "excel", label: "Excel Canvas" }, { value: "voice", label: "Tangi Voice" }]} />
               </Field>
               <Field label="When">
                 <Select defaultValue="mon">

@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { forwardRef, useEffect, useId, useRef, useState, } from "react";
 import { cx, Button } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
+import { pushEscape } from "./escape.js";
 const toneVars = (tone) => tone ? { "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } : undefined;
 export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, type: "checkbox", className: cx("tg-checkbox", className), ...rest });
@@ -125,18 +126,19 @@ export function BoardCard({ dragging, className, ...rest }) {
 export function Dialog({ open, onClose, eyebrow, title, children, footer, width = 520, }) {
     const panel = useRef(null);
     const titleId = useId();
+    const closeRef = useRef(onClose);
+    closeRef.current = onClose;
     useEffect(() => {
         if (!open)
             return;
         const before = document.activeElement;
         panel.current?.querySelector("input, select, textarea, button:not([data-close])")?.focus();
-        const onKey = (e) => e.key === "Escape" && onClose();
-        window.addEventListener("keydown", onKey);
+        const unEsc = pushEscape(() => closeRef.current());
         return () => {
-            window.removeEventListener("keydown", onKey);
+            unEsc();
             before?.focus?.();
         };
-    }, [open, onClose]);
+    }, [open]);
     if (!open)
         return null;
     // Rendered into <body> so a scrolling or rounded parent can't clip the dimmed backdrop.

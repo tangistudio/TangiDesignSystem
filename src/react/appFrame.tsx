@@ -14,6 +14,7 @@ import { cx, Keys, type IconLike } from "./components.js";
 import { House } from "./icons.js";
 import { motionMs, near, reducedMotion } from "./slide.js";
 import { Rail, RailButton, SlideMark, SlidePill, type LayoutKind, type RailLook } from "./pieces.js";
+import { pushEscape } from "./escape.js";
 
 /** A main place in the app. `keys`: its shortcut (e.g. "mod+1"), shown in its tip; `badge`: a quiet count beside its
  *  name where there's room (the Floatie menu). */
@@ -147,16 +148,14 @@ function Floatie<T extends string>({ all, current, onGo, logo, settingsId }: { a
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
-    const esc = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+    addEventListener("pointerdown", away);
+    const unEsc = pushEscape(() => {
       setOpen(false);
       if (box.current?.contains(document.activeElement)) button.current?.focus();
-    };
-    addEventListener("pointerdown", away);
-    addEventListener("keydown", esc);
+    });
     return () => {
       removeEventListener("pointerdown", away);
-      removeEventListener("keydown", esc);
+      unEsc();
     };
   }, [open]);
   // Opened from the keyboard: focus starts on the current place.

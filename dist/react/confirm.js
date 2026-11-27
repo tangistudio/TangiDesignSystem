@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "./components.js";
+import { pushEscape } from "./escape.js";
 const EXIT_MS = 150;
 /**
  * Asks before anything that can't be undone (delete a voice, a project, all of history). The window behind dims warm
@@ -27,18 +28,19 @@ export function ConfirmDialog({ open, title, children, art, extra, confirm = "De
         const t = setTimeout(() => (setShown(false), setClosing(false)), EXIT_MS);
         return () => clearTimeout(t);
     }, [open]);
+    const closeRef = useRef(onClose);
+    closeRef.current = onClose;
     useEffect(() => {
         if (!open)
             return;
         const before = document.activeElement;
         keep.current?.focus();
-        const onKey = (e) => e.key === "Escape" && (e.preventDefault(), onClose());
-        window.addEventListener("keydown", onKey);
+        const unEsc = pushEscape(() => closeRef.current());
         return () => {
-            window.removeEventListener("keydown", onKey);
+            unEsc();
             before?.focus?.();
         };
-    }, [open, onClose]);
+    }, [open]);
     if (!shown || typeof document === "undefined")
         return null;
     return createPortal(_jsxs("div", { className: "tg-confirm", "data-closing": closing || undefined, children: [_jsx("div", { className: "tg-confirm__scrim", onClick: onClose }), _jsxs("div", { role: "alertdialog", "aria-modal": "true", "aria-labelledby": titleId, "aria-describedby": children ? bodyId : undefined, className: "tg-confirm__card", "data-wide": extra ? "" : undefined, children: [art && _jsx("div", { className: "tg-confirm__art", children: art }), _jsx("h2", { id: titleId, className: "tg-confirm__title", children: title }), children && (_jsx("p", { id: bodyId, className: "tg-confirm__body", children: children })), extra && _jsx("div", { className: "tg-confirm__extra", children: extra }), _jsxs("div", { className: "tg-confirm__actions", children: [_jsx(Button, { ref: keep, variant: "secondary", onClick: onClose, children: cancel }), _jsx(Button, { variant: "danger", onClick: () => (onConfirm(), onClose()), children: confirm })] })] })] }), document.body);

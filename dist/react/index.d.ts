@@ -9,6 +9,7 @@ export * from "./controlPopover.js";
 export * from "./toast.js";
 export * from "./extras.js";
 export * from "./overlay.js";
+export { pushEscape } from "./escape.js";
 export * from "./more.js";
 export * from "./tools.js";
 export * from "./icons.js";

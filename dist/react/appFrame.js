@@ -5,6 +5,7 @@ import { cx, Keys } from "./components.js";
 import { House } from "./icons.js";
 import { motionMs, near, reducedMotion } from "./slide.js";
 import { Rail, RailButton, SlideMark, SlidePill } from "./pieces.js";
+import { pushEscape } from "./escape.js";
 const IDLE_MS = 2500;
 /** How close (px) the pointer has to come to the tucked dock to bring it back. */
 const NEAR = 90;
@@ -132,18 +133,15 @@ function Floatie({ all, current, onGo, logo, settingsId }) {
         if (!open)
             return;
         const away = (e) => !box.current?.contains(e.target) && setOpen(false);
-        const esc = (e) => {
-            if (e.key !== "Escape")
-                return;
+        addEventListener("pointerdown", away);
+        const unEsc = pushEscape(() => {
             setOpen(false);
             if (box.current?.contains(document.activeElement))
                 button.current?.focus();
-        };
-        addEventListener("pointerdown", away);
-        addEventListener("keydown", esc);
+        });
         return () => {
             removeEventListener("pointerdown", away);
-            removeEventListener("keydown", esc);
+            unEsc();
         };
     }, [open]);
     // Opened from the keyboard: focus starts on the current place.

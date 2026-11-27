@@ -15,6 +15,7 @@ import {
 import { createPortal } from "react-dom";
 import { cx, type IconLike } from "./components.js";
 import { CaretRight } from "./icons.js";
+import { pushEscape } from "./escape.js";
 
 const GAP = 8;
 const EDGE = 16;
@@ -97,14 +98,13 @@ function Floating({
       if ((n as Element).closest?.("[data-tg-floating]")) return;
       onClose(false);
     };
-    const key = (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), onClose(true));
     const shut = () => onClose(false);
     document.addEventListener("pointerdown", away, true);
-    window.addEventListener("keydown", key);
+    const unEsc = pushEscape(() => onClose(true));
     window.addEventListener("resize", shut);
     return () => {
       document.removeEventListener("pointerdown", away, true);
-      window.removeEventListener("keydown", key);
+      unEsc();
       window.removeEventListener("resize", shut);
     };
   }, []);
