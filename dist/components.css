@@ -204,12 +204,12 @@
     background-color: transparent;
     color: var(--tangi-ink);
   }
-  /* Hover is neutral: secondary's grey fill under the line (no accent wash). */
+  /* Hover is the theme tint, like ghost buttons, menu rows and list rows. */
   .tg-button--outline:hover:not(:disabled) {
-    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    background-color: var(--tangi-app-hover);
   }
   .tg-button--outline:active:not(:disabled) {
-    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
+    background-color: var(--tangi-app-selected);
   }
 
   /* Link: an action that reads like a link (accent text, underline on hover). */
