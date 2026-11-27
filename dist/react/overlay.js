@@ -118,14 +118,27 @@ export function Menu({ trigger, children, align = "start", label, width = 220, }
                 }) }), open && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => rectOf(host.current?.firstElementChild ?? null), ignore: () => host.current, side: "bottom", align: align, onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: children }) }))] }));
 }
 /** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
-/** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look. */
-export function ContextMenu({ children, menu, label, width = 220 }) {
+/** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look.
+ *  `nativeOnSelection`: when the person has already selected text inside it, the system's text menu (Copy, Look Up,
+ *  Writing Tools) opens instead, for rows with editable words. */
+export function ContextMenu({ children, menu, label, width = 220, nativeOnSelection = false, }) {
     const [at, setAt] = useState(null);
+    const native = useRef(false);
     const close = () => setAt(null);
     return (_jsxs(_Fragment, { children: [cloneElement(children, {
                 "data-open": at ? "" : children.props["data-open"],
+                onMouseDown: (e) => {
+                    children.props.onMouseDown?.(e);
+                    // Checked on the press, before WebKit selects the word under a right-click.
+                    if (nativeOnSelection && (e.button === 2 || (e.button === 0 && e.ctrlKey))) {
+                        const sel = getSelection();
+                        native.current = !!sel && !sel.isCollapsed && !!sel.anchorNode && e.currentTarget.contains(sel.anchorNode);
+                    }
+                },
                 onContextMenu: (e) => {
                     children.props.onContextMenu?.(e);
+                    if (native.current)
+                        return void (native.current = false);
                     e.preventDefault();
                     setAt({ x: e.clientX, y: e.clientY });
                 },
@@ -138,6 +151,27 @@ export function ContextMenu({ children, menu, label, width = 220 }) {
                     }
                 },
             }), at && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => ({ left: at.x, right: at.x, top: at.y - GAP, bottom: at.y - GAP }), side: "bottom", align: "start", onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: menu }, `${at.x},${at.y}`) }))] }));
+}
+/** Desktop apps (Tauri, Electron): right-click opens nothing where the app has no menu, so the web view's own menu
+ *  ("Reload", "Inspect Element") never shows. Text being typed in or selected keeps the system's text menu, and a
+ *  `ContextMenu` still opens its own. Call it once at the app's root, with `enabled` only in the desktop app (a website
+ *  keeps the browser's menu). `keepWithAlt` lets Option/Alt+right-click through, for Inspect Element in development. */
+export function useNativeMenuGuard({ enabled = true, keepWithAlt = false } = {}) {
+    useEffect(() => {
+        if (!enabled)
+            return;
+        const guard = (e) => {
+            if (e.defaultPrevented || (keepWithAlt && e.altKey))
+                return;
+            const t = e.target instanceof Element ? e.target : null;
+            const editable = !!t?.closest("input, textarea, [contenteditable]:not([contenteditable='false'])");
+            const selected = !!getSelection()?.toString().trim();
+            if (!editable && !selected)
+                e.preventDefault();
+        };
+        window.addEventListener("contextmenu", guard);
+        return () => window.removeEventListener("contextmenu", guard);
+    }, [enabled, keepWithAlt]);
 }
 /** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
 export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, description, }) {

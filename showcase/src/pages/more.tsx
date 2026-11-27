@@ -89,9 +89,10 @@ export function Menus() {
         </div>
       </Example>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Example title="Right-click menu" use="The same actions on right click." avoid="The only way to reach an action." code={`<ContextMenu label="Clip" menu={<>…MenuItems…</>}>\n  <div>…</div>\n</ContextMenu>`}>
+        <Example title="Right-click menu" use="The same actions on right click." avoid="The only way to reach an action." code={`<ContextMenu label="Clip" nativeOnSelection menu={<>…MenuItems…</>}>\n  <div>…</div>\n</ContextMenu>`}>
           <ContextMenu
             label="Clip actions"
+            nativeOnSelection
             menu={
               <>
                 <MenuItem icon={Copy} onSelect={() => setSaid("Copy words")}>
@@ -107,8 +108,9 @@ export function Menus() {
               </>
             }
           >
-            <div tabIndex={0} className="border-app-divider text-ink-dull grid h-28 place-items-center rounded-2xl border border-dashed text-sm">
-              Right-click here
+            <div tabIndex={0} className="border-app-divider text-ink-dull grid h-28 place-content-center rounded-2xl border border-dashed text-center text-sm select-text">
+              <span>Right-click here.</span>
+              <span>Select some words first to get the text menu.</span>
             </div>
           </ContextMenu>
         </Example>
