@@ -119,8 +119,10 @@ export declare function Dialog({ open, onClose, eyebrow, title, children, footer
     width?: number;
 }): import("react").ReactPortal | null;
 /** The picked row's mark: a little orange dot with a white tick. */
-export declare function Picked({ className }: {
+/** `empty`: the same circle with no tick, for a row that can be ticked but isn't (pick-several lists). */
+export declare function Picked({ className, empty }: {
     className?: string;
+    empty?: boolean;
 }): import("react").JSX.Element;
 /** A row you pick from (voice lists, menus, history). Hover is a light tint, selected a stronger one plus the Picked mark. */
 export declare const Option: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {

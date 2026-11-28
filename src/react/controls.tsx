@@ -364,10 +364,11 @@ export function Dialog({
 }
 
 /** The picked row's mark: a little orange dot with a white tick. */
-export function Picked({ className }: { className?: string }) {
+/** `empty`: the same circle with no tick, for a row that can be ticked but isn't (pick-several lists). */
+export function Picked({ className, empty }: { className?: string; empty?: boolean }) {
   return (
-    <span aria-hidden className={cx("tg-picked", className)}>
-      <Check size={12} weight="bold" />
+    <span aria-hidden className={cx("tg-picked", empty && "tg-picked--empty", className)}>
+      {!empty && <Check size={12} weight="bold" />}
     </span>
   );
 }

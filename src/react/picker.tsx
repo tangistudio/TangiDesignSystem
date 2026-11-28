@@ -90,7 +90,8 @@ type PickMany<T extends string> = { multiple: true; value: T[]; onChange: (v: T[
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
  * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows. With `multiple` it picks several: the same menu and
- * rows, each picked row gets the same fill and single tick, clicking toggles a row and the menu stays open.
+ * rows, but every row leads with a check circle (empty until ticked) and there's no tick on the right; clicking toggles
+ * a row and the menu stays open.
  */
 export type PickerProps<T extends string> = {
   /** `sm` for a smaller pill (30 px), e.g. inside a list row. */
@@ -249,6 +250,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
                       if (!props.multiple) close();
                     }}
                   >
+                    {props.multiple && <Picked empty={!on} />}
                     {o.avatar ? (
                       <span className={cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node")}>{picture(o.avatar)}</span>
                     ) : (
@@ -262,7 +264,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
                     ) : (
                       <span className="tg-option__label" {...scriptProps(o.label)}>{o.label}</span>
                     )}
-                    {o.trailing ?? (on && <Picked />)}
+                    {o.trailing ?? (on && !props.multiple && <Picked />)}
                   </button>
                 );
               })}

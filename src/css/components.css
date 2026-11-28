@@ -2024,6 +2024,11 @@
     background-color: var(--tangi-accent);
     color: var(--tangi-on-pick);
   }
+  /* Not ticked yet: an empty ring the size of the mark (the same line as an empty checkbox). */
+  .tg-picked--empty {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--tangi-app-divider);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .tg-waveform--playing > span {
