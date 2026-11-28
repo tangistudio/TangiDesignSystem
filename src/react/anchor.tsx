@@ -29,7 +29,7 @@ export function useAnchoredMenu({
   anchor: () => HTMLElement | null | undefined;
   menu: { current: HTMLElement | null };
   width: number | "trigger";
-  align?: "start" | "end";
+  align?: "start" | "center" | "end";
   max?: number;
   /** The narrowest it gets (a `"trigger"` width on a narrow trigger), still kept inside the window. */
   minWidth?: number;
@@ -55,7 +55,7 @@ export function useAnchoredMenu({
     const roomBelow = innerHeight - EDGE - (r.bottom + GAP);
     const roomAbove = r.top - GAP - EDGE;
     const below = height <= roomBelow || roomBelow >= roomAbove;
-    const x = align === "end" ? r.right - w : r.left;
+    const x = align === "end" ? r.right - w : align === "center" ? r.left + (r.width - w) / 2 : r.left;
     setStyle({
       position: "fixed",
       left: Math.min(Math.max(x, EDGE), innerWidth - w - EDGE),

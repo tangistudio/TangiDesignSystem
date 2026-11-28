@@ -15,7 +15,7 @@ export declare function useAnchoredMenu({ open, anchor, menu, width, align, max,
         current: HTMLElement | null;
     };
     width: number | "trigger";
-    align?: "start" | "end";
+    align?: "start" | "center" | "end";
     max?: number;
     /** The narrowest it gets (a `"trigger"` width on a narrow trigger), still kept inside the window. */
     minWidth?: number;

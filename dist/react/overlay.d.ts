@@ -1,7 +1,8 @@
 import { type ReactElement, type ReactNode } from "react";
 import { type IconLike } from "./components.js";
 type Side = "bottom" | "top" | "right" | "left";
-type Align = "start" | "end";
+/** `center` centres the box on what opened it (for a trigger centred on its own, like a big picture). */
+export type Align = "start" | "center" | "end";
 /**
  * A general popover: a soft card that opens from a trigger (any element; it gets onClick and aria-expanded).
  * For choosing one of many use Picker; for a list of actions use Menu.

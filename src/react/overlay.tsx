@@ -21,7 +21,8 @@ const GAP = 8;
 const EDGE = 16;
 
 type Side = "bottom" | "top" | "right" | "left";
-type Align = "start" | "end";
+/** `center` centres the box on what opened it (for a trigger centred on its own, like a big picture). */
+export type Align = "start" | "center" | "end";
 type Anchor = { left: number; top: number; right: number; bottom: number };
 
 /** Places a floating box next to an anchor: on `side`, lined up at `align`, flipped when it wouldn't fit and kept
@@ -34,11 +35,11 @@ function place(a: Anchor, box: { width: number; height: number }, side: Side, al
   if (side === "bottom" || side === "top") {
     const below = side === "bottom" ? a.bottom + GAP + box.height <= h - EDGE || a.top - GAP - box.height < EDGE : a.top - GAP - box.height < EDGE;
     top = below ? a.bottom + GAP : a.top - GAP - box.height;
-    left = align === "end" ? a.right - box.width : a.left;
+    left = align === "end" ? a.right - box.width : align === "center" ? (a.left + a.right - box.width) / 2 : a.left;
   } else {
     const right = side === "right" ? a.right + box.width + EDGE <= w || a.left - box.width < EDGE : a.left - box.width < EDGE;
     left = right ? a.right - 4 : a.left - box.width + 4;
-    top = align === "end" ? a.bottom - box.height : a.top - 8;
+    top = align === "end" ? a.bottom - box.height : align === "center" ? (a.top + a.bottom - box.height) / 2 : a.top - 8;
   }
   return {
     position: "fixed",

@@ -31,7 +31,7 @@ export function useAnchoredMenu({ open, anchor, menu, width, align = "start", ma
         const roomBelow = innerHeight - EDGE - (r.bottom + GAP);
         const roomAbove = r.top - GAP - EDGE;
         const below = height <= roomBelow || roomBelow >= roomAbove;
-        const x = align === "end" ? r.right - w : r.left;
+        const x = align === "end" ? r.right - w : align === "center" ? r.left + (r.width - w) / 2 : r.left;
         setStyle({
             position: "fixed",
             left: Math.min(Math.max(x, EDGE), innerWidth - w - EDGE),

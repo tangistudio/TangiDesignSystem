@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`align="center"`** on `Popover`, `Menu`, `Picker`, `ControlPopover`, `FieldPopover` and the other anchored menus: the menu opens centred under what opened it, still kept 16 px inside the window. Use it when the trigger is centred on its own (a big picture); pills and buttons in a row keep `start` (GUIDELINES §5). **Migration (Tangi Voice):** `AvatarSlot`'s picture menu takes `align="center"`.
 - **`FRIENDS`** (from Tangi Voice): `import { FRIENDS, type Friend } from "@tangi/design/react"` gives the twelve fruit friends as `{ id, name, url }` in their order (`chef-tom` "Chef Tom" … `carrie`). Ids are stable, so apps can store them; `url` works in Vite and webpack (bundled from `assets/friends`). **Migration (Tangi Voice):** replace the `import.meta.glob("/node_modules/@tangi/design/assets/friends/*.svg")` and the id/name parsing with `FRIENDS`.
 - **`PopoverFooter` in a card popover lines up**: `.tg-popover--card` sets `--tg-popover-pad: 16px`, so the footer's line runs edge to edge. **Migration (Tangi Voice):** drop `[--tg-popover-pad:16px]` on the picture menu's Popover.
 - **Slider and Progress tracks follow the theme** (Sepideh, Nov 27): the empty part is the theme colour at 22% (`--tg-track`) instead of the cream `app-slider` / `app-dark-box`, in light and dark. Projects: nothing to change; drop any local track override.

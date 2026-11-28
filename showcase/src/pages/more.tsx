@@ -47,6 +47,7 @@ import {
   type TreeNode,
 } from "@tangi/design/react";
 import { Icon, MoreHorizontalIcon, FileScriptIcon, Settings01Icon, SidebarLeftIcon, LayoutBottomIcon, Download04Icon } from "@tangi/design/icons";
+import { FRIENDS } from "@tangi/design/react";
 import { Example, Page } from "../ui";
 
 const More = (p: { size?: number }) => <Icon icon={MoreHorizontalIcon} {...p} />;
@@ -131,6 +132,17 @@ export function Menus() {
               </div>
             )}
           </Popover>
+        </Example>
+        <Example title="Centred under a picture" use="A menu from something centred on its own (a big picture)." avoid="Pills and buttons in a row: they line up at the start." code={`<Popover align="center" label="Picture" trigger={<button>…picture…</button>}>…</Popover>`}>
+          <div className="flex justify-center">
+            <Popover align="center" label="Picture" width={240} trigger={<button type="button" aria-label="Change picture" className="cursor-pointer rounded-full border-0 bg-transparent p-0"><img src={FRIENDS[4].url} alt="" width={64} height={64} /></button>}>
+              <div className="grid grid-cols-4 gap-2">
+                {FRIENDS.slice(0, 8).map((f) => (
+                  <img key={f.id} src={f.url} alt={f.name} width={40} height={40} />
+                ))}
+              </div>
+            </Popover>
+          </div>
         </Example>
       </div>
     </Page>

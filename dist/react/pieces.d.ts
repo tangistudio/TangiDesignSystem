@@ -349,7 +349,7 @@ export declare function QualityPicker({ options, value, model, onPick, models, m
     disabledReason?: ReactNode;
     width?: number;
     flyoutWidth?: number;
-    align?: "start" | "end";
+    align?: "start" | "center" | "end";
     className?: string;
 }): import("react").JSX.Element;
 export type LanguageOption = {
@@ -406,7 +406,7 @@ export declare function LanguagePicker({ languages, value, onPick, featured, pla
     disabledReason?: ReactNode;
     width?: number;
     maxHeight?: number;
-    align?: "start" | "end";
+    align?: "start" | "center" | "end";
     className?: string;
 }): import("react").JSX.Element;
 export type WalkthroughTip = {

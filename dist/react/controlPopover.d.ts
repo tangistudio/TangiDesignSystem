@@ -39,7 +39,7 @@ export declare function ControlPopover({ trigger, label, value, footer, width, a
     value?: ReactNode;
     footer?: PopoverFooterProps;
     width?: number;
-    align?: "start" | "end";
+    align?: "start" | "center" | "end";
     /** Keep it open or closed yourself. */
     open?: boolean;
     onOpenChange?: (open: boolean) => void;

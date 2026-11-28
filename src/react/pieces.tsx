@@ -1056,7 +1056,7 @@ export function QualityPicker({
   disabledReason?: ReactNode;
   width?: number;
   flyoutWidth?: number;
-  align?: "start" | "end";
+  align?: "start" | "center" | "end";
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -1275,7 +1275,7 @@ export function LanguagePicker({
   disabledReason?: ReactNode;
   width?: number;
   maxHeight?: number;
-  align?: "start" | "end";
+  align?: "start" | "center" | "end";
   className?: string;
 }) {
   const [open, setOpen] = useState(false);

@@ -112,7 +112,7 @@ export type PickerProps<T extends string> = {
   /** What's being picked, for screen readers ("Microphone"). */
   label: string;
   /** Which edge of the trigger the menu lines up with. */
-  align?: "start" | "end";
+  align?: "start" | "center" | "end";
   /** `secondary` (gray fill) in toolbars and cards; `outline` (no fill, soft ring) when it sits straight on the page;
    *  `field` for a full-width row in a form (44 px, `app-box` fill) whose menu is as wide as it. */
   variant?: PickerVariant;
