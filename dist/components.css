@@ -936,8 +936,9 @@
 
   /* Popover (general): a soft card that opens from a trigger. */
   .tg-popover--card {
+    --tg-popover-pad: 16px;
     max-width: calc(100vw - 32px);
-    padding: 16px;
+    padding: var(--tg-popover-pad);
   }
 
   /* Menu and right-click menu: rows of actions in a popover. Rows have 16 px corners, like Option rows. */

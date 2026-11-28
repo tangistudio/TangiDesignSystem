@@ -1,3 +1,4 @@
+import { FRIENDS as FRIENDS_LIST } from "@tangi/design/react";
 import { useRef, useState } from "react";
 import { Avatar, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
@@ -28,9 +29,7 @@ function Scene({ scene, note }: { scene: Scene; note: string }) {
 }
 
 /** The fruit friends in use (Figma "Tangi Studio Landing Page", Nov 22), in her order. */
-const FRIENDS = Object.entries(import.meta.glob("../../../assets/friends/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, url]) => [path.split("/").pop()!.replace(/^\d+-|\.svg$/g, ""), url] as const);
+const FRIENDS = FRIENDS_LIST.map((f) => [f.id, f.url] as const);
 
 export function Mascot() {
   return (
