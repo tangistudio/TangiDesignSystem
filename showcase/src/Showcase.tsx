@@ -54,6 +54,12 @@ applyShowcaseTheme();
 
 import { PENDING, Review } from "./pages/review";
 import { Apps, DRIFTING } from "./pages/apps";
+import APPS from "../../scripts/apps.json";
+
+/** "Voice, Flags, Cue, Downloader, Planner and Studio", from scripts/apps.json so it never goes out of date. */
+const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
+  APPS.map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
+);
 import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
@@ -628,25 +634,23 @@ function Home() {
 
       <section className="bg-app-box rounded-card mt-16 p-8">
         <h2 className="tg-section-title">One source of truth</h2>
-        <p className="text-ink-dull mt-1">Change a token once and every Tangi app updates on its next pull.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <p className="text-ink-dull mt-1">Change something here once and every Tangi app picks it up on its next update.</p>
+        <div className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2">
           {(
             [
-              ["Tokens", "One tokens.json, built to CSS, Tailwind and JS."],
-              ["Components", "React components and plain tg-* CSS."],
-              ["Rules", "GUIDELINES.md, read by people and agents."],
-              ["Apps", "Tangi Voice, Downloader, Planner and Tweak."],
+              ["Colours and sizes", "Set once here, used by every app."],
+              ["Components", "The same buttons, menus and pickers everywhere."],
+              ["Rules", "Written down, so people and agents follow the same ones."],
+              ["Apps", `${APP_NAMES}.`],
             ] as [string, string][]
-          ).map(([a, b], k) => (
-            <div key={a} className="flex items-start gap-3">
-              <span className="bg-app-selected text-accent grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold">{k + 1}</span>
-              <div>
-                <div className="font-semibold">{a}</div>
-                <div className="text-ink-dull text-sm">{b}</div>
-              </div>
+          ).map(([a, b]) => (
+            <div key={a}>
+              <div className="font-semibold">{a}</div>
+              <div className="text-ink-dull text-sm">{b}</div>
             </div>
           ))}
         </div>
+        <a href="#/apps" className="tg-accent-ink mt-6 inline-block text-sm font-medium">See how each app is doing</a>
       </section>
     </div>
   );
