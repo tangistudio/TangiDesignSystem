@@ -201,7 +201,7 @@ function IllustrationColours() {
   const art = colors.light as Record<string, string>;
   const info = meta as Record<string, { group: string }>;
   return (
-    <Section title="Illustration colours" intro="For drawings only, never UI. Only what Tangi Voice ships: the help sign, folders, AI voice covers and the tangerine heart.">
+    <Section title="Illustration colours" intro="For drawings only, never UI.">
       <div className="space-y-3">
         {Object.keys(groups).map((g) => (
           <div key={g} className="grid grid-cols-[80px_1fr] gap-1.5">
