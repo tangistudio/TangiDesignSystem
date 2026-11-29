@@ -1,8 +1,38 @@
 import type { ReactNode } from "react";
-import { Button, Check, Chip, Toast } from "@tangi/design/react";
+import { Button, Check, Chip, Dot, Toast } from "@tangi/design/react";
 import { Code, Page, Section } from "../ui";
 
 /** One line for the principles, used on the home page and the Principles page. */
+/** One source of truth, in the same cards as the principles. Only things this design system does. */
+export const TRUTH_LINE = "Every Tangi app uses what's here, so they all stay the same.";
+export const TRUTH: { word: string; lines: [string]; picture: ReactNode }[] = [
+  {
+    word: "Change it once",
+    lines: ["Every app gets it on its next update."],
+    picture: (
+      <div className="flex items-center gap-3 text-sm">
+        <Button variant="primary">Make clip</Button>
+        <span className="text-ink-faint">→ Voice, Flags, Planner…</span>
+      </div>
+    ),
+  },
+  {
+    word: "Checked for drift",
+    lines: ["Each app's drift shows up on Apps."],
+    picture: (
+      <div className="grid gap-1.5 text-sm">
+        <span className="flex items-center gap-2"><Dot tone="green" /> Voice <span className="text-ink-faint">None</span></span>
+        <span className="flex items-center gap-2"><Dot tone="amber" /> Flags <span className="text-ink-faint">8 places</span></span>
+      </div>
+    ),
+  },
+  {
+    word: "No copies",
+    lines: ["Missing something? Apps ask, never copy."],
+    picture: <SayNot say="Ask for it" not="Make your own" />,
+  },
+];
+
 export const PRINCIPLES_LINE = "How every Tangi app should feel and how it talks.";
 
 /** The same words are in GUIDELINES.md ("1. Character"); change both together. */

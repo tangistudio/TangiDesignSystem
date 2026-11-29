@@ -43,7 +43,7 @@ import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
 import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
-import { GetStarted, PRINCIPLES, PRINCIPLES_LINE } from "./pages/docs";
+import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
 import { Illustrations } from "./pages/illustrations";
@@ -380,6 +380,28 @@ type View = "changelog" | "review" | "apps" | null;
 const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : /^#\/apps$/.test(location.hash) ? "apps" : null);
 const VIEW_TITLE = { changelog: "Changelog", review: "Review", apps: "Apps" };
 
+/** One source of truth: the same cards as Principles (pages/docs.tsx TRUTH). */
+function SourceOfTruth() {
+  return (
+    <section className="mt-16">
+      <div className="mb-4 flex items-end justify-between">
+        <div>
+          <h2 className="tg-section-title">One source of truth</h2>
+          <p className="text-ink-dull mt-1">{TRUTH_LINE}</p>
+        </div>
+        <a href="#/apps" className="text-accent text-sm">
+          Apps →
+        </a>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {TRUTH.map((t) => (
+          <ExampleCard key={t.word} title={t.word} lines={t.lines} picture={t.picture} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
@@ -568,10 +590,7 @@ function Home() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
-            <div key={p.word} className="bg-app-box rounded-card p-5">
-              <h3 className="tg-section-title">{p.word}</h3>
-              <p className="text-ink-dull mt-1 text-sm">{p.lines[0]}</p>
-            </div>
+            <ExampleCard key={p.word} title={p.word} lines={[p.lines[0]]} picture={p.picture} />
           ))}
         </div>
       </section>
@@ -632,26 +651,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-app-box rounded-card mt-16 p-8">
-        <h2 className="tg-section-title">One source of truth</h2>
-        <p className="text-ink-dull mt-1">Change something here once and every Tangi app picks it up on its next update.</p>
-        <div className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2">
-          {(
-            [
-              ["Colours and sizes", "Set once here, used by every app."],
-              ["Components", "The same buttons, menus and pickers everywhere."],
-              ["Rules", "Written down, so people and agents follow the same ones."],
-              ["Apps", `${APP_NAMES}.`],
-            ] as [string, string][]
-          ).map(([a, b]) => (
-            <div key={a}>
-              <div className="font-semibold">{a}</div>
-              <div className="text-ink-dull text-sm">{b}</div>
-            </div>
-          ))}
-        </div>
-        <a href="#/apps" className="tg-accent-ink mt-6 inline-block text-sm font-medium">See how each app is doing</a>
-      </section>
+      <SourceOfTruth />
     </div>
   );
 }
