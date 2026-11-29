@@ -585,7 +585,7 @@ function Home() {
             <p className="text-ink-dull mt-1">{PRINCIPLES_LINE}</p>
           </div>
           <a href="#/start/get-started" className="text-accent text-sm">
-            Principles →
+            Get started →
           </a>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">

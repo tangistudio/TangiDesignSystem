@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-27T01:48:20.844Z",
+  "checked": "2026-11-29T16:30:31.610Z",
   "apps": [
     {
       "name": "Tangi Voice",
@@ -9,8 +9,15 @@
       "newest": "1.0.0",
       "synced": "1.0.0",
       "behind": false,
-      "files": 156,
+      "files": 158,
       "findings": []
+    },
+    {
+      "name": "Tangi Tweak",
+      "path": "~/Tangi Tweak",
+      "icon": "BrowserIcon",
+      "check": false,
+      "notChecked": true
     },
     {
       "name": "Tangi Flags",
@@ -20,57 +27,8 @@
       "newest": "1.0.0",
       "synced": "1.0.0",
       "behind": false,
-      "files": 12,
-      "findings": [
-        {
-          "rule": "tg-copy",
-          "file": "design/sheet.html",
-          "line": 73,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "design/sheet.html",
-          "line": 74,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "design/sheet.html",
-          "line": 77,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "design/sheet.html",
-          "line": 88,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "index.html",
-          "line": 73,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "index.html",
-          "line": 74,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "index.html",
-          "line": 77,
-          "detail": ".tg-table__empty"
-        },
-        {
-          "rule": "tg-copy",
-          "file": "index.html",
-          "line": 88,
-          "detail": ".tg-table__empty"
-        }
-      ]
+      "files": 24,
+      "findings": []
     },
     {
       "name": "Tangi Cue",
@@ -398,7 +356,7 @@
       "newest": "1.0.0",
       "synced": "1.0.0",
       "behind": false,
-      "files": 21,
+      "files": 22,
       "findings": [
         {
           "rule": "wording",
@@ -1093,49 +1051,49 @@
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 123,
+          "line": 182,
           "detail": ".tg-slider"
         },
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 141,
+          "line": 209,
           "detail": ".tg-input"
         },
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 142,
+          "line": 210,
           "detail": ".tg-input"
         },
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 144,
+          "line": 212,
           "detail": ".tg-avatar"
         },
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 162,
+          "line": 233,
           "detail": ".tg-button"
         },
         {
           "rule": "tg-copy",
           "file": "src/plain.css",
-          "line": 180,
+          "line": 257,
           "detail": ".tg-input"
         },
         {
           "rule": "component-copy",
           "file": "src/plain.jsx",
-          "line": 101,
+          "line": 177,
           "detail": "Menu"
         },
         {
           "rule": "component-copy",
           "file": "src/plain.jsx",
-          "line": 331,
+          "line": 517,
           "detail": "Tile"
         },
         {

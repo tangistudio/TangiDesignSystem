@@ -1,5 +1,6 @@
 [
   { "name": "Tangi Voice", "path": "~/Tangi Voice", "icon": "Mic02Icon" },
+  { "name": "Tangi Tweak", "path": "~/Tangi Tweak", "icon": "BrowserIcon", "check": false },
   { "name": "Tangi Flags", "path": "~/Tangi Flags", "icon": "Flag02Icon" },
   { "name": "Tangi Cue", "path": "~/Tangi Cue", "icon": "Mic01Icon" },
   { "name": "Tangi Downloader", "path": "~/Tangi Downloader", "icon": "Download04Icon" },

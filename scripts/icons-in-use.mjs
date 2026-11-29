@@ -30,7 +30,7 @@ const used = {};
 const add = (icon, app) => icon && (used[icon] ??= []).includes(app) === false && used[icon].push(app);
 for (const entry of apps) {
   const dir = entry.path.replace(/^~/, homedir());
-  if (!existsSync(dir)) continue;
+  if (!existsSync(dir) || entry.check === false) continue;
   for (const f of files(join(dir, "src"))) {
     const text = readFileSync(f, "utf8");
     for (const m of text.matchAll(/\b([A-Z]\w*Icon)\b/g)) add(canon(m[1]), entry.name);

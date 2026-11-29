@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Icon, Mic01Icon, Mic02Icon, type IconData } from "@tangi/design/icons";
+import { BrowserIcon, Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Icon, Mic01Icon, Mic02Icon, type IconData } from "@tangi/design/icons";
 import { Button, Chip, Dot, Table, type Column } from "@tangi/design/react";
 import snapshot from "../apps-check.json";
 
 type Finding = { rule: string; file: string; line: number; detail: string };
-type AppResult = { name: string; path: string; icon: string; missing?: boolean; error?: string; installed?: string | null; newest?: string | null; synced?: string | null; behind?: boolean; files?: number; findings?: Finding[] };
+type AppResult = { name: string; path: string; icon: string; missing?: boolean; notChecked?: boolean; check?: boolean; error?: string; installed?: string | null; newest?: string | null; synced?: string | null; behind?: boolean; files?: number; findings?: Finding[] };
 type Results = { checked: string; apps: AppResult[] };
 
 /** check's rules in plain words: a short name, then what it means. Same order as bin/check.mjs. */
@@ -24,7 +24,7 @@ const RULES: Record<string, [string, string]> = {
 };
 const ruleOrder = (r: string) => (r in RULES ? Object.keys(RULES).indexOf(r) : 99);
 
-const ICONS: Record<string, IconData> = { Mic02Icon, Flag02Icon, Mic01Icon, Download04Icon, Calendar03Icon, Home01Icon };
+const ICONS: Record<string, IconData> = { BrowserIcon, Mic02Icon, Flag02Icon, Mic01Icon, Download04Icon, Calendar03Icon, Home01Icon };
 
 const byRule = (findings: Finding[]) => {
   const groups = new Map<string, Finding[]>();
@@ -72,7 +72,9 @@ export function Apps() {
       label: "Design system",
       width: 200,
       render: (a) =>
-        a.missing ? (
+        a.notChecked ? (
+          <span className="text-ink-faint">Not checked yet</span>
+        ) : a.missing ? (
           <span className="text-ink-faint">Not on this computer</span>
         ) : a.error ? (
           <span className="text-ink-faint">Couldn't check</span>
@@ -129,6 +131,7 @@ export function Apps() {
 }
 
 function AppDrift({ app }: { app: AppResult }) {
+  if (app.notChecked) return <Detail app={app}>This app hasn't been checked for drift yet.</Detail>;
   if (app.missing) return <Detail app={app}>This app's folder isn't on this computer.</Detail>;
   if (app.error) return <Detail app={app}>{app.error}</Detail>;
   if (!app.findings?.length) return <Detail app={app}>No drift. Everything comes from the design system.</Detail>;

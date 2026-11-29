@@ -13,6 +13,8 @@ const cli = join(root, "bin/tangi-design.mjs");
 function checkApp(app) {
   const dir = app.path.replace(/^~/, homedir());
   if (!existsSync(dir)) return { ...app, missing: true };
+  // Not checked yet (e.g. Tweak, until its owner says yes): listed, but check isn't run in its folder.
+  if (app.check === false) return { ...app, notChecked: true };
   let out;
   try {
     out = execFileSync(process.execPath, [cli, "check", "--json"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
