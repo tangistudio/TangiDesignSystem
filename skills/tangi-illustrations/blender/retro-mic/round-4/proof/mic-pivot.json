@@ -1,0 +1,26 @@
+{
+  "canvas": [
+    6000,
+    5250
+  ],
+  "near_knob_px": [
+    3089.41376,
+    2210.82924
+  ],
+  "axle_midpoint_px": [
+    3089.41376,
+    2210.82924
+  ],
+  "preview_screen_degrees": 28,
+  "origin": "top-left",
+  "transform_origin_pct": [
+    51.49022933,
+    42.11103314
+  ],
+  "layer_order": [
+    "mic-shadow.png",
+    "mic-back.png",
+    "mic-capsule.png",
+    "mic-front.png"
+  ]
+}

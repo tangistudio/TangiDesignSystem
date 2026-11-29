@@ -1,0 +1,51 @@
+{
+  "canvas_width_px": 6000,
+  "canvas_height_px": 5250,
+  "coordinate_origin": "top left of uncropped PNG",
+  "desk_anchor_px": [
+    3264.1325,
+    4672.90043
+  ],
+  "placement": "Keep a common scale and canvas position for all three options. Align desk_anchor_px to the desk surface. Place each matching shadow directly underneath its mic on the same canvas.",
+  "options": [
+    {
+      "name": "USB desk mic",
+      "poses": {
+        "upright": {
+          "mic": "option-1-upright.png",
+          "shadow": "option-1-upright-shadow.png"
+        },
+        "tilted-28deg": {
+          "mic": "option-1-tilted-28deg.png",
+          "shadow": "option-1-tilted-28deg-shadow.png"
+        }
+      }
+    },
+    {
+      "name": "Vintage broadcast mic",
+      "poses": {
+        "upright": {
+          "mic": "option-2-upright.png",
+          "shadow": "option-2-upright-shadow.png"
+        },
+        "tilted-28deg": {
+          "mic": "option-2-tilted-28deg.png",
+          "shadow": "option-2-tilted-28deg-shadow.png"
+        }
+      }
+    },
+    {
+      "name": "Slotted desk mic",
+      "poses": {
+        "upright": {
+          "mic": "option-3-upright.png",
+          "shadow": "option-3-upright-shadow.png"
+        },
+        "tilted-28deg": {
+          "mic": "option-3-tilted-28deg.png",
+          "shadow": "option-3-tilted-28deg-shadow.png"
+        }
+      }
+    }
+  ]
+}

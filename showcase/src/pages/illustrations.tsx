@@ -11,19 +11,22 @@ const files = Object.fromEntries(
 
 const TIP_NAMES: TipDoodleName[] = ["script", "quiet-door-stop", "friend", "soft", "time-30", "keep-going"];
 
-type Style = "flat" | "3d" | "drawing";
+type Style = "rendered" | "soft" | "drawing" | "flat";
 /** Each group with its style; "how it works" are app screenshots, so they only show under All. */
 const GROUPS: [string, string, string, Style | null][] = [
-  ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "3d"],
-  ["Tangi Studio · flat", "One big, simple tangerine rising from the bottom edge of a page (tangerine, leaf-dark).", "tangi-studio/flat/", "flat"],
-  ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "3d"],
-  ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/", "3d"],
-  ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/", "3d"],
-  ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange (also with a faint wood grain), pale.", "tangi-studio/surfaces/", "3d"],
-  ["Tangi Studio · clay scenes", "Whole backgrounds; the desks, kitchen and sofa each have a night version.", "tangi-studio/scenes/", "3d"],
-  ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/", "3d"],
-  ["Tangi Voice · faces", "", "tangi-voice/faces/", "3d"],
-  ["Tangi Voice · more", "", "tangi-voice/", "3d"],
+  ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "rendered"],
+  ["Tangi Voice · hero, Blender", "The approved pieces: tangerines, mic, bowl, laptop, desk and wall, each with its shadow.", "tangi-voice/hero-pastel/", "rendered"],
+  ["Tangi Studio · site icon", "The peeled tangerine, soft flat.", "tangi-studio/icon/", "soft"],
+  ["Tangi Studio · flat (old, to replace)", "Flat is only for the Tangis and their friends now. This footer tangerine gets a rendered or soft flat version.", "tangi-studio/flat/", null],
+  ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "rendered"],
+  ["Tangi Studio · open source", "The open box with a tangerine inside, for \"Build on it\" (Sepi's 6K render, trimmed).", "tangi-studio/open-source/", "rendered"],
+  ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/", "rendered"],
+  ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/", "rendered"],
+  ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange (also with a faint wood grain), pale.", "tangi-studio/surfaces/", "rendered"],
+  ["Tangi Studio · clay scenes", "Whole backgrounds; the desks, kitchen and sofa each have a night version.", "tangi-studio/scenes/", "rendered"],
+  ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/", "rendered"],
+  ["Tangi Voice · faces", "", "tangi-voice/faces/", "rendered"],
+  ["Tangi Voice · more", "", "tangi-voice/", "rendered"],
   ["Tangi Voice · sketches", "", "tangi-voice/sketches/", "drawing"],
   ["Tangi Voice · doodles", "", "tangi-voice/doodles/", "drawing"],
   ["Tangi Voice · how it works", "Screenshots of the app for the landing page.", "tangi-voice/how/", null],
@@ -32,11 +35,12 @@ const GROUPS: [string, string, string, Style | null][] = [
 const pic = (k: string) => Object.entries(files).find(([p]) => p.endsWith(k))?.[1];
 const sample = (src?: string, cls = "") => src && <img src={src} alt="" className={`h-24 object-contain ${cls}`} />;
 
-/** The three picture styles (Nov 21), in the same card as Principles and Voice & words. */
+/** The picture styles (decided Nov 29), in the same card as Principles and Voice & words. */
 const STYLES: { id: Style; title: string; lines: [string, string]; picture: () => React.ReactNode }[] = [
-  { id: "flat", title: "Flat", lines: ["The Tangis, their friends and icons.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
-  { id: "3d", title: "Soft 3D, like clay", lines: ["Illustrations and scenes.", "Peel texture and gentle light."], picture: () => sample(pic("illustrations/tangi-pair-3d.png")) },
-  { id: "drawing", title: "Drawings", lines: ["Empty pages and tips.", "Ink lines, one theme-colour touch."], picture: () => <ClipJarArt height={80} /> },
+  { id: "rendered", title: "Rendered", lines: ["Illustrations, scenes and big pictures.", "Made in Blender. The default."], picture: () => sample(pic("hero-pastel/tangerine-a.webp")) },
+  { id: "soft", title: "Soft flat", lines: ["Small pictures, app icons and logos.", "Matte, like clay."], picture: () => sample(pic("tangi-studio/icon/tangi-studio-peeled.png")) },
+  { id: "drawing", title: "Doodles", lines: ["Empty states, errors and tips.", "Ink lines, one tangerine touch."], picture: () => <ClipJarArt height={80} /> },
+  { id: "flat", title: "Flat", lines: ["Only the Tangis and their friends.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");
@@ -90,17 +94,17 @@ export function Illustrations() {
     <Page title="Illustrations">
       <Section
         title="Style"
-        intro="Three styles, each with its job."
+        intro="Two looks plus doodles, and flat only for the Tangis."
         actions={
           <Segmented<Style | "all">
             label="Style"
             value={filter}
             onChange={setFilter}
-            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title.replace(", like clay", "") }))]}
+            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
           />
         }
       >
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STYLES.map((st) => (
             <ExampleCard key={st.id} title={st.title} lines={st.lines} picture={st.picture()} />
           ))}

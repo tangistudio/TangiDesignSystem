@@ -32,17 +32,17 @@ export function Brand() {
       <BrandColour />
       <Section title="Where Tangi lives">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Place title="Logo and app icons" note="The tangerine, no face.">
-            <img src="/tangi-mark.svg" alt="" style={{ height: 88 }} />
+          <Place title="Logo and app icons" note="Soft flat tangerine, no face.">
+            <img src="/illustrations/tangi-studio/icon/tangi-studio-peeled.png" alt="" style={{ height: 96 }} />
           </Place>
-          <Place title="Hand-drawn" note="Empty states and little touches.">
+          <Place title="Doodles" note="Empty states and little touches.">
             <span className="flex h-20 items-end gap-5 [&_svg]:h-full [&_svg]:w-auto">
               <ClipJarArt />
               <BlankFlagArt />
             </span>
           </Place>
-          <Place title="Soft 3D clay" note="The main pictures.">
-            <img src="/illustrations/tangi-studio/desk/tangerines.webp" alt="" style={{ height: 120 }} />
+          <Place title="Rendered" note="The main pictures, made in Blender.">
+            <img src="/illustrations/tangi-voice/hero-pastel/tangerine-a.webp" alt="" style={{ height: 110 }} />
           </Place>
           <Place title="Tangi" note="Says hi and plays.">
             <div className="flex flex-col items-center gap-2">

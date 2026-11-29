@@ -1,0 +1,20 @@
+{
+  "canvas": [
+    6000,
+    5250
+  ],
+  "near_knob_px": [
+    3089.41376,
+    1791.46363
+  ],
+  "axle_midpoint_px": [
+    3089.41376,
+    1791.46363
+  ],
+  "preview_screen_degrees": 28,
+  "blueprint_origin_px": [
+    3352.00489,
+    4587.31455
+  ],
+  "units_per_blueprint_px": 0.0016648044692737429
+}

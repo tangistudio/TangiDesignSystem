@@ -1,0 +1,29 @@
+{
+  "canvas": [
+    6000,
+    5250
+  ],
+  "near_knob_px": [
+    3183.98559,
+    1544.8886
+  ],
+  "far_knob_px": [
+    3520.02418,
+    1229.85104
+  ],
+  "axle_midpoint_px": [
+    3352.00489,
+    1387.36998
+  ],
+  "preview_screen_degrees": 28,
+  "preview_axle_degrees": 27.428039,
+  "origin": "top-left of the full canvas; x right, y down",
+  "css_transform_origin": "53.06642650% 29.42644952%",
+  "stack_back_to_front": [
+    "mic-shadow.png",
+    "mic-back.png",
+    "mic-capsule.png",
+    "mic-front.png"
+  ],
+  "animation": "Rotate only mic-capsule.png about near_knob_px. Stack full uncropped canvases."
+}

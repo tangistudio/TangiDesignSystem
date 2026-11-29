@@ -1,0 +1,30 @@
+{
+  "canvas_px": [
+    6000,
+    5250
+  ],
+  "origin": "upper left; x right, y down; coordinates are pixel edges",
+  "screen_size_px": [
+    3264,
+    2040
+  ],
+  "aspect_ratio": "16:10",
+  "color_srgb": "#00FF00",
+  "top_left": [
+    1368,
+    1908
+  ],
+  "top_right": [
+    4632,
+    1908
+  ],
+  "bottom_right": [
+    4632,
+    3948
+  ],
+  "bottom_left": [
+    1368,
+    3948
+  ],
+  "bounds_note": "Right and bottom edges are exclusive, as in a crop rectangle."
+}

@@ -1,0 +1,29 @@
+{
+  "canvas": [
+    6000,
+    5250
+  ],
+  "near_knob_px": [
+    3089.41376,
+    1791.46363
+  ],
+  "axle_midpoint_px": [
+    3089.41376,
+    1791.46363
+  ],
+  "preview_screen_degrees": 28,
+  "blueprint_origin_px": [
+    3352.00489,
+    4587.31455
+  ],
+  "units_per_blueprint_px": 0.0016648044692737429,
+  "origin": "top-left of the full canvas; x right, y down",
+  "css_transform_origin": "51.49022933% 34.12311676%",
+  "stack_back_to_front": [
+    "mic-shadow.png",
+    "mic-back.png",
+    "mic-capsule.png",
+    "mic-front.png"
+  ],
+  "animation": "Rotate only mic-capsule.png around near_knob_px; keep all layers uncropped."
+}

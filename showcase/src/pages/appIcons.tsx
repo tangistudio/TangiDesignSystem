@@ -1,4 +1,8 @@
-import { Page } from "../ui";
+import { Code, Page, Section } from "../ui";
+import skill from "../../../skills/tangi-app-icons/SKILL.md?raw";
+
+/** The icon skill without its front matter, so the page always shows what agents read. */
+const RULES = skill.replace(/^---[\s\S]*?---\s*/, "");
 
 const ICONS = Object.entries(import.meta.glob("../../../assets/app-icons/*.png", { query: "?url", import: "default", eager: true }) as Record<string, string>).map(
   ([path, url]) => [path.split("/").pop()!.replace(".png", ""), url] as const,
@@ -20,6 +24,9 @@ export function AppIcons() {
             </figure>
           ))}
       </div>
+      <Section title="Making a new icon" intro="Agents read this before any icon work. It ships as skills/tangi-app-icons in @tangi/design.">
+        <Code wrap>{RULES}</Code>
+      </Section>
     </Page>
   );
 }

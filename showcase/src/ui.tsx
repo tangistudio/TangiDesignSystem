@@ -33,11 +33,11 @@ export function Section({ title, intro, actions, children }: { title?: string; i
   );
 }
 
-export function Code({ children }: { children: string }) {
+export function Code({ children, wrap }: { children: string; wrap?: boolean }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="bg-code-bg group relative rounded-xl">
-      <pre className="text-code-ink overflow-x-auto py-3 pr-12 pl-4 font-mono text-xs leading-relaxed">{children}</pre>
+      <pre className={`text-code-ink py-3 pr-12 pl-4 font-mono text-xs leading-relaxed ${wrap ? "whitespace-pre-wrap" : "overflow-x-auto"}`}>{children}</pre>
       <button
         aria-label={copied ? "Copied" : "Copy"}
         title={copied ? "Copied" : "Copy"}
