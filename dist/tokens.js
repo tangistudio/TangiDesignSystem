@@ -1070,55 +1070,29 @@ export const tokens = {
     "colors": {
       "light": {
         "art-tangerine-peel": "#fb7806",
-        "art-tangerine-shade": "#e9680f",
         "art-tangerine-small-shade": "#f58f2f",
-        "art-tangerine-small-figma": "#feac4d",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
         "art-tangerine-sign": "#fff4e6",
         "art-tangerine-sign-post": "#9a5a2a",
         "art-tangerine-sign-ink": "#722f00",
         "art-pastels-coral": "#ff9e8a",
-        "art-pastels-guava": "#ffa79c",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
         "art-pastels-marigold": "#ffd07a",
         "art-pastels-butter": "#ffdd85",
         "art-pastels-pistachio": "#c9de8c",
-        "art-pastels-strawberry-milk": "#ffb3c1",
-        "art-ripe-watermelon": "#ff8a70",
-        "art-ripe-tangerine": "#ff9a3c",
         "art-ripe-peach": "#ffb98a",
-        "art-ripe-mango": "#ffc34a",
-        "art-ripe-leaf": "#a8cf6c",
         "art-ripe-cream": "#ffd3a8",
         "art-ripe-apricot": "#ffae57",
         "art-ripe-guava": "#ff8f9a",
-        "art-washes-leaf": "#a5d07d",
-        "art-washes-leaf-pith": "#e3f1d3",
         "art-washes-mint": "#9edcc0",
-        "art-washes-mint-pith": "#ddf3e8",
-        "art-washes-sage": "#b9c9a0",
-        "art-washes-sage-pith": "#e7eddc",
-        "art-washes-forest": "#4e8b4a",
-        "art-washes-forest-pith": "#b9d6a8",
-        "art-washes-tangerine": "#fb7806",
-        "art-washes-tangerine-pith": "#ffd3a8",
-        "art-washes-peach": "#ffb98a",
-        "art-washes-peach-pith": "#ffe6d2",
         "art-washes-sunshine": "#ffd45c",
         "art-washes-sunshine-pith": "#fff1c2",
         "art-washes-berry": "#f48fb1",
-        "art-washes-berry-pith": "#fcdce7",
         "art-washes-lavender": "#c3b4f2",
-        "art-washes-lavender-pith": "#ece6fc",
         "art-washes-sky": "#8ec5f5",
-        "art-washes-sky-pith": "#dceefd",
-        "art-washes-studio": "#2f4bd8",
-        "art-washes-studio-pith": "#afc0f7",
         "art-washes-ink": "#2b1a0e",
-        "art-washes-ink-light": "#fff6ea",
-        "art-folders-cocoa": "#8a3b08",
         "art-folders-paper": "#fff7eb",
         "art-folders-ink": "#2a160b",
         "art-folders-shadow": "#722f00",
@@ -1127,8 +1101,6 @@ export const tokens = {
         "art-folders-play": "#fb7806",
         "art-folders-bars": "#ffb98a",
         "art-folders-cheek": "#ffffff",
-        "art-covers-deep-sea": "#1b4d6b",
-        "art-covers-plum": "#5b2333",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1141,71 +1113,35 @@ export const tokens = {
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
         "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-vinyl": "#2a160b",
-        "art-covers-groove": "#000000",
         "art-covers-shine": "#ffffff",
-        "art-hearts-coral": "#ff9e7a",
-        "art-hearts-coral-deep": "#f2604a",
-        "art-hearts-red": "#ff7a85",
-        "art-hearts-red-deep": "#e23b4a",
-        "art-hearts-pink": "#ffb3c9",
-        "art-hearts-pink-deep": "#f06b9a",
         "art-hearts-tangerine": "#ffb25c",
-        "art-hearts-tangerine-deep": "#fb7806",
-        "art-hearts-yellow": "#ffe07a",
-        "art-hearts-yellow-deep": "#f5b800"
+        "art-hearts-tangerine-deep": "#fb7806"
       },
       "dark": {
         "art-tangerine-peel": "#fb7806",
-        "art-tangerine-shade": "#e9680f",
         "art-tangerine-small-shade": "#f58f2f",
-        "art-tangerine-small-figma": "#feac4d",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
         "art-tangerine-sign": "#fff4e6",
         "art-tangerine-sign-post": "#9a5a2a",
         "art-tangerine-sign-ink": "#722f00",
         "art-pastels-coral": "#ff9e8a",
-        "art-pastels-guava": "#ffa79c",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
         "art-pastels-marigold": "#ffd07a",
         "art-pastels-butter": "#ffdd85",
         "art-pastels-pistachio": "#c9de8c",
-        "art-pastels-strawberry-milk": "#ffb3c1",
-        "art-ripe-watermelon": "#ff8a70",
-        "art-ripe-tangerine": "#ff9a3c",
         "art-ripe-peach": "#ffb98a",
-        "art-ripe-mango": "#ffc34a",
-        "art-ripe-leaf": "#a8cf6c",
         "art-ripe-cream": "#ffd3a8",
         "art-ripe-apricot": "#ffae57",
         "art-ripe-guava": "#ff8f9a",
-        "art-washes-leaf": "#a5d07d",
-        "art-washes-leaf-pith": "#e3f1d3",
         "art-washes-mint": "#9edcc0",
-        "art-washes-mint-pith": "#ddf3e8",
-        "art-washes-sage": "#b9c9a0",
-        "art-washes-sage-pith": "#e7eddc",
-        "art-washes-forest": "#4e8b4a",
-        "art-washes-forest-pith": "#b9d6a8",
-        "art-washes-tangerine": "#fb7806",
-        "art-washes-tangerine-pith": "#ffd3a8",
-        "art-washes-peach": "#ffb98a",
-        "art-washes-peach-pith": "#ffe6d2",
         "art-washes-sunshine": "#ffd45c",
         "art-washes-sunshine-pith": "#fff1c2",
         "art-washes-berry": "#f48fb1",
-        "art-washes-berry-pith": "#fcdce7",
         "art-washes-lavender": "#c3b4f2",
-        "art-washes-lavender-pith": "#ece6fc",
         "art-washes-sky": "#8ec5f5",
-        "art-washes-sky-pith": "#dceefd",
-        "art-washes-studio": "#2f4bd8",
-        "art-washes-studio-pith": "#afc0f7",
         "art-washes-ink": "#2b1a0e",
-        "art-washes-ink-light": "#fff6ea",
-        "art-folders-cocoa": "#8a3b08",
         "art-folders-paper": "#fff7eb",
         "art-folders-ink": "#2a160b",
         "art-folders-shadow": "#722f00",
@@ -1214,8 +1150,6 @@ export const tokens = {
         "art-folders-play": "#fb7806",
         "art-folders-bars": "#ffb98a",
         "art-folders-cheek": "#ffffff",
-        "art-covers-deep-sea": "#1b4d6b",
-        "art-covers-plum": "#5b2333",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1228,19 +1162,9 @@ export const tokens = {
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
         "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-vinyl": "#2a160b",
-        "art-covers-groove": "#000000",
         "art-covers-shine": "#ffffff",
-        "art-hearts-coral": "#ff9e7a",
-        "art-hearts-coral-deep": "#f2604a",
-        "art-hearts-red": "#ff7a85",
-        "art-hearts-red-deep": "#e23b4a",
-        "art-hearts-pink": "#ffb3c9",
-        "art-hearts-pink-deep": "#f06b9a",
         "art-hearts-tangerine": "#ffb25c",
-        "art-hearts-tangerine-deep": "#fb7806",
-        "art-hearts-yellow": "#ffe07a",
-        "art-hearts-yellow-deep": "#f5b800"
+        "art-hearts-tangerine-deep": "#fb7806"
       }
     },
     "meta": {
@@ -1248,17 +1172,9 @@ export const tokens = {
         "group": "tangerine",
         "use": "The deep peel orange: Peel and Tangerine folders, the Tangerine wash and heart, covers, a folder's play button."
       },
-      "art-tangerine-shade": {
-        "group": "tangerine",
-        "use": "Shading on the classic big tangerine (Tangi Voice's pointing arm)."
-      },
       "art-tangerine-small-shade": {
         "group": "tangerine",
         "use": "Shading on the classic small tangerine (the hand in Voice's empty Projects drawing)."
-      },
-      "art-tangerine-small-figma": {
-        "group": "tangerine",
-        "use": "The Figma small tangerine's body (the big one is accent-bright)."
       },
       "art-tangerine-sparkle": {
         "group": "tangerine",
@@ -1285,10 +1201,6 @@ export const tokens = {
         "group": "pastels",
         "use": "Coral."
       },
-      "art-pastels-guava": {
-        "group": "pastels",
-        "use": "Guava."
-      },
       "art-pastels-peach": {
         "group": "pastels",
         "use": "Peach."
@@ -1309,29 +1221,9 @@ export const tokens = {
         "group": "pastels",
         "use": "Pistachio."
       },
-      "art-pastels-strawberry-milk": {
-        "group": "pastels",
-        "use": "Strawberry milk."
-      },
-      "art-ripe-watermelon": {
-        "group": "ripe",
-        "use": "Watermelon."
-      },
-      "art-ripe-tangerine": {
-        "group": "ripe",
-        "use": "Tangerine."
-      },
       "art-ripe-peach": {
         "group": "ripe",
         "use": "Peach. Also the Peach wash, Peel folders and a folder's voice bars."
-      },
-      "art-ripe-mango": {
-        "group": "ripe",
-        "use": "Mango."
-      },
-      "art-ripe-leaf": {
-        "group": "ripe",
-        "use": "Leaf."
       },
       "art-ripe-cream": {
         "group": "ripe",
@@ -1345,57 +1237,9 @@ export const tokens = {
         "group": "ripe",
         "use": "Guava."
       },
-      "art-washes-leaf": {
-        "group": "washes",
-        "use": "Leaf, the default.",
-        "ref": "brand.leaf"
-      },
-      "art-washes-leaf-pith": {
-        "group": "washes",
-        "use": "Leaf pith."
-      },
       "art-washes-mint": {
         "group": "washes",
         "use": "Mint."
-      },
-      "art-washes-mint-pith": {
-        "group": "washes",
-        "use": "Mint pith."
-      },
-      "art-washes-sage": {
-        "group": "washes",
-        "use": "Sage."
-      },
-      "art-washes-sage-pith": {
-        "group": "washes",
-        "use": "Sage pith."
-      },
-      "art-washes-forest": {
-        "group": "washes",
-        "use": "Forest."
-      },
-      "art-washes-forest-pith": {
-        "group": "washes",
-        "use": "Forest pith."
-      },
-      "art-washes-tangerine": {
-        "group": "washes",
-        "use": "Tangerine.",
-        "ref": "tangerine.peel"
-      },
-      "art-washes-tangerine-pith": {
-        "group": "washes",
-        "use": "Tangerine pith.",
-        "ref": "ripe.cream"
-      },
-      "art-washes-peach": {
-        "group": "washes",
-        "use": "Peach.",
-        "ref": "ripe.peach"
-      },
-      "art-washes-peach-pith": {
-        "group": "washes",
-        "use": "Peach pith. Also a cream in covers."
       },
       "art-washes-sunshine": {
         "group": "washes",
@@ -1409,45 +1253,17 @@ export const tokens = {
         "group": "washes",
         "use": "Berry."
       },
-      "art-washes-berry-pith": {
-        "group": "washes",
-        "use": "Berry pith."
-      },
       "art-washes-lavender": {
         "group": "washes",
         "use": "Lavender."
-      },
-      "art-washes-lavender-pith": {
-        "group": "washes",
-        "use": "Lavender pith."
       },
       "art-washes-sky": {
         "group": "washes",
         "use": "Sky."
       },
-      "art-washes-sky-pith": {
-        "group": "washes",
-        "use": "Sky pith."
-      },
-      "art-washes-studio": {
-        "group": "washes",
-        "use": "Studio blue."
-      },
-      "art-washes-studio-pith": {
-        "group": "washes",
-        "use": "Studio blue pith."
-      },
       "art-washes-ink": {
         "group": "washes",
         "use": "The heading on a light wash."
-      },
-      "art-washes-ink-light": {
-        "group": "washes",
-        "use": "The heading on a deep wash (forest, tangerine, studio)."
-      },
-      "art-folders-cocoa": {
-        "group": "folders",
-        "use": "The cocoa in Peel folders."
       },
       "art-folders-paper": {
         "group": "folders",
@@ -1484,14 +1300,6 @@ export const tokens = {
         "group": "folders",
         "use": "The cheeks on a folder's face (at 28%).",
         "ref": "covers.shine"
-      },
-      "art-covers-deep-sea": {
-        "group": "covers",
-        "use": "Deep sea."
-      },
-      "art-covers-plum": {
-        "group": "covers",
-        "use": "Plum."
       },
       "art-covers-rose": {
         "group": "covers",
@@ -1541,42 +1349,9 @@ export const tokens = {
         "group": "covers",
         "use": "Ice mist."
       },
-      "art-covers-vinyl": {
-        "group": "covers",
-        "use": "The record, its hole and the dot in Shapes.",
-        "ref": "folders.ink"
-      },
-      "art-covers-groove": {
-        "group": "covers",
-        "use": "The record's grooves (at 18%)."
-      },
       "art-covers-shine": {
         "group": "covers",
         "use": "The record's shine (at 25%)."
-      },
-      "art-hearts-coral": {
-        "group": "hearts",
-        "use": "Coral heart, top."
-      },
-      "art-hearts-coral-deep": {
-        "group": "hearts",
-        "use": "Coral heart, bottom."
-      },
-      "art-hearts-red": {
-        "group": "hearts",
-        "use": "Red heart, top."
-      },
-      "art-hearts-red-deep": {
-        "group": "hearts",
-        "use": "Red heart, bottom."
-      },
-      "art-hearts-pink": {
-        "group": "hearts",
-        "use": "Pink heart, top."
-      },
-      "art-hearts-pink-deep": {
-        "group": "hearts",
-        "use": "Pink heart, bottom."
       },
       "art-hearts-tangerine": {
         "group": "hearts",
@@ -1586,14 +1361,6 @@ export const tokens = {
         "group": "hearts",
         "use": "Tangerine heart, bottom.",
         "ref": "tangerine.peel"
-      },
-      "art-hearts-yellow": {
-        "group": "hearts",
-        "use": "Yellow heart, top."
-      },
-      "art-hearts-yellow-deep": {
-        "group": "hearts",
-        "use": "Yellow heart, bottom."
       }
     },
     "groups": {
@@ -1606,101 +1373,7 @@ export const tokens = {
       "hearts": "Illustration only. The hearts that float up in Tangi Voice's Support Tangi hover, each from a light top to a deep bottom."
     },
     "sets": {
-      "washes": {
-        "leaf": {
-          "color": "#a5d07d",
-          "pith": "#e3f1d3",
-          "ink": "#2b1a0e"
-        },
-        "mint": {
-          "color": "#9edcc0",
-          "pith": "#ddf3e8",
-          "ink": "#2b1a0e"
-        },
-        "sage": {
-          "color": "#b9c9a0",
-          "pith": "#e7eddc",
-          "ink": "#2b1a0e"
-        },
-        "forest": {
-          "color": "#4e8b4a",
-          "pith": "#b9d6a8",
-          "ink": "#fff6ea"
-        },
-        "tangerine": {
-          "color": "#fb7806",
-          "pith": "#ffd3a8",
-          "ink": "#fff6ea"
-        },
-        "peach": {
-          "color": "#ffb98a",
-          "pith": "#ffe6d2",
-          "ink": "#2b1a0e"
-        },
-        "sunshine": {
-          "color": "#ffd45c",
-          "pith": "#fff1c2",
-          "ink": "#2b1a0e"
-        },
-        "berry": {
-          "color": "#f48fb1",
-          "pith": "#fcdce7",
-          "ink": "#2b1a0e"
-        },
-        "lavender": {
-          "color": "#c3b4f2",
-          "pith": "#ece6fc",
-          "ink": "#2b1a0e"
-        },
-        "sky": {
-          "color": "#8ec5f5",
-          "pith": "#dceefd",
-          "ink": "#2b1a0e"
-        },
-        "studio": {
-          "color": "#2f4bd8",
-          "pith": "#afc0f7",
-          "ink": "#fff6ea"
-        }
-      },
       "folderPalettes": {
-        "peel": [
-          "#fb7806",
-          "#ffb98a",
-          "#a5d07d",
-          "#ffd3a8",
-          "#8a3b08"
-        ],
-        "washes": [
-          "#a5d07d",
-          "#9edcc0",
-          "#ffd45c",
-          "#ffb98a",
-          "#f48fb1",
-          "#c3b4f2",
-          "#8ec5f5"
-        ],
-        "tangerine": [
-          "#fb7806"
-        ],
-        "ripe": [
-          "#ff8a70",
-          "#ff9a3c",
-          "#ffb98a",
-          "#ffc34a",
-          "#a8cf6c",
-          "#ffd3a8",
-          "#ffae57",
-          "#ff8f9a"
-        ],
-        "orchard": [
-          "#ffc285",
-          "#ffa79c",
-          "#ffdd85",
-          "#c9de8c",
-          "#ffb48c",
-          "#ffb3c1"
-        ],
         "sunset": [
           "#ff9e8a",
           "#ffb48c",
@@ -1711,100 +1384,6 @@ export const tokens = {
         ]
       },
       "coverPalettes": {
-        "glow": [
-          [
-            "#ff8a70",
-            "#ffc34a",
-            "#fff1c2"
-          ],
-          [
-            "#fb7806",
-            "#ffb98a",
-            "#722f00"
-          ],
-          [
-            "#a8cf6c",
-            "#ffd45c",
-            "#2f4bd8"
-          ],
-          [
-            "#c3b4f2",
-            "#f48fb1",
-            "#ffe6d2"
-          ],
-          [
-            "#8ec5f5",
-            "#9edcc0",
-            "#1b4d6b"
-          ],
-          [
-            "#ff8f9a",
-            "#ffae57",
-            "#5b2333"
-          ],
-          [
-            "#ffd07a",
-            "#4e8b4a",
-            "#fff7eb"
-          ],
-          [
-            "#2f4bd8",
-            "#8ec5f5",
-            "#ffb48c"
-          ],
-          [
-            "#f48fb1",
-            "#fb7806",
-            "#fff1c2"
-          ]
-        ],
-        "ripe": [
-          [
-            "#ff8a70",
-            "#ffc34a",
-            "#fff1c2"
-          ],
-          [
-            "#ff9a3c",
-            "#ffb98a",
-            "#ffe6d2"
-          ],
-          [
-            "#a8cf6c",
-            "#ffd07a",
-            "#fff7eb"
-          ],
-          [
-            "#ff8f9a",
-            "#ffae57",
-            "#ffe6d2"
-          ],
-          [
-            "#ffb3c1",
-            "#ffc285",
-            "#fff1c2"
-          ],
-          [
-            "#c9de8c",
-            "#ff9e8a",
-            "#fff7eb"
-          ],
-          [
-            "#ffd3a8",
-            "#ff8a70",
-            "#fff7eb"
-          ],
-          [
-            "#ffdd85",
-            "#a8cf6c",
-            "#fff1c2"
-          ],
-          [
-            "#ffa79c",
-            "#ffd45c",
-            "#ffe6d2"
-          ]
-        ],
         "light": [
           [
             "#ff9e8a",
@@ -1854,30 +1433,13 @@ export const tokens = {
         ]
       },
       "hearts": {
-        "coral": {
-          "from": "#ff9e7a",
-          "to": "#f2604a"
-        },
-        "red": {
-          "from": "#ff7a85",
-          "to": "#e23b4a"
-        },
-        "pink": {
-          "from": "#ffb3c9",
-          "to": "#f06b9a"
-        },
         "tangerine": {
           "from": "#ffb25c",
           "to": "#fb7806"
-        },
-        "yellow": {
-          "from": "#ffe07a",
-          "to": "#f5b800"
         }
       }
     },
     "setsMeta": {
-      "washes": "Go green washes: the colour, its pith and the heading ink. Tangi Voice's WASHES.",
       "folderPalettes": "The folder colours on Projects, one list per palette (Tangi Voice's FOLDER_PALETTES; the ramp palettes come from palette.ramp).",
       "coverPalettes": "Three colours per cover [a, b, c] (c is the background), picked by the voice's index. glow: warm and saturated (Glow, Waves, Vinyl, Sunset, Shapes); ripe: Glow · Ripe; light: Glow · Light.",
       "hearts": "Support Tangi hearts: from (top) and to (bottom)."
@@ -2602,9 +2164,7 @@ export const ART = {
   "colors": {
     "tangerine": {
       "peel": "#fb7806",
-      "shade": "#e9680f",
       "small-shade": "#f58f2f",
-      "small-figma": "#feac4d",
       "sparkle": "#8dbe5f",
       "juice": "#ffb066",
       "sign": "#fff4e6",
@@ -2613,52 +2173,28 @@ export const ART = {
     },
     "pastels": {
       "coral": "#ff9e8a",
-      "guava": "#ffa79c",
       "peach": "#ffb48c",
       "apricot": "#ffc285",
       "marigold": "#ffd07a",
       "butter": "#ffdd85",
-      "pistachio": "#c9de8c",
-      "strawberry-milk": "#ffb3c1"
+      "pistachio": "#c9de8c"
     },
     "ripe": {
-      "watermelon": "#ff8a70",
-      "tangerine": "#ff9a3c",
       "peach": "#ffb98a",
-      "mango": "#ffc34a",
-      "leaf": "#a8cf6c",
       "cream": "#ffd3a8",
       "apricot": "#ffae57",
       "guava": "#ff8f9a"
     },
     "washes": {
-      "leaf": "#a5d07d",
-      "leaf-pith": "#e3f1d3",
       "mint": "#9edcc0",
-      "mint-pith": "#ddf3e8",
-      "sage": "#b9c9a0",
-      "sage-pith": "#e7eddc",
-      "forest": "#4e8b4a",
-      "forest-pith": "#b9d6a8",
-      "tangerine": "#fb7806",
-      "tangerine-pith": "#ffd3a8",
-      "peach": "#ffb98a",
-      "peach-pith": "#ffe6d2",
       "sunshine": "#ffd45c",
       "sunshine-pith": "#fff1c2",
       "berry": "#f48fb1",
-      "berry-pith": "#fcdce7",
       "lavender": "#c3b4f2",
-      "lavender-pith": "#ece6fc",
       "sky": "#8ec5f5",
-      "sky-pith": "#dceefd",
-      "studio": "#2f4bd8",
-      "studio-pith": "#afc0f7",
-      "ink": "#2b1a0e",
-      "ink-light": "#fff6ea"
+      "ink": "#2b1a0e"
     },
     "folders": {
-      "cocoa": "#8a3b08",
       "paper": "#fff7eb",
       "ink": "#2a160b",
       "shadow": "#722f00",
@@ -2669,8 +2205,6 @@ export const ART = {
       "cheek": "#ffffff"
     },
     "covers": {
-      "deep-sea": "#1b4d6b",
-      "plum": "#5b2333",
       "rose": "#f7b6d2",
       "periwinkle": "#a9b8f7",
       "aqua": "#8edde0",
@@ -2683,118 +2217,14 @@ export const ART = {
       "periwinkle-mist": "#eef1fe",
       "apricot-mist": "#fff3e6",
       "ice-mist": "#f0f9fd",
-      "vinyl": "#2a160b",
-      "groove": "#000000",
       "shine": "#ffffff"
     },
     "hearts": {
-      "coral": "#ff9e7a",
-      "coral-deep": "#f2604a",
-      "red": "#ff7a85",
-      "red-deep": "#e23b4a",
-      "pink": "#ffb3c9",
-      "pink-deep": "#f06b9a",
       "tangerine": "#ffb25c",
-      "tangerine-deep": "#fb7806",
-      "yellow": "#ffe07a",
-      "yellow-deep": "#f5b800"
-    }
-  },
-  "washes": {
-    "leaf": {
-      "color": "#a5d07d",
-      "pith": "#e3f1d3",
-      "ink": "#2b1a0e"
-    },
-    "mint": {
-      "color": "#9edcc0",
-      "pith": "#ddf3e8",
-      "ink": "#2b1a0e"
-    },
-    "sage": {
-      "color": "#b9c9a0",
-      "pith": "#e7eddc",
-      "ink": "#2b1a0e"
-    },
-    "forest": {
-      "color": "#4e8b4a",
-      "pith": "#b9d6a8",
-      "ink": "#fff6ea"
-    },
-    "tangerine": {
-      "color": "#fb7806",
-      "pith": "#ffd3a8",
-      "ink": "#fff6ea"
-    },
-    "peach": {
-      "color": "#ffb98a",
-      "pith": "#ffe6d2",
-      "ink": "#2b1a0e"
-    },
-    "sunshine": {
-      "color": "#ffd45c",
-      "pith": "#fff1c2",
-      "ink": "#2b1a0e"
-    },
-    "berry": {
-      "color": "#f48fb1",
-      "pith": "#fcdce7",
-      "ink": "#2b1a0e"
-    },
-    "lavender": {
-      "color": "#c3b4f2",
-      "pith": "#ece6fc",
-      "ink": "#2b1a0e"
-    },
-    "sky": {
-      "color": "#8ec5f5",
-      "pith": "#dceefd",
-      "ink": "#2b1a0e"
-    },
-    "studio": {
-      "color": "#2f4bd8",
-      "pith": "#afc0f7",
-      "ink": "#fff6ea"
+      "tangerine-deep": "#fb7806"
     }
   },
   "folderPalettes": {
-    "peel": [
-      "#fb7806",
-      "#ffb98a",
-      "#a5d07d",
-      "#ffd3a8",
-      "#8a3b08"
-    ],
-    "washes": [
-      "#a5d07d",
-      "#9edcc0",
-      "#ffd45c",
-      "#ffb98a",
-      "#f48fb1",
-      "#c3b4f2",
-      "#8ec5f5"
-    ],
-    "tangerine": [
-      "#fb7806"
-    ],
-    "ripe": [
-      "#ff8a70",
-      "#ff9a3c",
-      "#ffb98a",
-      "#ffc34a",
-      "#a8cf6c",
-      "#ffd3a8",
-      "#ffae57",
-      "#ff8f9a"
-    ],
-    "orchard": [
-      "#ffc285",
-      "#ffa79c",
-      "#ffdd85",
-      "#c9de8c",
-      "#ffb48c",
-      "#ffb3c1"
-    ],
     "sunset": [
       "#ff9e8a",
       "#ffb48c",
@@ -2805,100 +2235,6 @@ export const ART = {
     ]
   },
   "coverPalettes": {
-    "glow": [
-      [
-        "#ff8a70",
-        "#ffc34a",
-        "#fff1c2"
-      ],
-      [
-        "#fb7806",
-        "#ffb98a",
-        "#722f00"
-      ],
-      [
-        "#a8cf6c",
-        "#ffd45c",
-        "#2f4bd8"
-      ],
-      [
-        "#c3b4f2",
-        "#f48fb1",
-        "#ffe6d2"
-      ],
-      [
-        "#8ec5f5",
-        "#9edcc0",
-        "#1b4d6b"
-      ],
-      [
-        "#ff8f9a",
-        "#ffae57",
-        "#5b2333"
-      ],
-      [
-        "#ffd07a",
-        "#4e8b4a",
-        "#fff7eb"
-      ],
-      [
-        "#2f4bd8",
-        "#8ec5f5",
-        "#ffb48c"
-      ],
-      [
-        "#f48fb1",
-        "#fb7806",
-        "#fff1c2"
-      ]
-    ],
-    "ripe": [
-      [
-        "#ff8a70",
-        "#ffc34a",
-        "#fff1c2"
-      ],
-      [
-        "#ff9a3c",
-        "#ffb98a",
-        "#ffe6d2"
-      ],
-      [
-        "#a8cf6c",
-        "#ffd07a",
-        "#fff7eb"
-      ],
-      [
-        "#ff8f9a",
-        "#ffae57",
-        "#ffe6d2"
-      ],
-      [
-        "#ffb3c1",
-        "#ffc285",
-        "#fff1c2"
-      ],
-      [
-        "#c9de8c",
-        "#ff9e8a",
-        "#fff7eb"
-      ],
-      [
-        "#ffd3a8",
-        "#ff8a70",
-        "#fff7eb"
-      ],
-      [
-        "#ffdd85",
-        "#a8cf6c",
-        "#fff1c2"
-      ],
-      [
-        "#ffa79c",
-        "#ffd45c",
-        "#ffe6d2"
-      ]
-    ],
     "light": [
       [
         "#ff9e8a",
@@ -2948,25 +2284,9 @@ export const ART = {
     ]
   },
   "hearts": {
-    "coral": {
-      "from": "#ff9e7a",
-      "to": "#f2604a"
-    },
-    "red": {
-      "from": "#ff7a85",
-      "to": "#e23b4a"
-    },
-    "pink": {
-      "from": "#ffb3c9",
-      "to": "#f06b9a"
-    },
     "tangerine": {
       "from": "#ffb25c",
       "to": "#fb7806"
-    },
-    "yellow": {
-      "from": "#ffe07a",
-      "to": "#f5b800"
     }
   }
 };
