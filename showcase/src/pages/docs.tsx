@@ -5,31 +5,31 @@ import { Code, Page, Section } from "../ui";
 /** One line for the principles, used on the home page and the Principles page. */
 /** One source of truth, in the same cards as the principles. Only things this design system does. */
 export const TRUTH_LINE = "Every Tangi app uses what's here, so they all stay the same.";
+/** A command to type in an app's folder, and what comes back. */
+function Command({ run, then }: { run: string; then: ReactNode }) {
+  return (
+    <div className="grid w-full gap-2 text-sm">
+      <code className="bg-code-bg text-code-ink rounded-lg px-3 py-2 font-mono text-xs">{run}</code>
+      <span className="text-ink-dull flex items-center gap-2">{then}</span>
+    </div>
+  );
+}
+
 export const TRUTH: { word: string; lines: [string]; picture: ReactNode }[] = [
   {
-    word: "Change it once",
-    lines: ["Every app gets it on its next update."],
-    picture: (
-      <div className="flex items-center gap-3 text-sm">
-        <Button variant="primary">Make clip</Button>
-        <span className="text-ink-faint">→ Voice, Flags, Planner…</span>
-      </div>
-    ),
+    word: "Get the latest",
+    lines: ["Change it here, then each app pulls it in."],
+    picture: <Command run="npx tangi-design update" then={<><Check size={14} /> Lists what to change in the app</>} />,
   },
   {
-    word: "Checked for drift",
-    lines: ["Each app's drift shows up on Apps."],
-    picture: (
-      <div className="grid gap-1.5 text-sm">
-        <span className="flex items-center gap-2"><Dot tone="green" /> Voice <span className="text-ink-faint">None</span></span>
-        <span className="flex items-center gap-2"><Dot tone="amber" /> Flags <span className="text-ink-faint">8 places</span></span>
-      </div>
-    ),
+    word: "Check for drift",
+    lines: ["See where an app went its own way."],
+    picture: <Command run="npx tangi-design check" then={<><Dot tone="amber" /> 8 places, with file and line</>} />,
   },
   {
-    word: "No copies",
-    lines: ["Missing something? Apps ask, never copy."],
-    picture: <SayNot say="Ask for it" not="Make your own" />,
+    word: "Ask, don't copy",
+    lines: ["Need something new? Send it here."],
+    picture: <Command run={'npx tangi-design propose "Name"'} then={<><Dot tone="green" /> Shows up on Review</>} />,
   },
 ];
 
