@@ -225,9 +225,6 @@
   --color-art-tangerine-small-shade: var(--tangi-art-tangerine-small-shade);
   --color-art-tangerine-sparkle: var(--tangi-art-tangerine-sparkle);
   --color-art-tangerine-juice: var(--tangi-art-tangerine-juice);
-  --color-art-tangerine-sign: var(--tangi-art-tangerine-sign);
-  --color-art-tangerine-sign-post: var(--tangi-art-tangerine-sign-post);
-  --color-art-tangerine-sign-ink: var(--tangi-art-tangerine-sign-ink);
   --color-art-pastels-coral: var(--tangi-art-pastels-coral);
   --color-art-pastels-peach: var(--tangi-art-pastels-peach);
   --color-art-pastels-apricot: var(--tangi-art-pastels-apricot);
@@ -252,7 +249,6 @@
   --color-art-folders-script-line: var(--tangi-art-folders-script-line);
   --color-art-folders-play: var(--tangi-art-folders-play);
   --color-art-folders-bars: var(--tangi-art-folders-bars);
-  --color-art-folders-cheek: var(--tangi-art-folders-cheek);
   --color-art-covers-rose: var(--tangi-art-covers-rose);
   --color-art-covers-periwinkle: var(--tangi-art-covers-periwinkle);
   --color-art-covers-aqua: var(--tangi-art-covers-aqua);
@@ -266,8 +262,6 @@
   --color-art-covers-apricot-mist: var(--tangi-art-covers-apricot-mist);
   --color-art-covers-ice-mist: var(--tangi-art-covers-ice-mist);
   --color-art-covers-shine: var(--tangi-art-covers-shine);
-  --color-art-hearts-tangerine: var(--tangi-art-hearts-tangerine);
-  --color-art-hearts-tangerine-deep: var(--tangi-art-hearts-tangerine-deep);
   --font-sans: var(--tangi-font-sans);
   --font-mono: var(--tangi-font-mono);
   --font-note: var(--tangi-font-note);

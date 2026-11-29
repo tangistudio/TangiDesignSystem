@@ -1073,9 +1073,6 @@ export const tokens = {
         "art-tangerine-small-shade": "#f58f2f",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
-        "art-tangerine-sign": "#fff4e6",
-        "art-tangerine-sign-post": "#9a5a2a",
-        "art-tangerine-sign-ink": "#722f00",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1100,7 +1097,6 @@ export const tokens = {
         "art-folders-script-line": "#e8cfb0",
         "art-folders-play": "#fb7806",
         "art-folders-bars": "#ffb98a",
-        "art-folders-cheek": "#ffffff",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1113,18 +1109,13 @@ export const tokens = {
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
         "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-shine": "#ffffff",
-        "art-hearts-tangerine": "#ffb25c",
-        "art-hearts-tangerine-deep": "#fb7806"
+        "art-covers-shine": "#ffffff"
       },
       "dark": {
         "art-tangerine-peel": "#fb7806",
         "art-tangerine-small-shade": "#f58f2f",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
-        "art-tangerine-sign": "#fff4e6",
-        "art-tangerine-sign-post": "#9a5a2a",
-        "art-tangerine-sign-ink": "#722f00",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1149,7 +1140,6 @@ export const tokens = {
         "art-folders-script-line": "#e8cfb0",
         "art-folders-play": "#fb7806",
         "art-folders-bars": "#ffb98a",
-        "art-folders-cheek": "#ffffff",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1162,9 +1152,7 @@ export const tokens = {
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
         "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-shine": "#ffffff",
-        "art-hearts-tangerine": "#ffb25c",
-        "art-hearts-tangerine-deep": "#fb7806"
+        "art-covers-shine": "#ffffff"
       }
     },
     "meta": {
@@ -1183,19 +1171,6 @@ export const tokens = {
       "art-tangerine-juice": {
         "group": "tangerine",
         "use": "Juice-orange confetti in Voice's training finish."
-      },
-      "art-tangerine-sign": {
-        "group": "tangerine",
-        "use": "The Help me! sign's board."
-      },
-      "art-tangerine-sign-post": {
-        "group": "tangerine",
-        "use": "The Help me! sign's wooden post."
-      },
-      "art-tangerine-sign-ink": {
-        "group": "tangerine",
-        "use": "The Help me! sign's edge and words.",
-        "ref": "brand.mascot-ink"
       },
       "art-pastels-coral": {
         "group": "pastels",
@@ -1296,11 +1271,6 @@ export const tokens = {
         "use": "The voice file's bars.",
         "ref": "ripe.peach"
       },
-      "art-folders-cheek": {
-        "group": "folders",
-        "use": "The cheeks on a folder's face (at 28%).",
-        "ref": "covers.shine"
-      },
       "art-covers-rose": {
         "group": "covers",
         "use": "Rose."
@@ -1352,15 +1322,6 @@ export const tokens = {
       "art-covers-shine": {
         "group": "covers",
         "use": "The record's shine (at 25%)."
-      },
-      "art-hearts-tangerine": {
-        "group": "hearts",
-        "use": "Tangerine heart, top."
-      },
-      "art-hearts-tangerine-deep": {
-        "group": "hearts",
-        "use": "Tangerine heart, bottom.",
-        "ref": "tangerine.peel"
       }
     },
     "groups": {
@@ -1369,8 +1330,7 @@ export const tokens = {
       "ripe": "Illustration only. Ripe: between Peel and the pastels, riper and warmer, never dark. Ripe folders and covers.",
       "washes": "Illustration only. The colours the page turns in Go green (Tangi Voice's training finish): each wash has a pith, the pale ring that runs ahead, and an ink for the heading on it. Also the Washes folders and covers.",
       "folders": "Illustration only. The folder drawing on Projects: its script, voice file, face and shadows. The back and tab are the front mixed 18% toward shadow.",
-      "covers": "Illustration only. Tangi Voice's AI voice covers (Glow, Waves, Vinyl, Sunset, Shapes): the colours only covers use. Each cover's three colours are in ART.coverPalettes.",
-      "hearts": "Illustration only. The hearts that float up in Tangi Voice's Support Tangi hover, each from a light top to a deep bottom."
+      "covers": "Illustration only. Tangi Voice's AI voice covers (Glow, Waves, Vinyl, Sunset, Shapes): the colours only covers use. Each cover's three colours are in ART.coverPalettes."
     },
     "sets": {
       "folderPalettes": {
@@ -1431,18 +1391,11 @@ export const tokens = {
             "#f0f9fd"
           ]
         ]
-      },
-      "hearts": {
-        "tangerine": {
-          "from": "#ffb25c",
-          "to": "#fb7806"
-        }
       }
     },
     "setsMeta": {
       "folderPalettes": "The folder colours on Projects, one list per palette (Tangi Voice's FOLDER_PALETTES; the ramp palettes come from palette.ramp).",
-      "coverPalettes": "Three colours per cover [a, b, c] (c is the background), picked by the voice's index. glow: warm and saturated (Glow, Waves, Vinyl, Sunset, Shapes); ripe: Glow · Ripe; light: Glow · Light.",
-      "hearts": "Support Tangi hearts: from (top) and to (bottom)."
+      "coverPalettes": "Three colours per cover [a, b, c] (c is the background), picked by the voice's index. glow: warm and saturated (Glow, Waves, Vinyl, Sunset, Shapes); ripe: Glow · Ripe; light: Glow · Light."
     }
   },
   "font": {
@@ -2166,10 +2119,7 @@ export const ART = {
       "peel": "#fb7806",
       "small-shade": "#f58f2f",
       "sparkle": "#8dbe5f",
-      "juice": "#ffb066",
-      "sign": "#fff4e6",
-      "sign-post": "#9a5a2a",
-      "sign-ink": "#722f00"
+      "juice": "#ffb066"
     },
     "pastels": {
       "coral": "#ff9e8a",
@@ -2201,8 +2151,7 @@ export const ART = {
       "script-ink": "#8a5a36",
       "script-line": "#e8cfb0",
       "play": "#fb7806",
-      "bars": "#ffb98a",
-      "cheek": "#ffffff"
+      "bars": "#ffb98a"
     },
     "covers": {
       "rose": "#f7b6d2",
@@ -2218,10 +2167,6 @@ export const ART = {
       "apricot-mist": "#fff3e6",
       "ice-mist": "#f0f9fd",
       "shine": "#ffffff"
-    },
-    "hearts": {
-      "tangerine": "#ffb25c",
-      "tangerine-deep": "#fb7806"
     }
   },
   "folderPalettes": {
@@ -2282,12 +2227,6 @@ export const ART = {
         "#f0f9fd"
       ]
     ]
-  },
-  "hearts": {
-    "tangerine": {
-      "from": "#ffb25c",
-      "to": "#fb7806"
-    }
   }
 };
 
