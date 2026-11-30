@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject, type RefObject } from "react";
-import { FIGMA } from "./tangerines.js";
-import { Tangi, type Rig } from "./Tangi.js";
-import { useTangiLook } from "./TangiLook.js";
+import { TangiRig, type Rig } from "./Tangi.js";
+import { TANGI_COLORS } from "./tangiArt.js";
 
 /** Where the small tangerine is on screen (client px) and how loud it is, so the big one can look at it. */
 export type VoiceLink = { x: number; y: number; level: number; ready: boolean };
@@ -33,8 +32,6 @@ const MIN_BAR = W * 0.62;
 const ROUND = W * 0.95;
 
 const BAR = "#FFA043";
-const HERO_FILL_TODAY = "#FE9D41";
-const INK_TODAY = "#722F00";
 
 const T_CROUCH = 0.14;
 const T_AIR = 0.6;
@@ -49,9 +46,8 @@ const ORIGIN_SCALE = 4.5;
  *  the row and the bars' tallest shorter, `bars` sets how many (odd; the tangerine is the middle one) and `fill`
  *  spreads them across the whole width, the first and last at its edges. */
 export function VoiceBars({ getFrame, originRef, link, settled = false, short = false, bars: count = N, fill = false }: { getFrame: () => VoiceFrame; originRef: RefObject<HTMLElement | null>; link: MutableRefObject<VoiceLink>; settled?: boolean; short?: boolean; bars?: number; fill?: boolean }) {
-  const figma = useTangiLook().art === "figma";
-  const HERO_FILL = figma ? FIGMA.small["#FE9D41"] : HERO_FILL_TODAY;
-  const INK = figma ? FIGMA.ink : INK_TODAY;
+  const HERO_FILL = TANGI_COLORS.body;
+  const INK = TANGI_COLORS.ink;
   const n = count;
   const mid = (n - 1) / 2;
   const rowH = short ? 60 : ROW_H;
@@ -220,7 +216,7 @@ export function VoiceBars({ getFrame, originRef, link, settled = false, short = 
       )}
       <div ref={hero} style={{ pointerEvents: "none", position: "absolute", zIndex: 30, left: mid * (W + gap), width: W, top: 0, height: rowH, opacity: 0 }}>
         <div ref={flyer} style={{ position: "absolute", left: 0, width: W, height: W }}>
-          <Tangi ref={flyRig} kind="small" height={W} />
+          <TangiRig ref={flyRig} height={W} />
         </div>
         <div ref={pill} style={{ position: "absolute", left: 0, width: "100%", borderRadius: 9999, background: HERO_FILL, height: ROUND, top: (rowH - ROUND) / 2 }} />
         <svg ref={face} viewBox="0 0 16 16" width={W} height={W} style={{ position: "absolute", left: 0, overflow: "visible" }}>

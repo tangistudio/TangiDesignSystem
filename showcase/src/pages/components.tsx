@@ -37,7 +37,7 @@ import {
   Select,
   SpeechBubble,
   Switch,
-  TangiPair,
+  Tangi,
   Textarea,
   Table,
   Tile,
@@ -1002,7 +1002,7 @@ export function SpeechBubbleExample() {
     <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
       <div className="flex flex-col items-center gap-2">
         <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
-        <TangiPair height={60} only="small" followPointer={false} />
+        <Tangi height={60} followPointer={false} />
       </div>
     </Example>
   );

@@ -1565,3 +1565,25 @@
     gap: 2px;
   }
 }
+
+/* Tangi, the mascot. Back from the voice bars it drops in softly (<Tangi away>). Wrap VoiceBars in .tg-bars-in when
+   Tangi lands in them (TangiHop): the bars slide out from behind it, inner ones first (20 px bars, 13 px gaps). */
+@keyframes tg-tangi-back {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.tg-tangi--back { animation: tg-tangi-back 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes tg-bar-out {
+  from { transform: translateX(var(--tg-from)) scale(0.5); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.tg-bars-in > div > div:not(:last-child) { animation: tg-bar-out 0.46s cubic-bezier(0.25, 1.35, 0.4, 1) both; }
+.tg-bars-in > div > div:nth-child(1) { --tg-from: 99px; animation-delay: 0.12s; }
+.tg-bars-in > div > div:nth-child(2) { --tg-from: 66px; animation-delay: 0.06s; }
+.tg-bars-in > div > div:nth-child(3) { --tg-from: 33px; }
+.tg-bars-in > div > div:nth-child(4) { --tg-from: -33px; }
+.tg-bars-in > div > div:nth-child(5) { --tg-from: -66px; animation-delay: 0.06s; }
+.tg-bars-in > div > div:nth-child(6) { --tg-from: -99px; animation-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .tg-tangi--back, .tg-bars-in > div > div { animation: none; }
+}

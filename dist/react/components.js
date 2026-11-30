@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useEffect, useId, useState } from "react";
-import { TangiPair } from "./mascot/TangiPair.js";
+import { Tangi } from "./mascot/Tangi.js";
 import { OS } from "./platform.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
@@ -33,7 +33,7 @@ export function PageHeader({ title, description, actions, className }) {
  *  one action. Centred in the page's height; `inline` sits inside a section or a table instead (80 px above and below, a section-size title).
  *  `mascot={false}` drops the art. */
 export function EmptyState({ title, children, action, mascot = true, art, inline = false }) {
-    return (_jsxs("div", { className: "tg-empty", style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }, children: [mascot && (art ?? _jsx(TangiPair, { height: 110, followPointer: false })), _jsx("h2", { className: inline ? "tg-section-title" : "tg-page-title", style: { marginTop: 20 }, children: title }), children && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8, maxWidth: "24rem" }, children: children }), action && _jsx("div", { style: { marginTop: 20 }, children: action })] }));
+    return (_jsxs("div", { className: "tg-empty", style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }, children: [mascot && (art ?? _jsx(Tangi, { height: 110, followPointer: false })), _jsx("h2", { className: inline ? "tg-section-title" : "tg-page-title", style: { marginTop: 20 }, children: title }), children && _jsx("p", { className: "tg-page-subtitle", style: { marginTop: 8, maxWidth: "24rem" }, children: children }), action && _jsx("div", { style: { marginTop: 20 }, children: action })] }));
 }
 /** Mascot speech bubble, in the thin handwriting font. */
 export function SpeechBubble({ className, ...rest }) {

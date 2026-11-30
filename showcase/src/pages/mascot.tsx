@@ -1,60 +1,80 @@
 import { FRIENDS as FRIENDS_LIST } from "@tangi/design/react";
 import { useRef, useState } from "react";
-import { Avatar, TangiPair, Switch, WarningCircle, type Scene } from "@tangi/design/react";
+import { Avatar, Button, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
   .map(([path, url]) => [path.split("/").pop()!.replace(".svg", ""), url] as const)
   .filter(([name]) => !/^(opening-|review-|tangi-pair)/.test(name));
 
-/** Only the moves the apps use (Nov 22): idle everywhere, record in Voice's first recording, cheer on the first splash.
- *  "watch" still exists in TangiPair; no app uses it. */
-const SCENES: [Scene, string][] = [
-  ["idle", "Resting. Eyes follow the pointer."],
-  ["record", "While recording."],
-  ["cheer", "Done!"],
-];
+/** The fruit friends in use (Figma "Tangi Studio Landing Page"), in her order. */
+const FRIENDS = FRIENDS_LIST.map((f) => [f.id, f.url] as const);
 
-function Scene({ scene, note }: { scene: Scene; note: string }) {
+/** Record: Tangi hops down into the voice bars, which move with a pretend voice; Stop brings it back. */
+function Record() {
+  const [on, setOn] = useState(false);
+  const [inBars, setInBars] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
+  const link = useRef<VoiceLink>({ x: 0, y: 0, level: 0, ready: false });
   const t0 = useRef(performance.now());
+  const frame = () => {
+    const t = (performance.now() - t0.current) / 1000;
+    const level = 0.45 + 0.35 * Math.sin(t * 5.3) * Math.sin(t * 1.7);
+    return { level, spectrum: (n: number) => Array.from({ length: n }, (_, i) => Math.max(0, level * (0.6 + 0.4 * Math.sin(t * 7 + i * 1.3)))) };
+  };
+  const stop = () => (setOn(false), setInBars(false));
   return (
     <div className="ds-card text-center">
-      <div className="ds-card__stage flex h-36 items-center justify-center">
-        <TangiPair scene={scene} mic={scene === "record"} height={88} getLevel={() => 0.5 + 0.5 * Math.sin((performance.now() - t0.current) / 180)} />
+      <div className="ds-card__stage flex h-56 flex-col items-center justify-center gap-3">
+        <div ref={top}>
+          <Tangi height={88} away={on} />
+        </div>
+        <div ref={bars} className="h-20 w-full">
+          {inBars && (
+            <div className="tg-bars-in">
+              <VoiceBars getFrame={frame} originRef={top} link={link} settled />
+            </div>
+          )}
+        </div>
+        {on && !inBars && <TangiHop from={top} to={bars} height={88} onLanded={() => setInBars(true)} />}
       </div>
-      <div className="ds-card__body text-sm font-medium">{scene[0].toUpperCase() + scene.slice(1)}</div>
-      <p className="text-ink-dull text-xs">{note}</p>
+      <div className="ds-card__body flex items-center justify-center gap-3 text-sm font-medium">
+        Recording
+        <Button size="sm" variant={on ? "primary" : "secondary"} onClick={() => (on ? stop() : setOn(true))}>
+          {on ? "Stop" : "Record"}
+        </Button>
+      </div>
+      <p className="text-ink-dull text-xs">Tangi hops into the voice bars and comes back when you stop.</p>
     </div>
   );
 }
 
-/** The fruit friends in use (Figma "Tangi Studio Landing Page", Nov 22), in her order. */
-const FRIENDS = FRIENDS_LIST.map((f) => [f.id, f.url] as const);
-
 export function Mascot() {
   return (
-    <Page title="Tangis">
-      <Section title="The pair">
+    <Page title="Tangi" intro="One tangerine. It says hi and plays.">
+      <Section title="Tangi">
         <div className="grid gap-4 sm:grid-cols-3">
-          {(
-            [
-              ["Together", <TangiPair key="t" height={88} followPointer={false} />],
-              ["Big", <TangiPair key="b" only="big" height={88} followPointer={false} />],
-              ["Small", <TangiPair key="s" only="small" height={88} followPointer={false} />],
-            ] as const
-          ).map(([title, pair]) => (
-            <div key={title} className="ds-card text-center">
-              <div className="ds-card__stage flex h-36 items-center justify-center">{pair}</div>
-              <div className="ds-card__body text-sm font-medium">{title}</div>
+          {([120, 72, 40] as const).map((h) => (
+            <div key={h} className="ds-card text-center">
+              <div className="ds-card__stage flex h-44 items-center justify-center">
+                <Tangi height={h} />
+              </div>
+              <div className="ds-card__body text-sm font-medium">{h} px</div>
             </div>
           ))}
         </div>
       </Section>
       <Section title="Moves">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {SCENES.map(([s, n]) => (
-            <Scene key={s} scene={s} note={n} />
-          ))}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="ds-card text-center">
+            <div className="ds-card__stage flex h-56 items-center justify-center">
+              <Tangi height={120} />
+            </div>
+            <div className="ds-card__body text-sm font-medium">Resting</div>
+            <p className="text-ink-dull text-xs">Breathes, blinks, a small move now and then. Eyes follow the pointer.</p>
+          </div>
+          <Record />
         </div>
       </Section>
     </Page>

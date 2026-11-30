@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Button, BlankFlagArt, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, TangiPair, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
+import { ArrowLeft, ArrowRight, Button, BlankFlagArt, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, Tangi, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
 import { Avatars } from "./mascot";
 import { Page, Section } from "../ui";
@@ -40,7 +40,7 @@ const STYLES: { id: Style; title: string; lines: [string, string]; picture: () =
   { id: "rendered", title: "Rendered", lines: ["Illustrations, scenes and big pictures.", "Made in Blender. The default."], picture: () => sample(pic("hero-pastel/tangerine-a.webp")) },
   { id: "soft", title: "Soft flat", lines: ["Small pictures, app icons and logos.", "Matte, like clay."], picture: () => sample(pic("tangi-studio/icon/tangi-studio-peeled.png")) },
   { id: "drawing", title: "Doodles", lines: ["Empty states, errors and tips.", "Ink lines, one tangerine touch."], picture: () => <ClipJarArt height={80} /> },
-  { id: "flat", title: "Flat", lines: ["Only the Tangis and their friends.", "Flat colour, no outlines."], picture: () => <TangiPair height={80} followPointer={false} /> },
+  { id: "flat", title: "Flat", lines: ["Only Tangi and the fruit friends.", "Flat colour, no outlines."], picture: () => <Tangi height={80} followPointer={false} /> },
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");

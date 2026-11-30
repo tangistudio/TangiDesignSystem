@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useId, useState, type ButtonHTMLAttributes, type
 
 /** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
 export type IconLike = ComponentType<{ size?: number }>;
-import { TangiPair } from "./mascot/TangiPair.js";
+import { Tangi } from "./mascot/Tangi.js";
 import { OS } from "./platform.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -83,7 +83,7 @@ export function EmptyState({ title, children, action, mascot = true, art, inline
       className="tg-empty"
       style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: inline ? "80px 24px" : "24px", minHeight: inline ? undefined : "calc(100vh - 14rem)", textAlign: "center" }}
     >
-      {mascot && (art ?? <TangiPair height={110} followPointer={false} />)}
+      {mascot && (art ?? <Tangi height={110} followPointer={false} />)}
       <h2 className={inline ? "tg-section-title" : "tg-page-title"} style={{ marginTop: 20 }}>{title}</h2>
       {children && <p className="tg-page-subtitle" style={{ marginTop: 8, maxWidth: "24rem" }}>{children}</p>}
       {action && <div style={{ marginTop: 20 }}>{action}</div>}

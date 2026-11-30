@@ -134,7 +134,7 @@ const AREAS: Area[] = [
   // Temporary (Nov 17): remove with pages/voiceCheck.tsx and voice-check/ once the issues are fixed.
   { id: "voice-check", section: "Docs", label: "Voice check", blurb: "Issues in Tangi Voice's finished screens. Temporary.", icon: TaskDaily01Icon, pages: [{ id: "voice-check", label: "Voice check", page: VoiceCheck }] },
   { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
-  { id: "friends", section: "Visuals", label: "Tangis", blurb: "The Tangis and their moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangis", page: Mascot }] },
+  { id: "friends", section: "Visuals", label: "Tangi", blurb: "Tangi and its moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangi", page: Mascot }] },
   {
     id: "illustrations",
     section: "Visuals",

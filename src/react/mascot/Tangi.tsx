@@ -1,232 +1,316 @@
-import { forwardRef, useId, useImperativeHandle, useMemo, useRef } from "react";
-import { BIG, BIG_MIC, FACE, SMALL, type Art } from "./art.js";
-import { curvedVeins, noDots, noLeafOutline, noOutline, noVeins, type Veins } from "./look.js";
-import { FACES, type Face } from "./face.js";
-import { FIGMA } from "./tangerines.js";
-import { figArt } from "./artFigma.js";
-import { MIC_LOOKS, studioMicArt } from "./micArt.js";
-import { useTangiLook, type TangiLook } from "./TangiLook.js";
-export type { Veins };
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import { TANGI_SVG } from "./tangiArt.js";
+import { VoiceBars, type VoiceLink } from "./VoiceBars.js";
 
+/** One frame of Tangi's moves. Offsets are in drawing units where Tangi is about 400 tall. */
 export type Pose = {
-  /** Offsets in the character's own drawing units (the big tangerine is ~400 tall). */
   x?: number;
   y?: number;
-  /** Squash and stretch, anchored at the bottom of the tangerine. */
+  /** Squash and stretch, anchored at Tangi's feet. */
   sx?: number;
   sy?: number;
-  /** Tilt in degrees. */
   rot?: number;
-  /** Where the pupils look, -1..1. */
+  /** Where the eyes look, -1 to 1. */
   lookX?: number;
   lookY?: number;
-  /** 0 = eyes open, 1 = closed. */
+  /** 0 open, 1 closed. */
   blink?: number;
-  /** 0 = original smile, 1 = mouth wide open. */
-  mouth?: number;
-  /** 0..1: a wider, happier version of the resting smile. */
-  smile?: number;
-  /** Leaf sway in degrees. */
+  /** The leaf's turn, in degrees. */
   leaf?: number;
-  /** Eyebrow lift, 0..1. */
+  /** Brows up, 0 to 1. */
   brow?: number;
-  /** Held prop (the microphone): tilt in degrees and lift in drawing units. */
-  prop?: number;
-  propX?: number;
-  propY?: number;
-  /** 0..1: how far the arms and the prop have come out from behind the body (art with a prop only). */
-  arms?: number;
+  mouth?: number;
+  smile?: number;
 };
-
+/** Moves a drawing of Tangi. Poses are applied directly, so animation loops don't re-render React. */
 export type Rig = { apply: (p: Pose) => void; el: SVGSVGElement | null };
-export type Kind = "big" | "small" | "mic" | "face";
-/** The white left around a pupil at the end of a glance (art units; the Figma art only). */
-const RIM = 4;
 
-export const ART: Record<Kind, Art> = { big: BIG, small: SMALL, mic: BIG_MIC, face: FACE };
-
-/** The mic drawing's tangerine is the big one scaled and shifted (matched on the body outline), with its face turned
- *  toward the mic and its own leaves. For a custom look, the big tangerine is drawn exactly as it is without the mic
- *  (same size, same face) and only the arms and the mic are brought over from the mic drawing, fitted onto it. */
-const TO_MIC = { a: 0.9146, d: 0.9149, e: 2.0, f: 37.81 };
-const toBig = ([x, y]: [number, number]): [number, number] => [(x - TO_MIC.e) / TO_MIC.a, (y - TO_MIC.f) / TO_MIC.d];
-const FROM_MIC = `matrix(${1 / TO_MIC.a} 0 0 ${1 / TO_MIC.d} ${-TO_MIC.e / TO_MIC.a} ${-TO_MIC.f / TO_MIC.d})`;
-const inBig = (svg?: string) => svg && `<g transform="${FROM_MIC}">${svg}</g>`;
-const onBig = (mic: Art, big: Art = BIG): Art => {
-  // Another big tangerine (the Figma one is wider): the arms and mic stretched across, so the hand meets its side.
-  const sx = big.w / BIG.w;
-  const fit = (svg?: string) => svg && (sx === 1 ? inBig(svg) : `<g transform="scale(${sx} 1)">${inBig(svg)}</g>`);
-  const c = mic.propC && toBig(mic.propC);
-  return { ...big, back: fit(mic.back), front: fit(mic.front), prop: fit(mic.prop), propC: c && [c[0] * sx, c[1]], propSway: mic.propSway };
-};
-/** Whether the mic tangerine is drawn from the plain big one (any look other than the original drawing). */
-export const micOnBig = (look: { outline?: boolean; leafOutline?: boolean; veins?: Veins; dots?: boolean }) => {
-  const { outline = false, leafOutline = outline, veins = "curved", dots = true } = look;
-  return !outline || !leafOutline || veins !== "straight" || !dots;
-};
-
-/** `outline: false` drops the darker lines drawn around the body and the whites of the eyes; `leafOutline` (same as
- *  `outline` unless set) does the same for the leaves (the veins stay); `veins` is the line down the middle of each leaf: as drawn
- *  ("straight"), gently bowed ("curved") or gone ("none");
- *  `dots: false` takes the little dots off the peel. */
-type Props = { kind: Kind; height: number; className?: string; outline?: boolean; leafOutline?: boolean; veins?: Veins; dots?: boolean;
-  /** Which face (FACES); the TangiLookProvider's (or the release look's) when not given. */
-  face?: Face;
-  /** Any other part of the look (art, shape, smallFace, mic) for this one tangerine, over the TangiLookProvider's. */
-  look?: Partial<TangiLook> };
-
-/** One tangerine. Poses are applied imperatively through the ref so animation loops don't re-render React. */
-export const Tangi = forwardRef<Rig, Props>(function Tangi({ kind, height, className, outline = false, leafOutline = outline, veins = "curved", dots = true, face: faceProp, look: lookProp }, ref) {
-  const { art: tangerines, shape, smallFace: smallFaceLook, face: faceName, mic: micLook } = useTangiLook(faceProp ? { ...lookProp, face: faceProp } : lookProp);
-  const faceLook = FACES[faceName] ?? FACES.today;
-  const figma = tangerines === "figma";
-  const custom = micOnBig({ outline, leafOutline, veins, dots });
-  // The Figma art is her tangerine-style redraw, the release look; the mic one is today's handheld mic or the landing
-  // page's studio mic, its arms and mic fitted onto the big one (Nov 24: it had none).
-  const art = useMemo(() => {
-    const micArt = kind === "mic" ? (micLook in MIC_LOOKS && micLook !== "handheld" ? studioMicArt(micLook) : BIG_MIC) : undefined;
-    const fig = figma ? (figArt(shape, smallFaceLook) as Record<Kind, Art>) : undefined;
-    return fig ? (micArt ? onBig(micArt, fig.big) : fig[kind]) : micArt ? (custom ? onBig(micArt) : micArt) : ART[kind];
-  }, [kind, micLook, figma, shape, smallFaceLook, custom]);
-  const prefix = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const fix = (s: string) => s.replaceAll("__P__", `${prefix}_`);
-
-  const svg = useRef<SVGSVGElement>(null);
-  const body = useRef<SVGGElement>(null);
-  const leaves = useRef<SVGGElement>(null);
-  const prop = useRef<SVGGElement>(null);
-  const back = useRef<SVGGElement>(null);
-  const front = useRef<SVGGElement>(null);
-  const brows = useRef<SVGGElement>(null);
-  const mouth = useRef<SVGGElement>(null);
-  const talk = useRef<SVGGElement>(null);
-  const talkShape = useRef<SVGEllipseElement>(null);
-  const tongue = useRef<SVGEllipseElement>(null);
-  const clipShape = useRef<SVGEllipseElement>(null);
-  const eyeA = useRef<SVGGElement>(null);
-  const eyeB = useRef<SVGGElement>(null);
-  const pupilA = useRef<SVGGElement>(null);
-  const pupilB = useRef<SVGGElement>(null);
-
-  const [mx, my] = art.mouthC;
-  const [cxA, cyA] = art.eyeA.c;
-  const [cxB, cyB] = art.eyeB.c;
-  const [sbx, sby] = art.stemBase;
-  const rx = kind === "big" || kind === "mic" ? 32 : 20;
-  const last = useRef("");
-  const wasOpen = useRef(false);
-
+/** Tangi's drawing on its own (square, `height` wide), moved through the ref. */
+export const TangiRig = forwardRef<Rig, { height: number }>(function TangiRig({ height }, ref) {
+  const box = useRef<HTMLDivElement>(null);
+  const svg = useRef<SVGSVGElement | null>(null);
+  const parts = useRef<{ leaf?: SVGGElement; brows?: SVGGElement; eyes: SVGGElement[]; pupils: SVGGElement[] }>({ eyes: [], pupils: [] });
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    el.innerHTML = TANGI_SVG;
+    svg.current = el.querySelector("svg");
+    const q = (c: string) => [...el.querySelectorAll<SVGGElement>(`.${c}`)];
+    parts.current = { leaf: q("leaf")[0], brows: q("brows")[0], eyes: q("eye"), pupils: q("pupil") };
+    svg.current?.setAttribute("width", String(height));
+    svg.current?.setAttribute("height", String(height));
+  }, [height]);
   useImperativeHandle(ref, () => ({
-    el: svg.current,
-    apply: (p: Pose) => {
-      const { x = 0, y = 0, sx = 1, sy = 1, rot = 0, lookX = 0, lookY = 0, blink = 0, mouth: m = 0, smile = 0, leaf = 0, brow = 0, prop: pr = 0, propX = 0, propY = 0, arms = 1 } = p;
-      body.current?.setAttribute("transform", `translate(${x} ${y}) translate(${art.cx} ${art.bottom}) rotate(${rot}) scale(${sx} ${sy}) translate(${-art.cx} ${-art.bottom})`);
-      leaves.current?.setAttribute("transform", `rotate(${leaf} ${sbx} ${sby})`);
-      if (art.propC) {
-        // ease-out with a tiny overshoot so the mic pops out from behind, and the arms show up quickly
-        const e = arms <= 0 ? 0 : arms >= 1 ? 1 : 1 + 2.2 * Math.pow(arms - 1, 3) + 1.2 * Math.pow(arms - 1, 2);
-        const vis = Math.min(1, arms * 4);
-        const [px, py] = art.propC;
-        const sw = art.propSway ?? 1;
-        prop.current?.setAttribute("transform", `translate(${propX * sw} ${propY * sw + (1 - e) * 60}) translate(${px} ${py}) rotate(${pr * sw}) scale(${0.7 + 0.3 * e}) translate(${-px} ${-py})`);
-        prop.current?.setAttribute("opacity", String(vis));
-        back.current?.setAttribute("opacity", String(vis));
-        front.current?.setAttribute("opacity", String(vis));
+    get el() {
+      return svg.current;
+    },
+    apply(p: Pose) {
+      const { leaf, brows, eyes, pupils } = parts.current;
+      const u = height / 400;
+      if (svg.current) {
+        svg.current.style.transformOrigin = "50% 100%";
+        svg.current.style.transform = `translate(${(p.x ?? 0) * u}px, ${(p.y ?? 0) * u}px) rotate(${p.rot ?? 0}deg) scale(${p.sx ?? 1}, ${p.sy ?? 1})`;
       }
-      brows.current?.setAttribute("transform", `translate(0 ${-brow * 9})`);
-      const k = 1 - blink * 0.93;
-      eyeA.current?.setAttribute("transform", `translate(${cxA} ${cyA}) scale(1 ${k}) translate(${-cxA} ${-cyA})`);
-      eyeB.current?.setAttribute("transform", `translate(${cxB} ${cyB}) scale(1 ${k}) translate(${-cxB} ${-cyB})`);
-      // A glance moves the pupil; with `fit`, it stops before the pupil leaves the white (a rim of RIM stays).
-      const glance = (e: typeof art.eyeA) => {
-        let dx = lookX * 7, dy = lookY * 6;
-        if (e.fit) {
-          const { bc, R, pc, r } = e.fit;
-          const vx = pc[0] - bc[0] + dx, vy = pc[1] - bc[1] + dy;
-          const d = Math.hypot(vx, vy), lim = R - r - RIM;
-          if (d > lim) [dx, dy] = [(vx * lim) / d - (pc[0] - bc[0]), (vy * lim) / d - (pc[1] - bc[1])];
-        }
-        return `translate(${dx} ${dy})`;
-      };
-      pupilA.current?.setAttribute("transform", glance(art.eyeA));
-      pupilB.current?.setAttribute("transform", glance(art.eyeB));
-
-      const r = art.smileRest ?? 0;
-      mouth.current?.setAttribute("transform", `translate(${mx} ${my}) scale(${(1 + 0.4 * smile) / (1 + 0.4 * r)} ${(1 + 0.55 * smile) / (1 + 0.55 * r)}) translate(${-mx} ${-my})`);
-      const key = m.toFixed(3);
-      if (key !== last.current) {
-        last.current = key;
-        // The smile is only ever fully shown or fully hidden (no ghost line); the open mouth starts as a thin
-        // lens as wide as the smile and rounds up into an "o" as it opens.
-        const open = m > (wasOpen.current ? 0.02 : 0.04);
-        wasOpen.current = open;
-        mouth.current?.setAttribute("opacity", open ? "0" : "1");
-        talk.current?.setAttribute("opacity", open ? "1" : "0");
-        if (open) {
-          const big = kind === "big" || kind === "mic";
-          const ry = 3 + m * (big ? 62 : 34);
-          const w = rx * (0.8 + 0.2 * (1 - Math.min(1, m * 1.6)));
-          talkShape.current?.setAttribute("ry", String(ry));
-          talkShape.current?.setAttribute("rx", String(w));
-          talkShape.current?.setAttribute("cy", String(my + ry * 0.3));
-          for (const [k, v] of [["ry", ry], ["rx", w], ["cy", my + ry * 0.3]] as const) clipShape.current?.setAttribute(k, String(v));
-          // the tongue only shows for a properly open mouth, sits at the bottom of it and is clipped to it
-          tongue.current?.setAttribute("rx", String(w * 0.75));
-          tongue.current?.setAttribute("ry", String(ry * 0.5));
-          tongue.current?.setAttribute("cy", String(my + ry * 0.3 + ry * 0.95));
-          tongue.current?.setAttribute("opacity", String(Math.min(1, Math.max(0, (m - 0.3) * 6))));
-        }
-      }
+      // The stem meets the body at (32.4, 11.6).
+      leaf?.setAttribute("transform", `rotate(${p.leaf ?? 0} 32.4 11.6)`);
+      brows?.setAttribute("transform", `translate(0 ${-(p.brow ?? 0) * 2.2})`);
+      const lx = (p.lookX ?? 0) * 1.3;
+      const ly = (p.lookY ?? 0) * 1.1;
+      for (const pu of pupils) pu.setAttribute("transform", `translate(${lx.toFixed(2)} ${ly.toFixed(2)})`);
+      const k = 1 - (p.blink ?? 0) * 0.92;
+      // Each eye closes toward its own middle.
+      eyes.forEach((e, i) => {
+        const cy = i === 0 ? 33.73 : 35.32;
+        e.setAttribute("transform", `translate(0 ${cy}) scale(1 ${k.toFixed(3)}) translate(0 ${-cy})`);
+      });
     },
   }));
-
-  // Calmer faces: the whole face shrinks together around its middle, and bead eyes lose their whites.
-  const fcx = (cxA + cxB) / 2;
-  const fcy = ((cyA + cyB) / 2) * 0.65 + my * 0.35;
-  const faceT = faceLook.scale === 1 ? undefined : `translate(${fcx} ${fcy}) scale(${faceLook.scale}) translate(${-fcx} ${-fcy})`;
-  const beadT = (cx: number, cy: number) => (faceLook.bead ? `translate(${cx} ${cy}) scale(0.6) translate(${-cx} ${-cy})` : undefined);
-
-  const w = (height * art.w) / art.h;
-  return (
-    <svg ref={svg} viewBox={art.viewBox} width={w} height={height} className={className} style={{ overflow: "visible", display: "block" }} fill="none" aria-hidden>
-      <g ref={body}>
-        {art.back && <g ref={back} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.back) }} />}
-        <g dangerouslySetInnerHTML={{ __html: fix((d => (dots ? d : noDots(d)))(outline ? art.body : noOutline(art.body))) }} />
-        <g ref={leaves} dangerouslySetInnerHTML={{ __html: fix(
-              figma
-                ? art.leaves
-                : veins === "straight"
-                ? leafOutline
-                  ? art.leaves
-                  : noLeafOutline(art.leaves)
-                : noVeins(art.leaves) + (veins === "curved" ? curvedVeins(kind.startsWith("small") ? "small" : "big") : "")) }} />
-        <g dangerouslySetInnerHTML={{ __html: fix(art.stem) }} />
-        <g transform={faceT}>
-        <g ref={mouth} dangerouslySetInnerHTML={{ __html: fix(art.mouth) }} />
-        <g ref={talk} opacity="0">
-          <clipPath id={`${prefix}_mclip`}>
-            <ellipse ref={clipShape} cx={mx} cy={my} rx={rx} ry="4" />
-          </clipPath>
-          <ellipse ref={talkShape} cx={mx} cy={my} rx={rx} ry="4" fill={figma ? FIGMA.ink : "#722F00"} />
-          <ellipse ref={tongue} cx={mx} cy={my} rx={rx * 0.55} ry="4" fill="#FF9E5B" clipPath={`url(#${prefix}_mclip)`} />
-        </g>
-        <g ref={brows} dangerouslySetInnerHTML={{ __html: fix(art.brows) }} />
-        <g transform={beadT(cxA, cyA)}>
-          <g ref={eyeA}>
-            {!faceLook.bead && <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeA.ball : noOutline(art.eyeA.ball)) }} />}
-            <g ref={pupilA} dangerouslySetInnerHTML={{ __html: fix(art.eyeA.pupil) }} />
-          </g>
-        </g>
-        <g transform={beadT(cxB, cyB)}>
-          <g ref={eyeB}>
-            {!faceLook.bead && <g dangerouslySetInnerHTML={{ __html: fix(outline ? art.eyeB.ball : noOutline(art.eyeB.ball)) }} />}
-            <g ref={pupilB} dangerouslySetInnerHTML={{ __html: fix(art.eyeB.pupil) }} />
-          </g>
-        </g>
-        </g>
-        {art.front && <g ref={front} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.front) }} />}
-        {art.prop && <g ref={prop} opacity={0} dangerouslySetInnerHTML={{ __html: fix(art.prop) }} />}
-      </g>
-    </svg>
-  );
+  return <div ref={box} aria-hidden style={{ width: height, height, lineHeight: 0 }} />;
 });
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (u: number) => u * u * (3 - 2 * u);
+const bell = (u: number) => Math.sin(clamp(u) * Math.PI);
+const damp = (from: number, to: number, s: number, dt: number) => from + (to - from) * (1 - Math.exp(-dt / s));
+const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function blinker() {
+  const b = { next: 1.4, t0: -9 };
+  return (t: number) => {
+    if (t > b.next) {
+      b.t0 = t;
+      b.next = t + 2.5 + Math.random() * 3.5;
+    }
+    const d = t - b.t0;
+    return d < 0.16 ? Math.sin((d / 0.16) * Math.PI) : 0;
+  };
+}
+
+type Moment = { name: "leaf" | "brow" | "tilt" | "glance" | "nod"; start: number; dur: number; sign: number; gx: number; gy: number };
+const MOMENTS: [Moment["name"], number][] = [
+  ["leaf", 1.6],
+  ["brow", 1.2],
+  ["tilt", 2.2],
+  ["glance", 2.4],
+  ["nod", 1.1],
+];
+
+/**
+ * Tangi, the mascot: one tangerine. At rest it breathes, blinks and looks straight at you; now and then one small move
+ * (a leaf flick, a brow, a tilt, a glance, a nod), never a hop. Its eyes follow the pointer (`followPointer={false}` to
+ * stop that). `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
+ * hidden from screen readers and keeps still with reduced motion.
+ */
+export function Tangi({ height = 120, away = false, followPointer = true, className }: { height?: number; away?: boolean; followPointer?: boolean; className?: string }) {
+  const rig = useRef<Rig>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const pointer = useRef({ x: 0, y: 0, at: -99 });
+
+  useEffect(() => {
+    if (!followPointer) return;
+    const on = (e: PointerEvent) => (pointer.current = { x: e.clientX, y: e.clientY, at: performance.now() / 1000 });
+    window.addEventListener("pointermove", on);
+    return () => window.removeEventListener("pointermove", on);
+  }, [followPointer]);
+
+  useEffect(() => {
+    if (reduced()) {
+      rig.current?.apply({ lookX: 0, lookY: 0.08, smile: 0.45 });
+      return;
+    }
+    const blink = blinker();
+    const f = { lx: 0, ly: 0.08, rot: 0, leaf: 0, brow: 0, y: 0 };
+    let moment: Moment | null = null;
+    let rest = 3 + Math.random() * 3;
+    let last: Moment["name"] | null = null;
+    let prev = performance.now() / 1000;
+    let raf = 0;
+    const loop = (ms: number) => {
+      const t = ms / 1000;
+      const dt = Math.min(0.05, Math.max(0.001, t - prev));
+      prev = t;
+      if (moment && t > moment.start + moment.dur) {
+        moment = null;
+        rest = t + 5 + Math.random() * 4;
+      }
+      if (!moment && t > rest) {
+        const pool = MOMENTS.filter(([n]) => n !== last);
+        const [name, dur] = pool[Math.floor(Math.random() * pool.length)];
+        last = name;
+        moment = { name, start: t, dur, sign: Math.random() < 0.5 ? -1 : 1, gx: (Math.random() * 2 - 1) * 0.8, gy: Math.random() * 0.6 - 0.35 };
+      }
+      const u = moment ? (t - moment.start) / moment.dur : 0;
+      const is = (n: Moment["name"]) => moment?.name === n;
+      // Straight at you, unless glancing away for a moment or the pointer is moving nearby.
+      let lx = 0;
+      let ly = 0.08;
+      if (is("glance") && bell(u) > 0.2) {
+        lx = moment!.gx;
+        ly = moment!.gy;
+      }
+      const p = pointer.current;
+      if (t - p.at < 2.5 && root.current) {
+        const r = root.current.getBoundingClientRect();
+        const dx = p.x - (r.left + r.width / 2);
+        const dy = p.y - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        lx = dx / d;
+        ly = dy / d;
+      }
+      f.lx = damp(f.lx, lx, 0.1, dt);
+      f.ly = damp(f.ly, ly, 0.1, dt);
+      f.rot = damp(f.rot, is("tilt") ? bell(u) * 4 * moment!.sign : 0, 0.12, dt);
+      f.brow = damp(f.brow, is("brow") ? bell(u) * 0.8 : 0, 0.09, dt);
+      f.leaf = is("leaf") ? moment!.sign * 10 * Math.exp(-3 * u) * Math.sin(u * 22) : damp(f.leaf, 0, 0.04, dt);
+      f.y = is("nod") ? Math.abs(Math.sin(u * Math.PI * 2)) * 6 * (1 - u * 0.5) * bell(Math.min(1, u * 1.15)) : damp(f.y, 0, 0.1, dt);
+      const breath = Math.sin(t * 1.2) * 0.7;
+      rig.current?.apply({ y: breath + f.y, sy: 1 + breath * 0.004, rot: f.rot, lookX: f.lx, lookY: f.ly, blink: blink(t), leaf: f.leaf, brow: f.brow, mouth: 0, smile: 0.45 });
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  // Back from the bars: it drops in from a little above.
+  const [back, setBack] = useState(false);
+  const wasAway = useRef(away);
+  useEffect(() => {
+    if (wasAway.current && !away) setBack(true);
+    wasAway.current = away;
+  }, [away]);
+
+  return (
+    <div
+      ref={root}
+      aria-hidden
+      className={[back ? "tg-tangi--back" : "", className ?? ""].join(" ").trim() || undefined}
+      onAnimationEnd={() => setBack(false)}
+      style={{ position: "relative", width: height, height, visibility: away ? "hidden" : "visible" }}
+    >
+      <TangiRig ref={rig} height={height} />
+    </div>
+  );
+}
+
+const T_CROUCH = 0.16;
+const T_AIR = 0.8;
+/** How high it hops before it drops (px), and how much of the jump the hop up takes. */
+const HOP = 28;
+const HOP_PART = 0.28;
+/** Over this part of the fall Tangi melts into the bars' little one. */
+const MELT_FROM = 0.45;
+const MELT_TO = 0.78;
+/** VoiceBars' little Tangi: 20 px wide, about 19 px round, in the middle of its 80 px row. */
+const BAR_W = 20;
+const ROUND = 19;
+const ROW_MID = 40;
+/** How far up the drawing its body's middle sits (from the bottom), and how wide its body is, as shares of its size. */
+const BODY_MID = 0.43;
+const BODY_W = 0.9;
+const SILENT = () => ({ level: 0, spectrum: (n: number) => new Array(n).fill(0) });
+const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+/** Tangi jumping from `from` (where it sat) down into the voice bars drawn in `to`, when recording starts. It crouches,
+ *  rises a little and drops, and on the way down melts into the bars' own little Tangi, landing exactly where that one
+ *  sits. `onLanded` fires at touchdown so the bars can come in. Hide the Tangi at `from` meanwhile (`away`). */
+export function TangiHop({ from, to, height, onLanded }: { from: RefObject<HTMLElement | null>; to: RefObject<HTMLElement | null>; height: number; onLanded: () => void }) {
+  const fly = useRef<HTMLDivElement>(null);
+  const mini = useRef<HTMLDivElement>(null);
+  const rig = useRef<Rig>(null);
+  const miniLink = useRef<VoiceLink>({ x: 0, y: 0, level: 0, ready: false });
+  const width = height;
+  const landed = useRef(onLanded);
+  landed.current = onLanded;
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const o = from.current?.getBoundingClientRect();
+    if (!o || !to.current || reduced()) {
+      landed.current();
+      setDone(true);
+      return;
+    }
+    const cx0 = o.left + o.width / 2;
+    const bottom0 = o.top + o.height;
+    const end = ROUND / (width * BODY_W);
+    const t0 = performance.now();
+    let told = false;
+    let raf = 0;
+    const loop = (ms: number) => {
+      const t = (ms - t0) / 1000;
+      const el = fly.current;
+      const mn = mini.current;
+      const b = to.current?.getBoundingClientRect();
+      if (!el || !mn || !b) return;
+      // The page re-centres as recording starts, so the bars move: aim at where they are now.
+      const cx1 = b.left + b.width / 2;
+      const cy1 = b.top + ROW_MID;
+      let cx = cx0;
+      let s = 1;
+      let sx = 1;
+      let sy = 1;
+      let melt = 0;
+      let cy = bottom0 - BODY_MID * height;
+      if (t < T_CROUCH) {
+        const c = Math.sin((t / T_CROUCH) * Math.PI * 0.5);
+        sy = 1 - 0.16 * c;
+        sx = 1 + 0.09 * c;
+        cy = bottom0 - BODY_MID * height * sy;
+      } else if (t < T_CROUCH + T_AIR) {
+        const u = (t - T_CROUCH) / T_AIR;
+        cx = cx0 + (cx1 - cx0) * easeInOut(u);
+        // A little hop up (slowing at the top), then a drop that speeds up like a real fall.
+        const start = bottom0 - BODY_MID * height;
+        const top = start - HOP;
+        if (u < HOP_PART) {
+          const a = u / HOP_PART;
+          cy = start - HOP * (1 - (1 - a) * (1 - a));
+        } else {
+          const a = (u - HOP_PART) / (1 - HOP_PART);
+          cy = top + (cy1 - top) * a * a;
+        }
+        s = 1 + (end - 1) * easeInOut(u);
+        const st = Math.max(0, 1 - u / HOP_PART);
+        sy = 1 + 0.1 * st;
+        sx = 1 - 0.05 * st;
+        melt = ease(clamp((u - MELT_FROM) / (MELT_TO - MELT_FROM)));
+      } else {
+        cx = cx1;
+        cy = cy1;
+        s = end;
+        melt = 1;
+        if (!told) {
+          told = true;
+          landed.current();
+        }
+        const k = clamp((t - T_CROUCH - T_AIR) / 0.09);
+        mn.style.opacity = String(1 - k);
+        if (k >= 1) return setDone(true);
+      }
+      const bh = BODY_MID * height * s * sy;
+      el.style.transform = `translate(${cx - width / 2}px, ${cy + bh - height}px) scale(${s * sx}, ${s * sy})`;
+      el.style.opacity = String(1 - melt);
+      const k = Math.max(1, (width * BODY_W * s) / ROUND);
+      mn.style.transform = `translate(${cx - BAR_W / 2}px, ${cy - ROW_MID}px) scale(${k * sx}, ${k * sy})`;
+      if (t < T_CROUCH + T_AIR) mn.style.opacity = String(melt);
+      rig.current?.apply({ lookX: 0, lookY: t < T_CROUCH ? 0.7 : 0.4, blink: 0, mouth: 0, smile: t < T_CROUCH ? 0.6 : 1, leaf: t > T_CROUCH ? Math.sin(t * 16) * 7 : 0, brow: 0.5 });
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (done || typeof document === "undefined") return null;
+  return createPortal(
+    <>
+      <div ref={fly} aria-hidden style={{ position: "fixed", left: 0, top: 0, width, height, zIndex: 60, pointerEvents: "none", transformOrigin: "50% 100%" }}>
+        <TangiRig ref={rig} height={height} />
+      </div>
+      <div ref={mini} aria-hidden style={{ position: "fixed", left: 0, top: 0, width: BAR_W, height: ROW_MID * 2, zIndex: 61, pointerEvents: "none", transformOrigin: `${BAR_W / 2}px ${ROW_MID}px`, opacity: 0 }}>
+        <VoiceBars getFrame={SILENT} originRef={to} link={miniLink} settled bars={1} />
+      </div>
+    </>,
+    document.body,
+  );
+}

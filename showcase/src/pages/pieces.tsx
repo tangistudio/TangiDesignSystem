@@ -49,7 +49,7 @@ import {
   StartPill,
   StartPills,
   StoryCard,
-  TangiPair,
+  Tangi,
   ThemeTile,
   ThemeTiles,
   UploadSimple,
@@ -282,7 +282,7 @@ function DemoRail({ look, place, setPlace, tall = true }: { look: RailLook; plac
       value={place}
       onChange={setPlace}
       look={look}
-      logo={<TangiPair only="big" height={40} followPointer={false} />}
+      logo={<Tangi height={40} followPointer={false} />}
       footer={
         <RailButton label="Settings" current={place === "settings"} onClick={() => setPlace("settings")}>
           <Gear size={22} />
@@ -303,7 +303,7 @@ export function RailPage() {
         note="The rail fits four or five places. The sidebar fits more, with longer names."
         use="An app with four or five main places."
         avoid="More places than that. Use the sidebar."
-        code={`<Rail\n  items={[{ id: "speak", label: "Speak", icon: SpeakWave }, …]}\n  value={place}\n  onChange={setPlace}\n  look="peach"\n  logo={<TangiPair only="big" height={40} />}\n  footer={<RailButton label="Settings" onClick={openSettings}><Gear size={22} /></RailButton>}\n/>`}
+        code={`<Rail\n  items={[{ id: "speak", label: "Speak", icon: SpeakWave }, …]}\n  value={place}\n  onChange={setPlace}\n  look="peach"\n  logo={<Tangi height={40} />}\n  footer={<RailButton label="Settings" onClick={openSettings}><Gear size={22} /></RailButton>}\n/>`}
       >
         <div className="flex flex-wrap items-start gap-10">
           <div className="bg-app rounded-2xl">
@@ -449,11 +449,11 @@ export function ScriptPage() {
         note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
         use="A script someone reads out loud."
         avoid="Normal text. Use a card."
-        code={`<StoryCard art={<TangiPair height={90} />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
+        code={`<StoryCard art={<Tangi height={90} />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
       >
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard
-            art={<TangiPair height={90} followPointer={false} />}
+            art={<Tangi height={90} followPointer={false} />}
             action={
               <Button size="icon" variant="ghost" aria-label="Script language" title="Script language">
                 <Translate />
@@ -792,7 +792,7 @@ export function WalkthroughPage() {
       </Example>
       <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud." avoid="Normal text. Use a card.">
         <div className="mx-auto max-w-2xl pt-14">
-          <StoryCard art={<TangiPair height={90} followPointer={false} />}>{STORY}</StoryCard>
+          <StoryCard art={<Tangi height={90} followPointer={false} />}>{STORY}</StoryCard>
         </div>
       </Example>
     </Page>

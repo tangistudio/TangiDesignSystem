@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BlankFlagArt, ClipJarArt, SpeechBubble, TangiPair } from "@tangi/design/react";
+import { BlankFlagArt, ClipJarArt, SpeechBubble, Tangi } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 import { BrandColour } from "./colour";
 
@@ -47,7 +47,7 @@ export function Brand() {
           <Place title="Tangi" note="Says hi and plays.">
             <div className="flex flex-col items-center gap-2">
               <SpeechBubble>Hi!</SpeechBubble>
-              <TangiPair height={72} />
+              <Tangi height={72} />
             </div>
           </Place>
         </div>
