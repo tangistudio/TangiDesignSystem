@@ -17,6 +17,7 @@ const GROUPS: [string, string, string, Style | null][] = [
   ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "rendered"],
   ["Tangi Voice · hero, Blender", "The approved pieces: tangerines, mic, bowl, laptop, desk and wall, each with its shadow.", "tangi-voice/hero-pastel/", "rendered"],
   ["Tangi Studio · site icon", "The peeled tangerine, soft flat.", "tangi-studio/icon/", "soft"],
+  ["Flat · small tangerine and bag", "The small tangerine for any little tangerine that isn't Tangi (hover effects, hopping in a headline), and the paper bag.", "illustrations/flat/", "flat"],
   ["Tangi Studio · flat (old, to replace)", "Flat is only for the Tangis and their friends now. This footer tangerine gets a rendered or soft flat version.", "tangi-studio/flat/", null],
   ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "rendered"],
   ["Tangi Studio · open source", "The open box with a tangerine inside, for \"Build on it\" (Sepi's 6K render, trimmed).", "tangi-studio/open-source/", "rendered"],
@@ -40,7 +41,7 @@ const STYLES: { id: Style; title: string; lines: [string, string]; picture: () =
   { id: "rendered", title: "Rendered", lines: ["Illustrations, scenes and big pictures.", "Made in Blender. The default."], picture: () => sample(pic("hero-pastel/tangerine-a.webp")) },
   { id: "soft", title: "Soft flat", lines: ["Small pictures, app icons and logos.", "Matte, like clay."], picture: () => sample(pic("tangi-studio/icon/tangi-studio-peeled.png")) },
   { id: "drawing", title: "Doodles", lines: ["Empty states, errors and tips.", "Ink lines, one tangerine touch."], picture: () => <ClipJarArt height={80} /> },
-  { id: "flat", title: "Flat", lines: ["Only Tangi and the fruit friends.", "Flat colour, no outlines."], picture: () => <Tangi height={80} followPointer={false} /> },
+  { id: "flat", title: "Flat", lines: ["Tangi, the fruit friends, the small tangerine and the bag.", "Flat colour, no outlines."], picture: () => <Tangi followPointer={false} /> },
 ];
 
 const name = (p: string) => p.slice(p.lastIndexOf("/") + 1).replace(/\.\w+$/, "");

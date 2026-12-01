@@ -3,7 +3,9 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "re
 import { createPortal } from "react-dom";
 import { TANGI_SVG } from "./tangiArt.js";
 import { VoiceBars } from "./VoiceBars.js";
-/** Tangi's drawing on its own (square, `height` wide), moved through the ref. */
+/** Tangi's one size (px). */
+export const TANGI_SIZE = 120;
+/** Tangi's drawing on its own (square, `height` wide, for VoiceBars' little one), moved through the ref. */
 export const TangiRig = forwardRef(function TangiRig({ height }, ref) {
     const box = useRef(null);
     const svg = useRef(null);
@@ -73,10 +75,11 @@ const MOMENTS = [
 /**
  * Tangi, the mascot: one tangerine. At rest it breathes, blinks and looks straight at you; now and then one small move
  * (a leaf flick, a brow, a tilt, a glance, a nod), never a hop. Its eyes follow the pointer (`followPointer={false}` to
- * stop that). `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
+ * stop that). It has one size, 120 px. `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
  * hidden from screen readers and keeps still with reduced motion.
  */
-export function Tangi({ height = 120, away = false, followPointer = true, className }) {
+export function Tangi({ away = false, followPointer = true, className }) {
+    const height = TANGI_SIZE;
     const rig = useRef(null);
     const root = useRef(null);
     const pointer = useRef({ x: 0, y: 0, at: -99 });
@@ -174,7 +177,8 @@ const easeInOut = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) 
 /** Tangi jumping from `from` (where it sat) down into the voice bars drawn in `to`, when recording starts. It crouches,
  *  rises a little and drops, and on the way down melts into the bars' own little Tangi, landing exactly where that one
  *  sits. `onLanded` fires at touchdown so the bars can come in. Hide the Tangi at `from` meanwhile (`away`). */
-export function TangiHop({ from, to, height, onLanded }) {
+export function TangiHop({ from, to, onLanded }) {
+    const height = TANGI_SIZE;
     const fly = useRef(null);
     const mini = useRef(null);
     const rig = useRef(null);

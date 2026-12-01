@@ -47,7 +47,7 @@ export function Brand() {
           <Place title="Tangi" note="Says hi and plays.">
             <div className="flex flex-col items-center gap-2">
               <SpeechBubble>Hi!</SpeechBubble>
-              <Tangi height={72} />
+              <Tangi />
             </div>
           </Place>
         </div>

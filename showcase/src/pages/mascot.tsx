@@ -28,7 +28,7 @@ function Record() {
     <div className="ds-card text-center">
       <div className="ds-card__stage flex h-56 flex-col items-center justify-center gap-3">
         <div ref={top}>
-          <Tangi height={88} away={on} />
+          <Tangi away={on} />
         </div>
         <div ref={bars} className="h-20 w-full">
           {inBars && (
@@ -37,7 +37,7 @@ function Record() {
             </div>
           )}
         </div>
-        {on && !inBars && <TangiHop from={top} to={bars} height={88} onLanded={() => setInBars(true)} />}
+        {on && !inBars && <TangiHop from={top} to={bars} onLanded={() => setInBars(true)} />}
       </div>
       <div className="ds-card__body flex items-center justify-center gap-3 text-sm font-medium">
         Recording
@@ -52,24 +52,12 @@ function Record() {
 
 export function Mascot() {
   return (
-    <Page title="Tangi" intro="One tangerine. It says hi and plays.">
-      <Section title="Tangi">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {([120, 72, 40] as const).map((h) => (
-            <div key={h} className="ds-card text-center">
-              <div className="ds-card__stage flex h-44 items-center justify-center">
-                <Tangi height={h} />
-              </div>
-              <div className="ds-card__body text-sm font-medium">{h} px</div>
-            </div>
-          ))}
-        </div>
-      </Section>
+    <Page title="Tangi" intro="One tangerine, always 120 px. It says hi and plays.">
       <Section title="Moves">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="ds-card text-center">
             <div className="ds-card__stage flex h-56 items-center justify-center">
-              <Tangi height={120} />
+              <Tangi />
             </div>
             <div className="ds-card__body text-sm font-medium">Resting</div>
             <p className="text-ink-dull text-xs">Breathes, blinks, a small move now and then. Eyes follow the pointer.</p>

@@ -19,23 +19,24 @@ export type Pose = {
     mouth?: number;
     smile?: number;
 };
+/** Tangi's one size (px). */
+export declare const TANGI_SIZE = 120;
 /** Moves a drawing of Tangi. Poses are applied directly, so animation loops don't re-render React. */
 export type Rig = {
     apply: (p: Pose) => void;
     el: SVGSVGElement | null;
 };
-/** Tangi's drawing on its own (square, `height` wide), moved through the ref. */
+/** Tangi's drawing on its own (square, `height` wide, for VoiceBars' little one), moved through the ref. */
 export declare const TangiRig: import("react").ForwardRefExoticComponent<{
     height: number;
 } & import("react").RefAttributes<Rig>>;
 /**
  * Tangi, the mascot: one tangerine. At rest it breathes, blinks and looks straight at you; now and then one small move
  * (a leaf flick, a brow, a tilt, a glance, a nod), never a hop. Its eyes follow the pointer (`followPointer={false}` to
- * stop that). `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
+ * stop that). It has one size, 120 px. `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
  * hidden from screen readers and keeps still with reduced motion.
  */
-export declare function Tangi({ height, away, followPointer, className }: {
-    height?: number;
+export declare function Tangi({ away, followPointer, className }: {
     away?: boolean;
     followPointer?: boolean;
     className?: string;
@@ -43,9 +44,8 @@ export declare function Tangi({ height, away, followPointer, className }: {
 /** Tangi jumping from `from` (where it sat) down into the voice bars drawn in `to`, when recording starts. It crouches,
  *  rises a little and drops, and on the way down melts into the bars' own little Tangi, landing exactly where that one
  *  sits. `onLanded` fires at touchdown so the bars can come in. Hide the Tangi at `from` meanwhile (`away`). */
-export declare function TangiHop({ from, to, height, onLanded }: {
+export declare function TangiHop({ from, to, onLanded }: {
     from: RefObject<HTMLElement | null>;
     to: RefObject<HTMLElement | null>;
-    height: number;
     onLanded: () => void;
 }): import("react").ReactPortal | null;

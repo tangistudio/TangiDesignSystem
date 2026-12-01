@@ -1002,7 +1002,7 @@ export function SpeechBubbleExample() {
     <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
       <div className="flex flex-col items-center gap-2">
         <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
-        <Tangi height={60} followPointer={false} />
+        <Tangi followPointer={false} />
       </div>
     </Example>
   );

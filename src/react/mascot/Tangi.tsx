@@ -23,10 +23,12 @@ export type Pose = {
   mouth?: number;
   smile?: number;
 };
+/** Tangi's one size (px). */
+export const TANGI_SIZE = 120;
 /** Moves a drawing of Tangi. Poses are applied directly, so animation loops don't re-render React. */
 export type Rig = { apply: (p: Pose) => void; el: SVGSVGElement | null };
 
-/** Tangi's drawing on its own (square, `height` wide), moved through the ref. */
+/** Tangi's drawing on its own (square, `height` wide, for VoiceBars' little one), moved through the ref. */
 export const TangiRig = forwardRef<Rig, { height: number }>(function TangiRig({ height }, ref) {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement | null>(null);
@@ -99,10 +101,11 @@ const MOMENTS: [Moment["name"], number][] = [
 /**
  * Tangi, the mascot: one tangerine. At rest it breathes, blinks and looks straight at you; now and then one small move
  * (a leaf flick, a brow, a tilt, a glance, a nod), never a hop. Its eyes follow the pointer (`followPointer={false}` to
- * stop that). `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
+ * stop that). It has one size, 120 px. `away` hides it while it's down in the voice bars (see TangiHop); coming back it drops in softly. It's
  * hidden from screen readers and keeps still with reduced motion.
  */
-export function Tangi({ height = 120, away = false, followPointer = true, className }: { height?: number; away?: boolean; followPointer?: boolean; className?: string }) {
+export function Tangi({ away = false, followPointer = true, className }: { away?: boolean; followPointer?: boolean; className?: string }) {
+  const height = TANGI_SIZE;
   const rig = useRef<Rig>(null);
   const root = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0, at: -99 });
@@ -214,7 +217,8 @@ const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u 
 /** Tangi jumping from `from` (where it sat) down into the voice bars drawn in `to`, when recording starts. It crouches,
  *  rises a little and drops, and on the way down melts into the bars' own little Tangi, landing exactly where that one
  *  sits. `onLanded` fires at touchdown so the bars can come in. Hide the Tangi at `from` meanwhile (`away`). */
-export function TangiHop({ from, to, height, onLanded }: { from: RefObject<HTMLElement | null>; to: RefObject<HTMLElement | null>; height: number; onLanded: () => void }) {
+export function TangiHop({ from, to, onLanded }: { from: RefObject<HTMLElement | null>; to: RefObject<HTMLElement | null>; onLanded: () => void }) {
+  const height = TANGI_SIZE;
   const fly = useRef<HTMLDivElement>(null);
   const mini = useRef<HTMLDivElement>(null);
   const rig = useRef<Rig>(null);

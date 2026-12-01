@@ -21,6 +21,6 @@ export * from "./platform.js";
 export * from "./helpers.js";
 export * from "./appFrame.js";
 export * from "./friends.js";
-export { Tangi, TangiHop, TangiRig, type Rig, type Pose } from "./mascot/Tangi.js";
+export { Tangi, TangiHop, TangiRig, TANGI_SIZE, type Rig, type Pose } from "./mascot/Tangi.js";
 export { VoiceBars, type VoiceLink, type VoiceFrame } from "./mascot/VoiceBars.js";
 export { TANGI_SVG, TANGI_COLORS } from "./mascot/tangiArt.js";
