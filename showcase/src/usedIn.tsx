@@ -20,7 +20,8 @@ import {
   StatusBar,
   StatusItem,
   Switch,
-  Tile,
+  ThemeTile,
+  ThemeTiles,
   Toast,
   Tree,
 } from "@tangi/design/react";
@@ -59,7 +60,7 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     label: "Big choices",
     kind: "Buttons",
     classes: ["tile"],
-    preview: <Tile icon={Microphone} label="Record" description="Read it out loud" />,
+    preview: <ThemeTiles className="w-40"><ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected /></ThemeTiles>,
   },
   {
     href: "#/inputs/inputs",

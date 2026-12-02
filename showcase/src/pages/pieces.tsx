@@ -54,6 +54,7 @@ import {
   ThemeTiles,
   UploadSimple,
   VoiceSpark,
+  Table,
   Walkthrough,
   RECORD_TIPS,
   type ColonItem,
@@ -186,55 +187,63 @@ export function PickTilesPage() {
   const [layout, setLayout] = useState<LayoutKind>("side");
   const [mode, setMode] = useState("System");
   const [colour, setColour] = useState("Tangi");
-  return (
-    <Page title="Big choices">
-      <Example
-        title="Theme tiles"
-        note="A tiny window in each theme's colours. The picked one gets the accent ring and a light tick."
-        use="Picking a colour theme in Settings."
-        avoid="Anything that isn't a colour theme."
-      >
-        <ThemeTiles className="max-w-3xl">
+  type Row = { id: string; name: string; line: string; example: ReactNode };
+  const rows: Row[] = [
+    {
+      id: "theme",
+      name: "Theme tiles",
+      line: "Picking a colour theme.",
+      example: (
+        <ThemeTiles className="max-w-2xl">
           {THEMES.map(([name, strong]) => (
             <ThemeTile key={name} name={name} colors={{ strong }} selected={theme === name} onClick={() => setTheme(name)} />
           ))}
         </ThemeTiles>
-      </Example>
-      <Example
-        title="Layout tiles"
-        note="Where the menu sits, drawn small. Every layout shows the same page card."
-        use="Picking where the menu sits, in Settings."
-        avoid="Anything you can't draw. Use a picker."
-      >
-        <BothThemes stack>
-          <LayoutTiles>
-            {(["side", "top", "dock", "floatie"] as const).map((k) => (
-              <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
+      ),
+    },
+    {
+      id: "layout",
+      name: "Layout tiles",
+      line: "Picking where the menu sits.",
+      example: (
+        <LayoutTiles>
+          {(["side", "top", "dock", "floatie"] as const).map((k) => (
+            <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
+          ))}
+        </LayoutTiles>
+      ),
+    },
+    {
+      id: "pills",
+      name: "Choice pills",
+      line: "One choice per step in a first run.",
+      example: (
+        <div className="flex flex-col items-start gap-4">
+          <StartPills label="Pick your theme.">
+            {([["System", Laptop], ["Light", Sun], ["Dark", Moon]] as const).map(([name, I]) => (
+              <StartPill key={name} icon={I} label={name} selected={mode === name} onClick={() => setMode(name)} />
             ))}
-          </LayoutTiles>
-        </BothThemes>
-      </Example>
-      <Example
-        title="Choice pills"
-        note="A row of pills, one picked. Theme shows its icon, colour just its dot."
-        use="One choice per step in a first run, like theme or colours."
-        avoid="Settings. Use the theme and layout tiles there."
-      >
-        <BothThemes stack>
-          <div className="flex flex-col items-center gap-4">
-            <StartPills label="Pick your theme.">
-              {([["System", Laptop], ["Light", Sun], ["Dark", Moon]] as const).map(([name, I]) => (
-                <StartPill key={name} icon={I} label={name} selected={mode === name} onClick={() => setMode(name)} />
-              ))}
-            </StartPills>
-            <StartPills label="Pick your colours.">
-              {THEMES.map(([name, strong]) => (
-                <StartPill key={name} swatch={strong} label={name} hideLabel selected={colour === name} onClick={() => setColour(name)} />
-              ))}
-            </StartPills>
-          </div>
-        </BothThemes>
-      </Example>
+          </StartPills>
+          <StartPills label="Pick your colours.">
+            {THEMES.map(([name, strong]) => (
+              <StartPill key={name} swatch={strong} label={name} hideLabel selected={colour === name} onClick={() => setColour(name)} />
+            ))}
+          </StartPills>
+        </div>
+      ),
+    },
+  ];
+  return (
+    <Page title="Big choices">
+      <Table
+        label="Big choices"
+        rows={rows}
+        rowKey={(r) => r.id}
+        columns={[
+          { key: "kind", label: "Kind", width: 230, render: (r) => <div>{r.name}<div className="text-ink-dull text-xs font-normal">{r.line}</div></div> },
+          { key: "example", label: "Example", render: (r) => <div className="py-3">{r.example}</div> },
+        ]}
+      />
     </Page>
   );
 }
