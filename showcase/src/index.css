@@ -103,24 +103,12 @@
 }
 /* The Tangi pair sits on either side of the title, each holding a token. */
 /* The painted Tangi pair holding tokens, 46px either side of the title. */
-.ds-friend {
-  position: absolute;
-  pointer-events: none;
-}
-.ds-friend--big {
-  top: 53px;
-  right: calc(50% + 336px);
-  height: 160px;
-}
-.ds-friend--small {
-  top: 77px;
-  left: calc(50% + 336px);
-  height: 132px;
-}
-@media (max-width: 1080px) {
-  .ds-friend {
-    display: none;
-  }
+.ds-hero__icon {
+  display: block;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: -32px auto 16px;
 }
 .ds-hero__title {
   position: relative;

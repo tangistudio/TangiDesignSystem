@@ -17,6 +17,7 @@ const FILES = Object.fromEntries(
 const APPS: { name: string; versions: { file: string; label?: string }[] }[] = [
   { name: "Tangi Voice", versions: [{ file: "tangi-voice-finder", label: "Finder and loading" }, { file: "tangi-voice-dock", label: "Dock" }] },
   { name: "Tangi Tweak", versions: [{ file: "tangi-tweak" }] },
+  { name: "Tangi Design System", versions: [{ file: "tangi-design-system" }] },
   { name: "Tangi Downloader", versions: [{ file: "tangi-downloader" }] },
   { name: "Tangi Planner", versions: [{ file: "tangi-planner" }] },
 ];

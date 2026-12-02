@@ -62,8 +62,7 @@ const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")
 );
 import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
-import bigFriend from "../../assets/illustrations/tangi-painted-big.png";
-import smallFriend from "../../assets/illustrations/tangi-painted-small.png";
+import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
 const Icons = lazy(() => import("./pages/icons"));
 
@@ -406,7 +405,7 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
   return (
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
       <a href="#/" className="flex items-center gap-2.5 no-underline">
-        <img src={TANGI} alt="" className="size-8" />
+        <img src={dsIcon} alt="" className="size-8" />
         <span className="text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design System</span>
       </a>
       <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
@@ -562,8 +561,7 @@ function Home() {
   return (
     <div className="mx-auto max-w-6xl px-6 pb-20">
       <section className="ds-hero">
-        <img className="ds-friend ds-friend--big" src={bigFriend} alt="" aria-hidden="true" />
-        <img className="ds-friend ds-friend--small" src={smallFriend} alt="" aria-hidden="true" />
+        <img className="ds-hero__icon" src={dsIcon} alt="" aria-hidden="true" />
         <h1 className="ds-hero__title">
           <span className="text-accent">Tangi</span> Design System
         </h1>
