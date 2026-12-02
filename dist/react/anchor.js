@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Tooltip } from "./tooltip.js";
 import { pushEscape } from "./escape.js";
 /** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
-export const GAP = 8;
+export const GAP = 4;
 export const EDGE = 16;
 const HIDDEN = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
 /**

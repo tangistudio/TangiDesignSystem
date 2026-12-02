@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { cx } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
-const GAP = 8;
+const GAP = 4;
 const EDGE = 16;
 /** Places a floating box next to an anchor: on `side`, lined up at `align`, flipped when it wouldn't fit and kept
  *  16 px inside the window. Measured hidden first, so it never flashes in the wrong spot. */

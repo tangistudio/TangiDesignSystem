@@ -2282,7 +2282,7 @@
   }
   /* Controls are round; a box you write several lines in keeps a soft corner. */
   textarea.tg-input {
-    border-radius: var(--tangi-radius-md);
+    border-radius: var(--tg-textarea-radius, var(--tangi-radius-md));
     min-height: 88px;
     resize: vertical;
     line-height: 1.5;

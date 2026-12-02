@@ -17,7 +17,7 @@ import { cx, type IconLike } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
 
-const GAP = 8;
+const GAP = 4;
 const EDGE = 16;
 
 type Side = "bottom" | "top" | "right" | "left";

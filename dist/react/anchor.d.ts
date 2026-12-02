@@ -1,6 +1,6 @@
 import { type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 /** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
-export declare const GAP = 8;
+export declare const GAP = 4;
 export declare const EDGE = 16;
 /**
  * Where a menu that opens from a trigger goes: below it when it fits, otherwise on the side with more room, capped to
