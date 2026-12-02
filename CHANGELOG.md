@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- `StoryCard` is a plain `app-box` card (was the theme's hover wash), matching Tangi Voice's script screen. No code change.
+
 - Checkboxes are round: `Checkbox` (now 20 px) and `OptionCheck`'s box use the same round tick as `Picked`. No code change; check list rows and option checks in light and dark. Apps' own `<input type="checkbox">` (not `Checkbox`) should switch to `Checkbox`.
 
 - Menus, pickers and popovers open 4 px from what opened them (was 8). Tooltips are unchanged. No code change needed; check a menu or two in each app. Showcase trial: Text fields has a switch for the note box's corner (12 px now, or 24 px like cards); `textarea.tg-input` reads `--tg-textarea-radius` for it.

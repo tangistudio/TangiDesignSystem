@@ -872,13 +872,13 @@
     gap: 12px;
   }
 
-  /* ---------- Story card: a script someone reads aloud ---------- */
+  /* ---------- Story card: a script someone reads aloud. A plain white card, like Tangi Voice's (Dec 2). ---------- */
   .tg-story {
     position: relative;
     box-sizing: border-box;
     padding: 40px 56px 24px;
     border-radius: var(--tangi-radius-card);
-    background-color: var(--tangi-app-hover);
+    background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
     font-size: var(--tangi-text-lg);
     line-height: 1.625;
