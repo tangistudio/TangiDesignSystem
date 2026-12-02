@@ -1058,8 +1058,6 @@ export declare const tokens: {
   "art": {
     "colors": {
       "light": {
-        "art-tangerine-peel": string;
-        "art-tangerine-small-shade": string;
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
         "art-pastels-coral": string;
@@ -1080,7 +1078,6 @@ export declare const tokens: {
         "art-washes-sky": string;
         "art-washes-ink": string;
         "art-folders-paper": string;
-        "art-folders-ink": string;
         "art-folders-shadow": string;
         "art-folders-script-ink": string;
         "art-folders-script-line": string;
@@ -1098,11 +1095,8 @@ export declare const tokens: {
         "art-covers-periwinkle-mist": string;
         "art-covers-apricot-mist": string;
         "art-covers-ice-mist": string;
-        "art-covers-shine": string;
       };
       "dark": {
-        "art-tangerine-peel": string;
-        "art-tangerine-small-shade": string;
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
         "art-pastels-coral": string;
@@ -1123,7 +1117,6 @@ export declare const tokens: {
         "art-washes-sky": string;
         "art-washes-ink": string;
         "art-folders-paper": string;
-        "art-folders-ink": string;
         "art-folders-shadow": string;
         "art-folders-script-ink": string;
         "art-folders-script-line": string;
@@ -1141,18 +1134,9 @@ export declare const tokens: {
         "art-covers-periwinkle-mist": string;
         "art-covers-apricot-mist": string;
         "art-covers-ice-mist": string;
-        "art-covers-shine": string;
       };
     };
     "meta": {
-      "art-tangerine-peel": {
-        "group": string;
-        "use": string;
-      };
-      "art-tangerine-small-shade": {
-        "group": string;
-        "use": string;
-      };
       "art-tangerine-sparkle": {
         "group": string;
         "use": string;
@@ -1233,10 +1217,6 @@ export declare const tokens: {
         "group": string;
         "use": string;
       };
-      "art-folders-ink": {
-        "group": string;
-        "use": string;
-      };
       "art-folders-shadow": {
         "group": string;
         "use": string;
@@ -1253,7 +1233,6 @@ export declare const tokens: {
       "art-folders-play": {
         "group": string;
         "use": string;
-        "ref": string;
       };
       "art-folders-bars": {
         "group": string;
@@ -1305,10 +1284,6 @@ export declare const tokens: {
         "use": string;
       };
       "art-covers-ice-mist": {
-        "group": string;
-        "use": string;
-      };
-      "art-covers-shine": {
         "group": string;
         "use": string;
       };
@@ -1506,8 +1481,6 @@ export declare const tokens: {
 export declare const ART: {
   readonly "colors": {
     readonly "tangerine": {
-      readonly "peel": "#fb7806";
-      readonly "small-shade": "#f58f2f";
       readonly "sparkle": "#8dbe5f";
       readonly "juice": "#ffb066";
     };
@@ -1536,7 +1509,6 @@ export declare const ART: {
     };
     readonly "folders": {
       readonly "paper": "#fff7eb";
-      readonly "ink": "#2a160b";
       readonly "shadow": "#722f00";
       readonly "script-ink": "#8a5a36";
       readonly "script-line": "#e8cfb0";
@@ -1556,7 +1528,6 @@ export declare const ART: {
       readonly "periwinkle-mist": "#eef1fe";
       readonly "apricot-mist": "#fff3e6";
       readonly "ice-mist": "#f0f9fd";
-      readonly "shine": "#ffffff";
     };
   };
   readonly "folderPalettes": {

@@ -1069,8 +1069,6 @@ export const tokens = {
   "art": {
     "colors": {
       "light": {
-        "art-tangerine-peel": "#fb7806",
-        "art-tangerine-small-shade": "#f58f2f",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
         "art-pastels-coral": "#ff9e8a",
@@ -1091,7 +1089,6 @@ export const tokens = {
         "art-washes-sky": "#8ec5f5",
         "art-washes-ink": "#2b1a0e",
         "art-folders-paper": "#fff7eb",
-        "art-folders-ink": "#2a160b",
         "art-folders-shadow": "#722f00",
         "art-folders-script-ink": "#8a5a36",
         "art-folders-script-line": "#e8cfb0",
@@ -1108,12 +1105,9 @@ export const tokens = {
         "art-covers-leaf-mist": "#f5faea",
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
-        "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-shine": "#ffffff"
+        "art-covers-ice-mist": "#f0f9fd"
       },
       "dark": {
-        "art-tangerine-peel": "#fb7806",
-        "art-tangerine-small-shade": "#f58f2f",
         "art-tangerine-sparkle": "#8dbe5f",
         "art-tangerine-juice": "#ffb066",
         "art-pastels-coral": "#ff9e8a",
@@ -1134,7 +1128,6 @@ export const tokens = {
         "art-washes-sky": "#8ec5f5",
         "art-washes-ink": "#2b1a0e",
         "art-folders-paper": "#fff7eb",
-        "art-folders-ink": "#2a160b",
         "art-folders-shadow": "#722f00",
         "art-folders-script-ink": "#8a5a36",
         "art-folders-script-line": "#e8cfb0",
@@ -1151,19 +1144,10 @@ export const tokens = {
         "art-covers-leaf-mist": "#f5faea",
         "art-covers-periwinkle-mist": "#eef1fe",
         "art-covers-apricot-mist": "#fff3e6",
-        "art-covers-ice-mist": "#f0f9fd",
-        "art-covers-shine": "#ffffff"
+        "art-covers-ice-mist": "#f0f9fd"
       }
     },
     "meta": {
-      "art-tangerine-peel": {
-        "group": "tangerine",
-        "use": "The deep peel orange: Peel and Tangerine folders, the Tangerine wash and heart, covers, a folder's play button."
-      },
-      "art-tangerine-small-shade": {
-        "group": "tangerine",
-        "use": "Shading on the classic small tangerine (the hand in Voice's empty Projects drawing)."
-      },
       "art-tangerine-sparkle": {
         "group": "tangerine",
         "use": "Leaf-green stars and confetti in Voice's training finish."
@@ -1244,10 +1228,6 @@ export const tokens = {
         "group": "folders",
         "use": "The script's paper, the play mark and the ink on a deep folder. Also the paper in covers."
       },
-      "art-folders-ink": {
-        "group": "folders",
-        "use": "The ink on a light folder. Also the record and dots on covers."
-      },
       "art-folders-shadow": {
         "group": "folders",
         "use": "What the back and tab are mixed toward, and the soft drop shadows.",
@@ -1263,8 +1243,7 @@ export const tokens = {
       },
       "art-folders-play": {
         "group": "folders",
-        "use": "The voice file's play button.",
-        "ref": "tangerine.peel"
+        "use": "The voice file's play button."
       },
       "art-folders-bars": {
         "group": "folders",
@@ -1318,10 +1297,6 @@ export const tokens = {
       "art-covers-ice-mist": {
         "group": "covers",
         "use": "Ice mist."
-      },
-      "art-covers-shine": {
-        "group": "covers",
-        "use": "The record's shine (at 25%)."
       }
     },
     "groups": {
@@ -2116,8 +2091,6 @@ export const tokens = {
 export const ART = {
   "colors": {
     "tangerine": {
-      "peel": "#fb7806",
-      "small-shade": "#f58f2f",
       "sparkle": "#8dbe5f",
       "juice": "#ffb066"
     },
@@ -2146,7 +2119,6 @@ export const ART = {
     },
     "folders": {
       "paper": "#fff7eb",
-      "ink": "#2a160b",
       "shadow": "#722f00",
       "script-ink": "#8a5a36",
       "script-line": "#e8cfb0",
@@ -2165,8 +2137,7 @@ export const ART = {
       "leaf-mist": "#f5faea",
       "periwinkle-mist": "#eef1fe",
       "apricot-mist": "#fff3e6",
-      "ice-mist": "#f0f9fd",
-      "shine": "#ffffff"
+      "ice-mist": "#f0f9fd"
     }
   },
   "folderPalettes": {

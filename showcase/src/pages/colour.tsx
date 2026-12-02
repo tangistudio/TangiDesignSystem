@@ -195,45 +195,64 @@ const lum = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/** The gradients Tangi Voice uses as AI voice pictures, shown as gradients (their colours are in the list above). */
-function GradientColours() {
+/** Illustration colours by where they're used. Colours that only build the gradients aren't shown flat: the
+ *  gradients show them (tokens keep them for voiceCover). */
+const ART_USES: [string, string[]][] = [
+  ["Making a voice", ["art-tangerine-sparkle", "art-tangerine-juice", "art-ripe-cream", "art-washes-ink"]],
+  [
+    "Folders",
+    ["art-pastels-coral", "art-pastels-peach", "art-pastels-apricot", "art-pastels-marigold", "art-pastels-butter", "art-pastels-pistachio", "art-folders-paper", "art-folders-shadow", "art-folders-script-ink", "art-folders-script-line", "art-folders-play", "art-folders-bars"],
+  ],
+];
+
+/** A gradient tile, the same shape as a colour swatch. Hover shows its name and the copy icon; click copies the name. */
+function CopyGradient({ name, src }: { name: string; src: string }) {
+  const [copied, setCopied] = useState(false);
   return (
-    <Section title="Gradient colours" intro="AI voice pictures.">
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-3">
-        {GRADIENTS.map((g, i) => (
-          <div key={g.name} className="min-w-0">
-            <img src={voiceCover(g.name, i)} alt="" className="border-app-line-soft aspect-square w-full rounded-full border" />
-            <div className="text-ink-dull mt-1 text-center text-xs">{g.name}</div>
-          </div>
-        ))}
-      </div>
-    </Section>
+    <Tooltip label={name} style={{ display: "block" }}>
+      <button
+        type="button"
+        aria-label={`Copy ${name}`}
+        onClick={() => navigator.clipboard?.writeText(name).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
+        className="group relative flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-cover bg-center"
+        style={{ backgroundImage: `url("${src}")`, color: "#2a160b" }}
+      >
+        <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>{copied ? <Check /> : <Copy />}</span>
+      </button>
+    </Tooltip>
   );
 }
 
-/** The art-* colours by artwork, from tokens.art. */
 function IllustrationColours() {
-  const { colors, meta, groups } = tokens.art;
-  const art = colors.light as Record<string, string>;
-  const info = meta as Record<string, { group: string }>;
+  const art = tokens.art.colors.light as Record<string, string>;
+  const row = (title: string, children: ReactNode) => (
+    <div key={title} className="grid grid-cols-[120px_1fr] gap-1.5">
+      <span className="pt-2.5 text-sm font-medium">{title}</span>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-x-1.5 gap-y-2">{children}</div>
+    </div>
+  );
   return (
     <Section title="Illustration colours" intro="For drawings only, never UI.">
       <div className="space-y-3">
-        {Object.keys(groups).map((g) => (
-          <div key={g} className="grid grid-cols-[80px_1fr] gap-1.5">
-            <span className="pt-2.5 text-sm font-medium">{g}</span>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-x-1.5 gap-y-2">
-              {Object.keys(art)
-                .filter((n) => info[n].group === g)
-                .map((n) => (
-                  <div key={n} className="min-w-0">
-                    <CopySwatch name={n} hex={art[n]} dark={lum(art[n]) < 0.35} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />
-                    <div className="text-ink-faint text-tiny mt-0.5 leading-tight break-words">{n.slice(`art-${g}-`.length)}</div>
-                  </div>
-                ))}
+        {ART_USES.map(([title, names]) =>
+          row(
+            title,
+            names.map((n) => (
+              <div key={n} className="min-w-0">
+                <CopySwatch name={n} hex={art[n]} dark={lum(art[n]) < 0.35} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />
+                <div className="text-ink-faint text-tiny mt-0.5 leading-tight break-words">{n.replace(/^art-[a-z]+-/, "")}</div>
+              </div>
+            )),
+          ),
+        )}
+        {row(
+          "AI voices",
+          GRADIENTS.map((g, i) => (
+            <div key={g.name} className="min-w-0">
+              <CopyGradient name={g.name} src={voiceCover(g.name, i)} />
             </div>
-          </div>
-        ))}
+          )),
+        )}
       </div>
     </Section>
   );
@@ -264,7 +283,6 @@ export function Palette() {
       </div>
 
       <IllustrationColours />
-      <GradientColours />
 
       <Section title="Tags" intro="Each colour as a tag, for labels like Done or Today.">
         <BothThemes>
