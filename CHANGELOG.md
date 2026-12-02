@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Tangi Studio's footer tangerine is the rendered `illustrations/tangi-studio/footer/footer-tangerine-15d.webp` (Studio already uses it). The old flat `tangi-studio/flat/tangerine-rising.svg` is removed.
+
 - The design system has its own icon: `assets/app-icons/tangi-design-system.png` (Figma 3080:1177). The showcase uses it in the header, on the home page (replacing the two painted tangerines, now deleted: `illustrations/tangi-painted-{big,small}.png`) and as its tab icon, and App icons lists it.
 
 - Showcase: the Icons search says how many icons it searches ("Search 6,025 icons"), following the In our apps and Line only switches. No change for apps.

@@ -17,10 +17,10 @@ type Kind = Style | "screens";
 const SOURCES: [key: string, kind: Kind][] = [
   ["tangi-voice/hero-pastel/", "rendered"],
   ["tangi-studio/open-source/", "rendered"],
+  ["tangi-studio/footer/", "rendered"],
   ["tangi-studio/icon/", "soft"],
   ["tangi-voice/doodles/", "drawing"],
   ["illustrations/flat/", "flat"],
-  ["tangi-studio/flat/", "flat"],
   ["tangi-voice/how/", "screens"],
 ];
 /** Names that read better than the file name, and a short note where one helps. */
@@ -28,7 +28,7 @@ const NAMES: Record<string, [string, string?]> = {
   "tangerine": ["Small tangerine", "Any tangerine that isn't Tangi."],
   "paper-bag": ["Support bag"],
   "tangi-studio-peeled": ["Tangi Studio icon"],
-  "tangerine-rising": ["Footer tangerine", "Old, to replace."],
+  "footer-tangerine-15d": ["Footer tangerine"],
 };
 
 type Entry = { id: string; name: string; note?: string; style: Kind; url?: string; art?: React.ReactNode; href?: string };
