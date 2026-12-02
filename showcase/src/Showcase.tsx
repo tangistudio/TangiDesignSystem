@@ -404,11 +404,11 @@ function SourceOfTruth() {
 function Header({ route, view, onSearch }: { route: Route; view: View; onSearch: () => void }) {
   return (
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
-      <a href="#/" className="flex items-center gap-2.5 no-underline">
+      <a href="#/" className="flex shrink-0 items-center gap-2.5 no-underline">
         <img src={dsIcon} alt="" className="size-8" />
-        <span className="text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design System</span>
+        <span className="ds-brand text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design System</span>
       </a>
-      <a href="#/changelog" className="ds-version" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
+      <a href="#/changelog" className="ds-version shrink-0" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
         v{tokens.version}
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
@@ -433,9 +433,27 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <span>Search docs…</span>
         <kbd>⌘K</kbd>
       </button>
+      <FontsButton />
       <AuditButton />
       <ThemeButton />
     </header>
+  );
+}
+
+/** Trial: switch the showcase between the system font and Manrope titles with Poppins text (trial-fonts/). */
+const FONTS_KEY = "ds-trial-fonts";
+function FontsButton() {
+  const [on, setOn] = useState(() => localStorage.getItem(FONTS_KEY) === "manrope-poppins");
+  useEffect(() => {
+    if (on) document.documentElement.dataset.trialFonts = "manrope-poppins";
+    else delete document.documentElement.dataset.trialFonts;
+    localStorage.setItem(FONTS_KEY, on ? "manrope-poppins" : "system");
+  }, [on]);
+  return (
+    <button type="button" className="ds-audit-toggle" aria-pressed={on} onClick={() => setOn(!on)} title={on ? "Manrope titles, Poppins text (trial). Click for the system font." : "System font. Click to try Manrope titles and Poppins text."}>
+      <span className="ds-audit-toggle__dot" />
+      Fonts
+    </button>
   );
 }
 

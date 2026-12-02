@@ -1,0 +1,13 @@
+/* Trial (Dec 2): Manrope for titles and Poppins for everything else, like the Tangi Studio and Tangi Voice landing
+   pages. Showcase only, switched with the Fonts button in the header; nothing here ships in @tangi/design. Both SIL OFL. */
+@font-face { font-family: "Trial Manrope"; src: url("./Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Trial Poppins"; src: url("./Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Trial Poppins"; src: url("./Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Trial Poppins"; src: url("./Poppins-SemiBold.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+
+:root[data-trial-fonts="manrope-poppins"] {
+  --tangi-font-sans: "Trial Poppins", "Tangi Shabnam", system-ui, sans-serif;
+}
+:root[data-trial-fonts="manrope-poppins"] :is(h1, h2, h3, .tg-page-title, .tg-section-title, .ds-hero__title, .ds-stats__n, .ds-brand) {
+  font-family: "Trial Manrope", "Tangi Shabnam", system-ui, sans-serif;
+}

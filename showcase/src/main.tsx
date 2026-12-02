@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import "./trial-fonts/trial-fonts.css";
 import { Showcase } from "./Showcase";
 
 createRoot(document.getElementById("root")!).render(
