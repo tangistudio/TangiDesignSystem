@@ -84,23 +84,6 @@ const KINDS: Kind[] = [
   { v: "link", name: "Link", use: "An action in a sentence.", label: "Open settings", icon: null },
   { v: "danger", name: "Danger", use: "Deleting, in a confirm.", label: "Delete", icon: <Trash /> },
 ];
-const kindColumns = [
-  {
-    key: "kind",
-    label: "Kind",
-    width: 230,
-    render: (k: Kind) => (
-      <div>
-        <div>{k.name}</div>
-        <div className="text-ink-dull text-xs font-normal">{k.use}</div>
-      </div>
-    ),
-  },
-  { key: "plain", label: "Plain", width: 200, render: (k: Kind) => <Button variant={k.v}>{k.label}</Button> },
-  { key: "icon", label: "With an icon", width: 220, render: (k: Kind) => k.icon && <Button variant={k.v}>{k.icon} {k.label}</Button> },
-  { key: "off", label: "Disabled", render: (k: Kind) => <Button variant={k.v} disabled>{k.label}</Button> },
-];
-
 const SIZES: { size: "lg" | "md" | "sm" | "xs"; icon: "icon-lg" | "icon" | "icon-sm" | "icon-xs"; label: string; px: number }[] = [
   { size: "lg", icon: "icon-lg", label: "Large", px: 36 },
   { size: "md", icon: "icon", label: "Medium", px: 34 },
@@ -112,20 +95,38 @@ export function Buttons() {
   return (
     <Page title="Buttons">
       <Section title="Kinds">
-        <Table label="Button kinds" columns={kindColumns} rows={KINDS} rowKey={(k) => k.v} />
+        <div className="grid gap-4">
+          {KINDS.map((k) => (
+            <Example key={k.v} title={k.name} use={k.use}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button variant={k.v}>{k.label}</Button>
+                {k.icon && (
+                  <Button variant={k.v}>
+                    {k.icon} {k.label}
+                  </Button>
+                )}
+                <Button variant={k.v} disabled>
+                  {k.label}
+                </Button>
+              </div>
+            </Example>
+          ))}
+        </div>
       </Section>
 
       <Section title="Sizes">
-        <Table
-          label="Button sizes"
-          rows={SIZES}
-          rowKey={(r) => r.size}
-          columns={[
-            { key: "size", label: "Size", width: 230, render: (r) => <div>{r.label}<div className="text-ink-dull text-xs font-normal">{r.px} px</div></div> },
-            { key: "text", label: "With words", width: 200, render: (r) => <Button size={r.size}>{r.label}</Button> },
-            { key: "icon", label: "Icon only", render: (r) => <Button size={r.icon} aria-label="Play"><Play /></Button> },
-          ]}
-        />
+        <Example title="Sizes" use="Large is the default. Smaller ones go in toolbars and rows.">
+          <div className="flex flex-wrap items-center gap-6">
+            {SIZES.map((r) => (
+              <div key={r.size} className="flex items-center gap-2">
+                <Button size={r.size}>{r.label}</Button>
+                <Button size={r.icon} aria-label="Play">
+                  <Play />
+                </Button>
+              </div>
+            ))}
+          </div>
+        </Example>
       </Section>
 
       <Section title="In context">
@@ -206,30 +207,28 @@ export function Buttons() {
 
 export function Cards() {
   return (
-    <Page title="Cards" intro="Panels hold content. Empty states bring the tangerines.">
+    <Page title="Cards">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Panel" code={`<Panel>…</Panel>`}>
+        <Example title="Panel">
           <Panel>
             <h3 className="tg-section-title">This week</h3>
             <p className="text-ink-dull mt-1 text-sm">app-box, 1 px app-line border, 24 px radius, 20 px padding.</p>
           </Panel>
         </Example>
-        <Example title="Feature card" code={`<Card>…</Card>  // Tailwind: brown-card`}>
+        <Example title="Feature card">
           <Card>
             <h3 className="tg-section-title">Made on your Mac</h3>
             <p className="mt-1 text-sm opacity-80">No accounts, no cloud, no tracking.</p>
           </Card>
         </Example>
       </div>
-      <Example title="Page header" code={`<PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button>…</Button>} />`}>
+      <Example title="Page header">
         <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
       </Example>
       <Example
         title="Empty state"
         use="A screen with nothing in it yet."
-        avoid="Errors."
         note="On its own it fills the page's height. Inside a section of a page, use inline. A doodle in art replaces the tangerines; each keeps its own height."
-        code={`<EmptyState title="Start your first project" art={<FolderScriptArt />} action={<Button variant="primary">…</Button>}>…</EmptyState>\n<EmptyState inline art={<ClipJarArt />} title="No clips" />`}
       >
         <div className="grid gap-6 md:grid-cols-2">
           <EmptyState inline art={<ClipJarArt />} title="No clips" />
@@ -260,7 +259,7 @@ function FitExample() {
   const [title, setTitle] = useState("Podcast intro");
   const [name, setName] = useState("Serena");
   return (
-    <Example title="Edit in place" note="Looks like text until you point at it. As wide as its words." use="Renaming a project, a voice or a clip where it's shown." avoid="A form with several fields. Use a field.">
+    <Example title="Edit in place" note="Looks like text until you point at it. As wide as its words." use="Renaming a project, a voice or a clip where it's shown.">
       <div className="grid gap-2">
         <FitInput look="title" aria-label="Project name" className="text-2xl font-bold" value={title} onChange={(e) => setTitle(e.target.value)} />
         <FitInput aria-label="Voice name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -276,7 +275,7 @@ export function Inputs() {
   return (
     <Page title="Text fields">
       <FitExample />
-      <Example title="Field" note="A label above, a hint or an error below." use="Forms: typing a name, picking from a list, a longer note." avoid="Renaming something in place. Use edit in place.">
+      <Example title="Field" note="A label above, a hint or an error below." use="Forms: typing a name, picking from a list, a longer note.">
         <div className="grid max-w-xl gap-4">
           <Field label="Task">
             <Input defaultValue="Polish the end-to-end flow" />
@@ -294,12 +293,12 @@ export function Inputs() {
           </Field>
         </div>
       </Example>
-      <Example title="Search" note="A × clears it while it has text." use="Finding something in a list." avoid="Typing something new. Use a field.">
+      <Example title="Search" note="A × clears it while it has text." use="Finding something in a list.">
         <div className="max-w-sm">
           <SearchField placeholder="Find a task…" />
         </div>
       </Example>
-      <Example title="Checkbox & switch" note="A switch turns a setting on or off. A checkbox ticks an item." use="Switch for settings, checkbox for list items." avoid="A choice that needs a hint. Use an option check.">
+      <Example title="Checkbox & switch" note="A switch turns a setting on or off. A checkbox ticks an item." use="Switch for settings, checkbox for list items.">
         <div className="flex flex-col gap-3 text-sm">
           <label className="flex items-center gap-2">
             <Checkbox defaultChecked /> Give Heidi a shower
@@ -324,7 +323,6 @@ function OptionCheckExample() {
       title="Option check"
       note="A title and a second line for the detail, so the title never wraps."
       use="A choice inside a dialog or panel."
-      avoid="A list of settings. Use a switch."
     >
       <div className="max-w-md">
         <OptionCheck checked={models} onChange={setModels} title="Also remove the voice models" hint="Frees 13.6 GB. They download again if you make a voice later." />
@@ -342,9 +340,6 @@ function VoicePickerExample() {
       title="Picker with groups, pictures and two lines"
       note="Your voices first; the AI voices fold open. Each row has a picture and what it sounds like."
       use="Picking a voice, a person or anything with a face."
-      code={`<Picker label="Voice" value={voice} onChange={setVoice} options={[]}
-  groups={[{ title: "Your voices", options: mine }, { title: "AI voices", options: ai, foldable: true }]}
-  footer={(close) => <button className="tg-picker__action" onClick={close}>New voice</button>} />`}
     >
       <Picker
         label="Voice"
@@ -383,8 +378,6 @@ function ManyPickerExample() {
       title="Pick several"
       note="The same menu, rows and tick as any Picker. Clicking toggles a row and the menu stays open. The trigger sums up the picks."
       use="Several on/off choices in a toolbar (what to leave out of an import)."
-      avoid="One choice. Use the plain Picker."
-      code={`<Picker multiple label="Leave out" title="Leave out" variant="outline" leading={<EyeSlash />}\n  value={left} onChange={setLeft} options={[{ value: "headings", label: "Headings" }, …]} />`}
     >
       <Picker
         multiple
@@ -419,7 +412,6 @@ function FieldPickerExample() {
       title="Field picker and a word before the value"
       note="A full-width row in a form, its menu as wide as it. A quieter word before the value makes a small chip. Both can carry a tooltip."
       use="A choice in a form or a settings column; a compact setting in a row of chips."
-      code={`<Picker variant="field" label="Quality" value={q} onChange={setQ} options={options} tooltip="Bigger models. For 16 GB Macs and up." />\n<Picker size="sm" prefix="Quality" label="Quality" value={q} onChange={setQ} options={options} />`}
     >
       <div className="flex flex-wrap items-center gap-8">
         <div className="w-80">
@@ -437,9 +429,8 @@ function PickerExample() {
   const mics = ["MacBook Pro Microphone", "AirPods Pro"];
   return (
     <Example
-      title="Picker" use="Choosing one of many." avoid="Two or three choices. Use segmented."
+      title="Picker" use="Choosing one of many."
       note="Choose one of many. Use it instead of the browser's select. Outline when it sits straight on the page."
-      code={`<Picker label="Microphone" value={mic} onChange={setMic}\n  options={[{ value: "default", label: "System default" }, …]} />`}
     >
       <div className="flex flex-wrap items-center gap-8">
         <div className="flex items-center gap-3 text-sm">
@@ -479,7 +470,6 @@ function OptionList() {
     <Example
       title="Hover vs selected"
       note="Pointing should never look like choosing."
-      code={`<Option selected={v === voice} onClick={() => setVoice(v)}>{v}</Option>\n// CSS: .tg-option, bg-app-hover / bg-app-selected, <Picked />`}
     >
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <div className="bg-app-box border-app-line rounded-2xl border p-1.5">
@@ -522,16 +512,15 @@ export function Pickers() {
   const [corner, setCorner] = useState("4");
   const [outline, setOutline] = useState("pale");
   return (
-    <Page title="Choices" intro="Choosing a view, a day or one thing from a list.">
+    <Page title="Choices">
       <PickerExample />
       <ManyPickerExample />
       <FieldPickerExample />
       <VoicePickerExample />
       <OptionList />
       <Example
-        title="Segmented control" use="Two to four short choices." avoid="More than four. Use a picker."
+        title="Segmented control" use="Two to four short choices."
         note="A few views of the same content."
-        code={`<Segmented label="View" value={view} onChange={setView} options={[\n  { value: "project", label: "By project", icon: Projects },\n  { value: "day", label: "By day", icon: List },\n  { value: "board", label: "Board", icon: Kanban },\n]} />`}
       >
         <Segmented
           label="View"
@@ -548,7 +537,6 @@ export function Pickers() {
         title="Segmented controls with their labels"
         note="A few settings on one row, each label beside its control."
         use="A tool's look settings."
-        code={`<div className="tg-labelled-row">\n  <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={…} />\n  …\n</div>`}
       >
         <div className="tg-labelled-row">
           <Segmented showLabel label="Shape" value={shape} onChange={setShape} options={[{ value: "tiles", label: "Tiles" }, { value: "original", label: "Original" }]} />
@@ -556,7 +544,7 @@ export function Pickers() {
           <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
         </div>
       </Example>
-      <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted." code={`<DayPicker days={week} value={day} onChange={setDay} today={new Date()} />`}>
+      <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted.">
         <Panel>
           <div className="tg-label mb-2">October 19 – 25</div>
           <div className="mb-1 flex justify-between text-sm">
@@ -569,7 +557,7 @@ export function Pickers() {
           <DayPicker className="mt-4" days={days} value={day} onChange={setDay} today={start} />
         </Panel>
       </Example>
-      <Example title="Select" code={`<Select inline>…</Select>`}>
+      <Example title="Select">
         <Select inline defaultValue="status" aria-label="Group board by">
           <option value="status">By status</option>
           <option value="project">By project</option>
@@ -581,7 +569,7 @@ export function Pickers() {
 
 export function Chips() {
   return (
-    <Page title="Chips & pills" intro="Small words that mark or name things.">
+    <Page title="Chips & pills">
       <Example title="Which one" note="Three kinds, each with one job. Tags and pills share 6 px corners.">
         <div className="grid gap-4 sm:grid-cols-3">
           {(
@@ -599,7 +587,7 @@ export function Chips() {
           ))}
         </div>
       </Example>
-      <Example code={`<Chip icon={Cal} variant="accent">Today</Chip>\n<Chip icon={Cal}>Wed</Chip>\n<Chip tone="purple">Design</Chip>\n<Count>0/7</Count>  <Dot tone="blue" />`}>
+      <Example>
         <div className="flex flex-wrap items-center gap-3">
           <Chip icon={Cal} variant="accent">
             Today
@@ -623,19 +611,14 @@ export function Chips() {
 
 export function ProgressPage() {
   return (
-    <Page title="Progress & sound" intro="A thin bar that always says how far along it is.">
-      <Example
-        use="Anything that takes a while: downloads, making a voice, a week of tasks."
-        avoid="A short wait with no clear end. Use a spinner."
-        code={`<Progress value={0.35} label="Downloading" />            // 35%\n<Progress value={0.6} label="Making your voice" text="About 2 min left" />\n<Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />`}
-      >
+    <Page title="Progress & sound">
+      <Example title="Progress bar" use="Anything that takes a while: downloads, making a voice, a week of tasks.">
         <div className="max-w-md space-y-4">
           <Progress value={0.35} label="Downloading" />
           <Progress value={0.6} label="Making your voice" text="About 2 min left" />
           <Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />
         </div>
       </Example>
-      <p className="text-ink-dull text-sm">The words are needed: the bar's fill is too close to its track to read on its own. Only drop them (text=&#123;null&#125;) when the same number is shown right next to it.</p>
     </Page>
   );
 }
@@ -649,8 +632,8 @@ export function Lists() {
     ["rock", "Find a rock for Heidi's play area", <span key="r">When there's room</span>],
   ];
   return (
-    <Page title="Lists" intro="Rows with a label, an optional control and details on the right.">
-      <Example code={`<List>\n  <ListRow leading={<Checkbox />} meta={<Chip>Tue</Chip>} done={…}>Marinate the chicken</ListRow>\n</List>`}>
+    <Page title="Lists">
+      <Example>
         <Panel>
           <div className="mb-2 flex items-center gap-3">
             <Dot tone="green" />
@@ -692,13 +675,6 @@ function ScriptLinesExample() {
       title="Script lines"
       note="A project's lines, one tight row each. The handle shows on hover; everything else is in ⋯."
       use="Lines someone writes, orders and plays, like a project's script."
-      avoid="Read-only lists. Use a list row."
-      code={`<ScriptLines>
-  <ScriptLine voice={<Picker …/>} onPlay={play} onFeeling={add} onPause={add}
-    onMoveUp={…} onMoveDown={…} onDuplicate={…} onDelete={…}>
-    …text with pills…
-  </ScriptLine>
-</ScriptLines>`}
     >
       <ScriptLines>
         {lines.map((l, i) => (
@@ -725,9 +701,8 @@ function ScriptLinesExample() {
 
 export function BoardPage() {
   return (
-    <Page title="Board" intro="Columns of cards for status or grouping. Cards lift and tilt a little while dragged.">
+    <Page title="Board">
       <Example
-        code={`<Board>\n  <BoardColumn title="Not started" count={19}>\n    <BoardCard>…</BoardCard>\n  </BoardColumn>\n</Board>`}
       >
         <Board>
           <BoardColumn title="Not started" count={2}>
@@ -778,9 +753,8 @@ function Confirms() {
   const close = () => setAsking(null);
   return (
     <Example
-      title="Confirm" use="Before anything that can't be undone." avoid="Things you can undo."
+      title="Confirm" use="Before anything that can't be undone."
       note="Before anything that can't be undone. Two short lines max: what goes, what stays."
-      code={`<ConfirmDialog open={open} title="Delete Pear?" art={<img src={avatar} width={72} />}\n  onConfirm={remove} onClose={close}>\n  <span>This voice and its recording will be deleted.</span>\n  <span>Clips you already made stay in History.</span>\n</ConfirmDialog>`}
     >
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => setAsking("voice")}>
@@ -816,11 +790,10 @@ export function Dialogs() {
   const [open, setOpen] = useState(false);
   const [project, setProject] = useState("excel");
   return (
-    <Page title="Dialogs" intro="Confirm before anything that can't be undone. A task dialog for a focused edit.">
+    <Page title="Dialogs">
       <Confirms />
       <Example
-        title="Edit" use="A focused edit of one thing." avoid="Quick questions. Use confirm."
-        code={`<Dialog open={open} onClose={close} eyebrow="Make a little space" title="A little detail."\n  footer={<>\n    <ConfirmButton className="tg-dialog__start" onConfirm={remove}><Trash /> Delete</ConfirmButton>\n    <Button variant="ghost" onClick={close}>Cancel</Button>\n    <Button variant="primary"><Check /> Save task</Button>\n  </>}>…fields…</Dialog>`}
+        title="Edit" use="A focused edit of one thing."
       >
         <Button variant="primary" onClick={() => setOpen(true)}>
           Open the task dialog
@@ -877,11 +850,9 @@ export function Tooltips() {
     ["Delete", "mod+backspace", <Trash />],
   ];
   return (
-    <Page title="Tooltips" intro="Short labels for icon-only buttons and cut-off text.">
+    <Page title="Tooltips">
       <Example
         use="Icon-only buttons, shortcuts and cut-off text."
-        avoid="Anything people must read."
-        code={`<Tooltip label="Delete" combo="mod+backspace">\n  <Button size="icon" variant="ghost" aria-label="Delete"><Trash /></Button>\n</Tooltip>\n\n// Once near the app root: every title="…" uses it too\n<TitleTips />`}
       >
         <div className="flex gap-1">
           {tools.map(([label, combo, icon]) => (
@@ -902,8 +873,8 @@ export function Tooltips() {
 
 export function Navigation() {
   return (
-    <Page title="Sidebar & rail" intro="Sidebar items: ink-dull at rest, hover and selected from the shared states.">
-      <Example code={`<a className="tg-nav-item" aria-current="page">Speak</a>`}>
+    <Page title="Sidebar & rail">
+      <Example>
         <nav className="bg-sidebar border-sidebar-line w-60 rounded-3xl border p-3">
           <p className="tg-label px-3 pb-2">Tangi Voice</p>
           <a className="tg-nav-item" aria-current="page">
@@ -923,7 +894,7 @@ export function Navigation() {
 
 export function NoticeExample() {
   return (
-    <Example title="Notice" use="A heads-up that stays in place." avoid="Something that just happened. Use a toast." code={`<Notice>The voice engine is off.</Notice>\n<Notice tone="red">Couldn't reach the voice engine.</Notice>`}>
+    <Example title="Notice" use="A heads-up that stays in place.">
       <div className="flex flex-col items-start gap-2">
         <Notice>The voice engine is off.</Notice>
         <Notice tone="red">Couldn't reach the voice engine.</Notice>
@@ -934,7 +905,7 @@ export function NoticeExample() {
 
 export function CopyFieldExample() {
   return (
-    <Example title="Copy field" note="Shows a value with a copy button." use="A path, a link or a key people paste somewhere else." avoid="Something people edit. Use a field.">
+    <Example title="Copy field" note="Shows a value with a copy button." use="A path, a link or a key people paste somewhere else.">
       <CopyField label="path" value="~/Library/Application Support/Tangi Voice" />
     </Example>
   );
@@ -943,7 +914,7 @@ export function CopyFieldExample() {
 export function SliderExample() {
   const [level, setLevel] = useState(40);
   return (
-    <Example title="Slider" note="Drag along a track. The number sits beside it." use="A level or amount where close enough is fine." avoid="An exact number. Use a field.">
+    <Example title="Slider" note="Drag along a track. The number sits beside it." use="A level or amount where close enough is fine.">
       <div className="flex items-center gap-3">
         <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
         <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>
@@ -955,13 +926,13 @@ export function SliderExample() {
 export function SoundExamples() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Example title="Waiting dots" code={`Making your voice<WaveDots />`}>
+      <Example title="Waiting dots">
         <span className="text-ink-dull">
           Making your voice
           <WaveDots />
         </span>
       </Example>
-      <Example title="Waveform" code={`<Waveform playing />`}>
+      <Example title="Waveform">
         <Waveform playing />
       </Example>
     </div>
@@ -970,7 +941,7 @@ export function SoundExamples() {
 
 export function SpeechBubbleExample() {
   return (
-    <Example title="Speech bubble" use="Short mascot asides." avoid="Instructions." code={`<SpeechBubble>Hi! Read the script out loud.</SpeechBubble>`}>
+    <Example title="Speech bubble" use="Short mascot asides.">
       <div className="flex flex-col items-center gap-2">
         <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
         <Tangi height={60} followPointer={false} />
@@ -981,7 +952,7 @@ export function SpeechBubbleExample() {
 
 export function KeysExample() {
   return (
-    <Example title="Key hints" code={`<Keys combo="mod+enter" />`}>
+    <Example title="Key hints">
       <div className="space-y-2 text-sm">
         {[
           ["Generate", "mod+enter"],

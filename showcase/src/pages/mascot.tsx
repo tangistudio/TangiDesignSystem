@@ -75,7 +75,7 @@ export function AvatarKinds() {
   const [playing, setPlaying] = useState(true);
   const pear = AVATARS.find(([n]) => n === "pear")?.[1] ?? "";
   return (
-    <Example title="Avatar" note="A voice's picture: an AI cover, a photo, a fruit friend or an orb. Playing adds the glow." code={`<Avatar kind="fruit" src={pear} size={48} playing />`}>
+    <Example title="Avatar" note="A voice's picture: an AI cover, a photo, a fruit friend or an orb. Playing adds the glow.">
       <div className="flex flex-wrap items-center gap-8 text-sm">
         {(
           [

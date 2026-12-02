@@ -50,7 +50,7 @@ export function ToastsAcrossApps() {
   const rows = TOASTS.filter((t) => app === "all" || t.app === app);
   const empty = APPS.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
-    <Page title="Toasts across apps" intro="Every toast every Tangi app shows, drawn with the system Toast. Pick an app to see only its toasts.">
+    <Page title="Toasts across apps">
       <Segmented
         label="App"
         value={app}
@@ -151,7 +151,6 @@ export function ShortcutsPage() {
     <Page title="Shortcuts">
       <Section
         title="The same in every app"
-        intro="An app that has the thing uses this combo for it. It never uses the combo for anything else."
         actions={
           <Segmented<OS>
             label="Computer"
@@ -181,7 +180,7 @@ export function ShortcutsPage() {
       >
         {open && <Table label="Where it's used" columns={whereColumns} rows={usedBy(open.combo)} rowKey={(s) => `${s.app}|${s.where ?? ""}|${s.action}`} />}
       </Dialog>
-      <Example title="In a tooltip" note="Hover a button: the shortcut shows as flat keycaps after the label." code={`<Tooltip label="Generate" combo="mod+enter">\n  <Button>Generate</Button>\n</Tooltip>`}>
+      <Example title="In a tooltip" note="Hover a button: the shortcut shows as flat keycaps after the label.">
         <div className="flex flex-wrap gap-3">
           <Tooltip label="Generate" combo="mod+enter">
             <Button>Generate</Button>
@@ -232,7 +231,7 @@ export function RightToLeft() {
     return () => style.remove();
   }, []);
   return (
-    <Section title="Right to left" intro="Farsi and Arabic read right to left. English words and numbers inside them don't.">
+    <Section title="Right to left">
       <div className="grid gap-4">
         <Example title="English inside Farsi" note="Each line takes the direction of its first letter. Sizes like 4.5 GB stay in order.">
           <div className="space-y-2 text-base">

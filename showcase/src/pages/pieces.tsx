@@ -54,7 +54,6 @@ import {
   ThemeTiles,
   UploadSimple,
   VoiceSpark,
-  Table,
   Walkthrough,
   RECORD_TIPS,
   type ColonItem,
@@ -87,13 +86,11 @@ function EditablePause() {
 export function PillsPage() {
   const [open, setOpen] = useState<string>();
   return (
-    <Page title="Pills in text" intro="Small labels, in text and around it.">
+    <Page title="Pills in text">
       <Example
         title="Pause and feeling pills"
         note="They sit inside the words as one solid piece, in the theme colour."
         use="A tag inside text, like a pause or a laugh."
-        avoid="A tag outside text. Use a chip."
-        code={`<PausePill seconds={1} onClick={edit} />\n<FeelingPill emoji="😂" word="laugh" onClick={edit} />`}
       >
         <p className="m-0 max-w-2xl text-lg leading-relaxed">
           Welcome back. Today we're looking at three small changes.{" "}
@@ -108,7 +105,6 @@ export function PillsPage() {
       <Example
         title="Pills from HTML strings"
         note="An editor that builds its own HTML (a contenteditable box) gets the same pills from pausePillHtml and feelingPillHtml. Left: the components. Right: the strings. Still pills are for text you can't change; the small pause sits on a clip's wave."
-        code={`el.innerHTML = \`Hi \${pausePillHtml(1)} there \${feelingPillHtml("laugh", "laugh", "😂")}\`;\n<PausePill seconds={0.5} still /> <PausePill seconds={1} small /> <span className="tg-ltr">4.5 GB</span>`}
       >
         <BothThemes>
           <div className="grid gap-3 text-lg sm:grid-cols-2" data-pill-compare>
@@ -131,7 +127,6 @@ export function PillsPage() {
         title="Typing a pause length"
         note="Click the pause: it turns into a small field in the pill's look. Enter or clicking away keeps the length, Esc leaves it as it was. If the field floats over the pill instead, mark the pill data-editing to hide it meanwhile."
         use="Any length, not just the ones in the menu."
-        code={`<PausePill seconds={s} editing={editing} onClick={() => setEditing(true)}\n  onCommit={(s) => (setS(s), setEditing(false))} onCancel={() => setEditing(false)} />\n<PauseLengthField seconds={0.5} small onCommit={…} onCancel={…} />`}
       >
         <BothThemes>
           <EditablePause />
@@ -141,8 +136,6 @@ export function PillsPage() {
         title="Said your way"
         note="A small label in the pause pill's colours, at 12 px, beside a sentence you changed."
         use="Marking a sentence that's read your way."
-        avoid="Tags inside the text. Use a pause or feeling pill."
-        code={`<SaidPill>Said your way</SaidPill>`}
       >
         <BothThemes>
           <p className="m-0 text-base" data-said>
@@ -187,37 +180,23 @@ export function PickTilesPage() {
   const [layout, setLayout] = useState<LayoutKind>("side");
   const [mode, setMode] = useState("System");
   const [colour, setColour] = useState("Tangi");
-  type Row = { id: string; name: string; line: string; example: ReactNode };
-  const rows: Row[] = [
-    {
-      id: "theme",
-      name: "Theme tiles",
-      line: "Picking a colour theme.",
-      example: (
+  return (
+    <Page title="Big choices">
+      <Example title="Theme tiles" use="Picking a colour theme.">
         <ThemeTiles className="max-w-2xl">
           {THEMES.map(([name, strong]) => (
             <ThemeTile key={name} name={name} colors={{ strong }} selected={theme === name} onClick={() => setTheme(name)} />
           ))}
         </ThemeTiles>
-      ),
-    },
-    {
-      id: "layout",
-      name: "Layout tiles",
-      line: "Picking where the menu sits.",
-      example: (
+      </Example>
+      <Example title="Layout tiles" use="Picking where the menu sits.">
         <LayoutTiles>
           {(["side", "top", "dock", "floatie"] as const).map((k) => (
             <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
           ))}
         </LayoutTiles>
-      ),
-    },
-    {
-      id: "pills",
-      name: "Choice pills",
-      line: "One choice per step in a first run.",
-      example: (
+      </Example>
+      <Example title="Choice pills" use="One choice per step in a first run.">
         <div className="flex flex-col items-start gap-4">
           <StartPills label="Pick your theme.">
             {([["System", Laptop], ["Light", Sun], ["Dark", Moon]] as const).map(([name, I]) => (
@@ -230,20 +209,7 @@ export function PickTilesPage() {
             ))}
           </StartPills>
         </div>
-      ),
-    },
-  ];
-  return (
-    <Page title="Big choices">
-      <Table
-        label="Big choices"
-        rows={rows}
-        rowKey={(r) => r.id}
-        columns={[
-          { key: "kind", label: "Kind", width: 230, render: (r) => <div>{r.name}<div className="text-ink-dull text-xs font-normal">{r.line}</div></div> },
-          { key: "example", label: "Example", render: (r) => <div className="py-3">{r.example}</div> },
-        ]}
-      />
+      </Example>
     </Page>
   );
 }
@@ -288,13 +254,11 @@ export function RailPage() {
   const [place, setPlace] = useState("speak");
   const [look, setLook] = useState<RailLook>("peach");
   return (
-    <Page title="Icon rail" intro="The menu down the left, with icons and their names.">
+    <Page title="Icon rail">
       <Example
         title="Rail next to the sidebar"
         note="The rail fits four or five places. The sidebar fits more, with longer names."
         use="An app with four or five main places."
-        avoid="More places than that. Use the sidebar."
-        code={`<Rail\n  items={[{ id: "speak", label: "Speak", icon: SpeakWave }, …]}\n  value={place}\n  onChange={setPlace}\n  look="peach"\n  logo={<img src="/illustrations/flat/tangerine.svg" alt="" width={40} />}\n  footer={<RailButton label="Settings" onClick={openSettings}><Gear size={22} /></RailButton>}\n/>`}
       >
         <div className="flex flex-wrap items-start gap-10">
           <div className="bg-app rounded-2xl">
@@ -319,7 +283,7 @@ export function RailPage() {
           </div>
         </div>
       </Example>
-      <Section title="Every look" intro="Peach is the default. The others come from Tangi Voice's design options.">
+      <Section title="Every look">
         <div className="flex flex-wrap gap-4">
           {LOOKS.map(([id, name]) => (
             <div key={id} className="border-app-line flex flex-col items-center rounded-2xl border pb-3">
@@ -349,13 +313,11 @@ export function AppFramePage() {
   const [place, setPlace] = useState("speak");
   const name = [...FRAME_PLACES, FRAME_SETTINGS].find((p) => p.id === place)?.label;
   return (
-    <Page title="App frame" intro="The whole app around the page: the menu in one of four layouts, and the page beside it.">
+    <Page title="App frame">
       <Example
         title="AppFrame"
         note="The layouts people pick in Settings → Look. The pill slides to the place you pick; the dock tucks to a small tab while you read."
         use="Every Tangi app's main window."
-        avoid="Step flows (first run, recording). They have Home and Back instead."
-        code={`<AppFrame\n  layout={layout}            // "side" | "top" | "dock" | "floatie"\n  places={[{ id: "speak", label: "Speak", icon: SpeakWave, keys: "mod+1" }, …]}\n  current={tab}\n  onGo={setTab}\n  settings={{ id: "settings", label: "Settings", icon: Gear, keys: "mod+," }}\n  logo={<img src={logo} alt="" />}\n  name="Tangi Voice"\n>\n  <h1 className="tg-page-title">Good morning!</h1>\n</AppFrame>`}
       >
         <div className="mb-4">
           <Segmented label="Layout" showLabel options={FRAME_LAYOUTS} value={layout} onChange={setLayout} />
@@ -405,7 +367,6 @@ export function ScriptPage() {
         title="Script box"
         note="A white card with 18 px text and its controls in the footer."
         use="The one place people type what to say."
-        avoid="A short answer. Use an input."
       >
         <ScriptBox
           value={text}
@@ -438,7 +399,6 @@ export function ScriptPage() {
         title="Story card"
         note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
         use="A script someone reads out loud."
-        avoid="Normal text. Use a card."
       >
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard
@@ -457,7 +417,6 @@ export function ScriptPage() {
         title="Recording bars"
         note="Seven tangerine bars move with the mic. Stop recording is the normal primary button."
         use="While the mic is recording."
-        avoid="Playing audio back. Use the waveform."
       >
         <RecordingBars level={level} onCancel={() => setLevel(undefined)} onStop={() => setLevel(undefined)} />
         <div className="mt-6 flex items-center justify-center gap-3 text-sm">
@@ -594,7 +553,6 @@ function FieldPopoverExample() {
       title="Field popover"
       note="A form field that opens any content under it, as wide as the field and capped to the room on its side. Arrow keys move between rows; a row's own delete button doesn't pick it."
       use="A list or form behind one line of a panel: loved sentences, pronunciations."
-      avoid="Picking one of many. Use a picker."
     >
       <div className="grid max-w-xs gap-4" data-field-popover>
         <div>
@@ -674,13 +632,11 @@ export function RichMenusPage() {
   const [model, setModel] = useState("turbo");
   const [lang, setLang] = useState("en");
   return (
-    <Page title="Menus with pictures" intro="Menus with a title and an emoji, icon or picture on each row.">
+    <Page title="Menus with pictures">
       <Example
         title="Feelings menu"
         note="An 18 px emoji on each row. The pick is the picker's tint and tick."
         use="Adding or changing a feeling."
-        avoid="Actions. Use a normal menu."
-        code={`<FeelingsMenu value={feeling} onPick={setFeeling} onRemove={removeFeeling} />`}
       >
         <Stage>
           <FeelingsMenu value={feelingId} onPick={setFeelingId} onRemove={() => setFeelingId("")} />
@@ -690,8 +646,6 @@ export function RichMenusPage() {
         title="Colon menu"
         note="Opens on a colon that starts a word, so 10:30 never opens it."
         use="Quick inserts while typing."
-        avoid="Anything that changes more than the text."
-        code={`<ColonMenu items={matches} active={active} onActive={setActive} onPick={insert} />`}
       >
         <Stage>
           <ColonMenu items={COLON} active={active} onActive={setActive} onPick={() => {}} />
@@ -701,8 +655,6 @@ export function RichMenusPage() {
         title="Quality menu with models"
         note="Each row opens the models it can use. Models free for personal use only carry a small chip."
         use="Picking an option and, one level in, how it's made."
-        avoid="A single list. Use a picker."
-        code={`<QualityMenu\n  options={qualities} value={quality} open={open} onOpen={setOpen}\n  models={modelsFor(open)} model={model} onPickModel={pick}\n  modelsTitle="Models that support feelings"\n/>`}
       >
         <div className="min-h-[480px]">
         <QualityMenu
@@ -725,8 +677,6 @@ export function RichMenusPage() {
         title="Language menu"
         note="Search on top and each language's own name under it."
         use="A long list people search."
-        avoid="A short list. Use a picker."
-        code={`<LanguageMenu languages={languages} value={lang} onPick={setLang} />`}
       >
         <Stage>
           <LanguageMenu languages={LANGUAGES} value={lang} onPick={setLang} placeholder="Find a language (646)" maxHeight={300} />
@@ -744,12 +694,11 @@ export function WalkthroughPage() {
   const [showing, setShowing] = useState(false);
   const [step, setStep] = useState("");
   return (
-    <Page title="Walkthrough" intro="The first-run flow: a way in, a few tips, then the script.">
+    <Page title="Walkthrough">
       <Example
         title="1. Pick a way in"
         note="Start pills for the first step."
         use="A first step with a few ways in."
-        avoid="A normal action. Use a button."
       >
         <StartPills>
           <StartPill icon={Microphone} label="Record" onClick={() => (setStep("Record"), setShowing(true))} />
@@ -762,8 +711,6 @@ export function WalkthroughPage() {
         title="2. Before you start"
         note="Six short tips, each with an ink doodle and one touch in the theme colour, in hand-drawn boxes. Break each tip's lines by hand."
         use="Before a first recording."
-        avoid="Steps people must follow. Put those on the page itself."
-        code={`<Walkthrough tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={start} />\n// your own: { art: <TipDoodle name="friend" />, lines: ["Talk like you're", "telling a friend."] }`}
       >
         <div className="flex justify-center">
           <Walkthrough inline tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(true)} />
@@ -773,7 +720,7 @@ export function WalkthroughPage() {
         </div>
         {showing && <Walkthrough tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(false)} />}
       </Example>
-      <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud." avoid="Normal text. Use a card.">
+      <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud.">
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard art={<Tangi height={90} followPointer={false} />}>{STORY}</StoryCard>
         </div>

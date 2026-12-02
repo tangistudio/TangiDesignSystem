@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: every component page uses one layout: one card per row, 16 px apart, each with a title and one short line saying what it's for. No code snippets, no Use for / Not for, no subtitles under page or section titles. Buttons and Big choices are cards again (not tables). The rule about keeping a progress bar's words moved into GUIDELINES. No change for apps.
+
 - Landing fonts are now Manrope (`font-display`, headlines: Medium 500, 80 px, −0.045em, line height 1.05) and Poppins (`font-landing`, text). Bricolage Grotesque and DM Sans are removed from `assets/fonts`. Handwriting (`font-note`, Pangolin) is unchanged. **Migration:** landing pages drop their own Manrope and Poppins files and `@font-face` rules (and the tangi-exception comments for them) and use `font-display` / `font-landing`.
 
 - Showcase: the home title matches the Tangi Studio and Voice landing headlines (Manrope, 80 px, Medium, −4.5% letter spacing, 1.05 line height); the weight button still tries Semibold and Bold. No change for apps.

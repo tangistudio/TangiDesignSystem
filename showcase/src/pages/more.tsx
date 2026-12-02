@@ -59,11 +59,10 @@ const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 export function Menus() {
   const [said, setSaid] = useState("Nothing yet");
   return (
-    <Page title="Menus & popovers" intro="Menus, right-click menus and popovers. Arrow keys move and Esc closes.">
+    <Page title="Menus & popovers">
       <Example
-        title="Menu" use="Actions on one thing, opened from a button." avoid="Picking one of many. Use a picker."
+        title="Menu" use="Actions on one thing, opened from a button."
         note="40 px rows with 16 px text and an ink wash on hover. Delete rows are red. A row can open a second menu."
-        code={`<Menu label="Voice actions" trigger={<Button size="icon" aria-label="More"><More /></Button>}>\n  <MenuItem icon={PencilSimple} onSelect={rename}>Rename</MenuItem>\n  <MenuSub icon={Copy} label="Use this voice in">…</MenuSub>\n  <MenuSeparator />\n  <MenuItem icon={Trash} danger onSelect={remove}>Delete</MenuItem>\n</Menu>`}
       >
         <div className="flex items-center gap-4">
           <Menu label="Voice actions" trigger={<Button size="icon" aria-label="More" title="More"><More /></Button>}>
@@ -90,7 +89,7 @@ export function Menus() {
         </div>
       </Example>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Example title="Right-click menu" use="The same actions on right click." avoid="The only way to reach an action." code={`<ContextMenu label="Clip" nativeOnSelection menu={<>…MenuItems…</>}>\n  <div>…</div>\n</ContextMenu>`}>
+        <Example title="Right-click menu" use="The same actions on right click.">
           <ContextMenu
             label="Clip actions"
             nativeOnSelection
@@ -115,7 +114,7 @@ export function Menus() {
             </div>
           </ContextMenu>
         </Example>
-        <Example title="Popover" use="A few settings or details." avoid="Actions or a list to pick from." code={`<Popover label="Speed" trigger={<Button>Speed</Button>}>…</Popover>`}>
+        <Example title="Popover" use="A few settings or details.">
           <Popover label="Speed" width={260} trigger={<Button>Speed</Button>}>
             {(close) => (
               <div className="flex flex-col gap-3">
@@ -133,7 +132,7 @@ export function Menus() {
             )}
           </Popover>
         </Example>
-        <Example title="Centred under a picture" use="A menu from something centred on its own (a big picture)." avoid="Pills and buttons in a row: they line up at the start." code={`<Popover align="center" label="Picture" trigger={<button>…picture…</button>}>…</Popover>`}>
+        <Example title="Centred under a picture" use="A menu from something centred on its own (a big picture).">
           <div className="flex justify-center">
             <Popover align="center" label="Picture" width={240} trigger={<button type="button" aria-label="Change picture" className="cursor-pointer rounded-full border-0 bg-transparent p-0"><img src={FRIENDS[4].url} alt="" width={64} height={64} /></button>}>
               <div className="grid grid-cols-4 gap-2">
@@ -156,8 +155,8 @@ export function SettingsPage() {
   const [mode, setMode] = useState<"system" | "light" | "dark">("system");
   const [sounds, setSounds] = useState(true);
   return (
-    <Page title="Settings" intro="Titled groups of rows: a label and one line of hint on the left, the control on the right.">
-      <Example code={`<SettingsGroup title="Look">\n  <SettingsRow label="Ready sound" hint="A little chime when a clip is ready.">\n    <Switch … />\n  </SettingsRow>\n</SettingsGroup>`}>
+    <Page title="Settings">
+      <Example>
         <SettingsGroup title="Look" description="How Tangi looks on this Mac.">
           <SettingsRow label="Mode" hint="Follow your Mac or pick one.">
             <Segmented
@@ -196,9 +195,9 @@ export function TabsPage() {
   const [quality, setQuality] = useState<"faster" | "best" | "studio">("best");
   const [script, setScript] = useState("Hi! It's me.\nThe real me, not my clone… yet.");
   return (
-    <Page title="Tabs, radios & text" intro="Tabs switch views, radios show a few choices, text boxes grow as you type.">
+    <Page title="Tabs, radios & text">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Tabs: line" use="Switching views in a panel or tool." avoid="Choices that change a setting." note="For panels and tools." code={`<Tabs label="Panel" value={tab} onChange={setTab} tabs={[{ value: "log", label: "Log", count: 3 }, …]}>…</Tabs>`}>
+        <Example title="Tabs: line" use="Switching views in a panel or tool." note="For panels and tools.">
           <Tabs
             label="Panel"
             value={tab}
@@ -213,7 +212,7 @@ export function TabsPage() {
             <p className="text-ink-dull m-0 text-sm">The {tab} panel.</p>
           </Tabs>
         </Example>
-        <Example title="Tabs: pill" use="Switching sections of a page." avoid="More than five sections." note="For a page section." code={`<Tabs variant="pill" …/>`}>
+        <Example title="Tabs: pill" use="Switching sections of a page." note="For a page section.">
           <Tabs
             label="Voices"
             variant="pill"
@@ -227,7 +226,7 @@ export function TabsPage() {
             <p className="text-ink-dull m-0 text-sm">{tab2 === "all" ? "Every voice." : "Only yours."}</p>
           </Tabs>
         </Example>
-        <Example title="Radio group" use="Two to five choices that need a hint." avoid="Long lists. Use a picker." note="2 to 5 choices, all visible, each with one line of hint. Arrow keys move." code={`<RadioGroup label="Quality" value={q} onChange={setQ} options={[{ value: "best", label: "Best", hint: "…" }]} />`}>
+        <Example title="Radio group" use="Two to five choices that need a hint." note="2 to 5 choices, all visible, each with one line of hint. Arrow keys move.">
           <RadioGroup
             label="Quality"
             value={quality}
@@ -239,7 +238,7 @@ export function TabsPage() {
             ]}
           />
         </Example>
-        <Example title="Growing text box" note="From 2 lines up to 8, then it scrolls." code={`<GrowTextarea value={v} onChange={…} minRows={2} maxRows={8} />`}>
+        <Example title="Growing text box" note="From 2 lines up to 8, then it scrolls.">
           <GrowTextarea value={script} onChange={(e) => setScript(e.target.value)} minRows={2} maxRows={8} aria-label="Script" />
         </Example>
       </div>
@@ -249,9 +248,9 @@ export function TabsPage() {
 
 export function Loading() {
   return (
-    <Page title="Loading" intro="A spinner for short waits, with words. Skeletons where content is about to appear.">
+    <Page title="Loading">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Spinner" use="Short waits, with words." avoid="Content that is about to appear. Use a skeleton." code={`<Button disabled><Spinner /> Saving…</Button>`}>
+        <Example title="Spinner" use="Short waits, with words.">
           <div className="flex flex-wrap items-center gap-4">
             <Button disabled>
               <Spinner size={16} /> Saving…
@@ -261,7 +260,7 @@ export function Loading() {
             </span>
           </div>
         </Example>
-        <Example title="Skeleton" use="Content that is about to appear." avoid="Waits with no layout yet." note="Match the real layout's sizes." code={`<Skeleton width={40} height={40} round />  <Skeleton width="60%" />`}>
+        <Example title="Skeleton" use="Content that is about to appear." note="Match the real layout's sizes.">
           <div className="flex flex-col gap-4">
             {[0, 1].map((i) => (
               <div key={i} className="flex items-center gap-3">
@@ -317,9 +316,8 @@ const REQUESTS = [
 export function ToolbarsPage() {
   const [on, setOn] = useState(true);
   return (
-    <Page title="Toolbar & status bar" intro="The top and bottom strips of a tool window. Compact, quiet, one main action.">
+    <Page title="Toolbar & status bar">
       <Example
-        code={`<Toolbar label="Editor">\n  <Switch … /> Enabled\n  <ToolbarSpacer />\n  <ToolbarStatus>saved <Check /></ToolbarStatus>\n  <Button size="sm" variant="primary">Save</Button>\n</Toolbar>\n<StatusBar>\n  <StatusItem icon={WarningCircle} tone="error">0</StatusItem>\n</StatusBar>`}
         pad={false}
       >
         <div className="tg-dense">
@@ -363,8 +361,8 @@ export function ToolbarsPage() {
 export function TreePage() {
   const [sel, setSel] = useState("replace");
   return (
-    <Page title="Tree" intro="A file list or outline. Folders open and close; one row is selected; open files get a ×.">
-      <Example code={`<Tree label="Files" nodes={files} selected={id} onSelect={setId} onClose={closeFile} />`}>
+    <Page title="Tree">
+      <Example>
         <div className="bg-sidebar max-w-sm rounded-2xl">
           <Tree label="Files" nodes={FILES} selected={sel} onSelect={setSel} onClose={() => {}} />
         </div>
@@ -379,10 +377,9 @@ export function TablesPage() {
   const [sel, setSel] = useState("a");
   const shown = LOG.filter((e) => lvl === "all" || e.level === lvl);
   return (
-    <Page title="Tables, logs & filters" intro="Compact rows for data. Level tags, search highlights and a filter bar on top.">
+    <Page title="Tables, logs & filters">
       <Example
         title="Log with a filter bar"
-        code={`<FilterBar>\n  <SearchField placeholder="Find…" />\n  <Picker label="Level" … />\n  <Button size="sm" variant="ghost">Clear</Button>\n</FilterBar>\n<LogList entries={entries} query={q} />`}
         pad={false}
       >
         <div className="border-app-line border-b p-3">
@@ -409,7 +406,7 @@ export function TablesPage() {
         <LogList entries={shown} query={q} />
       </Example>
       <div className="mt-4">
-        <Example title="Table" code={`<Table label="Requests" columns={cols} rows={rows} rowKey={(r) => r.id} selected={id} onRowClick={…} />`}>
+        <Example title="Table">
           <Table
             label="Requests"
             rows={REQUESTS}
@@ -426,19 +423,21 @@ export function TablesPage() {
           />
         </Example>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {(["debug", "info", "warn", "error"] as Level[]).map((l) => (
-          <LevelTag key={l} level={l} />
-        ))}
-      </div>
+      <Example title="Level tags" use="How serious a log line is.">
+        <div className="flex flex-wrap gap-2">
+          {(["debug", "info", "warn", "error"] as Level[]).map((l) => (
+            <LevelTag key={l} level={l} />
+          ))}
+        </div>
+      </Example>
     </Page>
   );
 }
 
 export function CodePage() {
   return (
-    <Page title="Code" intro="Tangi's code colours, for snippets and code editors, in light and dark. Monaco: monacoTheme().">
-      <Example code={`<CodeBlock code={source} lineNumbers />\nmonaco.editor.defineTheme("tangi", monacoTheme())`}>
+    <Page title="Code">
+      <Example>
         <CodeBlock code={CODE} lineNumbers />
       </Example>
     </Page>
@@ -447,8 +446,8 @@ export function CodePage() {
 
 export function SplitsPage() {
   return (
-    <Page title="Split panes" intro="Drag the line (or focus it and use the arrow keys) to resize. Nest them for three panes.">
-      <Example code={`<Split defaultSize={240} min={160} max={420}>\n  <Tree … />\n  <Split direction="column" defaultSize={200}>…</Split>\n</Split>`} pad={false}>
+    <Page title="Split panes">
+      <Example pad={false}>
         <Workbench height={360} />
       </Example>
     </Page>
@@ -549,18 +548,20 @@ export function Workbench({ height = 560 }: { height?: number }) {
 
 export function WorkbenchPage() {
   return (
-    <Page title="Workbench" intro="All the tool pieces together, dense, the way Tangi Tweak would use them.">
-      <Workbench />
+    <Page title="Workbench">
+      <Example title="Workbench" use="All the tool pieces together, the way Tangi Tweak uses them." pad={false}>
+        <Workbench />
+      </Example>
     </Page>
   );
 }
 
 export function DensityPage() {
   return (
-    <Page title="Dense" intro='Tool screens are tighter. Put class="tg-dense" on a container; app screens stay roomy.'>
+    <Page title="Dense">
       <div className="grid gap-4 md:grid-cols-2">
         {[false, true].map((dense) => (
-          <Example key={String(dense)} title={dense ? "Dense (tools)" : "Regular (apps)"} code={dense ? `<div className="tg-dense">…</div>` : `…`}>
+          <Example key={String(dense)} title={dense ? "Dense (tools)" : "Regular (apps)"}>
             <div className={dense ? "tg-dense flex flex-col gap-3" : "flex flex-col gap-3"}>
               <div className="flex flex-wrap gap-2">
                 <Button variant="primary">Save</Button>

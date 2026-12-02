@@ -14,11 +14,10 @@ const notify = createNotify(MESSAGES);
 
 export function Toasts() {
   return (
-    <Page title="Toasts" intro="Done and info leave after 4 s, heads-up after 8 s, problems stay.">
+    <Page title="Toasts">
       <Example
         title="Kinds"
         note="An icon only where it helps: none for information, none when the words have an emoji."
-        code={`<Toaster />  // once, near the root\nnotify("freed", "4.5 GB")`}
       >
         <div className="flex flex-col items-start gap-3">
           <Toast kind="success">Freed 4.5 GB</Toast>
@@ -39,11 +38,10 @@ export function Toasts() {
       <Example
         title="Every message in one place"
         note={`Plain and short: what happened and, if needed, the one thing to do. Problems start with "Couldn't …" plus the reason.`}
-        code={`export const MESSAGES = {\n  freed: message("success", "Settings → Free up space", (size: string) => \`Freed \${size}\`, ["4.5 GB"]),\n};\nexport const notify = createNotify(MESSAGES);\n<MessageCatalog messages={MESSAGES} notify={notify} />`}
       >
         <MessageCatalog messages={MESSAGES} notify={notify} />
       </Example>
-      <Example title="Gallery" note="Every message drawn as a real toast, to review the words together." code={`<ToastGallery messages={MESSAGES} />`}>
+      <Example title="Gallery" note="Every message drawn as a real toast, to review the words together.">
         <ToastGallery messages={MESSAGES} />
       </Example>
     </Page>

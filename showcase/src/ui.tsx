@@ -10,7 +10,7 @@ export function Page({ title, intro, children }: { title: string; intro?: ReactN
     <article className="mx-auto max-w-5xl px-10 py-10">
       <h1 className="tg-page-title">{title}</h1>
       {intro && <p className="tg-page-subtitle mt-2 max-w-3xl">{intro}</p>}
-      <div className="mt-10 space-y-12">{children}</div>
+      <div className="ds-page-body mt-10">{children}</div>
     </article>
   );
 }
@@ -50,38 +50,19 @@ export function Code({ children, wrap }: { children: string; wrap?: boolean }) {
   );
 }
 
-/** A live example: the preview on the page background, then the code. */
-export function Example({ title, note, use, avoid, code, children, pad = true }: { title?: string; note?: ReactNode; use?: string; avoid?: string; code?: string; children: ReactNode; pad?: boolean }) {
+/** A live example, the one card every component page uses: a title, one short line saying what it's for, then the
+ *  example. One per row. `use` is that line; `note` is used when there's no `use`. */
+export function Example({ title, note, use, children, pad = true }: { title?: string; note?: ReactNode; use?: string; children: ReactNode; pad?: boolean }) {
+  const line = use ?? note;
   return (
-    <div className="border-app-line overflow-hidden rounded-3xl border">
-      {(title || note || use || avoid) && (
+    <div className="ds-example border-app-line overflow-hidden rounded-3xl border">
+      {(title || line) && (
         <div className="border-app-line border-b px-5 py-3">
           {title && <div className="text-sm font-semibold">{title}</div>}
-          {note && <div className="text-ink-dull text-xs">{note}</div>}
-          {(use || avoid) && (
-            <dl className="mt-1.5 grid grid-cols-[max-content_1fr] gap-x-3 text-xs">
-              {use && (
-                <>
-                  <dt className="text-ink-faint">Use for</dt>
-                  <dd className="text-ink-dull">{use}</dd>
-                </>
-              )}
-              {avoid && (
-                <>
-                  <dt className="text-ink-faint">Not for</dt>
-                  <dd className="text-ink-dull">{avoid}</dd>
-                </>
-              )}
-            </dl>
-          )}
+          {line && <div className="text-ink-dull text-xs">{line}</div>}
         </div>
       )}
       <div className={`ds-demo bg-app ${pad ? "p-6" : ""}`}>{children}</div>
-      {code && (
-        <div className="border-app-line border-t p-3">
-          <Code>{code}</Code>
-        </div>
-      )}
     </div>
   );
 }

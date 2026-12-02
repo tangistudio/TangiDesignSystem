@@ -565,3 +565,32 @@
 .ds-search-button > kbd {
   flex-shrink: 0;
 }
+
+/* Component pages: one example per row, always, so every page has the same layout. */
+.grid:has(> .ds-example),
+.grid:has(> * > .ds-example:only-child) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+.grid > :has(> .ds-example:only-child) {
+  grid-column: auto !important;
+}
+/* A page's body: cards 16 px apart, a section 48 px from what comes before it. */
+.ds-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ds-page-body > section:not(:first-child) {
+  margin-top: 32px;
+}
+.ds-page-body > section + :not(section) {
+  margin-top: 32px;
+}
+section > .grid,
+section > div:not([class]) {
+  row-gap: 16px;
+}
+.ds-page-body > :not(section):has(.ds-example) {
+  margin-top: 0 !important;
+}
