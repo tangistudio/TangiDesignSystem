@@ -119,6 +119,9 @@ export type PickerProps<T extends string> = {
   className?: string;
   /** Menu width in px (a `field` menu is as wide as the field). */
   menuWidth?: number;
+  /** The picked option's avatar sits on the pill's left end, a little tilted and peeking out over the top, so the pill
+   *  keeps the height of the buttons beside it (Tangi Voice's voice picker). For an outline or secondary pill. */
+  peek?: boolean;
   /** A small title on top of the rows ("Your voices"). */
   title?: ReactNode;
   /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
@@ -142,6 +145,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
     tooltip,
     disabled,
     disabledReason,
+    peek,
   } = props;
   const picked: T[] = props.multiple ? props.value : [props.value];
   const isPicked = (v: T) => picked.includes(v);
@@ -200,14 +204,29 @@ export function Picker<T extends string>(props: PickerProps<T>) {
           prefix={prefix}
           open={open}
           disabled={disabled}
-          className={className}
+          className={cx(peek && !!current?.avatar && "tg-picker--peek", className)}
           aria-label={`${label}: ${typeof shown === "string" ? shown : ""}`}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           onClick={() => setOpen((o) => !o)}
           onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), setOpen(true))}
-          leading={leading ?? (current?.avatar ? typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span> : current?.icon)}
+          leading={
+            leading ??
+            (peek && current?.avatar ? (
+              <span className="tg-picker__peek" aria-hidden>
+                {typeof current.avatar === "string" ? <img className="tg-picker__avatar" src={current.avatar} alt="" /> : current.avatar}
+              </span>
+            ) : current?.avatar ? (
+              typeof current.avatar === "string" ? (
+                <img className="tg-picker__avatar" src={current.avatar} alt="" />
+              ) : (
+                <span className="tg-picker__avatar tg-picker__avatar--node">{current.avatar}</span>
+              )
+            ) : (
+              current?.icon
+            ))
+          }
           value={shown}
         />,
         disabled && disabledReason ? disabledReason : tooltip,

@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
+import { Avatar, FRIENDS, voiceCover, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
-const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
-  .map(([path, url]) => [path.split("/").pop()!.replace(".svg", ""), url] as const)
-  .filter(([name]) => !/^(opening-|review-|tangi-pair)/.test(name));
 
 /** Recording, on a loop: Tangi hops into the voice bars, which move with a pretend voice, then comes back. */
 function Record() {
@@ -67,13 +64,13 @@ export function Mascot() {
   );
 }
 
-const COVER = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4bd99"/><stop offset="1" stop-color="#aa8dde"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="22" cy="24" r="10" fill="#fff" opacity=".35"/></svg>')}`;
 const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f6eadf"/><circle cx="32" cy="26" r="11" fill="#b49886"/><rect x="14" y="40" width="36" height="24" rx="12" fill="#b49886"/></svg>')}`;
 
 /** The Avatar component's kinds, shown on Content → Lists. */
 export function AvatarKinds() {
   const [playing, setPlaying] = useState(true);
-  const pear = AVATARS.find(([n]) => n === "pear")?.[1] ?? "";
+  const pear = FRIENDS.find((f) => f.id === "berry")!.url;
+  const COVER = voiceCover("serena", 4);
   return (
     <Example title="Avatar" note="A voice's picture: an AI cover, a photo, a fruit friend or an orb. Playing adds the glow.">
       <div className="flex flex-wrap items-center gap-8 text-sm">

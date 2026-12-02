@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- New: `Picker peek` (the picked avatar tilted and peeking over the pill, from Tangi Voice's voice picker), `voiceCover(id, index)` and `GRADIENTS` (the nine AI voice gradients, shown on Palette → Gradient colours). **Migration (Voice):** replace the hand-made peeking span in `VoicePicker.tsx` with `peek`, and `theme/covers.ts`'s drawing with `voiceCover`. Showcase examples use only the friends and gradients the apps have.
+
 - `Picker`: when some rows have an icon, a row without one keeps an empty icon space, so every label lines up (menus already did). No code change.
 
 - Showcase: examples moved to where they belong. Text fields: edit in place, field, search, growing text box, script box, copy field. Choices: checkbox and switch, option check and slider join the pickers. Story card moved to Cards; recording bars to Progress & sound. No change for apps.

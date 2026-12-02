@@ -47,6 +47,9 @@ import {
   Sun,
   Moon,
   Picker,
+  Avatar,
+  FRIENDS,
+  voiceCover,
   ScriptLine,
   ScriptLines,
   Tooltip,
@@ -341,7 +344,7 @@ export function OptionCheckExample() {
   );
 }
 
-const AV = (n: string) => new URL(`../../../assets/avatars/${n}.svg`, import.meta.url).href;
+const friend = (id: string) => FRIENDS.find((f) => f.id === id)!.url;
 
 function VoicePickerExample() {
   const [voice, setVoice] = useState("serena");
@@ -357,17 +360,18 @@ function VoicePickerExample() {
         onChange={setVoice}
         align="start"
         variant="outline"
+        peek
         menuWidth={320}
         options={[]}
         groups={[
-          { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: AV("tangerine-cool"), description: "Recorded Nov 12 · English" }] },
+          { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: <Avatar kind="fruit" src={friend("tangi")} size={32} />, description: "Recorded Nov 12 · English" }] },
           {
             title: "AI voices",
             foldable: true,
             options: [
-              { value: "pear", label: "Ryan", avatar: AV("pear"), description: "Dynamic, with real rhythm · English" },
-              { value: "plum", label: "Aiden", avatar: AV("plum"), description: "Sunny and clear · American English" },
-              { value: "quiet", label: "Hum", avatar: <span style={{ display: "block", width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#f4bd99,#aa8dde)" }} />, description: "Made from a silent recording", disabled: true, disabledReason: "This recording was silent. Record it again.", trailing: <WarningCircle style={{ color: "var(--tangi-status-error)" }} /> },
+              { value: "ryan", label: "Ryan", avatar: <Avatar kind="cover" src={voiceCover("ryan", 0)} size={32} />, description: "Dynamic, with real rhythm · English" },
+              { value: "aiden", label: "Aiden", avatar: <Avatar kind="cover" src={voiceCover("aiden", 1)} size={32} />, description: "Sunny and clear · American English" },
+              { value: "hum", label: "Hum", avatar: <Avatar kind="fruit" src={friend("berry")} size={32} muted />, description: "Made from a silent recording", disabled: true, disabledReason: "This recording was silent. Record it again.", trailing: <WarningCircle style={{ color: "var(--tangi-status-error)" }} /> },
             ],
           },
         ]}
@@ -671,8 +675,8 @@ export function Lists() {
 /** Project lines from Tangi Voice (One menu): drag by the handle on the left, everything else in ⋯. */
 function ScriptLinesExample() {
   const voices = [
-    { value: "ryan", label: "Ryan", avatar: AV("pear") },
-    { value: "aiden", label: "Aiden", avatar: AV("apple") },
+    { value: "ryan", label: "Ryan", avatar: voiceCover("ryan", 0) },
+    { value: "aiden", label: "Aiden", avatar: voiceCover("aiden", 1) },
   ];
   const [lines, setLines] = useState([
     { id: "a", voice: "ryan", text: <>Good morning and welcome back to the show. <FeelingPill emoji="😂" word="laugh" /> It's been quite a week.</> },

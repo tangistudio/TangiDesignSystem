@@ -1,6 +1,6 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type ReactNode } from "react";
-import { Check, Chip, Copy, LayoutTile, StartPill, StartPills, Switch, ThemeTile, Tooltip, type Tone } from "@tangi/design/react";
+import { Check, Chip, Copy, GRADIENTS, voiceCover, LayoutTile, StartPill, StartPills, Switch, ThemeTile, Tooltip, type Tone } from "@tangi/design/react";
 import { BothThemes, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
@@ -195,6 +195,22 @@ const lum = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
+/** The gradients Tangi Voice uses as AI voice pictures, shown as gradients (their colours are in the list above). */
+function GradientColours() {
+  return (
+    <Section title="Gradient colours" intro="AI voice pictures.">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-3">
+        {GRADIENTS.map((g, i) => (
+          <div key={g.name} className="min-w-0">
+            <img src={voiceCover(g.name, i)} alt="" className="border-app-line-soft aspect-square w-full rounded-full border" />
+            <div className="text-ink-dull mt-1 text-center text-xs">{g.name}</div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 /** The art-* colours by artwork, from tokens.art. */
 function IllustrationColours() {
   const { colors, meta, groups } = tokens.art;
@@ -248,6 +264,7 @@ export function Palette() {
       </div>
 
       <IllustrationColours />
+      <GradientColours />
 
       <Section title="Tags" intro="Each colour as a tag, for labels like Done or Today.">
         <BothThemes>

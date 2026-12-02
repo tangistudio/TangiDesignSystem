@@ -85,6 +85,9 @@ export type PickerProps<T extends string> = {
     className?: string;
     /** Menu width in px (a `field` menu is as wide as the field). */
     menuWidth?: number;
+    /** The picked option's avatar sits on the pill's left end, a little tilted and peeking out over the top, so the pill
+     *  keeps the height of the buttons beside it (Tangi Voice's voice picker). For an outline or secondary pill. */
+    peek?: boolean;
     /** A small title on top of the rows ("Your voices"). */
     title?: ReactNode;
     /** One extra action under the rows, after a divider (e.g. "Show mic names"). Gets a function that closes the menu. */
