@@ -16,7 +16,6 @@ import {
   Chip,
   ConfirmButton,
   Count,
-  DayPicker,
   Dialog,
   Dot,
   EmptyState,
@@ -34,7 +33,6 @@ import {
   Progress,
   SearchField,
   Segmented,
-  Select,
   SpeechBubble,
   Switch,
   Tangi,
@@ -515,13 +513,6 @@ function OptionList() {
 
 export function Pickers() {
   const [view, setView] = useState<"project" | "day" | "board">("project");
-  const start = new Date(2026, 9, 19);
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(start);
-    d.setDate(start.getDate() + i);
-    return { date: d, dots: [3, 3, 3, 2, 2, 0, 0][i], caption: i === 0 ? "Today" : i > 4 ? "Breathe" : `${[3, 3, 3, 2, 2][i]} tasks` };
-  });
-  const [day, setDay] = useState<Date>(start);
   const [shape, setShape] = useState("tiles");
   const [corner, setCorner] = useState("4");
   const [outline, setOutline] = useState("pale");
@@ -557,25 +548,6 @@ export function Pickers() {
           <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={["0", "4", "8", "16"].map((v) => ({ value: v, label: v }))} />
           <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
         </div>
-      </Example>
-      <Example title="Day picker" note="A week to pick from: today is tangerine, the picked day is tinted.">
-        <Panel>
-          <div className="tg-label mb-2">October 19 – 25</div>
-          <div className="mb-1 flex justify-between text-sm">
-            <span className="text-ink-dull">
-              <b className="text-accent">1</b> of 20 tasks complete
-            </span>
-            <span className="text-ink-dull">5%</span>
-          </div>
-          <Progress value={0.05} label="Week progress" text={null} />
-          <DayPicker className="mt-4" days={days} value={day} onChange={setDay} today={start} />
-        </Panel>
-      </Example>
-      <Example title="Select">
-        <Select inline defaultValue="status" aria-label="Group board by">
-          <option value="status">By status</option>
-          <option value="project">By project</option>
-        </Select>
       </Example>
     </Page>
   );

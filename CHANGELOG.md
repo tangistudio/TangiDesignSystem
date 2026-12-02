@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Choices no longer shows the Day picker and Select examples. No change for apps.
+
 - Menus, pickers and popovers close when the page behind them scrolls, so they never float away from what opened them. Scrolling inside one still works. No code change.
 
 - Illustration colours trimmed to what's drawn today: removed `art-tangerine-peel`, `art-tangerine-small-shade` (the old two-tangerine art), `art-folders-ink` and `art-covers-shine` (old covers). `art-folders-play` keeps its orange. **Migration:** stop using those four. Showcase: Palette groups illustration colours by use (Making a voice, Folders) and shows the AI voice gradients as gradient tiles with their names on hover; the colours that only build gradients aren't listed flat.
