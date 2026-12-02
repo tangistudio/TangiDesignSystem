@@ -26,38 +26,39 @@ function Record() {
   const stop = () => (setOn(false), setInBars(false));
   return (
     <div className="ds-card text-center">
-      <div className="ds-card__stage flex h-56 flex-col items-center justify-center gap-3">
+      <div className="ds-card__stage relative flex h-56 items-center justify-center">
         <div ref={top}>
-          <Tangi away={on} />
+          <Tangi height={SIZE} away={on} />
         </div>
-        <div ref={bars} className="h-20 w-full">
+        <div ref={bars} className="absolute inset-x-0 bottom-3 h-16">
           {inBars && (
             <div className="tg-bars-in">
               <VoiceBars getFrame={frame} originRef={top} link={link} settled />
             </div>
           )}
         </div>
-        {on && !inBars && <TangiHop from={top} to={bars} onLanded={() => setInBars(true)} />}
-      </div>
-      <div className="ds-card__body flex items-center justify-center gap-3 text-sm font-medium">
-        Recording
-        <Button size="sm" variant={on ? "primary" : "secondary"} onClick={() => (on ? stop() : setOn(true))}>
+        {on && !inBars && <TangiHop from={top} to={bars} height={SIZE} onLanded={() => setInBars(true)} />}
+        <Button size="xs" variant={on ? "primary" : "secondary"} className="absolute top-3 right-3" onClick={() => (on ? stop() : setOn(true))}>
           {on ? "Stop" : "Record"}
         </Button>
       </div>
+      <div className="ds-card__body text-sm font-medium">Recording</div>
       <p className="text-ink-dull text-xs">Tangi hops into the voice bars and comes back when you stop.</p>
     </div>
   );
 }
 
+/** The size Tangi is shown at on this page. Tangi has no set size; each place picks its own. */
+const SIZE = 84;
+
 export function Mascot() {
   return (
-    <Page title="Tangi" intro="One tangerine, always 120 px. It says hi and plays.">
+    <Page title="Tangi">
       <Section title="Moves">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="ds-card text-center">
             <div className="ds-card__stage flex h-56 items-center justify-center">
-              <Tangi />
+              <Tangi height={SIZE} />
             </div>
             <div className="ds-card__body text-sm font-medium">Resting</div>
             <p className="text-ink-dull text-xs">Breathes, blinks, a small move now and then. Eyes follow the pointer.</p>

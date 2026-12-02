@@ -449,11 +449,11 @@ export function ScriptPage() {
         note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
         use="A script someone reads out loud."
         avoid="Normal text. Use a card."
-        code={`<StoryCard art={<Tangi />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
+        code={`<StoryCard art={<Tangi height={90} />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
       >
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard
-            art={<Tangi followPointer={false} />}
+            art={<Tangi height={90} followPointer={false} />}
             action={
               <Button size="icon" variant="ghost" aria-label="Script language" title="Script language">
                 <Translate />
@@ -792,7 +792,7 @@ export function WalkthroughPage() {
       </Example>
       <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud." avoid="Normal text. Use a card.">
         <div className="mx-auto max-w-2xl pt-14">
-          <StoryCard art={<Tangi followPointer={false} />}>{STORY}</StoryCard>
+          <StoryCard art={<Tangi height={90} followPointer={false} />}>{STORY}</StoryCard>
         </div>
       </Example>
     </Page>
