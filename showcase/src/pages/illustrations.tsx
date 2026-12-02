@@ -90,7 +90,10 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
 export function Illustrations() {
   const used = new Set<string>();
   const [view, setView] = useState<{ items: Item[]; at: number }>();
-  const [filter, setFilter] = useState<Style | "all">("all");
+  const [filter, setFilter] = useState<Style | "all">(() => {
+    const asked = location.hash.split("/")[3] as Style | undefined;
+    return asked && STYLES.some((st) => st.id === asked) ? asked : "all";
+  });
   return (
     <Page title="Illustrations">
       <Section

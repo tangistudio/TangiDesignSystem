@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
-import { BlankFlagArt, Chip, ClipJarArt, SpeechBubble, Tangi } from "@tangi/design/react";
+import { Chip, ClipJarArt, Tangi } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 import { BrandColour } from "./colour";
 
 /** Decided Nov 24, after GitHub's brand toolkit: the tangerine on the outside, Tangi inside. GUIDELINES §7. */
-function Place({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+function Place({ title, note, href, children }: { title: string; note: string; href: string; children: ReactNode }) {
   return (
-    <div className="ds-card text-center">
+    <a href={href} className="ds-card ds-card--open text-center no-underline" style={{ color: "inherit" }}>
       <div className="ds-card__stage h-44 place-items-center">
         <div className="flex items-center justify-center gap-6">{children}</div>
       </div>
       <div className="ds-card__body text-sm font-medium">{title}</div>
       <p className="text-ink-dull text-xs">{note}</p>
-    </div>
+    </a>
   );
 }
 
@@ -26,6 +26,9 @@ function Logo({ height }: { height: number }) {
     </div>
   );
 }
+
+/** How tall each picture looks, so the four sit level (Tangi is always 120 and fills nearly all of it). */
+const ART = 118;
 
 export function Brand() {
   return (
@@ -41,23 +44,17 @@ export function Brand() {
       <BrandColour />
       <Section title="Where Tangi lives">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Place title="Logo and app icons" note="Soft flat tangerine, no face.">
-            <img src="/illustrations/tangi-studio/icon/tangi-studio-peeled.png" alt="" style={{ height: 96 }} />
+          <Place title="Logo and app icons" note="Soft flat tangerine, no face." href="#/icons/app-icons">
+            <img src="/illustrations/tangi-studio/icon/tangi-studio-peeled.png" alt="" style={{ height: ART / 0.94 }} />
           </Place>
-          <Place title="Doodles" note="Empty states and little touches.">
-            <span className="flex h-20 items-end gap-5 [&_svg]:h-full [&_svg]:w-auto">
-              <ClipJarArt />
-              <BlankFlagArt />
-            </span>
+          <Place title="Doodles" note="Empty states and little touches." href="#/illustrations/illustrations/drawing">
+            <ClipJarArt height={ART} />
           </Place>
-          <Place title="Rendered" note="The main pictures, made in Blender.">
-            <img src="/illustrations/tangi-voice/hero-pastel/tangerine-a.webp" alt="" style={{ height: 110 }} />
+          <Place title="Rendered" note="Big pictures, made in Blender." href="#/illustrations/illustrations/rendered">
+            <img src="/illustrations/tangi-voice/hero-pastel/tangerine-a.webp" alt="" style={{ height: ART }} />
           </Place>
-          <Place title="Tangi" note="Says hi and plays.">
-            <div className="flex flex-col items-center gap-2">
-              <SpeechBubble>Hi!</SpeechBubble>
-              <Tangi />
-            </div>
+          <Place title="Tangi" note="Greetings and playful moments." href="#/friends/mascot">
+            <Tangi followPointer={false} />
           </Place>
         </div>
       </Section>

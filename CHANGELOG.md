@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Brand → Where Tangi lives. The four cards open their pages, the pictures are one height, Doodles shows one doodle, Tangi has no Hi bubble and each line is shorter. The Illustrations page can open on a style (`#/illustrations/illustrations/drawing`). No change for apps.
+
 - Temporary logo in `assets/logo/`: `tangi-logo-letters.svg` (letters in `currentColor`) and `tangi-logo-tangerine.png` (the peeled tangerine that forms the g). The Brand page shows it with a Temporary label. Apps that show a logo can use it; set the letters' colour to the ink token.
 
 - Elevation levels are now called Flat, Pops up and Stays put (were On the page, Above the page, Always over the page). Names only; tokens are unchanged.
