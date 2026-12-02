@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- Showcase: Illustrations shows the four styles in two columns, with the style filter below them, above the library it filters. No change for apps.
+- Showcase: Illustrations shows the four styles in two columns, and a Library heading below them with the style filter on its right. No change for apps.
 
 - `Tangi` and `TangiHop` take `height` again: Tangi comes at any size (the default is still 120). `TANGI_SIZE` is deprecated. **Migration:** drop any CSS scaling of Tangi and pass `height` instead; give `TangiHop` the same `height` as the Tangi it leaves. Showcase: the Tangi page has no intro line, shows Tangi at 84, and the Recording card plays on a loop with the bars centred (no button).
 

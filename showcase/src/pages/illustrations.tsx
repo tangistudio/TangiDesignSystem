@@ -103,14 +103,20 @@ export function Illustrations() {
           ))}
         </div>
       </Section>
-      <div className="mt-10">
-        <Segmented<Style | "all">
-          label="Style"
-          value={filter}
-          onChange={setFilter}
-          options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
-        />
-      </div>
+      <Section
+        title="Library"
+        intro="Every picture we have, by style."
+        actions={
+          <Segmented<Style | "all">
+            label="Style"
+            value={filter}
+            onChange={setFilter}
+            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
+          />
+        }
+      >
+        {null}
+      </Section>
       {(filter === "all" || filter === "flat") && <Avatars />}
       {(filter === "all" || filter === "drawing") && (
         <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt, BlankFlagArt and TipDoodle.">
