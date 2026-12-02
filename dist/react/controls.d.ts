@@ -45,6 +45,8 @@ export declare function Segmented<T extends string>({ options, value, onChange, 
 }): import("react").JSX.Element;
 /** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
  *  inside forms where the system menu helps (countries, time zones). */
+/** The browser's own dropdown, which opens the computer's menu over the field. For a choice in a form use
+ *  `Picker variant="field"` inside `Field`; keep `Select inline` only where it already is. */
 export declare const Select: import("react").ForwardRefExoticComponent<SelectHTMLAttributes<HTMLSelectElement> & {
     inline?: boolean;
 } & import("react").RefAttributes<HTMLSelectElement>>;

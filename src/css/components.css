@@ -1844,34 +1844,37 @@
     color: var(--tangi-ink-dull);
     font-weight: 400;
   }
-  /* Field: a full-width row in a form, app-box fill, 44 px, the value then the caret at the end. */
+  /* Field: a full-width row in a form, drawn exactly like a text field (same line, fill, height and text) so a form
+     reads as one set; the value, then the caret at the end. */
   .tg-picker--field {
     display: flex;
     width: 100%;
-    min-height: 44px;
+    box-sizing: border-box;
+    min-height: 42px;
     align-items: center;
     gap: 8px;
-    padding: 0 14px 0 18px;
-    border: 0;
+    padding: 0 12px;
+    border: 1px solid var(--tangi-app-line);
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-app-box);
+    background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
     font: inherit;
-    font-size: var(--tangi-text-base);
-    font-weight: 500;
     text-align: left;
     cursor: pointer;
     outline: none;
-    transition: background-color var(--tangi-motion-fast) ease;
+    transition: border-color var(--tangi-motion-base) ease, background-color var(--tangi-motion-fast) ease;
   }
   .tg-picker--field[data-size="sm"] {
     min-height: 36px;
-    padding: 0 12px 0 14px;
+    padding: 0 10px;
     font-size: var(--tangi-text-sm);
   }
-  .tg-picker--field:hover:not(:disabled),
+  .tg-picker--field:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
+  }
   .tg-picker--field[aria-expanded="true"] {
-    background-color: var(--tangi-app-hover);
+    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
+    background-color: var(--tangi-app-focus);
   }
   .tg-picker--field:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);

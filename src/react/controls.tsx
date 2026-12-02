@@ -121,6 +121,8 @@ export function Segmented<T extends string>({ options, value, onChange, label, s
 
 /** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
  *  inside forms where the system menu helps (countries, time zones). */
+/** The browser's own dropdown, which opens the computer's menu over the field. For a choice in a form use
+ *  `Picker variant="field"` inside `Field`; keep `Select inline` only where it already is. */
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement> & { inline?: boolean }>(function Select({ inline, className, ...rest }, ref) {
   return <select ref={ref} className={cx("tg-select", inline && "tg-select--inline", className)} {...rest} />;
 });
@@ -150,7 +152,7 @@ export function Field({ label, optional, hint, error, children, className }: { l
 function FieldControl({ id, children }: { id: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const control = ref.current?.querySelector("input, select, textarea");
+    const control = ref.current?.querySelector("input, select, textarea, button");
     if (control && !control.id) control.id = id;
   }, [id]);
   return (

@@ -260,7 +260,7 @@ function FitExample() {
   const [title, setTitle] = useState("Podcast intro");
   const [name, setName] = useState("Serena");
   return (
-    <Example title="Edit in place" note="A name or title that looks like text until you point at it. As wide as its words." code={`<FitInput look="title" value={title} onChange={(e) => setTitle(e.target.value)} />`}>
+    <Example title="Edit in place" note="Looks like text until you point at it. As wide as its words." use="Renaming a project, a voice or a clip where it's shown." avoid="A form with several fields. Use a field.">
       <div className="grid gap-2">
         <FitInput look="title" aria-label="Project name" className="text-2xl font-bold" value={title} onChange={(e) => setTitle(e.target.value)} />
         <FitInput aria-label="Voice name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -271,29 +271,22 @@ function FitExample() {
 
 export function Inputs() {
   const [on, setOn] = useState(true);
+  const [project, setProject] = useState("excel");
+  const [when, setWhen] = useState("mon");
   return (
-    <Page title="Text fields" intro="A label above, a hint or error below.">
+    <Page title="Text fields">
       <FitExample />
-      <Example
-        title="Field"
-        code={`<Field label="Task"><Input /></Field>\n<Field label="A note" optional><Textarea /></Field>\n<Field label="Project"><Select>…</Select></Field>`}
-      >
+      <Example title="Field" note="A label above, a hint or an error below." use="Forms: typing a name, picking from a list, a longer note." avoid="Renaming something in place. Use edit in place.">
         <div className="grid max-w-xl gap-4">
           <Field label="Task">
             <Input defaultValue="Polish the end-to-end flow" />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Project">
-              <Select defaultValue="excel">
-                <option value="excel">Excel Canvas</option>
-                <option value="home">Home & family</option>
-              </Select>
+              <Picker variant="field" label="Project" value={project} onChange={setProject} options={[{ value: "excel", label: "Excel Canvas" }, { value: "home", label: "Home & family" }]} />
             </Field>
             <Field label="When" hint="Leave it for when there's room.">
-              <Select defaultValue="mon">
-                <option value="mon">Monday, Oct 19</option>
-                <option value="room">When there's room</option>
-              </Select>
+              <Picker variant="field" label="When" value={when} onChange={setWhen} options={[{ value: "mon", label: "Monday, Oct 19" }, { value: "room", label: "When there's room" }]} />
             </Field>
           </div>
           <Field label="A note" optional>
@@ -301,24 +294,24 @@ export function Inputs() {
           </Field>
         </div>
       </Example>
-      <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Search" code={`<SearchField placeholder="Find a task…" />`}>
+      <Example title="Search" note="A × clears it while it has text." use="Finding something in a list." avoid="Typing something new. Use a field.">
+        <div className="max-w-sm">
           <SearchField placeholder="Find a task…" />
-        </Example>
-        <Example title="Checkbox & switch" use="Switch for settings, checkbox for list items." avoid="A choice that needs a hint. Use an option check." code={`<Checkbox />  <Switch />`}>
-          <div className="flex flex-col gap-3 text-sm">
-            <label className="flex items-center gap-2">
-              <Checkbox defaultChecked /> Give Heidi a shower
-            </label>
-            <label className="flex items-center gap-2">
-              <Checkbox /> Do the laundry
-            </label>
-            <label className="flex items-center gap-2">
-              <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Start with the week view
-            </label>
-          </div>
-        </Example>
-      </div>
+        </div>
+      </Example>
+      <Example title="Checkbox & switch" note="A switch turns a setting on or off. A checkbox ticks an item." use="Switch for settings, checkbox for list items." avoid="A choice that needs a hint. Use an option check.">
+        <div className="flex flex-col gap-3 text-sm">
+          <label className="flex items-center gap-2">
+            <Checkbox defaultChecked /> Give Heidi a shower
+          </label>
+          <label className="flex items-center gap-2">
+            <Checkbox /> Do the laundry
+          </label>
+          <label className="flex items-center gap-2">
+            <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Start with the week view
+          </label>
+        </div>
+      </Example>
       <OptionCheckExample />
     </Page>
   );
@@ -328,9 +321,10 @@ function OptionCheckExample() {
   const [models, setModels] = useState(false);
   return (
     <Example
-      title="Option check" use="A choice inside a dialog or panel." avoid="A list of settings. Use a switch."
-      note="A choice inside a dialog or panel. Sizes go in the second line, so the title never wraps."
-      code={`<OptionCheck checked={models} onChange={setModels}\n  title="Also remove the voice models"\n  hint="Frees 13.6 GB. They download again if you make a voice later." />`}
+      title="Option check"
+      note="A title and a second line for the detail, so the title never wraps."
+      use="A choice inside a dialog or panel."
+      avoid="A list of settings. Use a switch."
     >
       <div className="max-w-md">
         <OptionCheck checked={models} onChange={setModels} title="Also remove the voice models" hint="Frees 13.6 GB. They download again if you make a voice later." />
@@ -940,7 +934,7 @@ export function NoticeExample() {
 
 export function CopyFieldExample() {
   return (
-    <Example title="Copy field" code={`<CopyField label="path" value="~/Library/Application Support/Tangi Voice" />`}>
+    <Example title="Copy field" note="Shows a value with a copy button." use="A path, a link or a key people paste somewhere else." avoid="Something people edit. Use a field.">
       <CopyField label="path" value="~/Library/Application Support/Tangi Voice" />
     </Example>
   );
@@ -949,7 +943,7 @@ export function CopyFieldExample() {
 export function SliderExample() {
   const [level, setLevel] = useState(40);
   return (
-    <Example title="Slider" code={`<Slider value={v} onChange={(e) => setV(+e.target.value)} aria-label="Outline" />`}>
+    <Example title="Slider" note="Drag along a track. The number sits beside it." use="A level or amount where close enough is fine." avoid="An exact number. Use a field.">
       <div className="flex items-center gap-3">
         <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
         <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>

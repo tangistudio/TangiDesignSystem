@@ -391,13 +391,12 @@ export function ScriptPage() {
   const [lang, setLang] = useState("en");
   const [level, setLevel] = useState<number>();
   return (
-    <Page title="Script box & recording" intro="Where people write what to say and read it out.">
+    <Page title="Script box & recording">
       <Example
         title="Script box"
         note="A white card with 18 px text and its controls in the footer."
         use="The one place people type what to say."
         avoid="A short answer. Use an input."
-        code={`<ScriptBox\n  value={text}\n  onChange={(e) => setText(e.target.value)}\n  footer={<><Picker … /><Picker … /></>}\n  actions={<Button variant="primary">Make clip <ArrowRight /></Button>}\n/>`}
       >
         <ScriptBox
           value={text}
@@ -431,7 +430,6 @@ export function ScriptPage() {
         note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
         use="A script someone reads out loud."
         avoid="Normal text. Use a card."
-        code={`<StoryCard art={<Tangi height={90} />} action={<Button size="icon" variant="ghost" aria-label="Script language"><Translate /></Button>}>\n  {script}\n</StoryCard>`}
       >
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard
@@ -451,7 +449,6 @@ export function ScriptPage() {
         note="Seven tangerine bars move with the mic. Stop recording is the normal primary button."
         use="While the mic is recording."
         avoid="Playing audio back. Use the waveform."
-        code={`<RecordingBars level={micLevel} onCancel={cancel} onStop={stop} />`}
       >
         <RecordingBars level={level} onCancel={() => setLevel(undefined)} onStop={() => setLevel(undefined)} />
         <div className="mt-6 flex items-center justify-center gap-3 text-sm">
@@ -529,7 +526,6 @@ function PickersInText() {
         title="Quality picker"
         note="The pill opens the Quality menu. Pointing at a row opens its models beside it; the picked row shows the tick, the others a ›. A disabled row says why in place of its hint."
         use="Picking a quality and, one level in, the model."
-        code={`<QualityPicker options={qualities} value={q} model={m} onPick={(q, m) => …} tooltip={hint} />\n<QualityPicker variant="field" … />\n<QualityPicker size="sm" prefix="Quality" variant="secondary" … />`}
       >
         <div className="flex flex-wrap items-center gap-6">
           <QualityPicker {...common} tooltip={PICKER_QUALITIES.find((q) => q.id === quality)?.hint} />
@@ -543,7 +539,6 @@ function PickersInText() {
         title="Language picker"
         note="Opens on the pick, in the middle of the list. Before searching it shows the most-spoken languages; a search looks through all of them. Flags keep their room on every row."
         use="A language from a long list."
-        code={`<LanguagePicker languages={languages} featured={mostSpoken} value={lang} onPick={setLang}\n  tooltip="Tangi heard this language in your text"\n  footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label="Record in Persian" onClick={close} />} />`}
       >
         <LanguagePicker
           languages={ALL_LANGUAGES}
@@ -565,7 +560,6 @@ function SpeedExample() {
       title="Control popover"
       note="One setting behind a pill: its name and value on top, the control under them, one action at the bottom. The chip has no caret (caret={false}): it opens a control, not a list."
       use="A setting that needs more than a click: speed, pitch."
-      code={`<ControlPopover label="Speed" value={\`\${speed.toFixed(2)}×\`}\n  trigger={<PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} value={…} />}\n  footer={{ label: "Make it again", icon: <ArrowClockwise />, onClick: remake }}>\n  <Slider … />\n</ControlPopover>`}
     >
       <ControlPopover
         label="Speed"
@@ -592,7 +586,6 @@ function FieldPopoverExample() {
       note="A form field that opens any content under it, as wide as the field and capped to the room on its side. Arrow keys move between rows; a row's own delete button doesn't pick it."
       use="A list or form behind one line of a panel: loved sentences, pronunciations."
       avoid="Picking one of many. Use a picker."
-      code={`<FieldPopover label="Loved sentences" icon={<Heart />} value={\`\${loved.length} sentences\`} minWidth={320}>\n  {(close) => loved.map((t) => (\n    <MenuRow key={t} role="menuitem" onClick={() => (use(t), close())}\n      action={<MenuRowAction label="Remove" onClick={() => remove(t)}><Trash /></MenuRowAction>}>{t}</MenuRow>\n  ))}\n</FieldPopover>`}
     >
       <div className="grid max-w-xs gap-4" data-field-popover>
         <div>
@@ -637,7 +630,6 @@ function RowActionExample() {
       title="Rows with their own button"
       note="A MenuRow's action sits before the Picked mark. Clicking it doesn't pick the row; Up, Down, Home and End move between rows, Enter or Space picks."
       use="A quiet delete or edit on one row."
-      code={`<MenuRow selected={on} onClick={() => pick(s)}\n  action={on && <MenuRowAction label="Remove pause" onClick={remove}><Trash /></MenuRowAction>}>\n  {pauseLabel(s)}\n</MenuRow>`}
     >
       <Stage>
         <MenuPanel aria-label="Pause after sentence 3" data-row-action>
