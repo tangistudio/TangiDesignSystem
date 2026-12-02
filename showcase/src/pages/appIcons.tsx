@@ -8,9 +8,17 @@ const ICONS = Object.entries(import.meta.glob("../../../assets/app-icons/*.png",
   ([path, url]) => [path.split("/").pop()!.replace(".png", ""), url] as const,
 );
 
-const NAMES: Record<string, string> = { "tangi-voice": "Tangi Voice", "tangi-downloader": "Tangi Downloader", "tangi-planner": "Tangi Planner" };
+const NAMES: Record<string, string> = {
+  "tangi-voice-dock": "Tangi Voice · Dock",
+  "tangi-voice-finder": "Tangi Voice · Finder and loading",
+  "tangi-tweak": "Tangi Tweak",
+  "tangi-downloader": "Tangi Downloader",
+  "tangi-planner": "Tangi Planner",
+};
+const ORDER = Object.keys(NAMES);
+ICONS.sort(([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b));
 
-/** Each app's own icon, as it ships (src-tauri/icons/icon.png, 512 px). */
+/** Each app's own icon, as it ships (1024 px PNG, transparent). */
 export function AppIcons() {
   return (
     <Page title="App icons">
