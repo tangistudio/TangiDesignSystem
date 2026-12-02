@@ -99,7 +99,7 @@
   position: relative;
   overflow: hidden;
   margin-top: 24px;
-  padding: 56px 32px 32px;
+  padding: 64px 32px 32px;
   border-radius: var(--tangi-radius-card);
   background-color: var(--tangi-app-box);
   text-align: center;
@@ -111,7 +111,7 @@
   position: relative;
   width: 112px;
   height: 112px;
-  margin: -32px auto 16px;
+  margin: 0 auto 16px;
 }
 .ds-hero__title {
   position: relative;
@@ -140,7 +140,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin: 40px -32px 0;
+  margin: 64px -32px 0;
   padding: 28px 32px 0;
   border-top: 1px solid var(--tangi-app-line-soft);
 }

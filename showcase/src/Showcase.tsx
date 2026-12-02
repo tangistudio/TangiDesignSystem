@@ -581,7 +581,7 @@ function Home() {
       <section className="ds-hero">
         <img className="ds-hero__icon" src={dsIcon} alt="" aria-hidden="true" />
         <h1 className="ds-hero__title">
-          <span className="text-accent">Tangi</span> Design System
+          Tangi Design System
         </h1>
         <div className="ds-stats">
           {stats.map(([n, l]) => (

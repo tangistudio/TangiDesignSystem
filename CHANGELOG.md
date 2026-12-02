@@ -6,7 +6,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 - Showcase trial: a Fonts button in the header switches the whole showcase between the system font and Manrope titles with Poppins text (the Tangi Studio and Voice landing fonts). Showcase only (`showcase/src/trial-fonts/`); no change to tokens or apps until it's decided.
 
-- Showcase: the home hero is tighter, and its line above the numbers uses `app-line-soft`, the divider line used inside boxes everywhere else. No change for apps.
+- Showcase: the home title is all ink, with 64 px above the icon and below the title, and its line above the numbers uses `app-line-soft`, the divider line used inside boxes everywhere else. No change for apps.
 
 - Tangi Studio's footer tangerine is the rendered `illustrations/tangi-studio/footer/footer-tangerine-15d.webp` (Studio already uses it). The old flat `tangi-studio/flat/tangerine-rising.svg` is removed.
 
