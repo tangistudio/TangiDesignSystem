@@ -1,6 +1,6 @@
 import { FRIENDS as FRIENDS_LIST } from "@tangi/design/react";
-import { useRef, useState } from "react";
-import { Avatar, Button, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
+import { useEffect, useRef, useState } from "react";
+import { Avatar, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
@@ -10,7 +10,7 @@ const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg",
 /** The fruit friends in use (Figma "Tangi Studio Landing Page"), in her order. */
 const FRIENDS = FRIENDS_LIST.map((f) => [f.id, f.url] as const);
 
-/** Record: Tangi hops down into the voice bars, which move with a pretend voice; Stop brings it back. */
+/** Recording, on a loop: Tangi hops into the voice bars, which move with a pretend voice, then comes back. */
 function Record() {
   const [on, setOn] = useState(false);
   const [inBars, setInBars] = useState(false);
@@ -23,14 +23,18 @@ function Record() {
     const level = 0.45 + 0.35 * Math.sin(t * 5.3) * Math.sin(t * 1.7);
     return { level, spectrum: (n: number) => Array.from({ length: n }, (_, i) => Math.max(0, level * (0.6 + 0.4 * Math.sin(t * 7 + i * 1.3)))) };
   };
-  const stop = () => (setOn(false), setInBars(false));
+  // A loop, not a control: rest, hop into the bars, talk a while, come back.
+  useEffect(() => {
+    const id = setTimeout(() => (inBars ? (setOn(false), setInBars(false)) : !on && setOn(true)), inBars ? 3500 : 2500);
+    return () => clearTimeout(id);
+  }, [on, inBars]);
   return (
     <div className="ds-card text-center">
       <div className="ds-card__stage relative flex h-56 items-center justify-center">
         <div ref={top}>
           <Tangi height={SIZE} away={on} />
         </div>
-        <div ref={bars} className="absolute inset-x-0 bottom-3 h-16">
+        <div ref={bars} className="absolute inset-x-0 top-1/2 h-16 -translate-y-1/2">
           {inBars && (
             <div className="tg-bars-in">
               <VoiceBars getFrame={frame} originRef={top} link={link} settled />
@@ -38,12 +42,9 @@ function Record() {
           )}
         </div>
         {on && !inBars && <TangiHop from={top} to={bars} height={SIZE} onLanded={() => setInBars(true)} />}
-        <Button size="xs" variant={on ? "primary" : "secondary"} className="absolute top-3 right-3" onClick={() => (on ? stop() : setOn(true))}>
-          {on ? "Stop" : "Record"}
-        </Button>
       </div>
       <div className="ds-card__body text-sm font-medium">Recording</div>
-      <p className="text-ink-dull text-xs">Tangi hops into the voice bars and comes back when you stop.</p>
+      <p className="text-ink-dull text-xs">Tangi hops into the voice bars and comes back when it stops.</p>
     </div>
   );
 }
