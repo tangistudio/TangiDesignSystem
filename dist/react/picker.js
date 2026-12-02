@@ -32,6 +32,7 @@ export function Picker(props) {
     const menu = useRef(null);
     const listId = useId();
     const all = groups ? groups.flatMap((g) => g.options) : options;
+    const anyIcon = all.some((o) => o.icon && !o.avatar);
     const current = props.multiple ? undefined : (all.find((o) => o.value === props.value) ?? all[0]);
     const shown = props.multiple ? (props.summary ?? pickSummary(all.filter((o) => isPicked(o.value)).map((o) => o.label), props.none)) : current?.label;
     const [unfolded, setUnfolded] = useState(new Set());
@@ -78,6 +79,8 @@ export function Picker(props) {
                                                     toggle(o.value);
                                                     if (!props.multiple)
                                                         close();
-                                                }, children: [props.multiple && _jsx(Picked, { empty: !on }), o.avatar ? (_jsx("span", { className: cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node"), children: picture(o.avatar) })) : (o.icon && _jsx("span", { className: "tg-menu__media", children: o.icon })), o.description ? (_jsxs("span", { className: "tg-option__label tg-menu__label--two", children: [_jsx("span", { ...scriptProps(o.label), children: o.label }), _jsx("span", { className: "tg-menu__description", children: o.description })] })) : (_jsx("span", { className: "tg-option__label", ...scriptProps(o.label), children: o.label })), o.trailing ?? (on && !props.multiple && _jsx(Picked, {}))] }, o.value));
+                                                }, children: [props.multiple && _jsx(Picked, { empty: !on }), o.avatar ? (_jsx("span", { className: cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node"), children: picture(o.avatar) })) : (
+                                                    // A row without an icon keeps an empty icon box when others have one, so every label lines up.
+                                                    (o.icon || anyIcon) && _jsx("span", { className: "tg-menu__media", children: o.icon })), o.description ? (_jsxs("span", { className: "tg-option__label tg-menu__label--two", children: [_jsx("span", { ...scriptProps(o.label), children: o.label }), _jsx("span", { className: "tg-menu__description", children: o.description })] })) : (_jsx("span", { className: "tg-option__label", ...scriptProps(o.label), children: o.label })), o.trailing ?? (on && !props.multiple && _jsx(Picked, {}))] }, o.value));
                                         }) }))] }, gi))) }), footer && _jsx("div", { className: "tg-picker__footer", children: footer(() => close()) })] }), document.body)] }));
 }

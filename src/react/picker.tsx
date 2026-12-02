@@ -153,6 +153,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
   const menu = useRef<HTMLDivElement>(null);
   const listId = useId();
   const all = groups ? groups.flatMap((g) => g.options) : options;
+  const anyIcon = all.some((o) => o.icon && !o.avatar);
   const current = props.multiple ? undefined : (all.find((o) => o.value === props.value) ?? all[0]);
   const shown = props.multiple ? (props.summary ?? pickSummary(all.filter((o) => isPicked(o.value)).map((o) => o.label), props.none)) : current?.label;
   const [unfolded, setUnfolded] = useState<Set<number>>(new Set());
@@ -254,7 +255,8 @@ export function Picker<T extends string>(props: PickerProps<T>) {
                     {o.avatar ? (
                       <span className={cx("tg-menu__media tg-menu__media--avatar", typeof o.avatar !== "string" && "tg-menu__media--node")}>{picture(o.avatar)}</span>
                     ) : (
-                      o.icon && <span className="tg-menu__media">{o.icon}</span>
+                      // A row without an icon keeps an empty icon box when others have one, so every label lines up.
+                      (o.icon || anyIcon) && <span className="tg-menu__media">{o.icon}</span>
                     )}
                     {o.description ? (
                       <span className="tg-option__label tg-menu__label--two">
