@@ -89,6 +89,13 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
 }
 
 const KINDS: Kind[] = ["rendered", "soft", "drawing", "flat", "screens"];
+const HEADS: Record<Kind, [string, string]> = {
+  rendered: ["Rendered", "Built in Blender."],
+  soft: ["Soft flat", "Matte, like clay."],
+  drawing: ["Doodles", "Ink lines, one tangerine touch."],
+  flat: ["Flat", "Tangi, the fruit friends, the small tangerine and the bag."],
+  screens: ["App screenshots", "Used on the landing pages."],
+};
 
 const ENTRIES: Entry[] = [
   ...SOURCES.flatMap(([key, style]) =>
@@ -151,8 +158,7 @@ export function Illustrations() {
           ))}
         </div>
       </Section>
-      <Section title="Pictures" intro="Every picture we use: rendered, soft flat, doodles, flat and screenshots.">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-10 mb-6 flex flex-wrap items-center justify-between gap-3">
         <SearchField className="w-64" placeholder="Search pictures" aria-label="Search pictures" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
         <Segmented<Kind | "all">
           label="Show"
@@ -161,23 +167,26 @@ export function Illustrations() {
           options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title })), { value: "screens", label: "Screenshots" }]}
         />
       </div>
-      {/* One grid per kind, with a gap between them, so All still reads in groups without titles. */}
+      {/* One group per kind, each with its own heading. */}
       <div className="flex flex-col gap-10">
         {KINDS.map((k) => {
           const list = shown.filter((e) => e.style === k);
           return (
             list.length > 0 && (
-              <div key={k} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {list.map((e) => (
-                  <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
-                ))}
+              <div key={k}>
+                <h3 className="tg-section-title">{HEADS[k][0]}</h3>
+                <p className="text-ink-dull mt-1 mb-4 text-sm">{HEADS[k][1]}</p>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  {list.map((e) => (
+                    <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
+                  ))}
+                </div>
               </div>
             )
           );
         })}
       </div>
       {!shown.length && <p className="text-ink-dull py-10 text-center text-sm">No pictures called “{q}”.</p>}
-      </Section>
       {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
     </Page>
   );

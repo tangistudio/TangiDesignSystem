@@ -6,7 +6,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 - Showcase: the Icons search says how many icons it searches ("Search 6,025 icons"), following the In our apps and Line only switches. No change for apps.
 
-- Showcase: the Library has a "Pictures" heading above its search; under All it leaves a gap between kinds, and the filter has Screenshots for the app screenshots used on landing pages. No change for apps.
+- Showcase: the Library shows a heading and one line over each kind (Rendered, Soft flat, Doodles, Flat, App screenshots), and the filter has Screenshots for the app screenshots used on landing pages. No change for apps.
 
 - Removed `illustrations/tangi-voice/sketches/` (the face and robot sketches, not going ahead; now in the same Figma frame). Showcase: the Library is one grid with search on the left and the style filter on the right, no group titles; every card shows its picture with the name centred under it, like App icons, and the friends and doodles are cards too.
 
