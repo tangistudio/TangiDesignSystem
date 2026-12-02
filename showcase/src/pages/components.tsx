@@ -812,9 +812,7 @@ export function Dialogs() {
                 <Picker variant="field" label="Project" value={project} onChange={setProject} options={[{ value: "excel", label: "Excel Canvas" }, { value: "voice", label: "Tangi Voice" }]} />
               </Field>
               <Field label="When">
-                <Select defaultValue="mon">
-                  <option value="mon">Monday, Oct 19</option>
-                </Select>
+                <Picker variant="field" label="When" value="mon" onChange={() => {}} options={[{ value: "mon", label: "Monday, Oct 19" }]} />
               </Field>
             </div>
             <Field label="A note" optional>
