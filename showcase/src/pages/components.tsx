@@ -269,7 +269,6 @@ function FitExample() {
 }
 
 export function Inputs() {
-  const [on, setOn] = useState(true);
   const [project, setProject] = useState("excel");
   const [when, setWhen] = useState("mon");
   const [noteRadius, setNoteRadius] = useState(12);
@@ -303,6 +302,14 @@ export function Inputs() {
           <SearchField placeholder="Find a task…" />
         </div>
       </Example>
+    </Page>
+  );
+}
+
+/** Checkbox and switch: lives with the choices. */
+export function CheckboxSwitchExample() {
+  const [on, setOn] = useState(true);
+  return (
       <Example title="Checkbox & switch" note="A switch turns a setting on or off. A checkbox ticks an item." use="Switch for settings, checkbox for list items.">
         <div className="flex flex-col gap-3 text-sm">
           <label className="flex items-center gap-2">
@@ -316,12 +323,10 @@ export function Inputs() {
           </label>
         </div>
       </Example>
-      <OptionCheckExample />
-    </Page>
   );
 }
 
-function OptionCheckExample() {
+export function OptionCheckExample() {
   const [models, setModels] = useState(false);
   return (
     <Example

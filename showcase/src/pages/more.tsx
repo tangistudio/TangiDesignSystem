@@ -193,9 +193,8 @@ export function TabsPage() {
   const [tab, setTab] = useState<"log" | "network" | "problems">("log");
   const [tab2, setTab2] = useState<"all" | "mine">("all");
   const [quality, setQuality] = useState<"faster" | "best" | "studio">("best");
-  const [script, setScript] = useState("Hi! It's me.\nThe real me, not my clone… yet.");
   return (
-    <Page title="Tabs, radios & text">
+    <Page title="Tabs & radios">
       <div className="grid gap-4 md:grid-cols-2">
         <Example title="Tabs: line" use="Switching views in a panel or tool." note="For panels and tools.">
           <Tabs
@@ -238,11 +237,18 @@ export function TabsPage() {
             ]}
           />
         </Example>
-        <Example title="Growing text box" note="From 2 lines up to 8, then it scrolls.">
-          <GrowTextarea value={script} onChange={(e) => setScript(e.target.value)} minRows={2} maxRows={8} aria-label="Script" />
-        </Example>
       </div>
     </Page>
+  );
+}
+
+/** A text box that grows as you type: lives with the text fields. */
+export function GrowTextExample() {
+  const [script, setScript] = useState("Hi! It's me.\nThe real me, not my clone… yet.");
+  return (
+    <Example title="Growing text box" use="From 2 lines up to 8, then it scrolls.">
+      <GrowTextarea value={script} onChange={(e) => setScript(e.target.value)} minRows={2} maxRows={8} aria-label="Script" />
+    </Example>
   );
 }
 

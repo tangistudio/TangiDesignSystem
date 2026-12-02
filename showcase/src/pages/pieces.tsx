@@ -355,14 +355,13 @@ Nobody will be sour about it.
 Every week, the tangerines have a team meeting.
 They talk about what they learned and what worked.`;
 
-export function ScriptPage() {
+/** Typing what to say: lives with the text fields. */
+export function ScriptBoxExample() {
   const [text, setText] = useState("Welcome back. Today we're looking at three small changes.");
   const [voice, setVoice] = useState("sepi");
   const [quality, setQuality] = useState("natural");
   const [lang, setLang] = useState("en");
-  const [level, setLevel] = useState<number>();
   return (
-    <Page title="Script box & recording">
       <Example
         title="Script box"
         note="A white card with 18 px text and its controls in the footer."
@@ -395,10 +394,15 @@ export function ScriptPage() {
           }
         />
       </Example>
+  );
+}
+
+/** A script someone reads out loud: lives with the cards. */
+export function StoryCardExample() {
+  return (
       <Example
         title="Story card"
-        note="Centred lines on a soft sunken card. The tangerines sit on its top edge."
-        use="A script someone reads out loud."
+                use="A script someone reads out loud."
       >
         <div className="mx-auto max-w-2xl pt-14">
           <StoryCard
@@ -413,6 +417,13 @@ export function ScriptPage() {
           </StoryCard>
         </div>
       </Example>
+  );
+}
+
+/** The bars while the mic records: lives with progress and sound. */
+export function RecordingBarsExample() {
+  const [level, setLevel] = useState<number>();
+  return (
       <Example
         title="Recording bars"
         note="Seven tangerine bars move with the mic. Stop recording is the normal primary button."
@@ -427,7 +438,6 @@ export function ScriptPage() {
           </Button>
         </div>
       </Example>
-    </Page>
   );
 }
 

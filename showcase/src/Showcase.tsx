@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, CheckboxSwitchExample, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, OptionCheckExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -42,7 +42,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -60,7 +60,7 @@ import APPS from "../../scripts/apps.json";
 const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
   APPS.map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
-import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptPage, WalkthroughPage } from "./pages/pieces";
+import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, StoryCardExample, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
@@ -89,6 +89,14 @@ const page = (title: string, ...parts: ComponentType[]): ComponentType => () => 
       ))}
     </div>
   </DocPage>
+);
+/** Examples added under the page above them, with no heading of their own. */
+const more = (...parts: ComponentType[]): ComponentType => () => (
+  <div className="mx-auto -mt-6 grid max-w-5xl gap-4 px-10 pb-10">
+    {parts.map((P, i) => (
+      <P key={i} />
+    ))}
+  </div>
 );
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
@@ -174,8 +182,8 @@ const AREAS: Area[] = [
     blurb: "Text fields, choices and settings.",
     icon: InputTextIcon,
     pages: [
-      { id: "inputs", label: "Text fields", page: both(Inputs, ScriptPage, page("Copy field and slider", CopyFieldExample, SliderExample)) },
-      { id: "pickers", label: "Choices", page: both(Pickers, TabsPage) },
+      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
+      { id: "pickers", label: "Choices", page: both(Pickers, more(CheckboxSwitchExample, OptionCheckExample, SliderExample), TabsPage) },
       { id: "settings", label: "Settings", page: SettingsPage },
     ],
   },
@@ -216,7 +224,7 @@ const AREAS: Area[] = [
     blurb: "Cards, lists, chips and the board.",
     icon: DashboardSquare01Icon,
     pages: [
-      { id: "cards", label: "Cards", page: Cards },
+      { id: "cards", label: "Cards", page: both(Cards, more(StoryCardExample)) },
       { id: "lists", label: "Lists", page: Lists },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
       { id: "board", label: "Board", page: BoardPage },
@@ -229,7 +237,7 @@ const AREAS: Area[] = [
     blurb: "Progress, sound and loading.",
     icon: Loading03Icon,
     pages: [
-      { id: "progress", label: "Progress & sound", page: both(ProgressPage, page("Sound", SoundExamples)) },
+      { id: "progress", label: "Progress & sound", page: both(ProgressPage, page("Sound", RecordingBarsExample, SoundExamples)) },
       { id: "loading", label: "Loading", page: Loading },
     ],
   },

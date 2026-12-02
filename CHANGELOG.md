@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: examples moved to where they belong. Text fields: edit in place, field, search, growing text box, script box, copy field. Choices: checkbox and switch, option check and slider join the pickers. Story card moved to Cards; recording bars to Progress & sound. No change for apps.
+
 - `StoryCard` is a plain `app-box` card (was the theme's hover wash), matching Tangi Voice's script screen. No code change.
 
 - Checkboxes are round: `Checkbox` (now 20 px) and `OptionCheck`'s box use the same round tick as `Picked`. No code change; check list rows and option checks in light and dark. Apps' own `<input type="checkbox">` (not `Checkbox`) should switch to `Checkbox`.
