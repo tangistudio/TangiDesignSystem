@@ -96,24 +96,21 @@ export function Illustrations() {
   });
   return (
     <Page title="Illustrations">
-      <Section
-        title="Style"
-        intro="Two looks plus doodles, and flat only for the Tangis."
-        actions={
-          <Segmented<Style | "all">
-            label="Style"
-            value={filter}
-            onChange={setFilter}
-            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
-          />
-        }
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Section title="Style" intro="Two looks plus doodles, and flat only for the Tangis.">
+        <div className="grid gap-3 sm:grid-cols-2">
           {STYLES.map((st) => (
             <ExampleCard key={st.id} title={st.title} lines={st.lines} picture={st.picture()} />
           ))}
         </div>
       </Section>
+      <div className="mt-10">
+        <Segmented<Style | "all">
+          label="Style"
+          value={filter}
+          onChange={setFilter}
+          options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
+        />
+      </div>
       {(filter === "all" || filter === "flat") && <Avatars />}
       {(filter === "all" || filter === "drawing") && (
         <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt, BlankFlagArt and TipDoodle.">
