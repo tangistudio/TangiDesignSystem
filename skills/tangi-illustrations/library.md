@@ -1,9 +1,9 @@
 # Tangi illustration library
 
-Everything made so far. Check here before making anything new. Paths: **Master** is under `~/Desktop/Tangi illustrations/Pastel elements 4K/`, **Package** under `assets/illustrations/`, **Recipe** under `skills/tangi-illustrations/blender/`, **Scene** (the `.blend`) under `~/Desktop/Tangi illustrations/Blender sources/`.
+Everything made so far. Check here before making anything new. Paths: **Master** is under `~/Desktop/Tangi illustrations/Pastel elements 4K/`, **Package** under `assets/illustrations/` (only pictures a product uses live there; explorations stay in Figma), **Recipe** under `skills/tangi-illustrations/blender/`, **Scene** (the `.blend`) under `~/Desktop/Tangi illustrations/Blender sources/`.
 
 Figma files:
-- **Studio** = Tangi Studio Landing Page, `https://www.figma.com/design/aH4WOgbnRCGrvxHYPaMCds/Tangi-Studio-Landing-Page?node-id=<id>`. Illustrations page `2743-1332`, style reference `2776-809`, App Icons page `2108-2320`.
+- **Studio** = Tangi Studio Landing Page, `https://www.figma.com/design/aH4WOgbnRCGrvxHYPaMCds/Tangi-Studio-Landing-Page?node-id=<id>`. Illustrations page `2743-1332` (old explorations moved out of the design system: frame `3078-793`), style reference `2776-809`, App Icons page `2108-2320`.
 - **Ideas** = Ideas ✨, `https://www.figma.com/design/I95Ts0EzCnx3xOz7654BhP/Ideas?node-id=<id>`, page Tangi Voice Landing Page `36-11`. Hero with every piece: `478-2764` (font study `478-2544`, pairings `478-3142`); a placement aid: shape behind the laptop `478-1977`.
 
 ## Rendered (Blender)
@@ -24,7 +24,8 @@ Figma files:
 | Desk, blush (v2) | Explored | `Room/desk-blush-v2.png` | | Studio `2840-793` | `room/` |
 | Speech bubble, lilac felt | Liked, for the wall | `Room/bubble.png` + shadow | | Studio `2843-793` | `room/render_bubble.py` |
 | Waveform, clay | Liked, for the wall | `Room/waveform.png` + shadow | | Studio `2846-793` | `room/render_waveform.py` |
-| Peeled tangerine | Blender try in progress (Blender agent) | `Peeled tangerine/` (reference only so far) | | Studio, next to `2914-793` | `peeled/` |
+| Tangi Studio footer tangerine (Option 15D) | Approved, in Tangi Studio's footer. Symmetric wide crop, leaf below Our GitHub, Tangerine A's stem base. Replaced the old flat `tangi-studio/flat/tangerine-rising.svg` | `Footer tangerine/Option 15D/` (6400 × 3298 RGBA16) | `tangi-studio/footer/footer-tangerine-15d.webp` | Studio `3037-793` (final, editable); rounds `2997-1170`, `2990-793` | `footer-tangerine/` (preview rounds), `prompts/footer-tangerine.md`; scene `footer-tangerine/footer-tangerine-option-15D.blend` |
+| Peeled tangerine | Dropped (Nov 29): not made in Blender; the image version is the Tangi Studio icon | `Peeled tangerine/` (reference only) | | | `peeled/` (unfinished) |
 
 ## App icons and logos (made with the app icon skill, listed here for reference)
 
@@ -37,14 +38,6 @@ The soft flat illustrations follow their look. Rules and decisions: `skills/tang
 | Tangi Tweak (browser window) | Approved | Approved |
 | Tangi Downloader (peel arrow) | Open, in the app icon chat | |
 
-## Old flat pieces to replace
+## Old explorations
 
-No illustration is flat any more (flat is only the mascot). These get a rendered or soft flat version.
-
-| Object | Status | Package | Prompt |
-|---|---|---|---|
-| Tangi Studio footer tangerine | Open: rendered or soft flat | `tangi-studio/flat/tangerine-rising.svg` | `prompts/footer-tangerine.md` |
-
-## Earlier pieces (before the Blender rig)
-
-`tangi-studio/desk`, `room`, `scenes`, `surfaces` and `tangi-voice/hero` (the first "Real" hero) were made before the rig. Check them against `references/style-sheet.webp` before using them anywhere new.
+Pieces made before the Blender rig (the 3D pair, Tangi Studio's desk, room, surfaces and scenes, Tangi Voice's first hero and faces plus other trials) are no longer in the design system. They're in Figma: Studio, Illustrations page, frame "Old explorations, moved from the design system" (`3078-793`). Treat them as history, not as references; the rig and `references/style-sheet.webp` set the look.
