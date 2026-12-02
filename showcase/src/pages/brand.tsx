@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BlankFlagArt, ClipJarArt, SpeechBubble, Tangi } from "@tangi/design/react";
+import { BlankFlagArt, Chip, ClipJarArt, SpeechBubble, Tangi } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 import { BrandColour } from "./colour";
 
@@ -16,16 +16,25 @@ function Place({ title, note, children }: { title: string; note: string; childre
   );
 }
 
+/** The logo from Figma 3075:512: the letters follow the ink colour, so they work in light and dark. */
+function Logo({ height }: { height: number }) {
+  const letters = "url(/logo/tangi-logo-letters.svg) center / contain no-repeat";
+  return (
+    <div role="img" aria-label="Tangi" className="relative" style={{ height, aspectRatio: "1291.5 / 645" }}>
+      <div className="absolute" style={{ left: 0, top: "17.83%", width: "95.78%", height: "58.45%", background: "var(--tangi-ink)", mask: letters, WebkitMask: letters }} />
+      <img src="/logo/tangi-logo-tangerine.png" alt="" className="absolute" style={{ left: "50.06%", top: 0, width: "49.94%", height: "100%" }} />
+    </div>
+  );
+}
+
 export function Brand() {
   return (
-    <Page title="Brand" intro="The tangerine on the outside, Tangi inside.">
+    <Page title="Brand">
       <Section title="The mark">
         <div className="ds-card">
-          <div className="ds-card__stage h-56 place-items-center">
-            <div className="flex items-center gap-4">
-            <img src="/tangi-mark.svg" alt="" style={{ height: 72 }} />
-            <span style={{ fontSize: 52, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1 }}>Tangi</span>
-            </div>
+          <div className="ds-card__stage relative h-56 place-items-center">
+            <Logo height={120} />
+            <Chip className="absolute top-3 right-3">Temporary</Chip>
           </div>
         </div>
       </Section>

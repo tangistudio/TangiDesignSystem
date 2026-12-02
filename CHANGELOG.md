@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Temporary logo in `assets/logo/`: `tangi-logo-letters.svg` (letters in `currentColor`) and `tangi-logo-tangerine.png` (the peeled tangerine that forms the g). The Brand page shows it with a Temporary label. Apps that show a logo can use it; set the letters' colour to the ink token.
+
 - Elevation levels are now called Flat, Pops up and Stays put (were On the page, Above the page, Always over the page). Names only; tokens are unchanged.
 
 - Showcase: the App icons page shows one card per app. An app with more than one icon (Voice: Finder and Dock) has a switch button in the card's top right corner. No change for apps.
