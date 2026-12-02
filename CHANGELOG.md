@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- Showcase trial: a Fonts button in the header switches the whole showcase between the system font and Manrope titles with Poppins text (the Tangi Studio and Voice landing fonts). Showcase only (`showcase/src/trial-fonts/`); no change to tokens or apps until it's decided.
+- Showcase trial: a weight button in the header steps the home title through Bold, Semibold and Medium, and a Fonts button switches the whole showcase between the system font and Manrope titles with Poppins text (the Tangi Studio and Voice landing fonts). Showcase only (`showcase/src/trial-fonts/`); no change to tokens or apps until it's decided.
 
 - Showcase: the home title is all ink, with 64 px above the icon and below the title, and its line above the numbers uses `app-line-soft`, the divider line used inside boxes everywhere else. No change for apps.
 

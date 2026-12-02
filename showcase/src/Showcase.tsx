@@ -434,6 +434,7 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <kbd>⌘K</kbd>
       </button>
       <FontsButton />
+      <WeightButton />
       <AuditButton />
       <ThemeButton />
     </header>
@@ -453,6 +454,23 @@ function FontsButton() {
     <button type="button" className="ds-audit-toggle" aria-pressed={on} onClick={() => setOn(!on)} title={on ? "Manrope titles, Poppins text (trial). Click for the system font." : "System font. Click to try Manrope titles and Poppins text."}>
       <span className="ds-audit-toggle__dot" />
       Fonts
+    </button>
+  );
+}
+
+/** Trial: the home title's weight, stepping Bold 700 → Semibold 600 → Medium 500. */
+const WEIGHTS = [700, 600, 500] as const;
+const WEIGHT_NAME: Record<number, string> = { 700: "Bold", 600: "Semibold", 500: "Medium" };
+function WeightButton() {
+  const [w, setW] = useState<number>(() => Number(localStorage.getItem("ds-trial-weight")) || 700);
+  useEffect(() => {
+    document.documentElement.style.setProperty("--ds-title-weight", String(w));
+    localStorage.setItem("ds-trial-weight", String(w));
+  }, [w]);
+  const next = WEIGHTS[(WEIGHTS.indexOf(w as 700) + 1) % WEIGHTS.length];
+  return (
+    <button type="button" className="ds-audit-toggle whitespace-nowrap" onClick={() => setW(next)} title={`Home title weight: ${WEIGHT_NAME[w]} ${w} (trial). Click for ${WEIGHT_NAME[next]} ${next}.`}>
+      {WEIGHT_NAME[w]}
     </button>
   );
 }
