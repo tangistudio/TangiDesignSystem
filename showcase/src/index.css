@@ -118,10 +118,12 @@
   max-width: 860px;
   margin: 0 auto;
   margin-bottom: 0;
-  font-size: clamp(var(--tangi-text-4xl), 5.5vw, var(--tangi-text-6xl));
-  font-weight: var(--ds-title-weight, 700);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  /* Like the Tangi Studio and Voice landing headlines: Manrope, 80 px, Medium, tight. */
+  font-family: "Trial Manrope", "Tangi Shabnam", system-ui, sans-serif;
+  font-size: clamp(var(--tangi-text-4xl), 6.5vw, var(--tangi-text-7xl));
+  font-weight: var(--ds-title-weight, 500);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 .ds-hero__title em {
   color: var(--tangi-accent);

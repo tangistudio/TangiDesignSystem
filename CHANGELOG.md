@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: the home title matches the Tangi Studio and Voice landing headlines (Manrope, 80 px, Medium, −4.5% letter spacing, 1.05 line height); the weight button still tries Semibold and Bold. No change for apps.
+
 - `Picker variant="field"` now looks exactly like a text field (the same line, fill, 42 px height and regular text), and `Field` points its label at it. **Migration:** in a form, replace `<Select>` inside `Field` with `<Picker variant="field" label=… value=… onChange=… options=… />`: `Select` opens the computer's own menu on top of the field. Check any field pickers you already have in light and dark: they gain the input's line. Showcase: Text fields and Script box pages have no intro lines, every example is full width with Use for / Not for and no code.
 
 - Layout tiles keep their drawing's 2:1 shape (136 × 68, the theme tiles' height), so Top and Dock no longer float in an empty band. `Tile` is deprecated (an old exploration); for a few choices in a first run use choice pills (`StartPills` with `selected`). Showcase: Big choices shows Theme tiles, Layout tiles and Choice pills only, with no code and clearer Use for / Not for lines.

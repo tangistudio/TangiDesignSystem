@@ -487,16 +487,16 @@ function FontsButton() {
   );
 }
 
-/** Trial: the home title's weight, stepping Bold 700 → Semibold 600 → Medium 500. */
-const WEIGHTS = [700, 600, 500] as const;
+/** Trial: the home title's weight, stepping Medium 500 (the landing pages') → Semibold 600 → Bold 700. */
+const WEIGHTS = [500, 600, 700] as const;
 const WEIGHT_NAME: Record<number, string> = { 700: "Bold", 600: "Semibold", 500: "Medium" };
 function WeightButton() {
-  const [w, setW] = useState<number>(() => Number(localStorage.getItem("ds-trial-weight")) || 700);
+  const [w, setW] = useState<number>(() => Number(localStorage.getItem("ds-trial-weight")) || 500);
   useEffect(() => {
     document.documentElement.style.setProperty("--ds-title-weight", String(w));
     localStorage.setItem("ds-trial-weight", String(w));
   }, [w]);
-  const next = WEIGHTS[(WEIGHTS.indexOf(w as 700) + 1) % WEIGHTS.length];
+  const next = WEIGHTS[(WEIGHTS.indexOf(w as 500) + 1) % WEIGHTS.length];
   return (
     <button type="button" className="ds-audit-toggle whitespace-nowrap" onClick={() => setW(next)} title={`Home title weight: ${WEIGHT_NAME[w]} ${w} (trial). Click for ${WEIGHT_NAME[next]} ${next}.`}>
       {WEIGHT_NAME[w]}
