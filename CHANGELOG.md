@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Menus, pickers and popovers close when the page behind them scrolls, so they never float away from what opened them. Scrolling inside one still works. No code change.
+
 - Illustration colours trimmed to what's drawn today: removed `art-tangerine-peel`, `art-tangerine-small-shade` (the old two-tangerine art), `art-folders-ink` and `art-covers-shine` (old covers). `art-folders-play` keeps its orange. **Migration:** stop using those four. Showcase: Palette groups illustration colours by use (Making a voice, Folders) and shows the AI voice gradients as gradient tiles with their names on hover; the colours that only build gradients aren't listed flat.
 
 - New: `Picker peek` (the picked avatar tilted and peeking over the pill, from Tangi Voice's voice picker), `voiceCover(id, index)` and `GRADIENTS` (the nine AI voice gradients, shown on Palette → Gradient colours). **Migration (Voice):** replace the hand-made peeking span in `VoicePicker.tsx` with `peek`, and `theme/covers.ts`'s drawing with `voiceCover`. Showcase examples use only the friends and gradients the apps have.

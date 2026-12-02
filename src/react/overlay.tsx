@@ -100,13 +100,21 @@ function Floating({
       onClose(false);
     };
     const shut = () => onClose(false);
+    // Scrolling the page behind closes it, so it never floats away from what opened it; scrolling inside it doesn't.
+    const scrolled = (e: Event) => {
+      const n = e.target as Node;
+      if (box.current?.contains(n) || (n as Element).closest?.("[data-tg-floating]")) return;
+      onClose(false);
+    };
     document.addEventListener("pointerdown", away, true);
     const unEsc = pushEscape(() => onClose(true));
     window.addEventListener("resize", shut);
+    document.addEventListener("scroll", scrolled, true);
     return () => {
       document.removeEventListener("pointerdown", away, true);
       unEsc();
       window.removeEventListener("resize", shut);
+      document.removeEventListener("scroll", scrolled, true);
     };
   }, []);
   return createPortal(

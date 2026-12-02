@@ -53,13 +53,22 @@ function Floating({ anchor, side, align, onClose, className, style, children, ro
             onClose(false);
         };
         const shut = () => onClose(false);
+        // Scrolling the page behind closes it, so it never floats away from what opened it; scrolling inside it doesn't.
+        const scrolled = (e) => {
+            const n = e.target;
+            if (box.current?.contains(n) || n.closest?.("[data-tg-floating]"))
+                return;
+            onClose(false);
+        };
         document.addEventListener("pointerdown", away, true);
         const unEsc = pushEscape(() => onClose(true));
         window.addEventListener("resize", shut);
+        document.addEventListener("scroll", scrolled, true);
         return () => {
             document.removeEventListener("pointerdown", away, true);
             unEsc();
             window.removeEventListener("resize", shut);
+            document.removeEventListener("scroll", scrolled, true);
         };
     }, []);
     return createPortal(_jsx("div", { ref: box, "data-tg-floating": "", role: role, "aria-label": label, className: className, style: { ...style, ...pos }, onKeyDown: onKeyDown, onPointerEnter: onPointerEnter, onPointerLeave: onPointerLeave, children: children }), document.body);

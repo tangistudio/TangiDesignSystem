@@ -74,14 +74,21 @@ export function useAnchoredMenu({
       if (!menu.current?.contains(n) && !anchor()?.contains(n)) closeRef.current(false);
     };
     const shut = () => closeRef.current(false);
+    // Scrolling the page behind closes the menu, so it never floats away from its trigger; scrolling its own rows doesn't.
+    const scrolled = (e: Event) => {
+      const n = e.target as Node;
+      if (!menu.current?.contains(n)) closeRef.current(false);
+    };
     document.addEventListener("pointerdown", away, true);
     const unEsc = pushEscape(() => closeRef.current(true));
     window.addEventListener("resize", shut);
+    document.addEventListener("scroll", scrolled, true);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("pointerdown", away, true);
       unEsc();
       window.removeEventListener("resize", shut);
+      document.removeEventListener("scroll", scrolled, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
