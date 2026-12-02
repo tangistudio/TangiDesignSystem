@@ -1,13 +1,35 @@
-/* Trial (Dec 2): Manrope for titles and Poppins for everything else, like the Tangi Studio and Tangi Voice landing
-   pages. Showcase only, switched with the Fonts button in the header; nothing here ships in @tangi/design. Both SIL OFL. */
+/* Trials (Dec 2), showcase only, set from the Fonts popover in the header. Nothing here ships in @tangi/design.
+   1. Showcase font: Manrope titles and Poppins text (the Tangi Studio and Voice landing fonts). Component examples keep
+      the apps' font, so they still look like the apps.
+   2. Apps' font on another computer: the system font each one shows. Segoe UI and Adwaita Sans can't ship, so their open
+      stand-ins are used: Selawik (Microsoft's open fallback for Segoe UI) and Inter (Adwaita Sans is built on it).
+   Licences: Manrope, Poppins, Selawik and Inter SIL OFL; Ubuntu Sans the Ubuntu Font Licence. */
 @font-face { font-family: "Trial Manrope"; src: url("./Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Trial Poppins"; src: url("./Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Trial Poppins"; src: url("./Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Trial Poppins"; src: url("./Poppins-SemiBold.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Trial Selawik"; src: url("./Selawik-Regular.woff2") format("woff2"); font-weight: 100 449; font-display: swap; }
+@font-face { font-family: "Trial Selawik"; src: url("./Selawik-Semibold.woff2") format("woff2"); font-weight: 450 649; font-display: swap; }
+@font-face { font-family: "Trial Selawik"; src: url("./Selawik-Bold.woff2") format("woff2"); font-weight: 650 900; font-display: swap; }
+@font-face { font-family: "Trial Ubuntu Sans"; src: url("./UbuntuSans.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Trial Inter"; src: url("./Inter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 
-:root[data-trial-fonts="manrope-poppins"] {
-  --tangi-font-sans: "Trial Poppins", "Tangi Shabnam", system-ui, sans-serif;
+/* 2. The apps' system font on another computer (changes the token, so examples and the showcase both follow). */
+:root[data-app-font="windows"] { --tangi-font-sans: "Trial Selawik", "Tangi Shabnam", sans-serif; }
+:root[data-app-font="ubuntu"] { --tangi-font-sans: "Trial Ubuntu Sans", "Tangi Shabnam", sans-serif; }
+:root[data-app-font="gnome"] { --tangi-font-sans: "Trial Inter", "Tangi Shabnam", sans-serif; }
+
+/* 1. The showcase's own font. */
+:root[data-trial-fonts="manrope-poppins"] body {
+  font-family: "Trial Poppins", "Tangi Shabnam", system-ui, sans-serif;
 }
 :root[data-trial-fonts="manrope-poppins"] :is(h1, h2, h3, .tg-page-title, .tg-section-title, .ds-hero__title, .ds-stats__n, .ds-brand) {
   font-family: "Trial Manrope", "Tangi Shabnam", system-ui, sans-serif;
+}
+/* Component examples keep the apps' font: every tg-* component (except the page and section titles the showcase uses),
+   and the example stages. */
+:root[data-trial-fonts="manrope-poppins"] :is([class^="tg-"], [class*=" tg-"]):not(.tg-page-title, .tg-section-title),
+:root[data-trial-fonts="manrope-poppins"] :is(.ds-demo, .ds-card__stage),
+:root[data-trial-fonts="manrope-poppins"] :is(.ds-demo, .ds-card__stage) :is(h1, h2, h3, .tg-page-title, .tg-section-title) {
+  font-family: var(--tangi-font-sans);
 }

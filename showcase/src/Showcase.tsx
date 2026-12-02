@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, Count, MagnifyingGlass, Moon, Notice, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { Button, Chip, Count, MagnifyingGlass, Moon, Notice, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -441,20 +441,49 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
   );
 }
 
-/** Trial: switch the showcase between the system font and Manrope titles with Poppins text (trial-fonts/). */
-const FONTS_KEY = "ds-trial-fonts";
+/** Trials: the showcase's own font, and how the apps' system font looks on Windows and Linux (trial-fonts/). */
+type ShowcaseFont = "system" | "manrope-poppins";
+type AppFont = "mac" | "windows" | "ubuntu" | "gnome";
+function useStored<T extends string>(key: string, fallback: T, apply: (v: T) => void) {
+  const [v, setV] = useState<T>(() => (localStorage.getItem(key) as T | null) ?? fallback);
+  useEffect(() => (apply(v), localStorage.setItem(key, v)), [v]);
+  return [v, setV] as const;
+}
 function FontsButton() {
-  const [on, setOn] = useState(() => localStorage.getItem(FONTS_KEY) === "manrope-poppins");
-  useEffect(() => {
-    if (on) document.documentElement.dataset.trialFonts = "manrope-poppins";
-    else delete document.documentElement.dataset.trialFonts;
-    localStorage.setItem(FONTS_KEY, on ? "manrope-poppins" : "system");
-  }, [on]);
+  const root = document.documentElement;
+  const [own, setOwn] = useStored<ShowcaseFont>("ds-trial-fonts", "system", (v) => (v === "system" ? delete root.dataset.trialFonts : (root.dataset.trialFonts = v)));
+  const [app, setApp] = useStored<AppFont>("ds-app-font", "mac", (v) => (v === "mac" ? delete root.dataset.appFont : (root.dataset.appFont = v)));
+  const on = own !== "system" || app !== "mac";
   return (
-    <button type="button" className="ds-audit-toggle" aria-pressed={on} onClick={() => setOn(!on)} title={on ? "Manrope titles, Poppins text (trial). Click for the system font." : "System font. Click to try Manrope titles and Poppins text."}>
-      <span className="ds-audit-toggle__dot" />
-      Fonts
-    </button>
+    <Popover
+      label="Fonts"
+      align="end"
+      width={400}
+      trigger={
+        <button type="button" className="ds-audit-toggle" aria-pressed={on} title="Try fonts">
+          <span className="ds-audit-toggle__dot" />
+          Fonts
+        </button>
+      }
+    >
+      <div className="flex flex-col gap-4 text-sm">
+        <div className="flex flex-col gap-2">
+          <div className="font-semibold">This site</div>
+          <Segmented<ShowcaseFont> label="This site" value={own} onChange={setOwn} options={[{ value: "system", label: "System font" }, { value: "manrope-poppins", label: "Manrope + Poppins" }]} />
+          <p className="text-ink-dull m-0 text-xs">Component examples keep the apps' font.</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className="font-semibold">Apps on</div>
+          <Segmented<AppFont> label="Apps on" value={app} onChange={setApp} options={[{ value: "mac", label: "Mac" }, { value: "windows", label: "Windows" }, { value: "ubuntu", label: "Ubuntu" }, { value: "gnome", label: "GNOME" }]} />
+          <p className="text-ink-dull m-0 text-xs">
+            {app === "mac" && "SF Pro, the font on this Mac."}
+            {app === "windows" && "Segoe UI. Shown with Selawik, its open stand-in."}
+            {app === "ubuntu" && "Ubuntu Sans, Ubuntu's own font."}
+            {app === "gnome" && "Adwaita Sans (Fedora and other GNOME desktops). Shown with Inter, which it's built on."}
+          </p>
+        </div>
+      </div>
+    </Popover>
   );
 }
 

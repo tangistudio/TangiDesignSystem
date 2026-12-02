@@ -76,7 +76,7 @@ export function Example({ title, note, use, avoid, code, children, pad = true }:
           )}
         </div>
       )}
-      <div className={`bg-app ${pad ? "p-6" : ""}`}>{children}</div>
+      <div className={`ds-demo bg-app ${pad ? "p-6" : ""}`}>{children}</div>
       {code && (
         <div className="border-app-line border-t p-3">
           <Code>{code}</Code>
