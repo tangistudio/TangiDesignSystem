@@ -22,8 +22,8 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
 
 /** The fonts the package ships: one card each, the font shown in itself. */
 const SHIPPED: { token: string; font: string; where: string; sample: string; size: string }[] = [
-  { token: "display", font: "Bricolage Grotesque", where: "Landing headlines", sample: "Sound like you.", size: "text-3xl" },
-  { token: "landing", font: "DM Sans", where: "Landing text under them", sample: "Make clips in your own voice.", size: "text-lg" },
+  { token: "display", font: "Manrope", where: "Landing headlines", sample: "Sound like you.", size: "text-3xl" },
+  { token: "landing", font: "Poppins", where: "Landing text under them", sample: "Make clips in your own voice.", size: "text-lg" },
   { token: "note", font: "Pangolin", where: "Handwriting, apps and landing", sample: "See you soon!", size: "text-2xl" },
 ];
 
@@ -82,7 +82,7 @@ export function Type() {
           {SHIPPED.map((f) => (
             <div key={f.token} className="ds-card">
               <div className="ds-card__stage flex h-28 items-center justify-center px-3 text-center">
-                <div style={{ fontFamily: fonts[f.token] }} className={f.size}>
+                <div style={{ fontFamily: fonts[f.token], ...(f.token === "display" && { fontWeight: 500, letterSpacing: "-0.045em", lineHeight: 1.05 }) }} className={f.size}>
                   {f.sample}
                 </div>
               </div>

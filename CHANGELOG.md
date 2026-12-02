@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Landing fonts are now Manrope (`font-display`, headlines: Medium 500, 80 px, −0.045em, line height 1.05) and Poppins (`font-landing`, text). Bricolage Grotesque and DM Sans are removed from `assets/fonts`. Handwriting (`font-note`, Pangolin) is unchanged. **Migration:** landing pages drop their own Manrope and Poppins files and `@font-face` rules (and the tangi-exception comments for them) and use `font-display` / `font-landing`.
+
 - Showcase: the home title matches the Tangi Studio and Voice landing headlines (Manrope, 80 px, Medium, −4.5% letter spacing, 1.05 line height); the weight button still tries Semibold and Bold. No change for apps.
 
 - `Picker variant="field"` now looks exactly like a text field (the same line, fill, 42 px height and regular text), and `Field` points its label at it. **Migration:** in a form, replace `<Select>` inside `Field` with `<Picker variant="field" label=… value=… onChange=… options=… />`: `Select` opens the computer's own menu on top of the field. Check any field pickers you already have in light and dark: they gain the input's line. Showcase: Text fields and Script box pages have no intro lines, every example is full width with Use for / Not for and no code.

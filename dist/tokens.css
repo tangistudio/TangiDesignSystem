@@ -18,8 +18,8 @@
   --tangi-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   --tangi-font-note: "Tangi Pangolin", "Tangi Shabnam", cursive;
   --tangi-font-hand: var(--tangi-font-note);
-  --tangi-font-display: "Tangi Bricolage Grotesque", "Bricolage Grotesque Variable", "Tangi Shabnam", system-ui, sans-serif;
-  --tangi-font-landing: "Tangi DM Sans", "DM Sans Variable", "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tangi-font-display: "Tangi Manrope", "Manrope Variable", "Tangi Shabnam", system-ui, sans-serif;
+  --tangi-font-landing: "Tangi Poppins", "Poppins", "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --tangi-font-persian: "Tangi Shabnam", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --tangi-text-tiny: 0.6875rem;
   --tangi-text-xs: 0.8125rem;
