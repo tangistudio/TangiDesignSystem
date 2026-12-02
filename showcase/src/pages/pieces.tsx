@@ -184,17 +184,15 @@ const THEMES: [string, string][] = [
 export function PickTilesPage() {
   const [theme, setTheme] = useState("Tangi");
   const [layout, setLayout] = useState<LayoutKind>("side");
-  const [start, setStart] = useState("");
   const [mode, setMode] = useState("System");
   const [colour, setColour] = useState("Tangi");
   return (
-    <Page title="Theme & layout tiles" intro="Choices you see before you pick.">
+    <Page title="Big choices">
       <Example
         title="Theme tiles"
         note="A tiny window in each theme's colours. The picked one gets the accent ring and a light tick."
-        use="Picking a colour theme."
-        avoid="Anything that isn't a look. Use a picker."
-        code={`<ThemeTiles>\n  <ThemeTile name="Blue" colors={{ strong: "var(--tangi-blue)" }} selected={theme === "blue"} onClick={() => setTheme("blue")} />\n</ThemeTiles>`}
+        use="Picking a colour theme in Settings."
+        avoid="Anything that isn't a colour theme."
       >
         <ThemeTiles className="max-w-3xl">
           {THEMES.map(([name, strong]) => (
@@ -205,11 +203,10 @@ export function PickTilesPage() {
       <Example
         title="Layout tiles"
         note="Where the menu sits, drawn small. Every layout shows the same page card."
-        use="Picking where the menu sits."
-        avoid="Choices you can't draw. Use a segmented control."
-        code={`<LayoutTiles>\n  <LayoutTile kind="side" selected={layout === "side"} onClick={() => setLayout("side")} />\n</LayoutTiles>`}
+        use="Picking where the menu sits, in Settings."
+        avoid="Anything you can't draw. Use a picker."
       >
-        <BothThemes>
+        <BothThemes stack>
           <LayoutTiles>
             {(["side", "top", "dock", "floatie"] as const).map((k) => (
               <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
@@ -218,25 +215,10 @@ export function PickTilesPage() {
         </BothThemes>
       </Example>
       <Example
-        title="Start pills"
-        note="A white pill with a tinted icon well and a short name."
-        use="A first step with a few ways in."
-        avoid="A normal action. Use a button."
-        code={`<StartPills>\n  <StartPill icon={Microphone} label="Record" onClick={record} />\n  <StartPill icon={Laptop} label="System audio" onClick={listen} />\n  <StartPill icon={UploadSimple} label="Upload" onClick={upload} />\n</StartPills>`}
-      >
-        <StartPills>
-          <StartPill icon={Microphone} label="Record" onClick={() => setStart("Record")} />
-          <StartPill icon={Laptop} label="System audio" onClick={() => setStart("System audio")} />
-          <StartPill icon={UploadSimple} label="Upload" onClick={() => setStart("Upload")} />
-        </StartPills>
-        <p className="text-ink-dull mt-4 mb-0 text-center text-sm">{start ? `You picked ${start}.` : "Pick one."}</p>
-      </Example>
-      <Example
         title="Choice pills"
-        note="The same pills as a radio group. Theme shows its icon, colour just its dot."
-        use="A first run's few choices, one per step."
-        avoid="Settings, where there's room for the drawn tiles."
-        code={`<StartPills label="Pick your theme.">\n  <StartPill icon={Laptop} label="System" selected={mode === "system"} onClick={…} />\n</StartPills>\n<StartPills label="Pick your colours.">\n  <StartPill swatch={accent} label="Tangi" hideLabel selected={colour === "tangi"} onClick={…} />\n</StartPills>`}
+        note="A row of pills, one picked. Theme shows its icon, colour just its dot."
+        use="One choice per step in a first run, like theme or colours."
+        avoid="Settings. Use the theme and layout tiles there."
       >
         <BothThemes stack>
           <div className="flex flex-col items-center gap-4">

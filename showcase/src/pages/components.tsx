@@ -40,7 +40,6 @@ import {
   Tangi,
   Textarea,
   Table,
-  Tile,
   Waveform,
   Option,
   Picked,
@@ -62,7 +61,6 @@ import {
   Sparkle,
   Stop,
   Trash,
-  UploadSimple,
   Copy,
   DownloadSimple,
   PencilSimple,
@@ -202,27 +200,6 @@ export function Buttons() {
           </div>
         </div>
       </Section>
-    </Page>
-  );
-}
-
-export function Tiles() {
-  const [peek, setPeek] = useState("Record");
-  return (
-    <Page title="Big choices" intro="A big choice between a few ways to start.">
-      <Example use="A first step with a few ways in." avoid="Everyday actions. Use buttons." code={`<Tile icon={Microphone} label="Record" description="Read it out loud" />`}>
-        <div className="flex flex-wrap gap-3">
-          {(
-            [
-              [Microphone, "Record", "Read it out loud"],
-              [Laptop, "System audio", undefined],
-              [UploadSimple, "Upload", "Got a clip already?"],
-            ] as const
-          ).map(([I, l, d]) => (
-            <Tile key={l} icon={I} label={l} description={d} active={peek === l} onMouseEnter={() => setPeek(l)} />
-          ))}
-        </div>
-      </Example>
     </Page>
   );
 }

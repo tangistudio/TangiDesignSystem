@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Layout tiles keep their drawing's 2:1 shape (136 × 68, the theme tiles' height), so Top and Dock no longer float in an empty band. `Tile` is deprecated (an old exploration); for a few choices in a first run use choice pills (`StartPills` with `selected`). Showcase: Big choices shows Theme tiles, Layout tiles and Choice pills only, with no code and clearer Use for / Not for lines.
+
 - Showcase trial: a weight button in the header steps the home title through Bold, Semibold and Medium, and a Fonts popover sets the showcase's own font (system, or Manrope titles with Poppins text like the landing pages; components keep the apps' font) and shows the apps' system font on Mac, Windows (Segoe UI, via its open stand-in Selawik), Ubuntu (Ubuntu Sans) or GNOME (Adwaita Sans, via Inter). Showcase only (`showcase/src/trial-fonts/`); no change to tokens or apps until it's decided.
 
 - Showcase: the home title is all ink, with 64 px above the icon and below the title, and its line above the numbers uses `app-line-soft`, the divider line used inside boxes everywhere else. No change for apps.

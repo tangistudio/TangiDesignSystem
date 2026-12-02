@@ -36,6 +36,7 @@ export function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElemen
 }
 
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
+/** @deprecated An old exploration (a big choice between ways to start). Use `StartPills` with `selected` (choice pills). */
 export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: IconLike; label: ReactNode; description?: ReactNode; active?: boolean }>(
   function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
     return (

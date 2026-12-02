@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tiles, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -164,7 +164,7 @@ const AREAS: Area[] = [
     icon: CursorPointer01Icon,
     pages: [
       { id: "buttons", label: "Buttons", page: Buttons },
-      { id: "tiles", label: "Big choices", page: both(Tiles, PickTilesPage) },
+      { id: "tiles", label: "Big choices", page: PickTilesPage },
     ],
   },
   {

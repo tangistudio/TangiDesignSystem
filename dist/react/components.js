@@ -15,6 +15,7 @@ export function ButtonGroup({ className, ...rest }) {
     return _jsx("div", { role: "group", className: cx("tg-button-group", className), ...rest });
 }
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
+/** @deprecated An old exploration (a big choice between ways to start). Use `StartPills` with `selected` (choice pills). */
 export const Tile = forwardRef(function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
     return (_jsxs("button", { ref: ref, type: type, "data-active": active || undefined, className: cx("tg-tile", className), ...rest, children: [_jsx("span", { className: "tg-tile__icon", children: _jsx(I, { size: 20 }) }), _jsxs("span", { className: "tg-tile__text", children: [_jsx("span", { children: label }), description && _jsx("span", { className: "tg-tile__description", children: description })] })] }));
 });
