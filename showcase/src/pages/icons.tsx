@@ -65,6 +65,8 @@ export default function Icons() {
       ),
     [query, ours, lineOnly],
   );
+  // How many icons the search looks through, with the current filters (shown in the search box).
+  const pool = useMemo(() => LIBRARY.filter((e) => (!ours || e.apps) && (!lineOnly || !hasFill(e))).length, [ours, lineOnly]);
   const reset = () => setShown(PAGE);
 
   return (
@@ -85,7 +87,7 @@ export default function Icons() {
 
       <section>
         <div className="bg-app/90 sticky top-0 z-10 -mx-2 mb-3 flex flex-wrap items-center gap-3 px-2 py-2 backdrop-blur">
-          <SearchField className="w-56" placeholder="Search icons" aria-label="Search icons" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
+          <SearchField className="w-64" placeholder={`Search ${pool.toLocaleString("en")} icons`} aria-label="Search icons" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
           <div className="ml-auto flex flex-wrap items-center gap-4">
             <label className="text-ink-dull flex items-center gap-2 text-sm">
               <Switch checked={ours} onChange={(e) => (setOurs(e.target.checked), reset())} /> In our apps
