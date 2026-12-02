@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Illustrations keep only what a product uses: the Tangi Voice hero image, the Tangi Studio open source box and icon, the flat pieces, the sketches, doodles and screenshots. Removed (now in Figma, page Illustrations, frame "Old explorations, moved from the design system"): `illustrations/tangi-pair-3d*.png`, `tangi-studio/{tangerines,desk,room,surfaces,scenes}/`, `tangi-voice/{hero,faces}/`, `tangi-voice/{oss-box,tangi-ew,tangi-perfetto}.webp` and `tangi-voice/sun-clouds.svg`. **Migration:** if a project points at any of these package paths, stop using them. Showcase: the Soft flat group links to App icons.
+
 - Showcase: Illustrations shows the four styles in two columns, and a Library heading below them with the style filter on its right. No change for apps.
 
 - `Tangi` and `TangiHop` take `height` again: Tangi comes at any size (the default is still 120). `TANGI_SIZE` is deprecated. **Migration:** drop any CSS scaling of Tangi and pass `height` instead; give `TangiHop` the same `height` as the Tangi it leaves. Showcase: the Tangi page has no intro line, shows Tangi at 84, and the Recording card plays on a loop with the bars centred (no button).

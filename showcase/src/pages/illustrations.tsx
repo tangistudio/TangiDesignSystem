@@ -9,25 +9,19 @@ const files = Object.fromEntries(
   Object.entries(import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>).filter(([p]) => !/\/(tips|empty-states)\//.test(p)),
 );
 
+/** The app icons, shown next to the Studio icon; they live on Icons → App icons. */
+const APP_ICONS = Object.values(import.meta.glob("../../../assets/app-icons/{tangi-voice-finder,tangi-tweak}.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>);
+
 const TIP_NAMES: TipDoodleName[] = ["script", "quiet-door-stop", "friend", "soft", "time-30", "keep-going"];
 
 type Style = "rendered" | "soft" | "drawing" | "flat";
 /** Each group with its style; "how it works" are app screenshots, so they only show under All. */
 const GROUPS: [string, string, string, Style | null][] = [
-  ["The Tangis · 3D", "The pair in the soft 3D style, on a clear background.", "illustrations/tangi-pair", "rendered"],
-  ["Tangi Voice · hero, Blender", "The approved pieces: tangerines, mic, bowl, laptop, desk and wall, each with its shadow.", "tangi-voice/hero-pastel/", "rendered"],
-  ["Tangi Studio · site icon", "The peeled tangerine, soft flat.", "tangi-studio/icon/", "soft"],
+  ["Tangi Voice · hero image", "", "tangi-voice/hero-pastel/", "rendered"],
+  ["Tangi Studio · open source", "", "tangi-studio/open-source/", "rendered"],
+  ["Tangi Studio · icon", "", "tangi-studio/icon/", "soft"],
   ["Flat · small tangerine and bag", "The small tangerine for any little tangerine that isn't Tangi (hover effects, hopping in a headline), and the paper bag.", "illustrations/flat/", "flat"],
   ["Tangi Studio · flat (old, to replace)", "Flat is only for the Tangis and their friends now. This footer tangerine gets a rendered or soft flat version.", "tangi-studio/flat/", null],
-  ["Tangi Studio · the three of us", "The landing page's Tangis: Sepi (one leaf), Nima (two leaves) and the baby.", "tangi-studio/tangerines/", "rendered"],
-  ["Tangi Studio · open source", "The open box with a tangerine inside, for \"Build on it\" (Sepi's 6K render, trimmed).", "tangi-studio/open-source/", "rendered"],
-  ["Tangi Studio · on our desk", "Each seen from above and from the side.", "tangi-studio/desk/", "rendered"],
-  ["Tangi Studio · the room, built from pieces", "Sharp separate pieces, laid out and blurred together on the page.", "tangi-studio/room/", "rendered"],
-  ["Tangi Studio · desk surfaces", "The same desk in the same light: honey, a little less orange (also with a faint wood grain), pale.", "tangi-studio/surfaces/", "rendered"],
-  ["Tangi Studio · clay scenes", "Whole backgrounds; the desks, kitchen and sofa each have a night version.", "tangi-studio/scenes/", "rendered"],
-  ["Tangi Voice · landing header", "The desk scene, built from separate pieces.", "tangi-voice/hero/", "rendered"],
-  ["Tangi Voice · faces", "", "tangi-voice/faces/", "rendered"],
-  ["Tangi Voice · more", "", "tangi-voice/", "rendered"],
   ["Tangi Voice · sketches", "", "tangi-voice/sketches/", "drawing"],
   ["Tangi Voice · doodles", "", "tangi-voice/doodles/", "drawing"],
   ["Tangi Voice · how it works", "Screenshots of the app for the landing page.", "tangi-voice/how/", null],
@@ -152,6 +146,18 @@ export function Illustrations() {
                   <div className="ds-card__body text-ink-dull truncate text-xs">{name(p)}</div>
                 </button>
               ))}
+              {style === "soft" && (
+                <a href="#/icons/app-icons" className="ds-card ds-card--open no-underline" style={{ color: "inherit" }}>
+                  <div className="ds-card__stage h-36 place-items-center p-2">
+                    <div className="flex items-center gap-3">
+                      {APP_ICONS.map((u) => (
+                        <img key={u} src={u} alt="" className="h-20 w-20 object-contain" />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="ds-card__body text-ink-dull truncate text-xs">App icons →</div>
+                </a>
+              )}
             </div>
           </Section>
         );
