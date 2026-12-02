@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Checkboxes are round: `Checkbox` (now 20 px) and `OptionCheck`'s box use the same round tick as `Picked`. No code change; check list rows and option checks in light and dark. Apps' own `<input type="checkbox">` (not `Checkbox`) should switch to `Checkbox`.
+
 - Menus, pickers and popovers open 4 px from what opened them (was 8). Tooltips are unchanged. No code change needed; check a menu or two in each app. Showcase trial: Text fields has a switch for the note box's corner (12 px now, or 24 px like cards); `textarea.tg-input` reads `--tg-textarea-radius` for it.
 
 - Showcase: every component page uses one layout: one card per row, 16 px apart, each with a title and one short line saying what it's for. No code snippets, no Use for / Not for, no subtitles under page or section titles. Buttons and Big choices are cards again (not tables). The rule about keeping a progress bar's words moved into GUIDELINES. No change for apps.

@@ -868,8 +868,8 @@
     margin-top: 2px;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--tangi-app-divider);
-    border-radius: 6px;
+    border: 1.5px solid var(--tangi-app-divider);
+    border-radius: 50%;
     color: var(--tangi-on-pick);
     transition: background-color var(--tangi-motion-fast) ease, border-color var(--tangi-motion-fast) ease;
   }
@@ -2058,17 +2058,17 @@
 
 /* ---------- Controls & planner pieces ---------- */
 @layer components {
-  /* Checkbox: native input, so forms and keyboard work as usual. */
+  /* Checkbox: native input, so forms and keyboard work as usual. Round, the same mark as Picked (decided Dec 2). */
   .tg-checkbox {
     appearance: none;
     flex-shrink: 0;
     display: inline-grid;
     place-content: center;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     margin: 0;
     border: 1.5px solid var(--tangi-app-divider);
-    border-radius: var(--tangi-radius-sm);
+    border-radius: 50%;
     background-color: var(--tangi-app-box);
     cursor: pointer;
     transition: background-color var(--tangi-motion-base) ease, border-color var(--tangi-motion-base) ease;
