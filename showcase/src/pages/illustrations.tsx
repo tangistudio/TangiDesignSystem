@@ -151,7 +151,8 @@ export function Illustrations() {
           ))}
         </div>
       </Section>
-      <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <Section title="Pictures" intro="Every picture we use: rendered, soft flat, doodles, flat and screenshots.">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <SearchField className="w-64" placeholder="Search pictures" aria-label="Search pictures" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
         <Segmented<Kind | "all">
           label="Show"
@@ -176,6 +177,7 @@ export function Illustrations() {
         })}
       </div>
       {!shown.length && <p className="text-ink-dull py-10 text-center text-sm">No pictures called “{q}”.</p>}
+      </Section>
       {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
     </Page>
   );
