@@ -96,7 +96,7 @@
   position: relative;
   overflow: hidden;
   margin-top: 24px;
-  padding: 72px 32px 40px;
+  padding: 56px 32px 32px;
   border-radius: var(--tangi-radius-card);
   background-color: var(--tangi-app-box);
   text-align: center;
@@ -114,7 +114,7 @@
   position: relative;
   max-width: 860px;
   margin: 0 auto;
-  margin-bottom: 104px;
+  margin-bottom: 0;
   font-size: clamp(var(--tangi-text-4xl), 5.5vw, var(--tangi-text-6xl));
   font-weight: 700;
   line-height: 1.08;
@@ -137,9 +137,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin: 48px -32px 0;
+  margin: 40px -32px 0;
   padding: 28px 32px 0;
-  border-top: 1px solid var(--tangi-app-line);
+  border-top: 1px solid var(--tangi-app-line-soft);
 }
 .ds-stats__n {
   margin-bottom: 2px;
