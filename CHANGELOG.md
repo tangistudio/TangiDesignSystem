@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Elevation levels are now called Flat, Pops up and Stays put (were On the page, Above the page, Always over the page). Names only; tokens are unchanged.
+
 - Showcase: the App icons page shows one card per app. An app with more than one icon (Voice: Finder and Dock) has a switch button in the card's top right corner. No change for apps.
 
 - New final app icons in `assets/app-icons` (1024 px, transparent): `tangi-voice-dock.png`, `tangi-voice-finder.png` and `tangi-tweak.png`. The old `tangi-voice.png` is gone. **Migration:** Voice uses the Dock icon only in its Dock tile plugin and the Finder icon everywhere else (the app bundle icon, Finder, Launchpad, loading); generate the bundle icons from `tangi-voice-finder.png` (`npx tauri icon`) and delete any copies. Tweak uses `tangi-tweak.png`.

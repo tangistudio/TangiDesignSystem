@@ -138,21 +138,21 @@ export function Shape() {
       <Section title="Elevation" intro="Three levels. Nothing else gets a shadow.">
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
-            On the page
+            Flat
             <br />
             <span className="text-ink-faint text-xs">Panels, cards, settings, tooltips. A line, no shadow.</span>
             <code className="text-ink-faint mt-2 block text-tiny">border app-line</code>
           </div>
           <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-float)" }}>
-            Above the page
+            Pops up
             <br />
-            <span className="text-ink-faint text-xs">Menus, pickers, popovers, dialogs, toasts, a card being dragged.</span>
+            <span className="text-ink-faint text-xs">Opens and closes: menus, pickers, popovers, dialogs, toasts, a card being dragged.</span>
             <code className="text-ink-faint mt-2 block text-tiny">shadow-float</code>
           </div>
           <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-bar)" }}>
-            Always over the page
+            Stays put
             <br />
-            <span className="text-ink-faint text-xs">The dock, a clip bar. A little more lift.</span>
+            <span className="text-ink-faint text-xs">Stays on top while the page scrolls: the dock, the clip bar. A little more lift.</span>
             <code className="text-ink-faint mt-2 block text-tiny">shadow-bar</code>
           </div>
         </div>
