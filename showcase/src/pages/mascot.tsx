@@ -1,4 +1,3 @@
-import { FRIENDS as FRIENDS_LIST } from "@tangi/design/react";
 import { useEffect, useRef, useState } from "react";
 import { Avatar, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
@@ -6,9 +5,6 @@ import { Example, Page, Section } from "../ui";
 const AVATARS = Object.entries(import.meta.glob("../../../assets/avatars/*.svg", { query: "?url", import: "default", eager: true }) as Record<string, string>)
   .map(([path, url]) => [path.split("/").pop()!.replace(".svg", ""), url] as const)
   .filter(([name]) => !/^(opening-|review-|tangi-pair)/.test(name));
-
-/** The fruit friends in use (Figma "Tangi Studio Landing Page"), in her order. */
-const FRIENDS = FRIENDS_LIST.map((f) => [f.id, f.url] as const);
 
 /** Recording, on a loop: Tangi hops into the voice bars, which move with a pretend voice, then comes back. */
 function Record() {
@@ -109,18 +105,3 @@ export function AvatarKinds() {
 }
 
 
-/** The fruit friends, for the Library's Flat style. */
-export function Avatars() {
-  return (
-    <Section title="Friends">
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-        {FRIENDS.map(([name, url]) => (
-          <figure key={name} className="m-0 flex flex-col items-center gap-1 rounded-2xl p-2" title={name}>
-            <img src={url} alt={name} width={72} height={72} />
-            <figcaption className="text-ink-dull w-full truncate text-center text-tiny">{name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </Section>
-  );
-}

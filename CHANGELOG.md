@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Removed `illustrations/tangi-voice/sketches/` (the face and robot sketches, not going ahead; now in the same Figma frame). Showcase: the Library is one grid with search on the left and the style filter on the right, no group titles; every card shows its picture with the name centred under it, like App icons, and the friends and doodles are cards too.
+
 - **Illustration skill follows "only pictures in use"** (Dec 1): `skills/tangi-illustrations/library.md` and `SKILL.md` no longer name the removed folders; old explorations point to Figma (Studio, Illustrations page, frame `3078-793`). Web copies go in `assets/illustrations/` only once a product uses them. The footer tangerine (Option 15D) is listed as approved and in use, and its file `assets/illustrations/tangi-studio/footer/footer-tangerine-15d.webp` is now committed (Tangi Studio already imports it). Flat art also includes the approved pieces in `assets/illustrations/flat/`. Projects: nothing to change.
 
 - Illustrations keep only what a product uses: the Tangi Voice hero image, the Tangi Studio open source box and icon, the flat pieces, the sketches, doodles and screenshots. Removed (now in Figma, page Illustrations, frame "Old explorations, moved from the design system"): `illustrations/tangi-pair-3d*.png`, `tangi-studio/{tangerines,desk,room,surfaces,scenes}/`, `tangi-voice/{hero,faces}/`, `tangi-voice/{oss-box,tangi-ew,tangi-perfetto}.webp` and `tangi-voice/sun-clouds.svg`. **Migration:** if a project points at any of these package paths, stop using them. Showcase: the Soft flat group links to App icons.

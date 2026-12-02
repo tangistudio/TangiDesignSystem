@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Button, BlankFlagArt, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, Segmented, Tangi, TipDoodle, Tooltip, TwoTangerinesMicArt, type TipDoodleName } from "@tangi/design/react";
+import { ArrowLeft, ArrowRight, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, FRIENDS, SearchField, Segmented, Tangi, Tooltip, TwoTangerinesMicArt } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
-import { Avatars } from "./mascot";
 import { Page, Section } from "../ui";
 
 // The tips' ink and colour halves and the empty-state SVGs only make sense put together, so they show as the doodles below.
@@ -9,23 +8,30 @@ const files = Object.fromEntries(
   Object.entries(import.meta.glob("../../../assets/illustrations/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>).filter(([p]) => !/\/(tips|empty-states)\//.test(p)),
 );
 
-/** The app icons, shown next to the Studio icon; they live on Icons → App icons. */
+/** The app icons, shown with the soft flat pictures; they live on Icons → App icons. */
 const APP_ICONS = Object.values(import.meta.glob("../../../assets/app-icons/{tangi-voice-finder,tangi-tweak}.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>);
 
-const TIP_NAMES: TipDoodleName[] = ["script", "quiet-door-stop", "friend", "soft", "time-30", "keep-going"];
-
 type Style = "rendered" | "soft" | "drawing" | "flat";
-/** Each group with its style; "how it works" are app screenshots, so they only show under All. */
-const GROUPS: [string, string, string, Style | null][] = [
-  ["Tangi Voice · hero image", "", "tangi-voice/hero-pastel/", "rendered"],
-  ["Tangi Studio · open source", "", "tangi-studio/open-source/", "rendered"],
-  ["Tangi Studio · icon", "", "tangi-studio/icon/", "soft"],
-  ["Flat · small tangerine and bag", "The small tangerine for any little tangerine that isn't Tangi (hover effects, hopping in a headline), and the paper bag.", "illustrations/flat/", "flat"],
-  ["Tangi Studio · flat (old, to replace)", "Flat is only for the Tangis and their friends now. This footer tangerine gets a rendered or soft flat version.", "tangi-studio/flat/", null],
-  ["Tangi Voice · sketches", "", "tangi-voice/sketches/", "drawing"],
-  ["Tangi Voice · doodles", "", "tangi-voice/doodles/", "drawing"],
-  ["Tangi Voice · how it works", "Screenshots of the app for the landing page.", "tangi-voice/how/", null],
+/** Where each picture comes from and its style. Screenshots and old pieces (null) only show under All. */
+const SOURCES: [key: string, style: Style | null][] = [
+  ["tangi-voice/hero-pastel/", "rendered"],
+  ["tangi-studio/open-source/", "rendered"],
+  ["tangi-studio/icon/", "soft"],
+  ["tangi-voice/doodles/", "drawing"],
+  ["illustrations/flat/", "flat"],
+  ["tangi-studio/flat/", null],
+  ["tangi-voice/how/", null],
 ];
+/** Names that read better than the file name, and a short note where one helps. */
+const NAMES: Record<string, [string, string?]> = {
+  "tangerine": ["Small tangerine", "Any tangerine that isn't Tangi."],
+  "paper-bag": ["Support bag"],
+  "tangi-studio-peeled": ["Tangi Studio icon"],
+  "tangerine-rising": ["Footer tangerine", "Old, to replace."],
+};
+
+type Entry = { id: string; name: string; note?: string; style: Style | null; url?: string; art?: React.ReactNode; href?: string };
+const pretty = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/-/g, " ");
 
 const pic = (k: string) => Object.entries(files).find(([p]) => p.endsWith(k))?.[1];
 const sample = (src?: string, cls = "") => src && <img src={src} alt="" className={`h-24 object-contain ${cls}`} />;
@@ -81,13 +87,58 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
   );
 }
 
+const ENTRIES: Entry[] = [
+  ...SOURCES.flatMap(([key, style]) =>
+    Object.entries(files)
+      .filter(([p]) => p.includes(key))
+      .map(([p, url]): Entry => {
+        const [nm, note] = NAMES[name(p)] ?? [pretty(name(p))];
+        return { id: p, name: nm, note, style, url };
+      }),
+  ),
+  { id: "app-icons", name: "App icons", style: "soft", href: "#/icons/app-icons", art: <div className="flex items-center gap-3">{APP_ICONS.map((u) => <img key={u} src={u} alt="" className="h-20 w-20 object-contain" />)}</div> },
+  { id: "clip-jar", name: "Clip jar", style: "drawing", art: <ClipJarArt height={112} /> },
+  { id: "two-tangerines-mic", name: "Two tangerines and a mic", style: "drawing", art: <TwoTangerinesMicArt height={96} /> },
+  { id: "folder-script", name: "Folder and script", style: "drawing", art: <FolderScriptArt height={112} /> },
+  ...FRIENDS.map((f): Entry => ({ id: f.id, name: f.name, style: "flat", url: f.url })),
+];
+
+/** One card for every picture: the picture on its stage, the name centred under it (like App icons). */
+function EntryCard({ e, onOpen }: { e: Entry; onOpen?: () => void }) {
+  const inner = (
+    <>
+      <div className="ds-card__stage ds-checker relative h-36 place-items-center">
+        {/* Absolutely placed so the whole picture fits (in the stage's grid a % height has nothing to measure). */}
+        {e.url ? <img src={e.url} alt="" className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain" loading="lazy" /> : e.art}
+      </div>
+      <div className="ds-card__body truncate text-sm font-medium">{e.name}</div>
+      {e.note && <p className="text-ink-dull text-xs">{e.note}</p>}
+    </>
+  );
+  if (e.href)
+    return (
+      <a href={e.href} className="ds-card ds-card--open text-center no-underline" style={{ color: "inherit" }}>
+        {inner}
+      </a>
+    );
+  if (onOpen)
+    return (
+      <button type="button" onClick={onOpen} className="ds-card ds-card--open text-center" aria-label={`Look at ${e.name}`}>
+        {inner}
+      </button>
+    );
+  return <div className="ds-card text-center">{inner}</div>;
+}
+
 export function Illustrations() {
-  const used = new Set<string>();
   const [view, setView] = useState<{ items: Item[]; at: number }>();
   const [filter, setFilter] = useState<Style | "all">(() => {
     const asked = location.hash.split("/")[3] as Style | undefined;
     return asked && STYLES.some((st) => st.id === asked) ? asked : "all";
   });
+  const [q, setQ] = useState("");
+  const shown = ENTRIES.filter((e) => (filter === "all" || e.style === filter) && e.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const viewable: Item[] = shown.filter((e) => e.url).map((e) => [e.id, e.url!]);
   return (
     <Page title="Illustrations">
       <Section title="Style" intro="Two looks plus doodles, and flat only for the Tangis.">
@@ -97,71 +148,21 @@ export function Illustrations() {
           ))}
         </div>
       </Section>
-      <Section
-        title="Library"
-        intro="Every picture we have, by style."
-        actions={
-          <Segmented<Style | "all">
-            label="Style"
-            value={filter}
-            onChange={setFilter}
-            options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
-          />
-        }
-      >
-        {null}
-      </Section>
-      {(filter === "all" || filter === "flat") && <Avatars />}
-      {(filter === "all" || filter === "drawing") && (
-        <Section title="Doodles" intro="Ink lines with one touch in the theme colour. ClipJarArt, TwoTangerinesMicArt, FolderScriptArt, BlankFlagArt and TipDoodle.">
-          <div className="grid gap-3 sm:grid-cols-4">
-            <div className="ds-card__stage flex h-40 items-center justify-center"><ClipJarArt /></div>
-            <div className="ds-card__stage flex h-40 items-center justify-center"><TwoTangerinesMicArt /></div>
-            <div className="ds-card__stage flex h-40 items-center justify-center"><FolderScriptArt /></div>
-            <div className="ds-card__stage flex h-40 items-center justify-center"><BlankFlagArt /></div>
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
-            {TIP_NAMES.map((n) => (
-              <div key={n} className="ds-card__stage flex h-28 items-center justify-center"><TipDoodle name={n} /></div>
-            ))}
-          </div>
-        </Section>
-      )}
-      {GROUPS.map(([title, intro, key, style]) => {
-        const list = Object.entries(files).filter(([p]) => {
-          if (used.has(p)) return false;
-          const hit = p.includes(key) && (key !== "tangi-voice/" || p.split("tangi-voice/")[1].indexOf("/") === -1);
-          if (hit) used.add(p);
-          return hit;
-        });
-        if (!list.length || (filter !== "all" && style !== filter)) return null;
-        return (
-          <Section key={title} title={title} intro={intro || undefined}>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {list.map(([p, url], i) => (
-                <button key={p} type="button" onClick={() => setView({ items: list, at: i })} className="ds-card ds-card--open text-left" aria-label={`Look at ${name(p)}`}>
-                  <div className="ds-card__stage ds-checker h-36 p-2">
-                    <img src={url} alt={name(p)} className="h-full w-full object-contain" loading="lazy" />
-                  </div>
-                  <div className="ds-card__body text-ink-dull truncate text-xs">{name(p)}</div>
-                </button>
-              ))}
-              {style === "soft" && (
-                <a href="#/icons/app-icons" className="ds-card ds-card--open no-underline" style={{ color: "inherit" }}>
-                  <div className="ds-card__stage h-36 place-items-center p-2">
-                    <div className="flex items-center gap-3">
-                      {APP_ICONS.map((u) => (
-                        <img key={u} src={u} alt="" className="h-20 w-20 object-contain" />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="ds-card__body text-ink-dull truncate text-xs">App icons →</div>
-                </a>
-              )}
-            </div>
-          </Section>
-        );
-      })}
+      <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <SearchField className="w-64" placeholder="Search pictures" aria-label="Search pictures" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
+        <Segmented<Style | "all">
+          label="Style"
+          value={filter}
+          onChange={setFilter}
+          options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {shown.map((e) => (
+          <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
+        ))}
+      </div>
+      {!shown.length && <p className="text-ink-dull py-10 text-center text-sm">No pictures called “{q}”.</p>}
       {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
     </Page>
   );
