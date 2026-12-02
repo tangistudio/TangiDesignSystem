@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: under All the Library leaves a gap between kinds (no titles), and the filter has Screenshots for the app screenshots used on landing pages. No change for apps.
+
 - Removed `illustrations/tangi-voice/sketches/` (the face and robot sketches, not going ahead; now in the same Figma frame). Showcase: the Library is one grid with search on the left and the style filter on the right, no group titles; every card shows its picture with the name centred under it, like App icons, and the friends and doodles are cards too.
 
 - **Illustration skill follows "only pictures in use"** (Dec 1): `skills/tangi-illustrations/library.md` and `SKILL.md` no longer name the removed folders; old explorations point to Figma (Studio, Illustrations page, frame `3078-793`). Web copies go in `assets/illustrations/` only once a product uses them. The footer tangerine (Option 15D) is listed as approved and in use, and its file `assets/illustrations/tangi-studio/footer/footer-tangerine-15d.webp` is now committed (Tangi Studio already imports it). Flat art also includes the approved pieces in `assets/illustrations/flat/`. Projects: nothing to change.

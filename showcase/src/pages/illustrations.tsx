@@ -12,15 +12,16 @@ const files = Object.fromEntries(
 const APP_ICONS = Object.values(import.meta.glob("../../../assets/app-icons/{tangi-voice-finder,tangi-tweak}.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>);
 
 type Style = "rendered" | "soft" | "drawing" | "flat";
-/** Where each picture comes from and its style. Screenshots and old pieces (null) only show under All. */
-const SOURCES: [key: string, style: Style | null][] = [
+/** Where each picture comes from and its kind: a picture style, or screenshots of the apps. */
+type Kind = Style | "screens";
+const SOURCES: [key: string, kind: Kind][] = [
   ["tangi-voice/hero-pastel/", "rendered"],
   ["tangi-studio/open-source/", "rendered"],
   ["tangi-studio/icon/", "soft"],
   ["tangi-voice/doodles/", "drawing"],
   ["illustrations/flat/", "flat"],
-  ["tangi-studio/flat/", null],
-  ["tangi-voice/how/", null],
+  ["tangi-studio/flat/", "flat"],
+  ["tangi-voice/how/", "screens"],
 ];
 /** Names that read better than the file name, and a short note where one helps. */
 const NAMES: Record<string, [string, string?]> = {
@@ -30,7 +31,7 @@ const NAMES: Record<string, [string, string?]> = {
   "tangerine-rising": ["Footer tangerine", "Old, to replace."],
 };
 
-type Entry = { id: string; name: string; note?: string; style: Style | null; url?: string; art?: React.ReactNode; href?: string };
+type Entry = { id: string; name: string; note?: string; style: Kind; url?: string; art?: React.ReactNode; href?: string };
 const pretty = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/-/g, " ");
 
 const pic = (k: string) => Object.entries(files).find(([p]) => p.endsWith(k))?.[1];
@@ -87,6 +88,8 @@ function Viewer({ items, at, onMove, onClose }: { items: Item[]; at: number; onM
   );
 }
 
+const KINDS: Kind[] = ["rendered", "soft", "drawing", "flat", "screens"];
+
 const ENTRIES: Entry[] = [
   ...SOURCES.flatMap(([key, style]) =>
     Object.entries(files)
@@ -132,13 +135,13 @@ function EntryCard({ e, onOpen }: { e: Entry; onOpen?: () => void }) {
 
 export function Illustrations() {
   const [view, setView] = useState<{ items: Item[]; at: number }>();
-  const [filter, setFilter] = useState<Style | "all">(() => {
-    const asked = location.hash.split("/")[3] as Style | undefined;
-    return asked && STYLES.some((st) => st.id === asked) ? asked : "all";
+  const [filter, setFilter] = useState<Kind | "all">(() => {
+    const asked = location.hash.split("/")[3] as Kind | undefined;
+    return asked && KINDS.includes(asked) ? asked : "all";
   });
   const [q, setQ] = useState("");
   const shown = ENTRIES.filter((e) => (filter === "all" || e.style === filter) && e.name.toLowerCase().includes(q.trim().toLowerCase()));
-  const viewable: Item[] = shown.filter((e) => e.url).map((e) => [e.id, e.url!]);
+  const viewable: Item[] = KINDS.flatMap((k) => shown.filter((e) => e.style === k && e.url)).map((e) => [e.id, e.url!]);
   return (
     <Page title="Illustrations">
       <Section title="Style" intro="Two looks plus doodles, and flat only for the Tangis.">
@@ -150,17 +153,27 @@ export function Illustrations() {
       </Section>
       <div className="mt-10 mb-4 flex flex-wrap items-center justify-between gap-3">
         <SearchField className="w-64" placeholder="Search pictures" aria-label="Search pictures" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
-        <Segmented<Style | "all">
-          label="Style"
+        <Segmented<Kind | "all">
+          label="Show"
           value={filter}
           onChange={setFilter}
-          options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title }))]}
+          options={[{ value: "all", label: "All" }, ...STYLES.map((st) => ({ value: st.id, label: st.title })), { value: "screens", label: "Screenshots" }]}
         />
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {shown.map((e) => (
-          <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
-        ))}
+      {/* One grid per kind, with a gap between them, so All still reads in groups without titles. */}
+      <div className="flex flex-col gap-10">
+        {KINDS.map((k) => {
+          const list = shown.filter((e) => e.style === k);
+          return (
+            list.length > 0 && (
+              <div key={k} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {list.map((e) => (
+                  <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
+                ))}
+              </div>
+            )
+          );
+        })}
       </div>
       {!shown.length && <p className="text-ink-dull py-10 text-center text-sm">No pictures called “{q}”.</p>}
       {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
