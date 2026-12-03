@@ -32,6 +32,7 @@ export declare function Tabs<T extends string>({ tabs, value, onChange, label, v
     value: T;
     onChange: (v: T) => void;
     label: string;
+    /** `pill` is deprecated: use `Segmented` (it takes a `count` too). */
     variant?: "line" | "pill";
     /** Things on the right of the tab row (a filter, a Clear button). */
     actions?: ReactNode;

@@ -514,9 +514,7 @@ function OptionList() {
 
 export function Pickers() {
   const [view, setView] = useState<"project" | "day" | "board">("project");
-  const [shape, setShape] = useState("tiles");
-  const [corner, setCorner] = useState("4");
-  const [outline, setOutline] = useState("pale");
+  const [who, setWho] = useState<"all" | "mine">("all");
   return (
     <Page title="Choices">
       <Section title="Pickers">
@@ -529,7 +527,7 @@ export function Pickers() {
         </div>
       </Section>
       <Section title="Segmented control">
-        <Example title="Segmented control" use="Two to four short choices, with or without a label and icons.">
+        <Example title="Segmented control" use="Two to four short choices. Icons, a label beside it and a count are optional.">
           <div className="flex flex-col items-start gap-5">
             <Segmented
               label="View"
@@ -541,11 +539,7 @@ export function Pickers() {
                 { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
               ]}
             />
-            <div className="tg-labelled-row">
-              <Segmented showLabel label="Shape" value={shape} onChange={setShape} options={[{ value: "tiles", label: "Tiles" }, { value: "original", label: "Original" }]} />
-              <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={["0", "4", "8", "16"].map((v) => ({ value: v, label: v }))} />
-              <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
-            </div>
+            <Segmented showLabel label="Show" value={who} onChange={setWho} options={[{ value: "all", label: "All voices" }, { value: "mine", label: "Mine", count: 4 }]} />
           </div>
         </Example>
       </Section>
