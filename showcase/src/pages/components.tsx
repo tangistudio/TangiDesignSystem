@@ -73,6 +73,7 @@ import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBull
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 import { AvatarKinds } from "./mascot";
+import { LineTabsExample, RadioGroupExample } from "./more";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
@@ -518,37 +519,49 @@ export function Pickers() {
   const [outline, setOutline] = useState("pale");
   return (
     <Page title="Choices">
-      <PickerExample />
-      <ManyPickerExample />
-      <FieldPickerExample />
-      <VoicePickerExample />
-      <OptionList />
-      <Example
-        title="Segmented control" use="Two to four short choices."
-        note="A few views of the same content."
-      >
-        <Segmented
-          label="View"
-          value={view}
-          onChange={setView}
-          options={[
-            { value: "project", label: "By project", icon: (p) => <Icon icon={DashboardSquare01Icon} {...p} /> },
-            { value: "day", label: "By day", icon: (p) => <Icon icon={LeftToRightListBulletIcon} {...p} /> },
-            { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
-          ]}
-        />
-      </Example>
-      <Example
-        title="Segmented controls with their labels"
-        note="A few settings on one row, each label beside its control."
-        use="A tool's look settings."
-      >
-        <div className="tg-labelled-row">
-          <Segmented showLabel label="Shape" value={shape} onChange={setShape} options={[{ value: "tiles", label: "Tiles" }, { value: "original", label: "Original" }]} />
-          <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={["0", "4", "8", "16"].map((v) => ({ value: v, label: v }))} />
-          <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
+      <Section title="Pickers">
+        <div className="grid gap-4">
+          <PickerExample />
+          <ManyPickerExample />
+          <FieldPickerExample />
+          <VoicePickerExample />
+          <OptionList />
         </div>
-      </Example>
+      </Section>
+      <Section title="Segmented control">
+        <Example title="Segmented control" use="Two to four short choices, with or without a label and icons.">
+          <div className="flex flex-col items-start gap-5">
+            <Segmented
+              label="View"
+              value={view}
+              onChange={setView}
+              options={[
+                { value: "project", label: "By project", icon: (p) => <Icon icon={DashboardSquare01Icon} {...p} /> },
+                { value: "day", label: "By day", icon: (p) => <Icon icon={LeftToRightListBulletIcon} {...p} /> },
+                { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
+              ]}
+            />
+            <div className="tg-labelled-row">
+              <Segmented showLabel label="Shape" value={shape} onChange={setShape} options={[{ value: "tiles", label: "Tiles" }, { value: "original", label: "Original" }]} />
+              <Segmented showLabel label="Corners" value={corner} onChange={setCorner} options={["0", "4", "8", "16"].map((v) => ({ value: v, label: v }))} />
+              <Segmented showLabel label="Outline" value={outline} onChange={setOutline} options={[{ value: "off", label: "Off" }, { value: "pale", label: "Pale" }, { value: "all", label: "All" }]} />
+            </div>
+          </div>
+        </Example>
+      </Section>
+      <Section title="Checks">
+        <div className="grid gap-4">
+          <CheckboxSwitchExample />
+          <OptionCheckExample />
+          <RadioGroupExample />
+        </div>
+      </Section>
+      <Section title="Slider">
+        <SliderExample />
+      </Section>
+      <Section title="Tabs">
+        <LineTabsExample />
+      </Section>
     </Page>
   );
 }
@@ -898,7 +911,7 @@ export function CopyFieldExample() {
 export function SliderExample() {
   const [level, setLevel] = useState(40);
   return (
-    <Example title="Slider" note="Drag along a track. The number sits beside it." use="A level or amount where close enough is fine.">
+    <Example title="Slider" use="An amount where close enough is fine, like reading speed in Tangi Voice.">
       <div className="flex items-center gap-3">
         <Slider value={level} onChange={(e) => setLevel(+e.target.value)} aria-label="Level" />
         <span className="text-ink-dull w-8 text-sm tabular-nums">{level}</span>

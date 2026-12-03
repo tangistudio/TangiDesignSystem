@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, CheckboxSwitchExample, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, OptionCheckExample, Pickers, ProgressPage, SliderExample, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -42,7 +42,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsPage, SplitsPage, TablesPage, TabsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsPage, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -183,7 +183,7 @@ const AREAS: Area[] = [
     icon: InputTextIcon,
     pages: [
       { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
-      { id: "pickers", label: "Choices", page: both(Pickers, more(CheckboxSwitchExample, OptionCheckExample, SliderExample), TabsPage) },
+      { id: "pickers", label: "Choices", page: Pickers },
       { id: "settings", label: "Settings", page: SettingsPage },
     ],
   },

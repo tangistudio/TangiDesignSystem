@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- The count on a tab is easier to see (ink 12%, so it shows on the track too). Showcase: Choices is grouped into Pickers, Segmented control (one card, with or without labels and icons), Checks (checkbox, switch, option check, radio), Slider and Tabs; the pill tabs example is gone (it's a segmented control).
+
 - Showcase: Choices no longer shows the Day picker and Select examples. No change for apps.
 
 - Menus, pickers and popovers close when the page behind them scrolls, so they never float away from what opened them. Scrolling inside one still works. No code change.

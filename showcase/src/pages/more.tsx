@@ -189,56 +189,44 @@ export function SettingsPage() {
   );
 }
 
-export function TabsPage() {
+/** Line tabs: switching panels in a tool window. */
+export function LineTabsExample() {
   const [tab, setTab] = useState<"log" | "network" | "problems">("log");
-  const [tab2, setTab2] = useState<"all" | "mine">("all");
+  return (
+    <Example title="Tabs" use="Switching panels in a tool window.">
+      <Tabs
+        label="Panel"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { value: "log", label: "Log", count: 3 },
+          { value: "network", label: "Network" },
+          { value: "problems", label: "Problems" },
+        ]}
+        actions={<Button size="xs" variant="ghost">Clear</Button>}
+      >
+        <p className="text-ink-dull m-0 text-sm">The {tab} panel.</p>
+      </Tabs>
+    </Example>
+  );
+}
+
+/** A few choices, each with a hint: lives with the checks. */
+export function RadioGroupExample() {
   const [quality, setQuality] = useState<"faster" | "best" | "studio">("best");
   return (
-    <Page title="Tabs & radios">
-      <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Tabs: line" use="Switching views in a panel or tool." note="For panels and tools.">
-          <Tabs
-            label="Panel"
-            value={tab}
-            onChange={setTab}
-            tabs={[
-              { value: "log", label: "Log", count: 3 },
-              { value: "network", label: "Network" },
-              { value: "problems", label: "Problems" },
-            ]}
-            actions={<Button size="xs" variant="ghost">Clear</Button>}
-          >
-            <p className="text-ink-dull m-0 text-sm">The {tab} panel.</p>
-          </Tabs>
-        </Example>
-        <Example title="Tabs: pill" use="Switching sections of a page." note="For a page section.">
-          <Tabs
-            label="Voices"
-            variant="pill"
-            value={tab2}
-            onChange={setTab2}
-            tabs={[
-              { value: "all", label: "All voices" },
-              { value: "mine", label: "Mine", count: 4 },
-            ]}
-          >
-            <p className="text-ink-dull m-0 text-sm">{tab2 === "all" ? "Every voice." : "Only yours."}</p>
-          </Tabs>
-        </Example>
-        <Example title="Radio group" use="Two to five choices that need a hint." note="2 to 5 choices, all visible, each with one line of hint. Arrow keys move.">
-          <RadioGroup
-            label="Quality"
-            value={quality}
-            onChange={setQuality}
-            options={[
-              { value: "faster", label: "Faster", hint: "Quick to make, good for drafts." },
-              { value: "best", label: "Best", hint: "Clear and natural." },
-              { value: "studio", label: "Studio", hint: "Slowest, the most like you.", disabled: false },
-            ]}
-          />
-        </Example>
-      </div>
-    </Page>
+    <Example title="Radio group" use="Two to five choices that each need a hint.">
+      <RadioGroup
+        label="Quality"
+        value={quality}
+        onChange={setQuality}
+        options={[
+          { value: "faster", label: "Faster", hint: "Quick to make, good for drafts." },
+          { value: "best", label: "Best", hint: "Clear and natural." },
+          { value: "studio", label: "Studio", hint: "Slowest, the most like you." },
+        ]}
+      />
+    </Example>
   );
 }
 

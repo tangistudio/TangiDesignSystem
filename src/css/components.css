@@ -1215,7 +1215,7 @@
     min-width: 18px;
     padding: 0 5px;
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    background-color: color-mix(in srgb, var(--tangi-ink) 12%, transparent);
     color: var(--tangi-ink-dull);
     font-size: var(--tangi-text-xs);
     line-height: 18px;
