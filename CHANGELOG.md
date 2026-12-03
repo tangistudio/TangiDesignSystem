@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Choices only shows what apps use: the Tabs and Radio group examples are gone (the components stay in the package until an app needs them). No change for apps.
+
 - `Segmented` options take a `count` ("Mine 4"). `Tabs variant="pill"` is deprecated: it's a segmented control; use `Segmented` with `count`. Showcase: the segmented card shows one plain example with icons and one with a label and a count.
 
 - The count on a tab is easier to see (ink 12%, so it shows on the track too). Showcase: Choices is grouped into Pickers, Segmented control (one card, with or without labels and icons), Checks (checkbox, switch, option check, radio), Slider and Tabs; the pill tabs example is gone (it's a segmented control).

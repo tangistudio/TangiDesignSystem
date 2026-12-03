@@ -20,7 +20,6 @@ import {
   Picker,
   Plus,
   Popover,
-  RadioGroup,
   SearchField,
   Segmented,
   SettingsGroup,
@@ -186,47 +185,6 @@ export function SettingsPage() {
         </SettingsGroup>
       </Example>
     </Page>
-  );
-}
-
-/** Line tabs: switching panels in a tool window. */
-export function LineTabsExample() {
-  const [tab, setTab] = useState<"log" | "network" | "problems">("log");
-  return (
-    <Example title="Tabs" use="Switching panels in a tool window.">
-      <Tabs
-        label="Panel"
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { value: "log", label: "Log", count: 3 },
-          { value: "network", label: "Network" },
-          { value: "problems", label: "Problems" },
-        ]}
-        actions={<Button size="xs" variant="ghost">Clear</Button>}
-      >
-        <p className="text-ink-dull m-0 text-sm">The {tab} panel.</p>
-      </Tabs>
-    </Example>
-  );
-}
-
-/** A few choices, each with a hint: lives with the checks. */
-export function RadioGroupExample() {
-  const [quality, setQuality] = useState<"faster" | "best" | "studio">("best");
-  return (
-    <Example title="Radio group" use="Two to five choices that each need a hint.">
-      <RadioGroup
-        label="Quality"
-        value={quality}
-        onChange={setQuality}
-        options={[
-          { value: "faster", label: "Faster", hint: "Quick to make, good for drafts." },
-          { value: "best", label: "Best", hint: "Clear and natural." },
-          { value: "studio", label: "Studio", hint: "Slowest, the most like you." },
-        ]}
-      />
-    </Example>
   );
 }
 

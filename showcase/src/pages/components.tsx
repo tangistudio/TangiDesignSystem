@@ -73,7 +73,6 @@ import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBull
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 import { AvatarKinds } from "./mascot";
-import { LineTabsExample, RadioGroupExample } from "./more";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
@@ -547,14 +546,10 @@ export function Pickers() {
         <div className="grid gap-4">
           <CheckboxSwitchExample />
           <OptionCheckExample />
-          <RadioGroupExample />
         </div>
       </Section>
       <Section title="Slider">
         <SliderExample />
-      </Section>
-      <Section title="Tabs">
-        <LineTabsExample />
       </Section>
     </Page>
   );
