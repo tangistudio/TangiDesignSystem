@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import {
   AppFrame,
   Segmented,
+  FRIENDS,
+  Copy,
   ArrowClockwise,
   ArrowRight,
   Button,
@@ -634,6 +636,48 @@ function Stage({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-start gap-6">{children}</div>;
 }
 
+/** Trial (Dec 4): the picture sizes in menu rows, now (five) or suggested (three), side by side in real menu rows. */
+const PICTURE_SIZES: { kind: string; now: number; suggested: number; two?: boolean; pic: "icon" | "emoji" | "flag" | "face" }[] = [
+  { kind: "Icon", now: 18, suggested: 18, pic: "icon" },
+  { kind: "Emoji", now: 18, suggested: 18, pic: "emoji" },
+  { kind: "Flag", now: 24, suggested: 24, pic: "flag" },
+  { kind: "Face, one line", now: 28, suggested: 32, pic: "face" },
+  { kind: "Face, two lines", now: 32, suggested: 32, pic: "face", two: true },
+  { kind: "Face, small picker", now: 26, suggested: 32, pic: "face" },
+];
+function MenuPictureSizes() {
+  const [set, setSet] = useState<"now" | "suggested">("now");
+  const tangi = FRIENDS.find((f) => f.id === "tangi")!.url;
+  return (
+    <Example title="Picture sizes" use="The picture at the start of a menu row, by kind.">
+      <div className="mb-5 w-fit">
+        <Segmented<"now" | "suggested"> label="Sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now, 5 sizes" }, { value: "suggested", label: "Suggested, 3 sizes" }]} />
+      </div>
+      <div className="tg-popover w-full max-w-xl p-1.5" style={{ position: "static" }}>
+        {PICTURE_SIZES.map((r) => {
+          const px = set === "now" ? r.now : r.suggested;
+          const box = { width: px, height: px, fontSize: px * 0.9, lineHeight: 1 } as React.CSSProperties;
+          return (
+            <div key={r.kind} className="tg-menu__item" style={{ minHeight: r.two ? 56 : undefined }}>
+              <span className="tg-menu__media" style={{ ...box, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                {r.pic === "icon" && <Copy style={{ width: px, height: px }} />}
+                {r.pic === "emoji" && "😂"}
+                {r.pic === "flag" && "🇬🇧"}
+                {r.pic === "face" && <img src={tangi} alt="" style={{ width: px, height: px, borderRadius: "50%" }} />}
+              </span>
+              <span className="tg-menu__label tg-menu__label--two">
+                <span>{r.kind}</span>
+                {r.two && <span className="tg-menu__description">Recorded Nov 12 · English</span>}
+              </span>
+              <span className="text-ink-dull ml-auto pl-4 text-sm tabular-nums">{px} px</span>
+            </div>
+          );
+        })}
+      </div>
+    </Example>
+  );
+}
+
 export function RichMenusPage() {
   const [feelingId, setFeelingId] = useState("laugh");
   const [active, setActive] = useState(0);
@@ -643,6 +687,7 @@ export function RichMenusPage() {
   const [lang, setLang] = useState("en");
   return (
     <Page title="Menus with pictures">
+      <MenuPictureSizes />
       <Example
         title="Feelings menu"
         note="An 18 px emoji on each row. The pick is the picker's tint and tick."

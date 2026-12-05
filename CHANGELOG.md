@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase trial: Menus has a Picture sizes card listing the picture in a menu row by kind (icon, emoji, flag, face one line, two lines, small picker) with a switch between now (five sizes) and suggested (three: 18, 24, 32). No change for apps until it's decided.
+
 - Showcase: examples no longer print what you picked ("Picked: Duplicate", "You picked Record"). No change for apps.
 
 - Showcase: Picker is one card showing its four looks with where each goes (toolbar or card, on the page, in a form, in a row of chips). Pick several and the voice picker keep their own cards. No change for apps.
