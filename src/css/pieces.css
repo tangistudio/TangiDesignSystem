@@ -1012,7 +1012,6 @@
   }
   .tg-story__card {
     position: relative;
-    z-index: 1;
     width: 100%;
     box-sizing: border-box;
     padding: 40px 56px 24px;
@@ -1030,8 +1029,11 @@
   .tg-story__text[data-dim] {
     opacity: 0.35;
   }
-  /* The art (Tangi, 84 px) sits above the card, which tucks over its bottom 20 px (decided Dec 5, like Tangi Voice). */
+  /* The art (Tangi, 84 px) sits in front of the card, its bottom 20 px over the card's top edge (decided Dec 5, like
+     Tangi Voice: the card tucks under Tangi). */
   .tg-story__art {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     pointer-events: none;

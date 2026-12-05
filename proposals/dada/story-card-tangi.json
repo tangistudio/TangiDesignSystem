@@ -8,5 +8,5 @@
   "similar": "StoryCard",
   "notes": "Voice still draws its own script box instead of StoryCard; once StoryCard matches this, Voice switches to it and drops its own. Tangi 84 px was decided Dec 4 (Design options → Tangi size) and wasn't sent then, sorry.",
   "proposed": "2026-12-05",
-  "decision": "Added (Dec 5): TangiCard draws Tangi 84 px above the card, which tucks over its bottom 20 px. Voice can switch to TangiCard."
+  "decision": "Added (Dec 5): TangiCard draws Tangi 84 px in front of the card, its bottom 20 px over the card's top edge. Voice can switch to TangiCard."
 }

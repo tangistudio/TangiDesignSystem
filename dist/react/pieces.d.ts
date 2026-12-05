@@ -104,7 +104,8 @@ export declare function StartPills({ label, className, ...rest }: HTMLAttributes
     label?: string;
 }): import("react").JSX.Element;
 /** A card with Tangi (or any art) on its top edge: centred 18 px lines on a plain card, like a script someone reads
- *  aloud. The card tucks over the art's bottom 20 px (decided Dec 5; give Tangi `height={84}`). New lines in the text are kept (a blank
+ *  aloud. The card tucks 20 px under the art, so Tangi sits in front of its top edge (decided Dec 5; give Tangi
+ *  `height={84}`). New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */
 export declare function TangiCard({ art, action, dim, className, children, ...rest }: HTMLAttributes<HTMLDivElement> & {
