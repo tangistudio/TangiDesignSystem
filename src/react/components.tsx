@@ -94,6 +94,7 @@ export function EmptyState({ title, children, action, mascot = true, art, inline
 }
 
 /** Mascot speech bubble, in the thin handwriting font. */
+/** @deprecated Dec 5: no app shows it; it lives in Figma (Design System to check). */
 export function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx("tg-bubble", className)} {...rest} />;
 }

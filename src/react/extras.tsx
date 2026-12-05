@@ -4,7 +4,7 @@ import { Check, Copy, Warning } from "./icons.js";
 import { toast } from "./toast.js";
 
 /** A soft pill that hugs its words, with a warning icon: a standing heads-up in place (amber) or a problem (red).
- *  For something that just happened, use a toast instead. */
+ *  @deprecated Dec 5: no app uses it; say it with a toast (`toast(…, { kind: "heads-up" | "error" })`). */
 export function Notice({ tone = "amber", className, children }: { tone?: "amber" | "red"; className?: string; children: ReactNode }) {
   return (
     <p role={tone === "red" ? "alert" : "status"} className={cx("tg-notice", className)} data-tone={tone}>

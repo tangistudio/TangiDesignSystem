@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Notices are gone** (decided Dec 5): `Notice` and `SpeechBubble` are deprecated (they still work) and the showcase's Notices page is removed; its old address opens Toasts. A heads-up or a problem is a toast (`kind: "heads-up"` or `"error"`). The speech bubble lives in Figma (Tangi Studio Landing Page → Design System to check). **Migration (Voice):** drop the "tangerine" Memory row look that uses `SpeechBubble` when that trial ends.
+
 - **`ProjectFolder`, `FolderArt`, `folderColor`, `FOLDER_COLORS`** (decided Dec 5, from Voice's Projects): a project as a folder drawing in its colour, its name, then the voices' faces and a short line; pointing at it lifts the script and a voice file out (still with reduced motion). Showcase: Cards. **Migration (Voice):** build `FolderCard` on `ProjectFolder` (keep your rename and right-click menu around it) and import `FolderArt` / `folderColor` from the package instead of `folders.tsx`.
 
 - **`LeafProgress`** (decided Dec 5, from Voice's "Making a voice"): an 8 px bar with a tangerine leaf riding its tip (it sways) and two small stars twinkling beside it; `status` on the left, the percentage on the right. Still with reduced motion. Showcase: Progress. Voice's finish ("Go green") stays in Voice: it takes over the whole page. **Migration (Voice):** use `<LeafProgress value label status />` in `TrainingProgress` for the bar and its row, and drop the leaf/star CSS and the other bar motions once the trial ends.

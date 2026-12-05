@@ -6,5 +6,6 @@
   "source": "src/react/components.tsx:89; Tangi Voice src/app/screens/MemoryRow.tsx:65",
   "notes": "Decide: keep it (it's used once) or remove it from Voice and the system.",
   "proposed": "2026-11-16",
-  "similar": "SpeechBubble"
+  "similar": "SpeechBubble",
+  "decision": "Out (Dec 5): no app shows it; moved to Figma (Tangi Studio Landing Page → Design System to check). SpeechBubble is deprecated."
 }

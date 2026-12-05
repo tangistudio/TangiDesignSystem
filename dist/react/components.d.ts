@@ -55,6 +55,7 @@ export declare function EmptyState({ title, children, action, mascot, art, inlin
     inline?: boolean;
 }): import("react").JSX.Element;
 /** Mascot speech bubble, in the thin handwriting font. */
+/** @deprecated Dec 5: no app shows it; it lives in Figma (Design System to check). */
 export declare function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
 /** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" on Windows and Linux. Pass `os` to show another computer's keys. */
 export declare function keyLabel(combo: string, os?: OS): string;

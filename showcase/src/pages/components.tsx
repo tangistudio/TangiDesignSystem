@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   EyeSlash,
   CopyField,
-  Notice,
   Slider,
   WaveDots,
   ButtonGroup,
@@ -31,7 +30,6 @@ import {
   Progress,
   SearchField,
   Segmented,
-  SpeechBubble,
   Switch,
   Tangi,
   Textarea,
@@ -911,17 +909,6 @@ export function Navigation() {
   );
 }
 
-export function NoticeExample() {
-  return (
-    <Example title="Notice" use="A heads-up that stays in place.">
-      <div className="flex flex-col items-start gap-2">
-        <Notice>The voice engine is off.</Notice>
-        <Notice tone="red">Couldn't reach the voice engine.</Notice>
-      </div>
-    </Example>
-  );
-}
-
 export function CopyFieldExample() {
   return (
     <Example title="Copy field" note="Shows a value with a copy button." use="A path, a link or a key people paste somewhere else.">
@@ -955,17 +942,6 @@ export function SoundExamples() {
         <Waveform playing />
       </Example>
     </div>
-  );
-}
-
-export function SpeechBubbleExample() {
-  return (
-    <Example title="Speech bubble" use="Short mascot asides.">
-      <div className="flex flex-col items-center gap-2">
-        <SpeechBubble>{"Hi! Read the script\nout loud, like a chat."}</SpeechBubble>
-        <Tangi height={60} followPointer={false} />
-      </div>
-    </Example>
   );
 }
 

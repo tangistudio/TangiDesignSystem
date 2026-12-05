@@ -27,7 +27,6 @@ export const COMPONENTS: Record<string, Finding> = {
   Waveform: { tag: "dupe", note: "WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },
   ToastGallery: { tag: "dupe", note: "Toasts across apps shows the same, for every app.", see: ["Toasts across apps", "#/messages/toasts"] },
   // Leftovers
-  SpeechBubble: { tag: "stale", note: "The apps dropped it. Voice still has one in MemoryRow." },
   // Not in Tangi Voice
   Chip: { tag: "unused", note: "Not in Tangi Voice." },
   Progress: { tag: "unused", note: "Copied from Voice but Voice still runs its original (ui.tsx), not this one." },
@@ -76,7 +75,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   pickers: ["Select", "Tabs", "RadioGroup", "GrowTextarea"],
   settings: ["SettingsGroup", "SettingsRow"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle", "FeelingsMenu", "ColonMenu", "QualityMenu", "LanguageMenu", "PersonalUse"],
-  notices: ["SpeechBubble"],
   tooltip: ["TipKeys"],
   walkthrough: ["Walkthrough"],
   navigation: ["Rail", "AppFrame"],

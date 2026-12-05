@@ -12,7 +12,6 @@ import {
   ListRow,
   Laptop,
   Microphone,
-  Notice,
   Progress,
   Segmented,
   Skeleton,
@@ -115,7 +114,6 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     ),
   },
   { href: "#/messages/toasts", label: "Toasts", kind: "Messages", classes: ["toast", "toast-gallery"], preview: <Toast kind="success">Saved</Toast> },
-  { href: "#/messages/notices", label: "Notices", kind: "Messages", classes: ["notice", "bubble"], preview: <Notice>The voice engine is off.</Notice> },
   {
     href: "#/messages/dialogs",
     label: "Dialogs",

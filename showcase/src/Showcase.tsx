@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, Count, MagnifyingGlass, Moon, Notice, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { Button, Chip, Count, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, PageHeaderExample, Pickers, ProgressPage, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, SoundExamples, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -102,7 +102,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/notices",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts",
 };
 
 const AREAS: Area[] = [
@@ -199,11 +199,10 @@ const AREAS: Area[] = [
     id: "messages",
     section: "Components",
     label: "Messages",
-    blurb: "Toasts, notices, dialogs, tooltips and the walkthrough.",
+    blurb: "Toasts, dialogs, tooltips and the walkthrough.",
     icon: Notification02Icon,
     pages: [
       { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
-      { id: "notices", label: "Notices", page: page("Notices", NoticeExample, SpeechBubbleExample) },
       { id: "dialogs", label: "Dialogs", page: Dialogs },
       { id: "tooltip", label: "Tooltips", page: both(Tooltips, page("Key hints", KeysExample)) },
       { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
@@ -694,9 +693,6 @@ function Home() {
               </div>
               <Switch defaultChecked readOnly />
             </div>
-          </Tile>
-          <Tile to="#/messages/notices" name="Notice" kind="Messages">
-            <Notice>The voice engine is off.</Notice>
           </Tile>
           <Tile to="#/content/chips" name="Chip" kind="Content">
             <div className="flex gap-2">

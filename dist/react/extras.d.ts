@@ -1,6 +1,6 @@
 import { type InputHTMLAttributes, type ReactNode } from "react";
 /** A soft pill that hugs its words, with a warning icon: a standing heads-up in place (amber) or a problem (red).
- *  For something that just happened, use a toast instead. */
+ *  @deprecated Dec 5: no app uses it; say it with a toast (`toast(…, { kind: "heads-up" | "error" })`). */
 export declare function Notice({ tone, className, children }: {
     tone?: "amber" | "red";
     className?: string;

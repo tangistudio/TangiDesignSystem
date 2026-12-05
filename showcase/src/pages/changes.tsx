@@ -6,7 +6,6 @@ import {
   CodeBlock,
   CopyField,
   LevelTag,
-  Notice,
   OptionCheck,
   Picker,
   RadioGroup,
@@ -95,7 +94,6 @@ const tree = (
 
 type Peek = { to: string; preview: ReactNode };
 const P: Record<string, Peek> = {
-  Notice: { to: "#/messages/notices", preview: <Notice>Voice engine is off.</Notice> },
   CopyField: { to: "#/messages/notices", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
   Slider: { to: "#/messages/notices", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
   WaveDots: { to: "#/messages/notices", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
