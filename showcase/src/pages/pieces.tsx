@@ -20,7 +20,6 @@ import {
   Folder,
   Gear,
   ControlPopover,
-  FieldPopover,
   MenuPanel,
   MenuRow,
   MenuRowAction,
@@ -557,7 +556,6 @@ function SpeedExample() {
     </Example>
   );
 }
-const LOVED = ["Welcome back to the show.", "Thanks for listening, see you next week.", "Let's get into it.", "That's all for today."];
 
 
 const PAUSES = [0.25, 0.5, 1, 1.5, 2];
