@@ -22,6 +22,15 @@ export declare function Chip({ icon: I, tone, variant, className, style, childre
     variant?: "neutral" | "accent" | "outline";
 }): import("react").JSX.Element;
 export declare function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
+/** A language's flag, then words, on one line: a voice's second line (decided Dec 5). In a menu: the flag, how it sounds,
+ *  an accent's city ("🇨🇳 Young and natural · Beijing"). In a list of voices: the flag, the voice type and the city
+ *  ("🇨🇳 Male · Beijing"). Pass the 18 px Tangi Flag with its pale outline as `flag`; with no flag, write the language's
+ *  name in the words instead. */
+export declare function FlagLine({ flag, children, className }: {
+    flag?: ReactNode;
+    children?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
 /** A status dot. `busy`: something is working right now (the voice engine waking up, speaking, learning): a soft halo in
  *  the dot's colour swells and settles behind it (decided Dec 5). */
 export declare function Dot({ tone, color, busy, className, style }: {

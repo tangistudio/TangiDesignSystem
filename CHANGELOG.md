@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`FlagLine`** (decided Dec 5): a language's flag, then words, on one line that never wraps: an AI voice's second line in a picker ("🇨🇳 Young and natural · Beijing") and a voice row's line in a list (flag, voice type, an accent's city). Pass the 18 px Tangi Flag with the pale outline as `flag`. Showcase: Menus (Face, two lines) and Lists (Voice rows). **Migration (Voice):** use `<FlagLine flag={…}>` in `VoicePicker`'s `describe` and the Voices row instead of the hand-made spans.
+- Picker rows with two lines put the tick (or a row's own mark) beside the name only, so the second line gets the full width, like menu rows.
+
 - **The app logo is Tangi** (decided Dec 5): `AppFrame` shows Tangi's still drawing (`assets/friends/02-tangi.svg`) in its logo spot by default; pass `logo` to use another. Guidelines: the one place the mascot sits in the frame. **Migration (Voice):** drop the `logo` prop (it's now the default).
 - **`TangiCard`**: Tangi is 84 px and the card tucks over its bottom 20 px (decided Dec 5, like Voice's recording script). The art now sits above the card instead of inside it; `className` goes on the wrapper. **Migration (Voice):** switch the recording script to `TangiCard` with `art={<Tangi height={84} />}` and drop the hand-made box.
 - **`Dot busy`**: a soft halo in the dot's colour swells and settles (2.2 s; still with reduced motion), for a status that's working right now. Showcase: Loading. **Migration (Voice):** replace `StatusDot`'s live-halo span with `<Dot busy />` and drop the `live-halo` CSS.

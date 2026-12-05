@@ -44,6 +44,7 @@ import {
   Moon,
   Picker,
   Avatar,
+  FlagLine,
   FRIENDS,
   voiceCover,
   ScriptLine,
@@ -71,6 +72,7 @@ import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBull
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 import { PlayedVoices } from "./mascot";
+import { FLAGS } from "./pieces";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
@@ -610,9 +612,38 @@ export function Lists() {
           </List>
         </Panel>
       </Example>
+      <VoiceRowsExample />
       <ScriptLinesExample />
       <PlayedVoices />
     </Page>
+  );
+}
+
+/** Voice rows (decided Dec 5): a voice's name, then how it sounds, the language's flag, the voice type and an accent's
+ *  city on one line. A language with no flag shows its name instead. */
+function VoiceRowsExample() {
+  const rows = [
+    { id: "dylan", name: "Dylan", cover: voiceCover("dylan", 5), sound: "Young and natural", flag: FLAGS.zh, words: "Male · Beijing" },
+    { id: "serena", name: "Serena", cover: voiceCover("serena", 4), sound: "Warm and gentle", flag: FLAGS.zh, words: "Female" },
+    { id: "sohee", name: "Sohee", cover: voiceCover("sohee", 8), sound: "Warm and expressive", flag: undefined, words: "Korean · Female" },
+  ];
+  return (
+    <Example title="Voice rows" use="A list of voices: under the name, how it sounds, then the language's flag, the voice type and an accent's city.">
+      <div className="grid gap-3 md:grid-cols-2">
+        {rows.map((r) => (
+          <div key={r.id} className="bg-app-box flex min-h-16 items-center gap-3 rounded-3xl p-3">
+            <Avatar src={r.cover} kind="cover" size={40} />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-base font-semibold">{r.name}</div>
+              <div className="text-ink-dull flex min-w-0 items-center gap-1.5 text-sm">
+                <span className="shrink-0">{r.sound} ·</span>
+                <FlagLine flag={r.flag}>{r.words}</FlagLine>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Example>
   );
 }
 

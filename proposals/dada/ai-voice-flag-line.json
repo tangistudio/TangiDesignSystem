@@ -8,5 +8,6 @@
   "whenNotToUse": "Your own voices: they have no second line.",
   "similar": "Picker",
   "notes": "Decided Dec 5. Same words as the Voices row (voice-row-flag).",
-  "proposed": "2026-12-05"
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5) as FlagLine: the flag, how it sounds, an accent's city, as a picker option's description."
 }

@@ -1987,6 +1987,44 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* A two-line row (one pick): the tick or mark sits beside the name only, so the second line gets the row's full width
+     (decided Dec 5, like menu rows). The picture spans both lines. */
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 1px;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) > .tg-menu__media {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) > .tg-menu__label--two {
+    display: contents;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) > .tg-menu__label--two > :first-child {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) > .tg-menu__label--two > .tg-menu__description {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-picked--empty)) > :last-child:not(.tg-menu__label--two) {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  /* No picture: the name and its line start the row. */
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-menu__media)):not(:has(> .tg-picked--empty)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-menu__media)):not(:has(> .tg-picked--empty)) > .tg-menu__label--two > :first-child {
+    grid-column: 1;
+  }
+  .tg-option.tg-picker__option[data-two]:not(:has(> .tg-menu__media)):not(:has(> .tg-picked--empty)) > :last-child:not(.tg-menu__label--two) {
+    grid-column: 2;
+  }
   /* One extra action under the rows, after a full-bleed divider. */
   .tg-picker__footer {
     margin: 8px -8px 0;
@@ -2221,6 +2259,24 @@
     height: 8px;
     border-radius: 50%;
     background-color: var(--tg-dot, var(--tangi-accent));
+  }
+  /* FlagLine: an 18 px flag, then words, on one line that never wraps (a voice's second line). */
+  .tg-flag-line {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    gap: 6px;
+    vertical-align: bottom;
+  }
+  .tg-flag-line__flag {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .tg-flag-line__words {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   /* Busy: a soft halo in the dot's colour swells and settles (2.2 s); with reduced motion it stays still, a little out. */
   .tg-dot[data-busy] {

@@ -5,6 +5,7 @@ import {
   Segmented,
   PersonalUse,
   voiceCover,
+  FlagLine,
   FRIENDS,
   Copy,
   ArrowRight,
@@ -460,7 +461,7 @@ const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
 
 /** The flags Tangi Voice uses (Tangi Flags, the country with the most speakers), at the menu's 18 px with the pale outline. */
 const COUNTRY: Record<string, string> = { en: "US", zh: "CN", ja: "JP", es: "MX", fr: "FR", de: "DE", fa: "IR", ru: "RU" };
-const FLAGS: Record<string, ReactNode> = Object.fromEntries(Object.entries(COUNTRY).map(([id, c]) => [id, <Flag key={id} code={c} width={18} corner={(4 * 48) / 18} outline="pale" />]));
+export const FLAGS: Record<string, ReactNode> = Object.fromEntries(Object.entries(COUNTRY).map(([id, c]) => [id, <Flag key={id} code={c} width={18} corner={(4 * 48) / 18} outline="pale" />]));
 const ALL_LANGUAGES = [
   ...LANGUAGES,
   { id: "it", name: "Italian", native: "italiano" },
@@ -539,9 +540,9 @@ function PicturesInRows() {
   const friend = (id: string) => FRIENDS.find((f) => f.id === id)!;
   const faces = ["tangi", "pom", "blu", "berry"].map((id) => ({ value: id, label: friend(id).name, avatar: friend(id).url }));
   const ai = [
-    { value: "ryan", label: "Ryan", avatar: voiceCover("ryan", 0), description: "Dynamic, with real rhythm" },
-    { value: "aiden", label: "Aiden", avatar: voiceCover("aiden", 1), description: "Sunny and clear" },
-    { value: "vivian", label: "Vivian", avatar: voiceCover("vivian", 3), description: "Bright, with a little edge" },
+    { value: "ryan", label: "Ryan", avatar: voiceCover("ryan", 0), description: <FlagLine flag={FLAGS.en}>Dynamic, with real rhythm</FlagLine> },
+    { value: "dylan", label: "Dylan", avatar: voiceCover("dylan", 5), description: <FlagLine flag={FLAGS.zh}>Young and natural · Beijing</FlagLine> },
+    { value: "vivian", label: "Vivian", avatar: voiceCover("vivian", 3), description: <FlagLine flag={FLAGS.zh}>Bright, with a little edge</FlagLine> },
   ];
   const cols: { name: string; px: number; picker: ReactNode }[] = [
     {
