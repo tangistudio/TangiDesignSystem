@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **All outline** (decided Dec 5): secondary buttons and picker pills lose their grey fill and are a line, like outline: `app-line-soft` around them, the theme tint (`app-hover`) on hover and while their menu is open. Only primary and danger keep a fill. `outline` now looks the same as secondary and still works. **Every control line is `app-line-soft`** (60%): buttons, pickers, field pickers and text fields (so a field picker still looks exactly like a text field). **Migration (Voice):** delete the "All outline" and "Outline line 60%" overrides in `index.css` (marked tangi-exception).
+- **Faces in menus are 28 px** everywhere (decided Dec 5): one-line and two-line rows and small pickers (were 28 / 32 / 26). A face drawn at another size inside the slot fills it. The showcase's face-size trial is gone. **Migration (Voice):** delete the "Voice menu faces: All 28" override.
+- Showcase: the Review tab lists only pieces waiting for a decision; decided ones leave the list (their decision stays in the proposal's json). Buttons drops the Outline card (it's the same as Secondary now).
+
 - Showcase: the Settings rows example matches Tangi Voice's Settings: groups have a title only (no line under it), and the rows are Voice's own (Mode, Sound, Clean up noise and echo). No change for apps.
 
 - Orbs are gone (decided Dec 5): a voice with no picture shows Tangi. `Avatar kind="orb"` is deprecated and now draws Tangi's picture, so apps lose the blob shapes as soon as they update. **Migration (Voice):** stop making orbs: a voice without a picture gets Tangi (`friendSrc("tangi")`, already the default for new voices), and drop the orb choice from the picture picker. Showcase: the Avatar card on Lists is now "Voices you played", a list of clips with a trial switch for how a picture plays (Voice's look now, a play badge, a ring), the same for photos, covers and fruit friends.

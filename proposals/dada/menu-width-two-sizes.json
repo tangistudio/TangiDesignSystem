@@ -1,0 +1,12 @@
+{
+  "id": "menu-width-two-sizes",
+  "app": "dada",
+  "name": "Menu width: two sizes",
+  "what": "Every menu and picker list is 200 px when its rows fit, else 256 px (voices, long names), instead of a set width per kind.",
+  "source": "src/app/theme/menuWidth.ts:33",
+  "whenToUse": "Menu, ContextMenu, MenuSub, Picker, QualityPicker and the other anchored lists.",
+  "whenNotToUse": "Field pickers: their list stays as wide as the field.",
+  "similar": "Menu",
+  "notes": "Decided Dec 4 (Design options → Menu width → Two sizes). Voice resizes each menu right after the package places it, keeping the edge that lines up with its opener; that file goes once the package does it.",
+  "proposed": "2026-12-05"
+}

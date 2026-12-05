@@ -1,0 +1,11 @@
+{
+  "id": "make-it-progress",
+  "app": "dada",
+  "name": "Making a voice: progress bar with a leaf",
+  "what": "While a voice is made: its face, its name, then an 8 px bar that glides to real progress with a tangerine leaf riding the tip and two small stars; a status line on the left and the percentage on the right.",
+  "source": "src/app/onboarding/TrainingProgress.tsx:44",
+  "whenToUse": "Long waits where one thing is being made (a voice).",
+  "similar": "Progress",
+  "notes": "Leaf & sparkle is the default bar motion; it ends with the Go green finish. Voice-only so far.",
+  "proposed": "2026-12-05"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "story-card-tangi",
+  "app": "dada",
+  "name": "Story card: Tangi at 84 px, tucked 20 px",
+  "what": "Over a script, Tangi is 84 px (decided Dec 4) and sits with its bottom 20 px inside the card's top edge; the showcase has 90 px sitting 62% above the card.",
+  "source": "src/app/onboarding/Onboarding.tsx:800",
+  "whenToUse": "StoryCard's art when it's Tangi (Tangi Voice's recording script); the opening also uses 84 px.",
+  "similar": "StoryCard",
+  "notes": "Voice still draws its own script box instead of StoryCard; once StoryCard matches this, Voice switches to it and drops its own. Tangi 84 px was decided Dec 4 (Design options → Tangi size) and wasn't sent then, sorry.",
+  "proposed": "2026-12-05"
+}

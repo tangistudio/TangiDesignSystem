@@ -1,0 +1,11 @@
+{
+  "id": "voice-row-flag",
+  "app": "dada",
+  "name": "Voice row: flag and voice type",
+  "what": "Under a voice's name in a list: how it sounds, then the language's 18 px Tangi Flag (pale outline), the voice type and an accent's city: '🇨🇳 Male · Beijing'. A language with no flag shows its name.",
+  "source": "src/app/screens/Voices.tsx:56",
+  "whenToUse": "Lists of voices (Voices page).",
+  "whenNotToUse": "Menus: there the flag leads the one line (ai-voice-flag-line).",
+  "notes": "Decided Dec 5 (Voice languages → Flag and voice type; Voice flag size → 18 px; the accent's city beside the flag, Sepideh's idea, without the word 'accent').",
+  "proposed": "2026-12-05"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "field-picker-soft-line",
+  "app": "dada",
+  "name": "Field picker: soft line",
+  "what": "Every button and picker line is app-line-soft (app-line at 60%), one step lighter than today, including field pickers.",
+  "source": "src/index.css:602",
+  "whenToUse": "Picker variant=field and anything else that still draws an outline.",
+  "similar": "Picker",
+  "notes": "Decided Dec 5 (Design options → Outline line → 60%). Goes with buttons-all-outline: every line (outline and secondary buttons, pickers, field pickers) is app-line-soft.",
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5) with All outline: every button, picker, field picker and text field line is app-line-soft. Voice can drop its override."
+}

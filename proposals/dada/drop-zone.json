@@ -1,0 +1,10 @@
+{
+  "id": "drop-zone",
+  "app": "dada",
+  "name": "Drop zone over the window",
+  "what": "While a file that fits is dragged over the window: a soft blurred cover, a dashed accent frame 16 px inside the window, an upload icon, 'Drop it here' and what it takes. Files that don't fit get the not-allowed cursor and no cover.",
+  "source": "src/app/fileDrop.tsx:49",
+  "whenToUse": "Dropping a document on Projects, a photo on a new voice's picture, a sound on New voice.",
+  "notes": "useFileDrop + DropOverlay in Voice (Dec 2).",
+  "proposed": "2026-12-05"
+}

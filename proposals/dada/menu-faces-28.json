@@ -1,0 +1,12 @@
+{
+  "id": "menu-faces-28",
+  "app": "dada",
+  "name": "Faces in menus: 28 px",
+  "what": "Every face in a picker's list is 28 px: one-line rows, two-line rows (was 32) and small pickers (was 26). The face on the pill keeps its own size.",
+  "source": "src/index.css:607",
+  "whenToUse": "Voice pickers and any Picker option with an avatar.",
+  "similar": "Picker",
+  "notes": "Decided Dec 5 (Design options → Voice menu faces → All 28). The showcase's own trial offered 32 and 26 or 32 everywhere; she picked 28 everywhere, the menu rule's avatar size.",
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5): every face in a menu or picker list is 28 px (one line, two lines, small pickers); the pill's face keeps its size. Voice can drop its override."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "quality-models-fold",
+  "app": "dada",
+  "name": "Fold Other models",
+  "what": "A QualityPicker second level whose Other models group folds away like the Picker's AI voices group: a title row with a count that opens in place.",
+  "source": "src/app/QualityPicker.tsx:173",
+  "whenToUse": "A long model list: the recommended model stays in view and the rest open on a click.",
+  "whenNotToUse": "A list of two or three models.",
+  "similar": "QualityPicker",
+  "notes": "Sepideh, Dec 5: no Coming soon models any more (offer them or not), and when a list gets long, show Recommended and fold the others behind a row like AI voices in the voice picker (left picture: AI voices · 9). Asks for ModelGroup to take foldable (and open/onOpenChange) the way PickerGroup does: folded with a count unless it holds the pick. Right: Voice's Natural list today with Recommended and Other models headings (the open Recommended model Design option).",
+  "proposed": "2026-12-05",
+  "decision": "On hold (Dec 5): an exploration for now; not in the design system yet."
+}

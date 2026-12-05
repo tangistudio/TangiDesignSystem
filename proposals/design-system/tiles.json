@@ -6,5 +6,6 @@
   "source": "src/react/components.tsx:38; src/react/pieces.tsx:30,132,222",
   "notes": "Keep ThemeTile and LayoutTile (pictures). Make StartPill the one big text choice and retire Tile, since Voice's pills won. Update Nov 21: Theme and layout tiles are decided (Voice's look, Nov 21). Still open: Tile and StartPill do the same job.",
   "proposed": "2026-11-16",
-  "similar": "Tile"
+  "similar": "Tile",
+  "decision": "Done (Dec 3): Big choices are ThemeTile, LayoutTile and StartPill; Tile is deprecated."
 }

@@ -1,0 +1,13 @@
+{
+  "id": "quality-model-recommended",
+  "app": "dada",
+  "name": "Recommended model",
+  "what": "Marks the model Tangi recommends in a QualityPicker second level: a Recommended heading, or a small Recommended label beside its name.",
+  "source": "src/app/QualityPicker.tsx:189",
+  "whenToUse": "A second level with more than one model, when Tangi has a first choice.",
+  "whenNotToUse": "A list with one model.",
+  "similar": "QualityPicker",
+  "notes": "Undecided Design option in Tangi Voice (Dec 5). Left: Heading (uses ModelGroup titles, nothing new). Right: Label (needs ModelOption to take a tag, e.g. tag?: ReactNode or recommended?: boolean drawn as an accent Chip beside the name; Voice passes it inside name for now, marked tangi-exception). Whichever Sepideh picks should live in QualityPicker so every app marks it the same way.",
+  "proposed": "2026-12-05",
+  "decision": "On hold (Dec 5): an exploration for now; not in the design system yet."
+}

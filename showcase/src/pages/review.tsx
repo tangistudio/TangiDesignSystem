@@ -26,28 +26,30 @@ export const PROPOSALS = Object.entries(files)
   .map(([path, p]) => ({ ...p, dir: path.slice(0, path.lastIndexOf("/") + 1) }))
   .sort((a, b) => (b.proposed ?? "").localeCompare(a.proposed ?? ""));
 /** Waiting for a decision: these show the Review tab. */
-export const PENDING = PROPOSALS.filter((p) => !p.decision).length;
+const WAITING = PROPOSALS.filter((p) => !p.decision);
+export const PENDING = WAITING.length;
 
 export function Review() {
   const { theme } = useTheme();
-  const apps = [...new Set(PROPOSALS.map((p) => p.app))];
+  // Decided pieces leave the list (their decision stays in the json, and in the changelog).
+  const apps = [...new Set(WAITING.map((p) => p.app))];
   return (
     <div className="mx-auto max-w-5xl px-6 pt-10 pb-20">
       <h1 className="tg-page-title">Review</h1>
       <p className="tg-page-subtitle mt-2">New pieces the apps made that the design system doesn't have yet.</p>
-      {!PROPOSALS.length && <p className="text-ink-dull mt-10">Nothing to review.</p>}
+      {!WAITING.length && <p className="text-ink-dull mt-10">Nothing to review.</p>}
       {apps.map((app) => (
         <section key={app} className="mt-10">
           <h2 className="tg-section-title">{app}</h2>
           <div className="mt-4 space-y-4">
-            {PROPOSALS.filter((p) => p.app === app).map((p) => {
+            {WAITING.filter((p) => p.app === app).map((p) => {
               const pic = (theme === "dark" && pictures[`${p.dir}${p.id}-dark.png`]) || pictures[`${p.dir}${p.id}.png`];
               return (
                 <article key={p.id} className="bg-app-box rounded-card grid gap-5 p-6 md:grid-cols-[1fr_1.2fr]">
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-lg font-semibold">{p.name}</h3>
-                      {p.decision ? <Chip tone="green">Decided</Chip> : <Chip variant="accent">New</Chip>}
+                      <Chip variant="accent">New</Chip>
                     </div>
                     <p className="text-ink-dull mt-1 text-sm">{p.what}</p>
                     <dl className="ds-review__use mt-4">
@@ -73,12 +75,6 @@ export function Review() {
                         <>
                           <dt>Notes</dt>
                           <dd>{p.notes}</dd>
-                        </>
-                      )}
-                      {p.decision && (
-                        <>
-                          <dt>Decided</dt>
-                          <dd>{p.decision}</dd>
                         </>
                       )}
                     </dl>

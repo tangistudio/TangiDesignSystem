@@ -1,0 +1,11 @@
+{
+  "id": "one-tangerine",
+  "app": "dada",
+  "name": "One tangerine",
+  "what": "Only the big tangerine: looks straight at you, eyes follow the pointer, small moves only, and jumps into the voice bars as the middle bar when recording starts.",
+  "source": "src/app/mascot/OneTangi.tsx:50",
+  "whenToUse": "Trying a calmer, more grown-up mascot (Design options → Mascot).",
+  "whenNotToUse": "Places that need both tangerines talking to each other.",
+  "similar": "TangiPair",
+  "proposed": "2026-11-29"
+}

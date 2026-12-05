@@ -1,0 +1,11 @@
+{
+  "id": "app-logo-tangi",
+  "app": "dada",
+  "name": "App logo: Tangi",
+  "what": "The app frame's logo (top of the rail, Top and Floatie) is Tangi, the mascot's still drawing (assets/friends/02-tangi.svg), at the frame's logo size (40 px in the rail).",
+  "source": "src/app/DadaApp.tsx:385",
+  "whenToUse": "AppFrame's logo in every Tangi app.",
+  "similar": "AppFrame",
+  "notes": "Decided Dec 5 (Sepideh). This changes two guideline lines: §7 says the mascot is never in toolbars or menus, and c22f319 said a logo spot uses the small faceless tangerine. Still drawing, not the moving <Tangi>.",
+  "proposed": "2026-12-05"
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Flag } from "tangi-flags";
 import {
   AppFrame,
@@ -528,20 +528,14 @@ function Stage({ children }: { children: ReactNode }) {
 /** The Quality menu shown open, Feelings and its models picked. */
 const OPEN_QUALITIES = PICKER_QUALITIES.map((q) => (q.id === "feelings" ? { ...q, disabled: false, disabledReason: undefined } : q));
 
-/** A picture before a row's words, at every size a menu uses, each a real menu to open. The switch is the Dec 4 trial:
- *  32 for every face. */
+/** A picture before a row's words, each a real menu to open: an icon, emoji or flag in an 18 px box, faces at 28 px
+ *  everywhere (decided Dec 5). */
 function PicturesInRows() {
-  const [set, setSet] = useState<"now" | "suggested">("now");
   const [feel, setFeel] = useState("laugh");
   const [lang, setLang] = useState("en");
   const [one, setOne] = useState("tangi");
   const [two, setTwo] = useState("ryan");
   const [small, setSmall] = useState("tangi");
-  useEffect(() => {
-    if (set === "suggested") document.documentElement.dataset.faceTrial = "32";
-    else delete document.documentElement.dataset.faceTrial;
-    return () => void delete document.documentElement.dataset.faceTrial;
-  }, [set]);
   const friend = (id: string) => FRIENDS.find((f) => f.id === id)!;
   const faces = ["tangi", "pom", "blu", "berry"].map((id) => ({ value: id, label: friend(id).name, avatar: friend(id).url }));
   const ai = [
@@ -549,7 +543,6 @@ function PicturesInRows() {
     { value: "aiden", label: "Aiden", avatar: voiceCover("aiden", 1), description: "Sunny and clear" },
     { value: "vivian", label: "Vivian", avatar: voiceCover("vivian", 3), description: "Bright, with a little edge" },
   ];
-  const s32 = set === "suggested";
   const cols: { name: string; px: number; picker: ReactNode }[] = [
     {
       name: "Icon or emoji",
@@ -561,18 +554,15 @@ function PicturesInRows() {
       px: 18,
       picker: <Picker label="Language" variant="outline" align="start" value={lang} onChange={setLang} options={LANGUAGES.slice(0, 5).map((l) => ({ value: l.id, label: l.name, icon: FLAGS[l.id] }))} />,
     },
-    { name: "Face, one line", px: s32 ? 32 : 28, picker: <Picker label="Voice" variant="outline" align="start" value={one} onChange={setOne} options={faces} /> },
-    { name: "Face, two lines", px: 32, picker: <Picker label="Voice" variant="outline" align="start" menuWidth={280} value={two} onChange={setTwo} options={ai} /> },
-    { name: "Face, small picker", px: s32 ? 32 : 26, picker: <Picker label="Voice" size="sm" align="start" value={small} onChange={setSmall} options={faces} /> },
+    { name: "Face, one line", px: 28, picker: <Picker label="Voice" variant="outline" align="start" value={one} onChange={setOne} options={faces} /> },
+    { name: "Face, two lines", px: 28, picker: <Picker label="Voice" variant="outline" align="start" menuWidth={280} value={two} onChange={setTwo} options={ai} /> },
+    { name: "Face, small picker", px: 28, picker: <Picker label="Voice" size="sm" align="start" value={small} onChange={setSmall} options={faces} /> },
   ];
   return (
     <Example
       title="Pictures at the start of a row"
-      use="An icon, emoji, flag or face before the words. Open each one to see its size."
+      use="An icon, emoji, flag or face before the words. Icons, emoji and flags are 18 px, faces 28 px in every menu."
     >
-      <div className="mb-6 w-fit">
-        <Segmented<"now" | "suggested"> label="Face sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now: 28, 32 and 26" }, { value: "suggested", label: "Suggested: 32 everywhere" }]} />
-      </div>
       <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
         {cols.map((c) => (
           <div key={c.name} className="flex flex-col items-start gap-2">

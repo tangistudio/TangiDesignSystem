@@ -1,0 +1,10 @@
+{
+  "id": "project-folders",
+  "app": "dada",
+  "name": "Project folders",
+  "what": "A project shown as a folder drawing in its own colour, its name under it and a line with the voices' faces, how many lines and when it changed.",
+  "source": "src/app/screens/folders.tsx:93",
+  "whenToUse": "Lists of projects or scripts.",
+  "notes": "Folder colours are Sunset (the only palette left, Nov 29); the drawing keeps fixed colours in both themes. Voice-only so far.",
+  "proposed": "2026-12-05"
+}

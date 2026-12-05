@@ -78,7 +78,6 @@ type Kind = { v: "primary" | "secondary" | "outline" | "ghost" | "link" | "dange
 const KINDS: Kind[] = [
   { v: "primary", name: "Primary", use: "The one main action.", label: "Start recording", icon: <Microphone /> },
   { v: "secondary", name: "Secondary", use: "Everything else.", label: "Go back", icon: <ArrowLeft /> },
-  { v: "outline", name: "Outline", use: "A quieter choice on the page.", label: "Export", icon: <DownloadSimple /> },
   { v: "ghost", name: "Ghost", use: "Icon buttons in a toolbar.", label: "Rename", icon: <PencilSimple /> },
   { v: "link", name: "Link", use: "An action in a sentence.", label: "Open settings", icon: null },
   { v: "danger", name: "Danger", use: "Deleting, in a confirm.", label: "Delete", icon: <Trash /> },

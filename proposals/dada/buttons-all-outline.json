@@ -1,0 +1,12 @@
+{
+  "id": "buttons-all-outline",
+  "app": "dada",
+  "name": "Buttons: all outline",
+  "what": "Secondary buttons lose their grey fill and become a line, like outline buttons and pickers; only main buttons and Delete keep their fill. Hover is the theme tint (app-hover). Every line is app-line-soft (60%).",
+  "source": "src/index.css:590",
+  "whenToUse": "Every secondary and outline button and picker pill (Speak's voice, quality and language pills, Keep it in a confirm).",
+  "similar": "Button",
+  "notes": "Decided Dec 5 (Design options → Buttons → All outline; she had been leaning to it since Dec 1). Replaces the 'Buttons: all secondary' proposal sent that morning by mistake (withdrawn).",
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5): secondary buttons are a soft line with no fill (hover app-hover); only primary and danger keep a fill. Voice can drop its override."
+}

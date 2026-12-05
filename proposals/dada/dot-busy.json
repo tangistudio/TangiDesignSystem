@@ -1,0 +1,12 @@
+{
+  "id": "dot-busy",
+  "app": "dada",
+  "name": "Busy dot",
+  "what": "A Dot that shows something is working: a soft halo swells and settles behind it (Ring and Ripples were the other trials; Halo ships).",
+  "source": "src/app/screens/EngineStatus.tsx:97",
+  "whenToUse": "A live status that's busy right now: the voice engine waking up, speaking or learning.",
+  "whenNotToUse": "A status that's just on or off; a plain Dot is enough.",
+  "similar": "Dot",
+  "notes": "Voice draws it as the package Dot plus a span with the live-halo animation (index.css:338, 2.2 s ease-in-out, scale 1 to 2.4, opacity 0.35 to 0.14; reduced motion: a still halo at scale 1.8, 25%). The halo takes the dot's colour. Suggested API: <Dot busy />.",
+  "proposed": "2026-11-26"
+}

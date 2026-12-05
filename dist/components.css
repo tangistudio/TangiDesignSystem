@@ -173,13 +173,15 @@
     --tg-control: color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app));
     --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app));
   }
+  /* Secondary is a line, like outline (decided Dec 5, "All outline"): no fill, the soft line, the theme tint on hover
+     and while its menu is open. Only primary and danger buttons keep a fill. */
   :is(.tg-button--secondary, .tg-button--soft) {
-    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
-    border-color: transparent;
+    background-color: transparent;
+    border-color: var(--tangi-app-line-soft);
     color: var(--tangi-ink);
   }
-  :is(.tg-button--secondary, .tg-button--soft):hover:not(:disabled) {
-    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
+  :is(.tg-button--secondary, .tg-button--soft):is(:hover:not(:disabled), [aria-expanded="true"], [data-state="open"]) {
+    background-color: var(--tangi-app-hover);
   }
   :is(.tg-button--secondary, .tg-button--soft):active:not(:disabled) {
     background-color: var(--tangi-app-selected);
@@ -195,10 +197,10 @@
     color: var(--tangi-ink);
   }
 
-  /* Outline: a quieter bordered button, no fill. */
+  /* Outline: a bordered button, no fill. Every button and picker line is app-line-soft (decided Dec 5). */
   .tg-button--outline,
   .tg-button--outline:hover:not(:disabled) {
-    border-color: var(--tangi-app-line);
+    border-color: var(--tangi-app-line-soft);
   }
   .tg-button--outline {
     background-color: transparent;
@@ -368,7 +370,7 @@
     width: 100%;
     box-sizing: border-box;
     padding: 8px 12px;
-    border: 1px solid var(--tangi-app-line);
+    border: 1px solid var(--tangi-app-line-soft);
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
@@ -552,14 +554,6 @@
   }
   :where(.tangi-dark, [data-theme="dark"]) .tg-toast {
     background-color: var(--tangi-app-light-box);
-  }
-  /* In dark, toasts and everything floating sit on the lightest surface, so secondary's usual dip (the page colour) nearly vanished
-     on it (1.2:1). There it's a lighter pill instead: a little ink into the toast colour, a little more on hover. */
-  :where(.tangi-dark, [data-theme="dark"]) :is(.tg-toast, .tg-dialog, .tg-popover, .tg-confirm__card) :is(.tg-button--secondary, .tg-button--soft) {
-    background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
-  }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-toast :is(.tg-button--secondary, .tg-button--soft):hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--tangi-ink) 20%, var(--tangi-app-light-box));
   }
   .tg-toast__icon {
     display: flex;
@@ -1022,11 +1016,6 @@
   .tg-option[data-two] {
     padding-block: 8px;
   }
-  .tg-option[data-two] .tg-menu__media--avatar,
-  .tg-option[data-two] .tg-menu__media--avatar img {
-    width: 32px;
-    height: 32px;
-  }
   .tg-menu__keys {
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
@@ -1047,7 +1036,8 @@
     font-size: var(--tangi-text-xs);
     font-weight: 600;
   }
-  /* What leads a row: an icon or emoji in an 18 px box, or a 28 px round picture (avatar). */
+  /* What leads a row: an icon or emoji in an 18 px box, or a 28 px round picture (avatar). Faces are 28 px in every
+     menu and picker, one line or two, big picker or small (decided Dec 5); the face on a pill keeps its own size. */
   .tg-menu__media {
     display: inline-grid;
     flex-shrink: 0;
@@ -1063,7 +1053,8 @@
     overflow: hidden;
     border-radius: 50%;
   }
-  .tg-menu__media--avatar > img {
+  .tg-menu__media--avatar > img,
+  .tg-menu__media--avatar .tg-avatar {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1876,7 +1867,7 @@
     align-items: center;
     gap: 8px;
     padding: 0 12px;
-    border: 1px solid var(--tangi-app-line);
+    border: 1px solid var(--tangi-app-line-soft);
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
@@ -1963,12 +1954,6 @@
   .tg-picker__menu[data-size="sm"] .tg-option.tg-picker__option {
     gap: 8px;
     padding: 6px 10px;
-  }
-  .tg-picker__menu[data-size="sm"] .tg-menu__media--avatar,
-  .tg-picker__menu[data-size="sm"] .tg-menu__media--avatar img,
-  .tg-picker__menu[data-size="sm"] .tg-option[data-two] .tg-menu__media--avatar {
-    width: 26px;
-    height: 26px;
   }
   /* One column that can shrink (long labels ellipsize instead of widening the menu); long lists scroll and always fit
      above or below the trigger. */

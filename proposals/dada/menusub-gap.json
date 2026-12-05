@@ -1,0 +1,10 @@
+{
+  "id": "menusub-gap",
+  "app": "dada",
+  "name": "Submenu overlaps its menu (bug)",
+  "what": "MenuSub's second menu overlaps the menu it opens from by about 10 px instead of sitting 4 px beside it, unlike QualityMenu's flyout.",
+  "source": "src/app/screens/ProjectSettings.tsx:412",
+  "similar": "MenuSub",
+  "notes": "Found Dec 2 after 0fc4171 (menus open 4 px from what opened them). MenuSub places itself from the row (place(): left = a.right - 4), not the menu's edge plus GAP.",
+  "proposed": "2026-12-05"
+}

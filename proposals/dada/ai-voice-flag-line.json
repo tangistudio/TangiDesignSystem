@@ -1,0 +1,12 @@
+{
+  "id": "ai-voice-flag-line",
+  "app": "dada",
+  "name": "AI voice line: flag first",
+  "what": "In a voice picker, an AI voice's second line is its language's flag (18 px, pale outline), how it sounds, then an accent's city: '🇨🇳 Young and natural · Beijing'. The flag replaces the language's name.",
+  "source": "src/app/VoicePicker.tsx:55",
+  "whenToUse": "Picker options for AI voices (description).",
+  "whenNotToUse": "Your own voices: they have no second line.",
+  "similar": "Picker",
+  "notes": "Decided Dec 5. Same words as the Voices row (voice-row-flag).",
+  "proposed": "2026-12-05"
+}
