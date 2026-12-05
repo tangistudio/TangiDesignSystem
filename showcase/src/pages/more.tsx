@@ -106,8 +106,8 @@ export function Menus() {
             }
           >
             <div tabIndex={0} className="border-app-divider text-ink-dull grid h-28 place-content-center rounded-2xl border border-dashed text-center text-sm select-text">
-              <span>Right-click here.</span>
-              <span>Select some words first to get the text menu.</span>
+              <span>Right-click here for this clip's menu.</span>
+              <span>With words selected, right-click gives your Mac's own menu (Copy, Look Up).</span>
             </div>
           </ContextMenu>
         </Example>
