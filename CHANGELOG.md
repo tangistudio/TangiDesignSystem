@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Cards shows one Card (Panel and Feature card looked the same once cards went flat). `Panel` and `Card` both still work. No change for apps.
+
 - `StoryCard` is now `TangiCard`: a card with Tangi (or any art) on its top edge, named for what it is rather than one use. `StoryCard` still works as a deprecated alias. **Migration:** rename `StoryCard` to `TangiCard`. Showcase: Cards shows one empty state (was four), and the page header moved to Navigation, next to the app frame.
 
 - Cards and panels are flat, like Tangi Voice's (decided Dec 5): `Card` / `Panel` (`tg-card`, `tg-panel`) are the `app-box` fill with no line (was a 1 px `app-line` edge). The border is still there, transparent, so nothing moves. **Migration:** remove any `border-app-line` you added to cards yourself; a selected card keeps its own selected look.

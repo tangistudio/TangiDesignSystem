@@ -207,20 +207,12 @@ export function Buttons() {
 export function Cards() {
   return (
     <Page title="Cards">
-      <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Panel">
-          <Panel>
-            <h3 className="tg-section-title">This week</h3>
-            <p className="text-ink-dull mt-1 text-sm">The app-box fill with no line, 24 px corners, 20 px inside.</p>
-          </Panel>
-        </Example>
-        <Example title="Feature card">
-          <Card>
-            <h3 className="tg-section-title">Made on your Mac</h3>
-            <p className="mt-1 text-sm opacity-80">No accounts, no cloud, no tracking.</p>
-          </Card>
-        </Example>
-      </div>
+      <Example title="Card" use="A group of things on the page: the white fill, no line.">
+        <Card>
+          <h3 className="tg-section-title">This week</h3>
+          <p className="text-ink-dull mt-1 text-sm">24 px corners, 20 px inside.</p>
+        </Card>
+      </Example>
       <Example
         title="Empty state"
         use="A screen with nothing in it yet."
