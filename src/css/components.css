@@ -366,11 +366,14 @@
   }
 
   /* ---------- Inputs ---------- */
+  /* Every box you type in looks like Speak's script box (decided Dec 5): the white fill on the page with no line, a
+     faint theme line on hover and a stronger one while typing. On a white surface (a card, a dialog, a popover) the
+     fill can't show the edge, so there it keeps the soft line. Corners: 24 px, like cards. */
   .tg-input {
     width: 100%;
     box-sizing: border-box;
     padding: 8px 12px;
-    border: 1px solid var(--tangi-app-line-soft);
+    border: 1px solid transparent;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
@@ -386,7 +389,9 @@
   }
   .tg-input:focus {
     border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
-    background-color: var(--tangi-app-focus);
+  }
+  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-confirm__card, .tg-messages, .tg-board__card, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box) {
+    border-color: var(--tangi-app-line-soft);
   }
 
   /* ---------- Navigation ---------- */
@@ -1921,7 +1926,7 @@
     align-items: center;
     gap: 8px;
     padding: 0 12px;
-    border: 1px solid var(--tangi-app-line-soft);
+    border: 1px solid transparent;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
     color: var(--tangi-ink);
@@ -1941,7 +1946,6 @@
   }
   .tg-picker--field[aria-expanded="true"] {
     border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
-    background-color: var(--tangi-app-focus);
   }
   .tg-picker--field:focus-visible {
     box-shadow: 0 0 0 2px var(--tangi-accent);
@@ -2429,9 +2433,9 @@
   }
   /* Controls are round; a box you write several lines in keeps a soft corner. */
   textarea.tg-input {
-    border-radius: var(--tg-textarea-radius, var(--tangi-radius-md));
+    border-radius: var(--tangi-radius-card);
     min-height: 88px;
-    resize: vertical;
+    resize: none;
     line-height: 1.5;
   }
 

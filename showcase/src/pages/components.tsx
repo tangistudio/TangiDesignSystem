@@ -277,7 +277,6 @@ function FitExample() {
 export function Inputs() {
   const [project, setProject] = useState("excel");
   const [when, setWhen] = useState("mon");
-  const [noteRadius, setNoteRadius] = useState(12);
   return (
     <Page title="Text fields">
       <FitExample />
@@ -294,13 +293,9 @@ export function Inputs() {
               <Picker variant="field" label="When" value={when} onChange={setWhen} options={[{ value: "mon", label: "Monday, Oct 19" }, { value: "room", label: "When there's room" }]} />
             </Field>
           </div>
-          <div style={{ "--tg-textarea-radius": `${noteRadius}px` } as React.CSSProperties}>
-            <Field label="A note" optional>
-              <Textarea placeholder="Anything to remember?" />
-            </Field>
-          </div>
-          {/* Trial (Dec 2): the note box's corner, 12 (now) or 24 like cards. */}
-          <div className="w-fit"><Segmented<"12" | "24"> label="Note corner" value={String(noteRadius) as "12" | "24"} onChange={(v) => setNoteRadius(Number(v))} options={[{ value: "12", label: "12 px (now)" }, { value: "24", label: "24 px, like cards" }]} /></div>
+          <Field label="A note" optional>
+            <Textarea placeholder="Anything to remember?" />
+          </Field>
         </div>
       </Example>
       <Example title="Search" note="A × clears it while it has text." use="Finding something in a list.">

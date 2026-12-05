@@ -39,7 +39,7 @@ export const COMPONENTS: Record<string, Finding> = {
   Spinner: { tag: "unused", note: "Not used by any app yet." },
   Skeleton: { tag: "unused", note: "Not used by any app yet." },
   RecordingBars: { tag: "unused", note: "Voice still draws its own bars while recording." },
-  ScriptBox: { tag: "unused", note: "Voice still draws its own script box on Speak." },
+  ScriptBox: { tag: "unused", note: "Speak's script box is Voice's main box, but Voice draws it itself (PauseEditor.tsx, which also holds the pause pills), not with this one. Voice should switch to it." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Split: { tag: "unused", note: "For Tangi Tweak, not used yet." },

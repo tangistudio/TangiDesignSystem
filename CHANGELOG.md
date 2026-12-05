@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Every text box looks like the script box** (decided Dec 5): `Input`, `Textarea`, `GrowTextarea` and `Picker variant="field"` lose their resting line on the page (they keep the soft line on white surfaces: cards, dialogs, popovers, `bg-app-box`, `tg-on-box`), share the script box's hover (accent 16%) and typing (28%) line, no longer turn cream while typing, and have no resize handle. Multi-line boxes have 24 px corners (was 12). The showcase's note-corner trial is gone. No code change for apps.
+
 - Showcase: the audit dots are checked again against what Voice, Flags and Studio really import and use (Dec 5). No change for apps.
 
 - **`Table rowActions`** (decided Dec 5, from Tangi Flags): a row's few actions in a last column with no header; they show while the row is pointed at or focused (the row takes the hover tint) and always on touch screens. Showcase: Tools → Tables.
