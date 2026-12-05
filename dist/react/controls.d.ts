@@ -92,6 +92,16 @@ export declare function Progress({ value, max, tone, label, text, size, glide, c
     glide?: boolean;
     className?: string;
 }): import("react").JSX.Element;
+/** A long wait where one thing is being made (a voice): the 8 px bar with a tangerine leaf riding its tip and two small
+ *  stars twinkling beside it, then a line with where it's at on the left and the percentage on the right (decided
+ *  Dec 5, from Tangi Voice). Still with reduced motion. */
+export declare function LeafProgress({ value, max, label, status, className }: {
+    value: number;
+    max?: number;
+    label: string;
+    status?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
 export type Day = {
     date: Date;
     dots?: number;

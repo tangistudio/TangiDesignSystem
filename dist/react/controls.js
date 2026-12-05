@@ -110,6 +110,16 @@ export function Progress({ value, max = 1, tone, label, text, size, glide = true
     const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, "data-size": size, "data-glide": glide ? undefined : "off", className: cx("tg-progress", words === null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
     return words === null ? (bar) : (_jsxs("div", { className: cx("tg-progress-row", className), children: [bar, _jsx("span", { className: "tg-progress-row__text", children: words })] }));
 }
+/** A long wait where one thing is being made (a voice): the 8 px bar with a tangerine leaf riding its tip and two small
+ *  stars twinkling beside it, then a line with where it's at on the left and the percentage on the right (decided
+ *  Dec 5, from Tangi Voice). Still with reduced motion. */
+export function LeafProgress({ value, max = 1, label, status, className }) {
+    const pct = Math.max(0, Math.min(100, (value / max) * 100));
+    return (_jsxs("div", { role: "group", "aria-label": label, className: cx("tg-leaf-progress", className), children: [_jsxs("div", { className: "tg-leaf-progress__bar", children: [_jsx(Progress, { value: value, max: max, label: label, text: null, size: "lg" }), _jsxs("span", { "aria-hidden": true, className: "tg-leaf-progress__tip", style: { left: `${pct}%` }, children: [_jsxs("svg", { viewBox: "0 0 20 14", width: 22, height: 15.4, className: "tg-leaf-progress__leaf", children: [_jsx("path", { d: "M1 12 C3 4 10 0 19 2 C16 10 9 14 1 12 Z", fill: "var(--tangi-leaf)" }), _jsx("path", { d: "M2 11.5 C7 8 12 5 17 3", stroke: "var(--tangi-leaf-dark)", strokeWidth: "1.1", fill: "none", strokeLinecap: "round" })] }), [
+                                { size: 10, x: 20, y: -27, delay: "0s" },
+                                { size: 8, x: 25, y: -15, delay: "1.35s" },
+                            ].map((st, i) => (_jsx("svg", { viewBox: "0 0 10 10", width: st.size, height: st.size, className: "tg-leaf-progress__star", style: { left: st.x, top: st.y, animationDelay: st.delay }, children: _jsx("path", { d: "M5 0 C5.6 3.6 6.4 4.4 10 5 C6.4 5.6 5.6 6.4 5 10 C4.4 6.4 3.6 5.6 0 5 C3.6 4.4 4.4 3.6 5 0 Z", fill: "currentColor" }) }, i)))] })] }), _jsxs("div", { className: "tg-leaf-progress__row", children: [_jsx("span", { children: status }), _jsxs("span", { className: "tg-leaf-progress__pct", children: [Math.round(pct), "%"] })] })] }));
+}
 /** A week (or any run) of days to pick from, e.g. the planner's week strip. */
 export function DayPicker({ days, value, onChange, today = new Date(), locale, className, }) {
     const same = (a, b) => !!a && !!b && a.toDateString() === b.toDateString();

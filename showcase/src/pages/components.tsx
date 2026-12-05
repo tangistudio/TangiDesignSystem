@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   EyeSlash,
   CopyField,
@@ -44,6 +44,7 @@ import {
   Moon,
   Picker,
   Avatar,
+  LeafProgress,
   FlagLine,
   FRIENDS,
   voiceCover,
@@ -569,6 +570,22 @@ export function Chips() {
   );
 }
 
+/** The leaf bar moves on its own here, so its leaf and stars can be seen riding along. */
+function LeafExample() {
+  const [v, setV] = useState(0.18);
+  useEffect(() => {
+    const t = setInterval(() => setV((x) => (x >= 0.96 ? 0.12 : x + 0.06)), 1400);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <Example title="Progress with a leaf" use="A long wait while one thing is made, like a voice: where it's at on the left, how far on the right.">
+      <div className="max-w-lg pt-6">
+        <LeafProgress value={v} label="Making your voice" status="Learning how you sound" />
+      </div>
+    </Example>
+  );
+}
+
 export function ProgressPage() {
   return (
     <Page title="Progress & sound">
@@ -579,6 +596,7 @@ export function ProgressPage() {
           <Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />
         </div>
       </Example>
+      <LeafExample />
     </Page>
   );
 }

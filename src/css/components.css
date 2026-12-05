@@ -2517,6 +2517,75 @@
     background-color: var(--tg-progress, var(--tangi-accent));
     transition: width var(--tangi-motion-slow) var(--tangi-motion-ease);
   }
+  /* LeafProgress: a leaf rides the bar's tip and sways in a light breeze; two small stars twinkle beside it. */
+  .tg-leaf-progress__bar {
+    position: relative;
+  }
+  .tg-leaf-progress__tip {
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    transition: left var(--tangi-motion-slow) var(--tangi-motion-ease);
+  }
+  .tg-leaf-progress__leaf {
+    position: absolute;
+    top: -20px;
+    left: -4px;
+    transform-origin: 15% 85%;
+    animation: tg-leaf-sway 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .tg-leaf-progress__star {
+    position: absolute;
+    color: var(--tangi-accent);
+    opacity: 0;
+    animation: tg-leaf-twinkle 2.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .tg-leaf-progress__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-lg);
+  }
+  .tg-leaf-progress__pct {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes tg-leaf-sway {
+    0%,
+    100% {
+      transform: rotate(-9deg) translateY(0);
+    }
+    50% {
+      transform: rotate(5deg) translateY(-1.5px);
+    }
+  }
+  @keyframes tg-leaf-twinkle {
+    0% {
+      opacity: 0;
+      transform: translateY(1px) scale(0.55) rotate(0deg);
+    }
+    45% {
+      opacity: 1;
+      transform: translateY(-1px) scale(1) rotate(20deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-3px) scale(0.7) rotate(40deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-leaf-progress__leaf {
+      animation: none;
+    }
+    .tg-leaf-progress__star {
+      display: none;
+    }
+  }
 
   /* Day picker: a week of days, each with a weekday, date, dots and a caption. */
   .tg-days {

@@ -7,5 +7,6 @@
   "whenToUse": "Long waits where one thing is being made (a voice).",
   "similar": "Progress",
   "notes": "Leaf & sparkle is the default bar motion; it ends with the Go green finish. Voice-only so far.",
-  "proposed": "2026-12-05"
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5) as LeafProgress: the bar, the leaf on the tip, two stars, status left and % right. The Go green finish stays in Voice."
 }

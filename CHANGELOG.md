@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`LeafProgress`** (decided Dec 5, from Voice's "Making a voice"): an 8 px bar with a tangerine leaf riding its tip (it sways) and two small stars twinkling beside it; `status` on the left, the percentage on the right. Still with reduced motion. Showcase: Progress. Voice's finish ("Go green") stays in Voice: it takes over the whole page. **Migration (Voice):** use `<LeafProgress value label status />` in `TrainingProgress` for the bar and its row, and drop the leaf/star CSS and the other bar motions once the trial ends.
+
 - **`FlagLine`** (decided Dec 5): a language's flag, then words, on one line that never wraps: an AI voice's second line in a picker ("🇨🇳 Young and natural · Beijing") and a voice row's line in a list (flag, voice type, an accent's city). Pass the 18 px Tangi Flag with the pale outline as `flag`. Showcase: Menus (Face, two lines) and Lists (Voice rows). **Migration (Voice):** use `<FlagLine flag={…}>` in `VoicePicker`'s `describe` and the Voices row instead of the hand-made spans.
 - Picker rows with two lines put the tick (or a row's own mark) beside the name only, so the second line gets the full width, like menu rows.
 
