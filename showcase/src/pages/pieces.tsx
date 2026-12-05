@@ -45,7 +45,7 @@ import {
   SpeakWave,
   StartPill,
   StartPills,
-  StoryCard,
+  TangiCard,
   Tangi,
   ThemeTile,
   ThemeTiles,
@@ -395,14 +395,11 @@ export function ScriptBoxExample() {
 }
 
 /** A script someone reads out loud: lives with the cards. */
-export function StoryCardExample() {
+export function TangiCardExample() {
   return (
-      <Example
-        title="Story card"
-                use="A script someone reads out loud."
-      >
+      <Example title="Card with Tangi on top" use="Tangi (or any art) sitting on the card's top edge. The words are centred.">
         <div className="mx-auto max-w-2xl pt-14">
-          <StoryCard
+          <TangiCard
             art={<Tangi height={90} followPointer={false} />}
             action={
               <Button size="icon" variant="ghost" aria-label="Script language" title="Script language">
@@ -411,7 +408,7 @@ export function StoryCardExample() {
             }
           >
             {STORY}
-          </StoryCard>
+          </TangiCard>
         </div>
       </Example>
   );
@@ -672,9 +669,9 @@ export function WalkthroughPage() {
         </div>
         {showing && <Walkthrough tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(false)} />}
       </Example>
-      <Example title="3. Read the script" note="The story card, with the tangerines on top." use="A script someone reads out loud.">
+      <Example title="3. Read the script" note="The card with Tangi on top." use="A script someone reads out loud.">
         <div className="mx-auto max-w-2xl pt-14">
-          <StoryCard art={<Tangi height={90} followPointer={false} />}>{STORY}</StoryCard>
+          <TangiCard art={<Tangi height={90} followPointer={false} />}>{STORY}</TangiCard>
         </div>
       </Example>
     </Page>

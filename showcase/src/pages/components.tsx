@@ -21,8 +21,6 @@ import {
   EmptyState,
   ClipJarArt,
   BlankFlagArt,
-  TwoTangerinesMicArt,
-  FolderScriptArt,
   Field,
   Input,
   Keys,
@@ -223,20 +221,12 @@ export function Cards() {
           </Card>
         </Example>
       </div>
-      <Example title="Page header">
-        <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
-      </Example>
       <Example
         title="Empty state"
         use="A screen with nothing in it yet."
         note="On its own it fills the page's height. Inside a section of a page, use inline. A doodle in art replaces the tangerines; each keeps its own height."
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <EmptyState inline art={<ClipJarArt />} title="No clips" />
-          <EmptyState inline art={<TwoTangerinesMicArt />} title="No voices" />
-          <EmptyState inline art={<FolderScriptArt />} title="No projects" />
-          <EmptyState inline art={<BlankFlagArt />} title="No match" />
-        </div>
+        <EmptyState inline art={<ClipJarArt />} title="No clips" />
       </Example>
       <Example title="Empty table" note="Inside the table's frame, under its headers. One primary action.">
         <Table
@@ -253,6 +243,15 @@ export function Cards() {
         />
       </Example>
     </Page>
+  );
+}
+
+/** The top of a page: its title, one line under it and the page's main action. Lives with the app frame. */
+export function PageHeaderExample() {
+  return (
+    <Example title="Page header" use="The top of a page: its title, one line under it and its main action.">
+      <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
+    </Example>
   );
 }
 

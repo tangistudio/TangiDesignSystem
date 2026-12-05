@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, Pickers, ProgressPage, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, NoticeExample, PageHeaderExample, Pickers, ProgressPage, SoundExamples, SpeechBubbleExample, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -61,7 +61,7 @@ import { shown } from "./hidden";
 const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
   APPS.filter((a) => shown(a.name)).map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
-import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, StoryCardExample, WalkthroughPage } from "./pages/pieces";
+import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, TangiCardExample, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
@@ -213,9 +213,9 @@ const AREAS: Area[] = [
     id: "navigation",
     section: "Components",
     label: "Navigation",
-    blurb: "The sidebar, the icon rail and the app frame.",
+    blurb: "The sidebar, the icon rail, the app frame and the page header.",
     icon: Compass01Icon,
-    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage, AppFramePage) }],
+    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage, AppFramePage, more(PageHeaderExample)) }],
   },
   {
     id: "content",
@@ -224,7 +224,7 @@ const AREAS: Area[] = [
     blurb: "Cards, lists, chips and the board.",
     icon: DashboardSquare01Icon,
     pages: [
-      { id: "cards", label: "Cards", page: both(Cards, more(StoryCardExample)) },
+      { id: "cards", label: "Cards", page: both(Cards, more(TangiCardExample)) },
       { id: "lists", label: "Lists", page: both(Lists, more(SettingsRowsExample)) },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
       { id: "board", label: "Board", page: BoardPage },

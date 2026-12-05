@@ -53,7 +53,7 @@ export const COMPONENTS: Record<string, Finding> = {
   ThemeTile: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Settings.tsx), not this one." },
   LayoutTile: { tag: "unused", note: "Copied from Voice but Voice still runs its original (layoutChoice.tsx), not this one." },
   Rail: { tag: "unused", note: "Copied from Voice but Voice still runs its original (AppShell.tsx), not this one." },
-  StoryCard: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Onboarding.tsx), not this one." },
+  TangiCard: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Onboarding.tsx), not this one." },
   RecordingBars: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Onboarding.tsx), not this one." },
   ScriptBox: { tag: "unused", note: "Copied from Voice but Voice still runs its original (PauseEditor.tsx), not this one." },
   FeelingsMenu: { tag: "unused", note: "Copied from Voice but Voice still runs its original (FeelingMenu.tsx), not this one." },
@@ -72,7 +72,7 @@ export const TOKENS: Record<string, Finding> = {
 /** Which pieces each showcase page shows, by page id. */
 export const PAGE_ITEMS: Record<string, string[]> = {
   tiles: ["Tile", "ThemeTile", "LayoutTile", "StartPill"],
-  inputs: ["Textarea", "Select", "ScriptBox", "StoryCard", "RecordingBars", "CopyField"],
+  inputs: ["Textarea", "Select", "ScriptBox", "TangiCard", "RecordingBars", "CopyField"],
   pickers: ["Select", "Tabs", "RadioGroup", "GrowTextarea"],
   settings: ["SettingsGroup", "SettingsRow"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle", "FeelingsMenu", "ColonMenu", "QualityMenu", "LanguageMenu", "PersonalUse"],

@@ -872,7 +872,7 @@
     gap: 12px;
   }
 
-  /* ---------- Story card: a script someone reads aloud. A plain white card, like Tangi Voice's (Dec 2). ---------- */
+  /* ---------- Card with Tangi on top (TangiCard): a script someone reads aloud. A plain white card, like Tangi Voice's (Dec 2). ---------- */
   .tg-story {
     position: relative;
     box-sizing: border-box;

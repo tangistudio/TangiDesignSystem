@@ -290,12 +290,13 @@ export function StartPills({ label, className, ...rest }: HTMLAttributes<HTMLDiv
   return <div role={label ? "radiogroup" : undefined} aria-label={label} className={cx("tg-start-pills", className)} {...rest} />;
 }
 
-// ---------- Story card ----------
+// ---------- Card with Tangi on top ----------
 
-/** A script someone reads aloud: centred 18 px lines on a soft sunken card. New lines in the text are kept (a blank
+/** A card with Tangi (or any art) sitting on its top edge: centred 18 px lines on a plain card, like a script someone
+ *  reads aloud. New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */
-export function StoryCard({ art, action, dim, className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { art?: ReactNode; action?: ReactNode; dim?: boolean }) {
+export function TangiCard({ art, action, dim, className, children, ...rest }: HTMLAttributes<HTMLDivElement> & { art?: ReactNode; action?: ReactNode; dim?: boolean }) {
   return (
     <div className={cx("tg-story", className)} {...rest}>
       {art && <div className="tg-story__art">{art}</div>}
@@ -306,6 +307,9 @@ export function StoryCard({ art, action, dim, className, children, ...rest }: HT
     </div>
   );
 }
+
+/** @deprecated Old name of `TangiCard`. */
+export const StoryCard = TangiCard;
 
 // ---------- Recording bars ----------
 

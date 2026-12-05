@@ -92,14 +92,17 @@ export declare const StartPill: import("react").ForwardRefExoticComponent<Button
 export declare function StartPills({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
     label?: string;
 }): import("react").JSX.Element;
-/** A script someone reads aloud: centred 18 px lines on a soft sunken card. New lines in the text are kept (a blank
+/** A card with Tangi (or any art) sitting on its top edge: centred 18 px lines on a plain card, like a script someone
+ *  reads aloud. New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */
-export declare function StoryCard({ art, action, dim, className, children, ...rest }: HTMLAttributes<HTMLDivElement> & {
+export declare function TangiCard({ art, action, dim, className, children, ...rest }: HTMLAttributes<HTMLDivElement> & {
     art?: ReactNode;
     action?: ReactNode;
     dim?: boolean;
 }): import("react").JSX.Element;
+/** @deprecated Old name of `TangiCard`. */
+export declare const StoryCard: typeof TangiCard;
 /** Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
  *  them. Give `level` (0 to 1, the mic's loudness) to move them with the voice; without it they breathe gently.
  *  Still when the system asks for reduced motion. */

@@ -98,13 +98,16 @@ export const StartPill = forwardRef(function StartPill({ icon: I, swatch, label,
 export function StartPills({ label, className, ...rest }) {
     return _jsx("div", { role: label ? "radiogroup" : undefined, "aria-label": label, className: cx("tg-start-pills", className), ...rest });
 }
-// ---------- Story card ----------
-/** A script someone reads aloud: centred 18 px lines on a soft sunken card. New lines in the text are kept (a blank
+// ---------- Card with Tangi on top ----------
+/** A card with Tangi (or any art) sitting on its top edge: centred 18 px lines on a plain card, like a script someone
+ *  reads aloud. New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */
-export function StoryCard({ art, action, dim, className, children, ...rest }) {
+export function TangiCard({ art, action, dim, className, children, ...rest }) {
     return (_jsxs("div", { className: cx("tg-story", className), ...rest, children: [art && _jsx("div", { className: "tg-story__art", children: art }), action && _jsx("div", { className: "tg-story__action", children: action }), _jsx("div", { className: "tg-story__text", "data-dim": dim || undefined, children: children })] }));
 }
+/** @deprecated Old name of `TangiCard`. */
+export const StoryCard = TangiCard;
 // ---------- Recording bars ----------
 const BAR_SHAPE = [0.55, 0.72, 0.86, 1, 0.86, 0.72, 0.55];
 const BAR_MIN = 20;
