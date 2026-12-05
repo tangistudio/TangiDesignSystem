@@ -872,6 +872,125 @@
     gap: 12px;
   }
 
+  /* ---------- Project folder: the folder drawing, the name and one line with faces and a short line ---------- */
+  .tg-folder {
+    display: block;
+    overflow: visible;
+  }
+  .tg-folder__page,
+  .tg-folder__file,
+  .tg-folder__front {
+    transform-box: view-box;
+    transition: transform var(--tangi-motion-slow) cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .tg-folder__file {
+    transition-delay: 40ms;
+  }
+  .tg-folder__front {
+    transform-origin: 100px 142px;
+  }
+  .tg-folder-hover:is(:hover, :focus-visible, :has(:focus-visible), [data-state="open"]) .tg-folder__page {
+    transform: translate(-20px, -12px);
+  }
+  .tg-folder-hover:is(:hover, :focus-visible, :has(:focus-visible), [data-state="open"]) .tg-folder__file {
+    transform: translate(12px, -38px);
+  }
+  .tg-folder-hover:is(:hover, :focus-visible, :has(:focus-visible), [data-state="open"]) .tg-folder__front {
+    transform: skewX(-5deg) scaleY(0.95);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-folder__page,
+    .tg-folder__file,
+    .tg-folder__front {
+      transition: none;
+    }
+  }
+  .tg-project-folder {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 0;
+    border-radius: var(--tangi-radius-card);
+    background: transparent;
+    color: var(--tangi-ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+  }
+  .tg-project-folder:focus-visible {
+    box-shadow: 0 0 0 2px var(--tangi-accent);
+  }
+  .tg-project-folder__art {
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+  }
+  .tg-project-folder__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--tangi-text-base);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tg-project-folder__line {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: -8px;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-sm);
+    white-space: nowrap;
+  }
+  .tg-project-folder__faces {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .tg-project-folder__face {
+    display: flex;
+    padding: 1px;
+    border-radius: 50%;
+    background-color: var(--tangi-app);
+  }
+  .tg-project-folder__face + .tg-project-folder__face,
+  .tg-project-folder__face + .tg-project-folder__more {
+    margin-left: -6px;
+  }
+  .tg-project-folder__face :is(img, .tg-avatar) {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .tg-project-folder__more {
+    position: relative;
+    display: flex;
+    height: 22px;
+    min-width: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-hover);
+    color: var(--tangi-ink-dull);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tg-project-folder__meta {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* ---------- Card with Tangi on top (TangiCard): a script someone reads aloud. A plain white card, like Tangi Voice's (Dec 2). ---------- */
   .tg-story {
     display: flex;

@@ -44,6 +44,8 @@ import {
   Moon,
   Picker,
   Avatar,
+  ProjectFolder,
+  folderColor,
   LeafProgress,
   FlagLine,
   FRIENDS,
@@ -214,6 +216,18 @@ export function Cards() {
           <h3 className="tg-section-title">This week</h3>
           <p className="text-ink-dull mt-1 text-sm">24 px corners, 20 px inside.</p>
         </Card>
+      </Example>
+      <Example title="Project folders" use="Projects or scripts: a folder in the project's colour, its name, then the voices' faces and a short line. Point at one.">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          {[
+            { name: "Podcast intro", faces: [voiceCover("ryan", 0), FRIENDS[1].url], meta: "4 lines · 2 h ago" },
+            { name: "Bedtime stories", faces: [FRIENDS[4].url], meta: "12 lines · Yesterday" },
+            { name: "Shop ad", faces: [voiceCover("serena", 4), voiceCover("aiden", 1), FRIENDS[1].url], meta: "6 lines · Monday" },
+            { name: "Untitled", faces: [], meta: "No lines yet", lines: false },
+          ].map((f, i) => (
+            <ProjectFolder key={f.name} name={f.name} color={folderColor(i)} faces={f.faces} meta={f.meta} lines={f.lines} />
+          ))}
+        </div>
       </Example>
       <Example
         title="Empty state"

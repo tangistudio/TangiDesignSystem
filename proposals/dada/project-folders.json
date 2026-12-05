@@ -6,5 +6,6 @@
   "source": "src/app/screens/folders.tsx:93",
   "whenToUse": "Lists of projects or scripts.",
   "notes": "Folder colours are Sunset (the only palette left, Nov 29); the drawing keeps fixed colours in both themes. Voice-only so far.",
-  "proposed": "2026-12-05"
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5) as ProjectFolder + FolderArt + folderColor (Sunset). Showcase: Cards."
 }
