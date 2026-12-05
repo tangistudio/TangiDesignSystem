@@ -17,6 +17,7 @@ import {
   MenuSeparator,
   MenuSub,
   PencilSimple,
+  Play,
   Picker,
   Plus,
   Popover,
@@ -86,7 +87,7 @@ export function Menus() {
         </div>
       </Example>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Example title="Right-click menu" use="The same actions on right click.">
+        <Example title="Right-click menu" use="The same actions on right click. Right-click the card.">
           <ContextMenu
             label="Clip actions"
             nativeOnSelection
@@ -105,9 +106,14 @@ export function Menus() {
               </>
             }
           >
-            <div tabIndex={0} className="border-app-divider text-ink-dull grid h-28 place-content-center rounded-2xl border border-dashed text-center text-sm select-text">
-              <span>Right-click here for this clip's menu.</span>
-              <span>With words selected, right-click gives your Mac's own menu (Copy, Look Up).</span>
+            <div tabIndex={0} className="bg-app-box flex w-72 cursor-default items-center gap-3 rounded-3xl p-4">
+              <Button size="icon" aria-label="Play">
+                <Play />
+              </Button>
+              <div className="min-w-0">
+                <div className="text-sm font-medium">Welcome message</div>
+                <div className="text-ink-dull text-xs">Serena · 0:12</div>
+              </div>
             </div>
           </ContextMenu>
         </Example>
