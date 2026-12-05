@@ -413,63 +413,47 @@ function ManyPickerExample() {
   );
 }
 
-function FieldPickerExample() {
-  const [quality, setQuality] = useState("natural");
-  const options = [
-    { value: "quick", label: "Quick" },
-    { value: "natural", label: "Natural" },
-  ];
-  return (
-    <Example
-      title="Field picker and a word before the value"
-      note="A full-width row in a form, its menu as wide as it. A quieter word before the value makes a small chip. Both can carry a tooltip."
-      use="A choice in a form or a settings column; a compact setting in a row of chips."
-    >
-      <div className="flex flex-wrap items-center gap-8">
-        <div className="w-80">
-          <Picker variant="field" label="Quality" value={quality} onChange={setQuality} options={options} tooltip="Bigger models. For 16 GB Macs and up." />
-        </div>
-        <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={options} align="start" menuWidth={200} />
-      </div>
-    </Example>
-  );
-}
-
+/** One Picker, four looks: the menu is always the same, only the closed button changes with where it sits. */
 function PickerExample() {
   const [mic, setMic] = useState("default");
   const [mood, setMood] = useState("all");
-  const mics = ["MacBook Pro Microphone", "AirPods Pro"];
+  const [quality, setQuality] = useState("natural");
+  const qualities = [
+    { value: "quick", label: "Quick" },
+    { value: "natural", label: "Natural" },
+  ];
+  const look = (name: string, child: ReactNode, wide = false) => (
+    <div className={`flex flex-col items-start gap-2 ${wide ? "w-72" : ""}`}>
+      <div className="flex h-11 items-center self-stretch">{child}</div>
+      <span className="text-ink-faint text-xs">{name}</span>
+    </div>
+  );
   return (
-    <Example
-      title="Picker" use="Choosing one of many."
-      note="Choose one of many. Use it instead of the browser's select. Outline when it sits straight on the page."
-    >
-      <div className="flex flex-wrap items-center gap-8">
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-ink-dull">Record with</span>
+    <Example title="Picker" use="Choosing one of many. Same menu every time; the button changes with where it sits.">
+      <div className="flex flex-wrap items-start gap-8">
+        {look(
+          "Toolbar or card",
+          <Picker label="Microphone" value={mic} onChange={setMic} align="start" menuWidth={260} options={[{ value: "default", label: "System default" }, { value: "mbp", label: "MacBook Pro Microphone" }, { value: "airpods", label: "AirPods Pro" }]} />,
+        )}
+        {look(
+          "On the page",
           <Picker
-            label="Microphone"
-            value={mic}
-            onChange={setMic}
-            options={[{ value: "default", label: "System default" }, ...mics.map((m, i) => ({ value: `m${i}`, label: m }))]}
-            className="max-w-64"
-            menuWidth={288}
-          />
-        </div>
-        <Picker
-          label="Mood"
-          variant="outline"
-          value={mood}
-          onChange={setMood}
-          align="start"
-          menuWidth={220}
-          options={[
-            { value: "all", label: "All moods" },
-            { value: "calm", label: "Calm", icon: <Moon /> },
-            { value: "bright", label: "Bright", icon: <Sun /> },
-            { value: "playful", label: "Playful", icon: <Sparkle /> },
-          ]}
-        />
+            label="Mood"
+            variant="outline"
+            value={mood}
+            onChange={setMood}
+            align="start"
+            menuWidth={220}
+            options={[
+              { value: "all", label: "All moods" },
+              { value: "calm", label: "Calm", icon: <Moon /> },
+              { value: "bright", label: "Bright", icon: <Sun /> },
+              { value: "playful", label: "Playful", icon: <Sparkle /> },
+            ]}
+          />,
+        )}
+        {look("In a form", <Picker variant="field" label="Quality" value={quality} onChange={setQuality} options={qualities} />, true)}
+        {look("In a row of chips", <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={qualities} align="start" menuWidth={200} />)}
       </div>
     </Example>
   );
@@ -520,7 +504,6 @@ export function Pickers() {
         <div className="grid gap-4">
           <PickerExample />
           <ManyPickerExample />
-          <FieldPickerExample />
           <VoicePickerExample />
           <OptionList />
         </div>

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Picker is one card showing its four looks with where each goes (toolbar or card, on the page, in a form, in a row of chips). Pick several and the voice picker keep their own cards. No change for apps.
+
 - Showcase: Settings rows (`SettingsGroup`, `SettingsRow`) moved onto the Lists page; the separate Settings page is gone (its old address opens Lists). No change for apps.
 
 - Showcase: Choices only shows what apps use: the Tabs and Radio group examples are gone (the components stay in the package until an app needs them). No change for apps.
