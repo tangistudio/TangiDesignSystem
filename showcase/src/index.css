@@ -594,3 +594,9 @@ section > div:not([class]) {
 .ds-page-body > :not(section):has(.ds-example) {
   margin-top: 0 !important;
 }
+
+/* Trial (Dec 4): every face in a menu at 32 px (the Faces in menus switch on Menus). */
+:root[data-face-trial="32"] :is(.tg-menu__media--avatar, .tg-menu__media--avatar img, .tg-picker__menu[data-size="sm"] .tg-menu__media--avatar, .tg-picker__menu[data-size="sm"] .tg-menu__media--avatar img) {
+  width: 32px !important;
+  height: 32px !important;
+}

@@ -1265,11 +1265,12 @@
   .tg-menu__scroll > * {
     flex-shrink: 0;
   }
-  /* Rows with a flag: a 24 px box, kept on every row so the names line up. */
+  /* Rows with a flag: an 18 px flag, the same size as the menu's icons (decided Dec 4), kept on every row so the names
+     line up. Flags come from Tangi Flags with its pale outline. */
   .tg-menu__item--flag .tg-menu__media {
-    width: 24px;
-    height: 24px;
-    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
   }
   .tg-menu__item--flag.tg-menu__item--lines .tg-menu__media {
     margin-top: 0;

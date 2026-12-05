@@ -31,13 +31,14 @@ export default defineConfig({
     appsCheck(),
   ],
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       "@tangi/design/react": r("../src/react/index.ts"),
       "@tangi/design/icons": r("../src/react/icons-all.ts"),
       "@tangi/design/tokens": r("../dist/tokens.js"),
     },
   },
-  server: { port: 5199 },
+  server: { port: 5199, fs: { allow: [r(".."), r("../../Tangi Flags")] } },
   // The Icons page lazily loads the whole Hugeicons set (~6,000 icons) on purpose.
   build: { chunkSizeWarningLimit: 8000 },
 });

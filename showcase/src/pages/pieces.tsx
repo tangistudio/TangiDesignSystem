@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Flag } from "tangi-flags";
 import {
   AppFrame,
   Segmented,
   PersonalUse,
+  voiceCover,
   FRIENDS,
   Copy,
   ArrowClockwise,
@@ -472,7 +474,9 @@ const MODELS = {
 };
 const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
 
-const FLAGS: Record<string, string> = { en: "🇬🇧", zh: "🇨🇳", ja: "🇯🇵", es: "🇪🇸", fr: "🇫🇷", de: "🇩🇪", fa: "🇮🇷", ru: "🇷🇺" };
+/** The flags Tangi Voice uses (Tangi Flags, the country with the most speakers), at the menu's 18 px with the pale outline. */
+const COUNTRY: Record<string, string> = { en: "US", zh: "CN", ja: "JP", es: "MX", fr: "FR", de: "DE", fa: "IR", ru: "RU" };
+const FLAGS: Record<string, ReactNode> = Object.fromEntries(Object.entries(COUNTRY).map(([id, c]) => [id, <Flag key={id} code={c} width={18} corner={(4 * 48) / 18} outline="pale" />]));
 const ALL_LANGUAGES = [
   ...LANGUAGES,
   { id: "it", name: "Italian", native: "italiano" },
@@ -642,43 +646,43 @@ function Stage({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-start gap-6">{children}</div>;
 }
 
-/** Trial (Dec 4): the picture sizes in menu rows, now (five) or suggested (three), side by side in real menu rows. */
-const PICTURE_SIZES: { kind: string; now: number; suggested: number; two?: boolean; pic: "icon" | "emoji" | "flag" | "face" }[] = [
-  { kind: "Icon", now: 18, suggested: 18, pic: "icon" },
-  { kind: "Emoji", now: 18, suggested: 18, pic: "emoji" },
-  { kind: "Flag", now: 24, suggested: 24, pic: "flag" },
-  { kind: "Face, one line", now: 28, suggested: 32, pic: "face" },
-  { kind: "Face, two lines", now: 32, suggested: 32, pic: "face", two: true },
-  { kind: "Face, small picker", now: 26, suggested: 32, pic: "face" },
-];
-function MenuPictureSizes() {
+/** Trial (Dec 4): faces in menus. Tangi Voice uses 32 px (Speak's voice picker: one-line and two-line rows) and 26 px
+ *  (the small picker on a project's lines). The suggestion makes every face 32. Try each picker, then flip the switch. */
+function FacesInMenus() {
   const [set, setSet] = useState<"now" | "suggested">("now");
-  const tangi = FRIENDS.find((f) => f.id === "tangi")!.url;
+  const [big, setBig] = useState("serena");
+  const [small, setSmall] = useState("serena");
+  useEffect(() => {
+    if (set === "suggested") document.documentElement.dataset.faceTrial = "32";
+    else delete document.documentElement.dataset.faceTrial;
+    return () => void delete document.documentElement.dataset.faceTrial;
+  }, [set]);
+  const face = (id: string, i?: number) => (i == null ? FRIENDS.find((f) => f.id === id)!.url : voiceCover(id, i));
+  const groups = [
+    { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: face("tangi"), description: undefined as string | undefined }] },
+    {
+      title: "AI voices",
+      options: [
+        { value: "ryan", label: "Ryan", avatar: face("ryan", 0), description: "Dynamic, with real rhythm" },
+        { value: "aiden", label: "Aiden", avatar: face("aiden", 1), description: "Sunny and clear" },
+      ],
+    },
+  ];
+  const flat = groups.flatMap((g) => g.options).map((o) => ({ value: o.value, label: o.label, avatar: o.avatar }));
   return (
-    <Example title="Picture sizes" use="The picture at the start of a menu row, by kind.">
+    <Example title="Faces in menus" use="Open each picker to see its faces. Speak's voice picker shows one-line and two-line rows; a project line's picker is the small one.">
       <div className="mb-5 w-fit">
-        <Segmented<"now" | "suggested"> label="Sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now, 5 sizes" }, { value: "suggested", label: "Suggested, 3 sizes" }]} />
+        <Segmented<"now" | "suggested"> label="Face sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now: 32 and 26" }, { value: "suggested", label: "Suggested: 32 everywhere" }]} />
       </div>
-      <div className="tg-popover w-full max-w-xl p-1.5" style={{ position: "static" }}>
-        {PICTURE_SIZES.map((r) => {
-          const px = set === "now" ? r.now : r.suggested;
-          const box = { width: px, height: px, fontSize: px * 0.9, lineHeight: 1 } as React.CSSProperties;
-          return (
-            <div key={r.kind} className="tg-menu__item" style={{ minHeight: r.two ? 56 : undefined }}>
-              <span className="tg-menu__media" style={{ ...box, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                {r.pic === "icon" && <Copy style={{ width: px, height: px }} />}
-                {r.pic === "emoji" && "😂"}
-                {r.pic === "flag" && "🇬🇧"}
-                {r.pic === "face" && <img src={tangi} alt="" style={{ width: px, height: px, borderRadius: "50%" }} />}
-              </span>
-              <span className="tg-menu__label tg-menu__label--two">
-                <span>{r.kind}</span>
-                {r.two && <span className="tg-menu__description">Recorded Nov 12 · English</span>}
-              </span>
-              <span className="text-ink-dull ml-auto pl-4 text-sm tabular-nums">{px} px</span>
-            </div>
-          );
-        })}
+      <div className="flex flex-wrap items-start gap-10">
+        <div className="flex flex-col items-start gap-2">
+          <Picker label="Voice" variant="outline" peek align="start" menuWidth={300} value={big} onChange={setBig} options={[]} groups={groups} />
+          <span className="text-ink-faint text-xs">Speak · one and two lines</span>
+        </div>
+        <div className="flex flex-col items-start gap-2">
+          <Picker label="Voice" size="sm" align="start" menuWidth={240} value={small} onChange={setSmall} options={flat} />
+          <span className="text-ink-faint text-xs">A project line · small picker</span>
+        </div>
       </div>
     </Example>
   );
@@ -693,7 +697,7 @@ export function RichMenusPage() {
   const [lang, setLang] = useState("en");
   return (
     <Page title="Menus with pictures">
-      <MenuPictureSizes />
+      <FacesInMenus />
       <Example
         title="Rows with a picture"
         use="An icon, emoji, flag or face before the words."
@@ -736,7 +740,7 @@ export function RichMenusPage() {
         use="A long list people search."
       >
         <Stage>
-          <LanguageMenu languages={LANGUAGES} value={lang} onPick={setLang} placeholder="Find a language (646)" maxHeight={300} />
+          <LanguageMenu languages={ALL_LANGUAGES} value={lang} onPick={setLang} placeholder="Find a language (646)" maxHeight={300} />
         </Stage>
       </Example>
     </Page>

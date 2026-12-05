@@ -4,9 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Flags in menu rows are 18 px, the size of the menu's icons, with Tangi Flags' pale outline (decided Dec 4; was a 24 px box). **Migration (Voice):** set the menu flag size to 18 and drop the Menu flag size design option. Showcase: menus show the real Tangi Flags (Voice's countries), and a Faces in menus card has Speak's voice picker and a project line's small picker to try, with a switch for the face size trial (now 32 and 26, or 32 everywhere).
+
 - Showcase: menu examples are named by what they're made of, not by the app's use: Rows with a picture, Rows in groups, Two lines, three lines and a second level, Something at the end of a row (a delete button and the personal-use mark side by side), Search on top. No change for apps.
 
-- Showcase trial: Menus has a Picture sizes card listing the picture in a menu row by kind (icon, emoji, flag, face one line, two lines, small picker) with a switch between now (five sizes) and suggested (three: 18, 24, 32). No change for apps until it's decided.
 
 - Showcase: examples no longer print what you picked ("Picked: Duplicate", "You picked Record"). No change for apps.
 
