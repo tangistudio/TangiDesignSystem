@@ -483,7 +483,7 @@ const PICKER_QUALITIES = [
     modelGroups: [{ options: MODELS.quick }, { title: "Coming soon", disabled: true, options: [{ id: "spark", name: "Spark-TTS 0.5B", by: "SparkAudio", size: "2.9 GB", about: "English and Chinese." }] }],
   },
   { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up.", cost: "3.4 GB download the first time", models: MODELS.natural },
-  { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet. Pick another voice.", models: MODELS.feelings, modelsTitle: "Models that support feelings" },
+  { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet.", models: MODELS.feelings, modelsTitle: "Models that support feelings" },
 ];
 
 const PAUSES = [0.25, 0.5, 1, 1.5, 2];

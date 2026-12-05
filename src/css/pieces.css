@@ -1167,17 +1167,46 @@
   .tg-menu__item[data-active] {
     background-color: var(--tangi-app-hover);
   }
-  /* A row with more than one line (a model, a language): the end mark sits on the first line. */
+  /* A row with more than one line (a model, a language): three lines at most, each one line. The end marks (tick, ⓘ, ›)
+     sit beside the name only, so the lines under it use the row's full width. */
   .tg-menu__item--lines {
-    align-items: flex-start;
+    display: grid;
+    grid-template-areas: "name end" "meta meta" "about about";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0 10px;
+    align-content: start;
     padding-top: 8px;
     padding-bottom: 8px;
   }
+  .tg-menu__item--lines:has(> .tg-menu__media) {
+    grid-template-areas: "media name end" ". meta meta" ". about about";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .tg-menu__item--lines > .tg-menu__media {
+    grid-area: media;
+  }
+  .tg-menu__item--lines > .tg-menu__end {
+    grid-area: end;
+  }
   .tg-menu__lines {
-    display: flex;
-    min-width: 0;
-    flex: 1;
-    flex-direction: column;
+    display: contents;
+  }
+  .tg-menu__lines > .tg-menu__name {
+    grid-area: name;
+  }
+  .tg-menu__lines > .tg-menu__meta {
+    grid-area: meta;
+  }
+  .tg-menu__lines > .tg-menu__about {
+    grid-area: about;
+  }
+  .tg-menu__meta,
+  .tg-menu__about,
+  .tg-menu__about > .tg-menu__cost {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .tg-menu__name {
     overflow: hidden;

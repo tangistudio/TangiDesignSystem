@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Menu rows with more than one line (`MenuRow` with `meta` / `about`: models, languages, Quality) have three lines at most, each one line. The tick, ⓘ and › sit beside the name only, so picking a model or showing the personal-use mark no longer pushes its last line onto a fourth line; a line too long for the menu ends in … The picture (flag, icon) sits beside the name. No code change for apps: update and the rows follow. **Check (Voice):** keep each model's and language's lines short enough to fit the menu.
+
 - Showcase: the list of every toast each app shows (`TOASTS`, with where it appears) moved from Toasts to the Apps page, as "Toasts in each app". Component pages show generic kinds only. No change for apps.
 
 - Showcase: Menus is 7 cards, by what a menu is made of. Menu (from a button or a right-click), Popover (words and buttons, one control like Speed, pictures centred under a big picture), Pictures at the start of a row (icon or emoji 18, flag 18, face one line 28, face two lines 32, face in a small picker 26, each a real menu to open, with the 32-everywhere switch), Rows in groups, Two lines/three lines/second level (opened from the Quality pill), Something at the end of a row, Search on top (opened from the language pill). The separate Quality picker, Language picker, Control popover, Faces in menus and Rows with a picture cards are folded in. No change for apps.
