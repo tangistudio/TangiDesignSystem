@@ -6,5 +6,6 @@
   "source": "src/app/mascot/OneTangi.tsx:38",
   "whenToUse": "Trying a calmer single mascot (Design options → Mascot → New tangerine).",
   "similar": "TangiPair",
-  "proposed": "2026-11-30"
+  "proposed": "2026-11-30",
+  "decision": "Added (Nov 30, confirmed Dec 5): <Tangi /> is this drawing (Figma 3003:5422) with its eyes, blinks and TangiHop into the voice bars."
 }

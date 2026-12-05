@@ -7,5 +7,6 @@
   "whenToUse": "Trying a calmer, more grown-up mascot (Design options → Mascot).",
   "whenNotToUse": "Places that need both tangerines talking to each other.",
   "similar": "TangiPair",
-  "proposed": "2026-11-29"
+  "proposed": "2026-11-29",
+  "decision": "Added (Nov 30, confirmed Dec 5): Tangi is one tangerine (<Tangi />): looks at you, eyes follow the pointer, small moves only, jumps into the voice bars (TangiHop)."
 }
