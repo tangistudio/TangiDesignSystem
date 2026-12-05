@@ -28,17 +28,18 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Job | Token |
 | --- | --- |
 | Page background | `app` |
-| Raised: cards, panels, inputs, buttons, menus, dialogs, tiles | `app-box` with an `app-line` border |
+| Raised: cards and panels | `app-box`, no line (decided Dec 5, like Tangi Voice: the fill on the page is the edge) |
+| Raised: inputs, buttons, menus, dialogs, tiles | `app-box` with an `app-line` border |
 | Sunken: wells, tracks, segmented and progress backgrounds | `app-dark-box` |
 | App frame (like Tangi Voice) | Use **`AppFrame`**: it draws the nav in the layout people pick (side, top, dock, floatie) on the page colour (`app`), not a darker sidebar, and the page as an inset panel in the same colour with no edge (`.tg-page-panel`: `app`, `radius-card`); the space around it is what sets it apart. White cards (`app-box`) sit on it. Don't build your own shell from `.tg-frame` and `.tg-page-panel`. `sidebar` is only for a classic full-height sidebar. |
 | Hover / selected / pressed: one of each, everywhere (buttons, menus, rows, pickers, the current page) | `app-hover` (a light wash of the accent: 7% light, 9% dark) / `app-selected` (accent 15% light, 18% dark) / `app-active` (accent 28%). A whole card on hover uses `app-card-hover` (10% / 12%, `.tg-card-hover`), a step stronger so it shows on a big surface. All are see-through and mixed from `--tangi-accent`, so they work on the page, cards and menus alike and follow the colour theme. A picked row also gets the `Picked` mark: pointing should never look like choosing. **The picked thing's icon is the accent** (the current page, a picked row, the selected tab or segment); pictures keep their own colours. |
 | Controls ("Even"): secondary buttons, pickers, segmented tracks, the off switch | one shared fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Automatic; see Button. |
 | Borders / strong lines and dividers | `app-line` / `app-divider` |
 | Primary text / secondary / hints | `ink` / `ink-dull` / `ink-faint` |
-| Lines | `app-line` for anything people must see the edge of: outline buttons, pickers, inputs, cards, menus. `app-line-soft` (60% of it) for quiet lines: dividers between rows and the resting edge of picture tiles. `app-divider` only for handles and empty checkboxes. |
+| Lines | `app-line` for anything people must see the edge of: outline buttons, pickers, inputs, menus (not cards: they're flat). `app-line-soft` (60% of it) for quiet lines: dividers between rows and the resting edge of picture tiles. `app-divider` only for handles and empty checkboxes. |
 | Selection, ticks, toggles, focus ring, progress | `accent` (hover `accent-faint`, pressed `accent-deep`), text on it `on-accent`. The main button is ink, not accent. |
 | Decoration only: illustrations, the dots and pills inside little drawings (layout tiles), the Tangi theme tile's swatch, splash screens | `accent-bright` (#FF9043, the brand tangerine), ticks on it `on-accent-bright` (white). It doesn't pass contrast on purpose, so never use it for words, icons, buttons, toggles, checkboxes, the ring on a pick or anything people must see; use `accent` there. Icon wells: `accent` at 15% behind an `accent` icon. |
-| Cards and panels | `app-box` with an `app-line` edge, no shadow (`<Panel>` / `<Card>`) |
+| Cards and panels | `app-box`, no line and no shadow (`<Panel>` / `<Card>`). A selected card shows its selected look; never add a resting outline |
 | Success / warning / error / info | `status-*`, only to signal meaning. Success and error are the palette's green and red one step stronger (600 light, 400 dark) so they read clearly; warning and info are amber and blue. |
 
 **Aliases.** Older names still work. Most point to a core token; a few (`app-light-box`, `app-button`, `app-input`, `app-focus`, `app-darker-box`, `app-frame`, `app-slider`, `sidebar-divider`, `sidebar-shade`, `brown-soft`, `card-ink`, `menu-shade`) now carry their own tuned values per theme, as Tangi Voice ships them. Don't use them in new code:
@@ -96,7 +97,7 @@ Headings are sentence case and end with a full stop when they are a sentence ("L
 - Spacing follows Tailwind's 4 px scale. Panels pad 20 px; dialogs 24 px; screens 24–32 px.
 - Centre focused flows (onboarding, empty states) in a column of `max-w-2xl`–`max-w-3xl`. Lists and settings can use `max-w-5xl` (`max-w-page`, 1024 px: the width of `AppFrame`'s centred page).
 - **Step flows** (first run, recording): a quiet **Home** link at the top centre leaves the flow; **Back** sits beside the main button and goes one step back.
-- **Elevation has three levels: Flat, Pops up and Stays put.** Flat: a line, no shadow (panels, cards, settings, tooltips, buttons). Pops up: `shadow-float` for everything that opens and closes (menus, pickers, popovers, dialogs, toasts, a card being dragged). Stays put: `shadow-bar`, a little more lift, for a bar that stays on top while the page scrolls (the dock, a clip bar). No other shadows; `shadow-dialog`, `shadow-confirm` and `shadow-toast` are old names for float.
+- **Elevation has three levels: Flat, Pops up and Stays put.** Flat: no shadow; cards and panels are just their fill, settings, tooltips and buttons keep their line. Pops up: `shadow-float` for everything that opens and closes (menus, pickers, popovers, dialogs, toasts, a card being dragged). Stays put: `shadow-bar`, a little more lift, for a bar that stays on top while the page scrolls (the dock, a clip bar). No other shadows; `shadow-dialog`, `shadow-confirm` and `shadow-toast` are old names for float.
 
 ## 5. Components
 

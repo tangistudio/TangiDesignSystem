@@ -322,16 +322,17 @@
   }
 
   /* ---------- Surfaces ---------- */
+  /* Cards and panels are flat like Tangi Voice's (decided Dec 5): the app-box fill on the page, no line. The border stays
+     transparent so a selected or outlined state can colour it without moving anything. */
   .tg-panel {
     padding: 20px;
-    border: 1px solid var(--tangi-app-line);
+    border: 1px solid transparent;
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
   }
-  /* A card is flat, like a panel: a line, no shadow. (The old "feature card" with its own ring is gone.) */
   .tg-card {
     padding: 20px;
-    border: 1px solid var(--tangi-app-line);
+    border: 1px solid transparent;
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);

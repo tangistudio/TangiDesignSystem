@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Cards and panels are flat, like Tangi Voice's (decided Dec 5): `Card` / `Panel` (`tg-card`, `tg-panel`) are the `app-box` fill with no line (was a 1 px `app-line` edge). The border is still there, transparent, so nothing moves. **Migration:** remove any `border-app-line` you added to cards yourself; a selected card keeps its own selected look.
+
 - Showcase: on Menus, "Two lines, three lines and a second level" and "Search on top" show their menus open (the Quality menu with Feelings' models beside it, the language menu with its search), instead of behind a pill. No change for apps.
 
 - Showcase: the made-up Export popover (words with Cancel and Export) is gone from the Popover card; no app has one. The card shows what apps use: one control (Speed) and pictures to pick from. No change for apps.

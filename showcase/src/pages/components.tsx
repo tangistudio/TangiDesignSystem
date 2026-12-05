@@ -213,7 +213,7 @@ export function Cards() {
         <Example title="Panel">
           <Panel>
             <h3 className="tg-section-title">This week</h3>
-            <p className="text-ink-dull mt-1 text-sm">app-box, 1 px app-line border, 24 px radius, 20 px padding.</p>
+            <p className="text-ink-dull mt-1 text-sm">The app-box fill with no line, 24 px corners, 20 px inside.</p>
           </Panel>
         </Example>
         <Example title="Feature card">
