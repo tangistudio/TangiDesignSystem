@@ -55,10 +55,11 @@ applyShowcaseTheme();
 import { PENDING, Review } from "./pages/review";
 import { Apps, DRIFTING } from "./pages/apps";
 import APPS from "../../scripts/apps.json";
+import { shown } from "./hidden";
 
-/** "Voice, Flags, Cue, Downloader, Planner and Studio", from scripts/apps.json so it never goes out of date. */
+/** "Voice, Flags, Cue and Studio", from scripts/apps.json so it never goes out of date (apps on hold left out). */
 const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
-  APPS.map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
+  APPS.filter((a) => shown(a.name)).map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
 import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, StoryCardExample, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage } from "./pages/catalog";

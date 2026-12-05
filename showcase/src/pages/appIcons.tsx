@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowDataTransferHorizontalIcon, Icon } from "@tangi/design/icons";
 import { Button, Tooltip } from "@tangi/design/react";
 import { Code, Page, Section } from "../ui";
+import { shown } from "../hidden";
 import skill from "../../../skills/tangi-app-icons/SKILL.md?raw";
 
 /** The icon skill without its front matter, so the page always shows what agents read. */
@@ -20,7 +21,7 @@ const APPS: { name: string; versions: { file: string; label?: string }[] }[] = [
   { name: "Tangi Design System", versions: [{ file: "tangi-design-system" }] },
   { name: "Tangi Downloader", versions: [{ file: "tangi-downloader" }] },
   { name: "Tangi Planner", versions: [{ file: "tangi-planner" }] },
-];
+].filter((a) => shown(a.name));
 
 function AppIconCard({ name, versions }: (typeof APPS)[number]) {
   const [i, setI] = useState(0);

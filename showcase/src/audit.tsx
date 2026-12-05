@@ -29,13 +29,13 @@ export const COMPONENTS: Record<string, Finding> = {
   // Leftovers
   SpeechBubble: { tag: "stale", note: "The apps dropped it. Voice still has one in MemoryRow." },
   // Not in Tangi Voice
-  Chip: { tag: "unused", note: "Moosh Planner uses it." },
+  Chip: { tag: "unused", note: "Not in Tangi Voice." },
   Progress: { tag: "unused", note: "Copied from Voice but Voice still runs its original (ui.tsx), not this one." },
   CopyField: { tag: "unused", note: "Not used by any app yet." },
-  DayPicker: { tag: "unused", note: "Planner piece, not used yet." },
-  List: { tag: "unused", note: "Moosh Planner uses it." },
-  ListRow: { tag: "unused", note: "Moosh Planner uses it." },
-  Board: { tag: "unused", note: "Planner piece, not used yet." },
+  DayPicker: { tag: "unused", note: "Not used yet." },
+  List: { tag: "unused", note: "Not in Tangi Voice." },
+  ListRow: { tag: "unused", note: "Not in Tangi Voice." },
+  Board: { tag: "unused", note: "Not used yet." },
   SettingsGroup: { tag: "unused", note: "Voice still runs its own settings rows (Settings.tsx), not this one." },
   SettingsRow: { tag: "unused", note: "Voice still runs its own settings rows (Settings.tsx), not this one." },
   RadioGroup: { tag: "unused", note: "Not used by any app yet." },

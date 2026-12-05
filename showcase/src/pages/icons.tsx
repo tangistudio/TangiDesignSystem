@@ -4,11 +4,16 @@ import * as All from "@tangi/design/icons";
 import { Icon, filledParts, type IconData } from "@tangi/design/icons";
 import { Button, DownloadSimple, Segmented, SearchField, Switch, Tooltip, X } from "@tangi/design/react";
 import inUse from "../icons-in-use.json";
+import { shown } from "../hidden";
 import apps from "../../../scripts/apps.json";
 import { Code, Page, Section } from "../ui";
 
 type Entry = { name: string; data: IconData; apps?: string[] };
-const USED = inUse as Record<string, string[]>;
+const USED = Object.fromEntries(
+  Object.entries(inUse as Record<string, string[]>)
+    .map(([icon, apps]) => [icon, apps.filter(shown)] as const)
+    .filter(([, apps]) => apps.length),
+) as Record<string, string[]>;
 
 // The library exports each icon under several names (Kanban, KanbanIcon, KanbanFreeIcons); keep one "…Icon" name per icon.
 const LIBRARY: Entry[] = (() => {

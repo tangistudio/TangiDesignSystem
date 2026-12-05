@@ -27,8 +27,10 @@ import {
   type TangiApp,
 } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
+import { shown } from "../hidden";
 
 type Pick = TangiApp | "all";
+const LISTED = APPS.filter(shown);
 const short = (app: TangiApp) => app.replace(/^Tangi /, "");
 
 const groupBy = <T,>(rows: T[], key: (r: T) => string) =>
@@ -47,8 +49,8 @@ const fire = (t: CatalogToast) => toast(t.words, { kind: t.kind, action: actionO
 
 export function ToastsAcrossApps() {
   const [app, setApp] = useState<Pick>("all");
-  const rows = TOASTS.filter((t) => app === "all" || t.app === app);
-  const empty = APPS.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
+  const rows = TOASTS.filter((t) => shown(t.app) && (app === "all" || t.app === app));
+  const empty = LISTED.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
     <section className="mt-16">
       <h2 className="tg-section-title mb-4">Toasts in each app</h2>
@@ -58,8 +60,8 @@ export function ToastsAcrossApps() {
         value={app}
         onChange={setApp}
         options={[
-          { value: "all", label: `All · ${TOASTS.length}` },
-          ...APPS.map((a) => ({ value: a, label: `${short(a)} · ${TOASTS.filter((t) => t.app === a).length}` })),
+          { value: "all", label: `All · ${TOASTS.filter((t) => shown(t.app)).length}` },
+          ...LISTED.map((a) => ({ value: a, label: `${short(a)} · ${TOASTS.filter((t) => t.app === a).length}` })),
         ]}
       />
       </div>
@@ -116,8 +118,8 @@ function AppMark({ app }: { app: TangiApp }) {
   );
 }
 
-/** The apps listed on the Shortcuts page, in order. Moosh Planner is left out for now. */
-const SHORTCUT_APPS: TangiApp[] = ["Tangi Voice", "Tangi Tweak", "Tangi Downloader"];
+/** The apps listed on the Shortcuts page, in order (apps on hold are left out). */
+const SHORTCUT_APPS = (["Tangi Voice", "Tangi Tweak", "Tangi Downloader"] as TangiApp[]).filter(shown);
 
 export function ShortcutsPage() {
   const [os, setOs] = useState<OS>(THIS_OS);

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { BrowserIcon, Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Icon, Mic01Icon, Mic02Icon, type IconData } from "@tangi/design/icons";
 import { Button, Chip, Dot, Table, type Column } from "@tangi/design/react";
-import snapshot from "../apps-check.json";
+import checked from "../apps-check.json";
+import { shown } from "../hidden";
 import { ToastsAcrossApps } from "./catalog";
 
 type Finding = { rule: string; file: string; line: number; detail: string };
@@ -36,6 +37,8 @@ const byRule = (findings: Finding[]) => {
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
 /** Apps with drift, for the header tab. */
+const visible = (r: Results): Results => ({ ...r, apps: r.apps.filter((a) => shown(a.name)) });
+const snapshot = visible(checked as Results);
 export const DRIFTING = (snapshot as Results).apps.filter((a) => a.findings?.length).length;
 
 export function Apps() {
@@ -50,7 +53,7 @@ export function Apps() {
     try {
       const res = await fetch("/__apps-check");
       if (!res.ok) throw new Error();
-      setResults(await res.json());
+      setResults(visible(await res.json()));
     } catch {
       setFailed(true);
     }
