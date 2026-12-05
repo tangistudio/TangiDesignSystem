@@ -22,6 +22,16 @@ export function ThemeTile({ name, colors, selected = false, className, style, ty
     };
     return (_jsxs("button", { type: type, role: "radio", "aria-checked": selected, className: cx("tg-pick-tile tg-theme-tile", className), style: vars, ...rest, children: [_jsxs("span", { className: "tg-pick-tile__preview", "aria-hidden": true, children: [_jsx("span", { className: "tg-theme-tile__card" }), _jsxs("span", { className: "tg-theme-tile__swatches", children: [_jsx("span", { className: "tg-theme-tile__soft" }), _jsx("span", { className: "tg-theme-tile__strong", children: selected && _jsx(Check, { size: 14, weight: "bold" }) })] })] }), _jsx("span", { children: name })] }));
 }
+/** The Look tiles' frame with any picture inside (decided Dec 5, from Tangi Flags): a 68 px picture above its name, an
+ *  accent ring when picked. For one of a few looks where a small picture shows the difference (flag palettes, card
+ *  styles). Colour themes and menu layouts have their own: ThemeTile and LayoutTile. Put them in `PickTiles`. */
+export function PickTile({ name, selected = false, className, children, type = "button", ...rest }) {
+    return (_jsxs("button", { type: type, role: "radio", "aria-checked": selected, className: cx("tg-pick-tile", className), ...rest, children: [_jsx("span", { className: "tg-pick-tile__preview tg-pick-tile__picture", "aria-hidden": true, children: children }), _jsx("span", { children: name })] }));
+}
+/** A row of `PickTile`s (a radio group), two to four across. */
+export function PickTiles({ label, className, ...rest }) {
+    return _jsx("div", { role: "radiogroup", "aria-label": label, className: cx("tg-pick-tiles tg-pick-tiles--wide", className), ...rest });
+}
 /** A row of `ThemeTile`s (a radio group). */
 export function ThemeTiles({ label = "Theme", className, ...rest }) {
     return _jsx("div", { role: "radiogroup", "aria-label": label, className: cx("tg-pick-tiles tg-pick-tiles--themes", className), ...rest });

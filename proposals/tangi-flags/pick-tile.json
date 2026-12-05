@@ -8,5 +8,6 @@
   "whenNotToUse": "Colour themes and menu layouts: use ThemeTile and LayoutTile.",
   "similar": "ThemeTile",
   "notes": "ThemeTile and LayoutTile draw fixed pictures; a generic PickTile (picture as children, same tg-pick-tile classes, role=radio) would let apps reuse the frame. Built here from the system's own tg-pick-tile / tg-pick-tiles--wide classes, no local styling of the frame. It replaces the earlier palette-option-card proposal.",
-  "proposed": "2026-11-21"
+  "proposed": "2026-11-21",
+  "decision": "Added (Dec 5): PickTile / PickTiles, the Look tile frame with any picture inside. Showcase: Big choices → Picture tiles."
 }

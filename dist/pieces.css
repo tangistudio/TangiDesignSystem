@@ -58,6 +58,19 @@
   .tg-pick-tiles--wide {
     grid-template-columns: repeat(4, minmax(0, 136px));
   }
+  /* PickTile: any picture, centred in the 68 px frame (a few flags, a card style). */
+  .tg-pick-tile__picture {
+    display: flex;
+    height: 68px;
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+  }
+  .tg-pick-tile__picture > :where(img, svg):not(:only-child) {
+    position: static;
+    width: min(24%, 40px);
+    height: auto;
+  }
 
   /* Theme tile (Compact, decided Nov 17): 68 px tall, a card with two lines, then the theme's soft dot beside its strong
      button. Five to a row (`ThemeTiles`), so ten themes make two rows. */

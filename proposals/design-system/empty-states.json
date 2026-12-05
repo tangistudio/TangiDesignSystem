@@ -6,5 +6,6 @@
   "source": "",
   "notes": "You'll design these. List of empty states to cover: Voice's Projects, Your clips, Voices; then each other app's.",
   "proposed": "2026-11-21",
-  "similar": "EmptyState"
+  "similar": "EmptyState",
+  "decision": "Done (Dec 5): empty states use the outline doodles from the Illustrations library (ClipJarArt, TwoTangerinesMicArt, FolderScriptArt, BlankFlagArt in EmptyState's art)."
 }

@@ -109,4 +109,35 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
       ]}
     />
   ),
+  "leaf-green": <LeafGreens />,
 };
+
+/** The green family at today's hue (145, a cooler green) and a warmer leaf green (131), beside Tangi's leaf. */
+function LeafGreens() {
+  const L = [0.91, 0.85, 0.78, 0.7, 0.61, 0.52];
+  const C = [0.05, 0.08, 0.11, 0.13, 0.125, 0.11];
+  const row = (h: number, name: string, note: string) => (
+    <div className="flex items-center gap-4">
+      <div className="w-28 shrink-0 text-sm">
+        <div className="font-medium">{name}</div>
+        <div className="text-ink-dull text-xs">{note}</div>
+      </div>
+      <div className="flex gap-1">
+        {L.map((l, i) => (
+          <span key={i} style={{ width: 28, height: 28, borderRadius: 8, background: `oklch(${l} ${C[i]} ${h})` }} />
+        ))}
+      </div>
+      <span style={{ padding: "2px 10px", borderRadius: 999, fontSize: 13, fontWeight: 500, background: `oklch(0.93 0.04 ${h})`, color: `oklch(0.5 0.11 ${h})` }}>Done</span>
+    </div>
+  );
+  return (
+    <div className="grid w-full gap-4">
+      <div className="flex items-center gap-3 text-sm">
+        <span style={{ width: 28, height: 28, borderRadius: 8, background: "var(--tangi-leaf)" }} />
+        <span className="text-ink-dull">Tangi's leaf, for comparison</span>
+      </div>
+      {row(145, "Today", "Hue 145, cooler")}
+      {row(131, "Leaf", "Hue 131, warmer")}
+    </div>
+  );
+}

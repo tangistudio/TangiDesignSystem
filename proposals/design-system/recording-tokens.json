@@ -2,8 +2,8 @@
   "id": "recording-tokens",
   "app": "Tangi Design System",
   "name": "Leftover recording colours",
-  "what": "recording, recording-hover and on-recording tokens remain although Stop is now a primary button.",
+  "what": "Three colours (recording brown #722f00, its hover and the cream text on it) were made for the old brown Stop recording button. Stop is now the normal main button, so nothing in any app uses them; they only show as swatches on Voice's design page.",
   "source": "tokens/tokens.json:34-45; scripts/build-tokens.mjs:149",
-  "notes": "Remove them after Voice ships the change.",
+  "notes": "Dec 5: Voice is trying the recording bars in Tangi's own orange as a Design option. Once that's decided, these three colours can go.",
   "proposed": "2026-11-16"
 }

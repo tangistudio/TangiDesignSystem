@@ -261,6 +261,7 @@ export function Table<R>({
   rowKey,
   selected,
   onRowClick,
+  rowActions,
   empty = "Nothing here yet.",
   label,
   className,
@@ -270,6 +271,9 @@ export function Table<R>({
   rowKey: (row: R) => string;
   selected?: string;
   onRowClick?: (row: R) => void;
+  /** A row's few actions (ghost icon buttons), in a last column with no header. They show while the row is pointed at
+   *  or has keyboard focus, so the table stays calm; on touch screens they always show (decided Dec 5). */
+  rowActions?: (row: R) => ReactNode;
   empty?: ReactNode;
   label: string;
   className?: string;
@@ -284,12 +288,13 @@ export function Table<R>({
                 {c.label}
               </th>
             ))}
+            {rowActions && <th aria-hidden className="tg-table__actions" />}
           </tr>
         </thead>
         <tbody>
           {rows.length === 0 && (
             <tr>
-              <td colSpan={columns.length} className="tg-table__empty">
+              <td colSpan={columns.length + (rowActions ? 1 : 0)} className="tg-table__empty">
                 {empty}
               </td>
             </tr>
@@ -310,6 +315,11 @@ export function Table<R>({
                     {c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}
                   </td>
                 ))}
+                {rowActions && (
+                  <td className="tg-table__actions" onClick={(e) => e.stopPropagation()}>
+                    <span className="tg-table__actions-row">{rowActions(r)}</span>
+                  </td>
+                )}
               </tr>
             );
           })}

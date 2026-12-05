@@ -16,7 +16,7 @@ type Proposal = {
   decision?: string;
 };
 
-const files = import.meta.glob("../../../proposals/*/*.json", { eager: true, import: "default" }) as Record<string, Proposal>;
+const files = import.meta.glob(["../../../proposals/*/*.json", "!../../../proposals/*/*.shots.json"], { eager: true, import: "default" }) as Record<string, Proposal>;
 const pictures = import.meta.glob("../../../proposals/*/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 /** Real screenshots of where something shows up: proposals/<app>/<id>.shots.json lists { file, caption } in shots/. */
 const shotLists = import.meta.glob("../../../proposals/*/*.shots.json", { eager: true, import: "default" }) as Record<string, { file: string; caption: string }[]>;

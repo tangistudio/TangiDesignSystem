@@ -8,5 +8,6 @@
   "whenNotToUse": "Touch screens and narrow windows: show the actions all the time. Rows with one main action: make the row clickable instead.",
   "similar": "Table",
   "notes": "CSS only, on the package Table: tr:is(:hover, :has(:focus-visible)) gets app-hover and its actions go from opacity 0 to 1 (motion-fast), only with (hover: hover) and (pointer: fine). Here the actions sit in a header-less column just before the row's pictures, so the pictures keep the table's right edge. Could become a Table option (a rowActions render prop).",
-  "proposed": "2026-11-22"
+  "proposed": "2026-11-22",
+  "decision": "Added (Dec 5): Table rowActions: a last column with no header whose buttons show on the row you point at (always on touch). Showcase: Tools → Tables."
 }

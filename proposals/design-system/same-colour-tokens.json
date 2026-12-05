@@ -5,5 +5,6 @@
   "what": "on-accent, sky and scrim never change with the theme; recording too.",
   "source": "tokens/tokens.json:22-45,100-116",
   "notes": "Fine as is. Only note it in their descriptions. Update Nov 21: on-accent now changes with the colour themes. Still the same in both: sky, scrim (muddy in dark; suggest a plain black dim) and on-recording.",
-  "proposed": "2026-11-16"
+  "proposed": "2026-11-16",
+  "decision": "Done (Dec 5): the dim behind a confirm matches Voice: warm brown in light, plain black in dark. sky and on-recording stay the same in both on purpose."
 }

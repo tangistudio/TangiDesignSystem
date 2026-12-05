@@ -405,6 +405,35 @@ export function TablesPage() {
           />
         </Example>
       </div>
+      <Example title="Row actions on hover" use="Every row has the same few actions: they show on the row you point at, so the table stays calm.">
+        <Table
+          label="Recordings"
+          rows={[
+            { id: "a", name: "Welcome message", voice: "Serena", length: "0:12" },
+            { id: "b", name: "Podcast intro", voice: "Ryan", length: "1:04" },
+            { id: "c", name: "Bedtime story", voice: "Tangi", length: "3:40" },
+          ]}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: "name", label: "Name" },
+            { key: "voice", label: "Voice", width: 120 },
+            { key: "length", label: "Length", width: 90, align: "right" },
+          ]}
+          rowActions={(r) => (
+            <>
+              <Button size="icon-sm" variant="ghost" aria-label={`Copy ${r.name}`} title="Copy">
+                <Copy />
+              </Button>
+              <Button size="icon-sm" variant="ghost" aria-label={`Rename ${r.name}`} title="Rename">
+                <PencilSimple />
+              </Button>
+              <Button size="icon-sm" variant="ghost" aria-label={`Delete ${r.name}`} title="Delete">
+                <Trash />
+              </Button>
+            </>
+          )}
+        />
+      </Example>
       <Example title="Level tags" use="How serious a log line is.">
         <div className="flex flex-wrap gap-2">
           {(["debug", "info", "warn", "error"] as Level[]).map((l) => (

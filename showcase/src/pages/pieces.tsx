@@ -6,6 +6,8 @@ import {
   PersonalUse,
   voiceCover,
   FlagLine,
+  PickTile,
+  PickTiles,
   FRIENDS,
   Copy,
   ArrowRight,
@@ -178,6 +180,7 @@ export function PickTilesPage() {
   const [layout, setLayout] = useState<LayoutKind>("side");
   const [mode, setMode] = useState("System");
   const [colour, setColour] = useState("Tangi");
+  const [flagStyle, setFlagStyle] = useState("Pale");
   return (
     <Page title="Big choices">
       <Example title="Theme tiles" use="Picking a colour theme.">
@@ -193,6 +196,17 @@ export function PickTilesPage() {
             <LayoutTile key={k} kind={k} selected={layout === k} onClick={() => setLayout(k)} />
           ))}
         </LayoutTiles>
+      </Example>
+      <Example title="Picture tiles" use="One of a few looks, where a small picture shows the difference: flag styles, card styles.">
+        <PickTiles label="Flag style">
+          {(["Outline", "Pale", "None"] as const).map((o) => (
+            <PickTile key={o} name={o} selected={flagStyle === o} onClick={() => setFlagStyle(o)}>
+              {["US", "MX", "IR"].map((c) => (
+                <Flag key={c} code={c} width={30} corner={(4 * 48) / 30} outline={o === "Outline" ? "all" : o === "Pale" ? "pale" : "none"} />
+              ))}
+            </PickTile>
+          ))}
+        </PickTiles>
       </Example>
       <Example title="Choice pills" use="One choice per step in a first run.">
         <div className="flex flex-col items-start gap-4">

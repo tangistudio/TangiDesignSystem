@@ -13,6 +13,17 @@ export declare function ThemeTile({ name, colors, selected, className, style, ty
     colors: ThemeColors;
     selected?: boolean;
 }): import("react").JSX.Element;
+/** The Look tiles' frame with any picture inside (decided Dec 5, from Tangi Flags): a 68 px picture above its name, an
+ *  accent ring when picked. For one of a few looks where a small picture shows the difference (flag palettes, card
+ *  styles). Colour themes and menu layouts have their own: ThemeTile and LayoutTile. Put them in `PickTiles`. */
+export declare function PickTile({ name, selected, className, children, type, ...rest }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "name"> & {
+    name: ReactNode;
+    selected?: boolean;
+}): import("react").JSX.Element;
+/** A row of `PickTile`s (a radio group), two to four across. */
+export declare function PickTiles({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
+    label: string;
+}): import("react").JSX.Element;
 /** A row of `ThemeTile`s (a radio group). */
 export declare function ThemeTiles({ label, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
     label?: string;

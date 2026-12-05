@@ -70,12 +70,15 @@ export type Column<R> = {
     render?: (row: R) => ReactNode;
 };
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
-export declare function Table<R>({ columns, rows, rowKey, selected, onRowClick, empty, label, className, }: {
+export declare function Table<R>({ columns, rows, rowKey, selected, onRowClick, rowActions, empty, label, className, }: {
     columns: Column<R>[];
     rows: R[];
     rowKey: (row: R) => string;
     selected?: string;
     onRowClick?: (row: R) => void;
+    /** A row's few actions (ghost icon buttons), in a last column with no header. They show while the row is pointed at
+     *  or has keyboard focus, so the table stays calm; on touch screens they always show (decided Dec 5). */
+    rowActions?: (row: R) => ReactNode;
     empty?: ReactNode;
     label: string;
     className?: string;

@@ -1604,6 +1604,35 @@
   .tg-table tbody tr[data-clickable]:hover {
     background-color: var(--tangi-app-hover);
   }
+  /* Row actions: a last column with no header. Its buttons show while the row is pointed at or holds keyboard focus,
+     and the row takes the hover tint; with no fine pointer (touch) they always show. */
+  .tg-table th.tg-table__actions,
+  .tg-table td.tg-table__actions {
+    width: 1%;
+    max-width: none;
+    overflow: visible;
+    padding-block: 0;
+    padding-inline: 8px 12px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .tg-table__actions-row {
+    display: inline-flex;
+    gap: 2px;
+    vertical-align: middle;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tg-table tbody tr:has(> .tg-table__actions):is(:hover, :has(:focus-visible)) {
+      background-color: var(--tangi-app-hover);
+    }
+    .tg-table td.tg-table__actions > .tg-table__actions-row {
+      opacity: 0;
+      transition: opacity var(--tangi-motion-fast) ease;
+    }
+    .tg-table tbody tr:is(:hover, :has(:focus-visible)) > td.tg-table__actions > .tg-table__actions-row {
+      opacity: 1;
+    }
+  }
   .tg-table tbody tr[aria-selected="true"] {
     background-color: var(--tangi-app-selected);
   }
