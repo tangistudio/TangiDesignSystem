@@ -50,7 +50,9 @@ export function ToastsAcrossApps() {
   const rows = TOASTS.filter((t) => app === "all" || t.app === app);
   const empty = APPS.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
-    <Page title="Toasts across apps">
+    <section className="mt-16">
+      <h2 className="tg-section-title mb-4">Toasts in each app</h2>
+      <div className="mb-8">
       <Segmented
         label="App"
         value={app}
@@ -60,6 +62,7 @@ export function ToastsAcrossApps() {
           ...APPS.map((a) => ({ value: a, label: `${short(a)} · ${TOASTS.filter((t) => t.app === a).length}` })),
         ]}
       />
+      </div>
       {empty.length > 0 && <p className="text-ink-dull text-sm">No toasts listed for {empty[0]} yet.</p>}
       {groupBy(rows, (t) => (app === "all" ? `${t.app} · ${t.group}` : t.group)).map(([group, list]) => (
         <Section key={group} title={group}>
@@ -82,7 +85,7 @@ export function ToastsAcrossApps() {
           </div>
         </Section>
       ))}
-    </Page>
+    </section>
   );
 }
 
