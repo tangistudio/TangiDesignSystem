@@ -702,7 +702,6 @@ export function RichMenusPage() {
 export function WalkthroughPage() {
   const [hide, setHide] = useState(false);
   const [showing, setShowing] = useState(false);
-  const [step, setStep] = useState("");
   return (
     <Page title="Walkthrough">
       <Example
@@ -711,11 +710,10 @@ export function WalkthroughPage() {
         use="A first step with a few ways in."
       >
         <StartPills>
-          <StartPill icon={Microphone} label="Record" onClick={() => (setStep("Record"), setShowing(true))} />
-          <StartPill icon={Laptop} label="System audio" onClick={() => setStep("System audio")} />
-          <StartPill icon={UploadSimple} label="Upload" onClick={() => setStep("Upload")} />
+          <StartPill icon={Microphone} label="Record" onClick={() => setShowing(true)} />
+          <StartPill icon={Laptop} label="System audio" />
+          <StartPill icon={UploadSimple} label="Upload" />
         </StartPills>
-        <p className="text-ink-dull mt-4 mb-0 text-center text-sm">{step ? `You picked ${step}.` : "Record opens the tips."}</p>
       </Example>
       <Example
         title="2. Before you start"

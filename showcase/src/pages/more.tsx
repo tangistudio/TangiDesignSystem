@@ -56,7 +56,6 @@ const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 // ---------- Menus & popovers ----------
 
 export function Menus() {
-  const [said, setSaid] = useState("Nothing yet");
   return (
     <Page title="Menus & popovers">
       <Example
@@ -65,26 +64,25 @@ export function Menus() {
       >
         <div className="flex items-center gap-4">
           <Menu label="Voice actions" trigger={<Button size="icon" aria-label="More" title="More"><More /></Button>}>
-            <MenuItem icon={PencilSimple} onSelect={() => setSaid("Rename")} keys="↵">
+            <MenuItem icon={PencilSimple} onSelect={() => {}} keys="↵">
               Rename
             </MenuItem>
-            <MenuItem icon={Copy} onSelect={() => setSaid("Duplicate")} keys="⌘D">
+            <MenuItem icon={Copy} onSelect={() => {}} keys="⌘D">
               Duplicate
             </MenuItem>
             <MenuSub icon={Folder} label="Move to">
               <MenuLabel>Projects</MenuLabel>
-              <MenuItem onSelect={() => setSaid("Podcast intro")}>Podcast intro</MenuItem>
-              <MenuItem onSelect={() => setSaid("Bedtime stories")}>Bedtime stories</MenuItem>
+              <MenuItem onSelect={() => {}}>Podcast intro</MenuItem>
+              <MenuItem onSelect={() => {}}>Bedtime stories</MenuItem>
             </MenuSub>
             <MenuItem icon={Download04} disabled>
               Export (soon)
             </MenuItem>
             <MenuSeparator />
-            <MenuItem icon={Trash} danger onSelect={() => setSaid("Delete")}>
+            <MenuItem icon={Trash} danger onSelect={() => {}}>
               Delete
             </MenuItem>
           </Menu>
-          <span className="text-ink-dull text-sm">Picked: {said}</span>
         </div>
       </Example>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -94,14 +92,14 @@ export function Menus() {
             nativeOnSelection
             menu={
               <>
-                <MenuItem icon={Copy} onSelect={() => setSaid("Copy words")}>
+                <MenuItem icon={Copy} onSelect={() => {}}>
                   Copy words
                 </MenuItem>
-                <MenuItem icon={PencilSimple} onSelect={() => setSaid("Use again")}>
+                <MenuItem icon={PencilSimple} onSelect={() => {}}>
                   Use again
                 </MenuItem>
                 <MenuSeparator />
-                <MenuItem icon={Trash} danger onSelect={() => setSaid("Delete clip")}>
+                <MenuItem icon={Trash} danger onSelect={() => {}}>
                   Delete
                 </MenuItem>
               </>
