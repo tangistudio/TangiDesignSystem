@@ -559,51 +559,6 @@ function SpeedExample() {
 }
 const LOVED = ["Welcome back to the show.", "Thanks for listening, see you next week.", "Let's get into it.", "That's all for today."];
 
-function FieldPopoverExample() {
-  const [loved, setLoved] = useState(LOVED);
-  const [words] = useState([
-    ["Tangi", "TAN-ghee"],
-    ["Sepideh", "seh-pee-DEH"],
-  ]);
-  return (
-    <Example
-      title="Field popover"
-      note="A form field that opens any content under it, as wide as the field and capped to the room on its side. Arrow keys move between rows; a row's own delete button doesn't pick it."
-      use="A list or form behind one line of a panel: loved sentences, pronunciations."
-    >
-      <div className="grid max-w-xs gap-4" data-field-popover>
-        <div>
-          <span className="mb-2 block text-sm font-medium">Loved sentences</span>
-          <FieldPopover label="Loved sentences" icon={<Heart size={18} />} value={`${loved.length} sentences`} minWidth={320} title="Tap one to use it">
-            {(close) =>
-              loved.length ? (
-                <div role="menu" aria-label="Loved sentences">
-                  {loved.map((t) => (
-                    <MenuRow key={t} role="menuitem" onClick={close} action={<MenuRowAction label="Remove" onClick={() => setLoved((l) => l.filter((x) => x !== t))}><Trash /></MenuRowAction>}>
-                      {t}
-                    </MenuRow>
-                  ))}
-                </div>
-              ) : (
-                <p className="tg-menu__empty">Nothing loved yet.</p>
-              )
-            }
-          </FieldPopover>
-        </div>
-        <div>
-          <span className="mb-2 block text-sm font-medium">Pronunciations</span>
-          <FieldPopover label="Pronunciations" icon={<TextFont size={18} />} value={`${words.length} words`} size="sm">
-            {words.map(([w, say]) => (
-              <MenuRow key={w} role="menuitem" meta={say} action={<MenuRowAction label={`Remove ${w}`}><Trash /></MenuRowAction>}>
-                {w}
-              </MenuRow>
-            ))}
-          </FieldPopover>
-        </div>
-      </div>
-    </Example>
-  );
-}
 
 const PAUSES = [0.25, 0.5, 1, 1.5, 2];
 
@@ -734,7 +689,6 @@ export function RichMenusPage() {
       <RowActionExample />
       <PickersInText />
       <SpeedExample />
-      <FieldPopoverExample />
       <Example
         title="Search on top"
         use="A long list people search."
