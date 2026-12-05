@@ -76,7 +76,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   pickers: ["Select", "Tabs", "RadioGroup", "GrowTextarea"],
   settings: ["SettingsGroup", "SettingsRow"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle", "FeelingsMenu", "ColonMenu", "QualityMenu", "LanguageMenu", "PersonalUse"],
-  toasts: ["ToastGallery"],
   notices: ["SpeechBubble"],
   tooltip: ["TipKeys"],
   walkthrough: ["Walkthrough"],

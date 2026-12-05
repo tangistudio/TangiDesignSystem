@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Menus is 7 cards, by what a menu is made of. Menu (from a button or a right-click), Popover (words and buttons, one control like Speed, pictures centred under a big picture), Pictures at the start of a row (icon or emoji 18, flag 18, face one line 28, face two lines 32, face in a small picker 26, each a real menu to open, with the 32-everywhere switch), Rows in groups, Two lines/three lines/second level (opened from the Quality pill), Something at the end of a row, Search on top (opened from the language pill). The separate Quality picker, Language picker, Control popover, Faces in menus and Rows with a picture cards are folded in. No change for apps.
+
+- Showcase: Toasts is one Kinds card: each kind drawn as a toast, its name beside it and a Show button, with generic words. The message table and Gallery (`MessageCatalog`, `ToastGallery`) are tools for an app's own design page, so they're no longer shown here; both stay in the package (Tangi Voice uses them). No change for apps.
+
 - Showcase: the Field popover example (loved sentences, pronunciations) is gone, an old exploration. `FieldPopover` stays in the package: Tangi Voice's Tune panel still uses it for Pronunciations.
 
 - Flags in menu rows are 18 px, the size of the menu's icons, with Tangi Flags' pale outline (decided Dec 4; was a 24 px box). **Migration (Voice):** set the menu flag size to 18 and drop the Menu flag size design option. Showcase: menus show the real Tangi Flags (Voice's countries), and a Faces in menus card has Speak's voice picker and a project line's small picker to try, with a switch for the face size trial (now 32 and 26, or 32 everywhere).

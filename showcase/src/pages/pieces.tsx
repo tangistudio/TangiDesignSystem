@@ -7,7 +7,6 @@ import {
   voiceCover,
   FRIENDS,
   Copy,
-  ArrowClockwise,
   ArrowRight,
   Button,
   Chip,
@@ -15,11 +14,9 @@ import {
   Count,
   FEELINGS,
   FeelingPill,
-  FeelingsMenu,
   FileAudio,
   Folder,
   Gear,
-  ControlPopover,
   MenuPanel,
   MenuRow,
   MenuRowAction,
@@ -28,12 +25,9 @@ import {
   SaidPill,
   Trash,
   pauseLabel,
-  LanguageMenu,
   LanguagePicker,
-  PickerTrigger,
   PopoverFooter,
   QualityPicker,
-  Slider,
   feelingPillHtml,
   pausePillHtml,
   LayoutTile,
@@ -44,7 +38,6 @@ import {
   Microphone,
   PausePill,
   Picker,
-  QualityMenu,
   Rail,
   RailButton,
   RecordingBars,
@@ -457,11 +450,6 @@ const LANGUAGES = [
   { id: "fa", name: "Persian", native: "فارسی" },
   { id: "ru", name: "Russian", native: "Русский" },
 ];
-const QUALITIES = [
-  { id: "quick", title: "Quick", hint: "Smaller models. For Macs under 16 GB." },
-  { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up." },
-  { id: "feelings", title: "Feelings", hint: "For expressing emotions." },
-];
 const MODELS = {
   quick: [{ id: "kokoro", name: "Kokoro", by: "hexgrad", size: "0.3 GB", about: "Fast and clear. English and a few more." }],
   natural: [{ id: "qwen", name: "Qwen3 TTS", by: "Alibaba", size: "3.4 GB", about: "Very natural. 10 languages." }],
@@ -497,66 +485,6 @@ const PICKER_QUALITIES = [
   { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up.", cost: "3.4 GB download the first time", models: MODELS.natural },
   { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet. Pick another voice.", models: MODELS.feelings, modelsTitle: "Models that support feelings" },
 ];
-
-function PickersInText() {
-  const [quality, setQuality] = useState("natural");
-  const [model, setModel] = useState("qwen");
-  const [lang, setLang] = useState("fa");
-  const pick = (q: string, m?: string) => (setQuality(q), m && setModel(m));
-  const common = { options: PICKER_QUALITIES, value: quality, model, onPick: pick };
-  return (
-    <>
-      <Example
-        title="Quality picker"
-        note="The pill opens the Quality menu. Pointing at a row opens its models beside it; the picked row shows the tick, the others a ›. A disabled row says why in place of its hint."
-        use="Picking a quality and, one level in, the model."
-      >
-        <div className="flex flex-wrap items-center gap-6">
-          <QualityPicker {...common} tooltip={PICKER_QUALITIES.find((q) => q.id === quality)?.hint} />
-          <div className="w-72">
-            <QualityPicker {...common} variant="field" />
-          </div>
-          <QualityPicker {...common} variant="secondary" size="sm" prefix="Quality" />
-        </div>
-      </Example>
-      <Example
-        title="Language picker"
-        note="Opens on the pick, in the middle of the list. Before searching it shows the most-spoken languages; a search looks through all of them. Flags keep their room on every row."
-        use="A language from a long list."
-      >
-        <LanguagePicker
-          languages={ALL_LANGUAGES}
-          featured={FEATURED}
-          value={lang}
-          onPick={setLang}
-          tooltip="Tangi heard this language in your text"
-          footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={close} />}
-        />
-      </Example>
-    </>
-  );
-}
-
-function SpeedExample() {
-  const [speed, setSpeed] = useState(1);
-  return (
-    <Example
-      title="Control popover"
-      note="One setting behind a pill: its name and value on top, the control under them, one action at the bottom. The chip has no caret (caret={false}): it opens a control, not a list."
-      use="A setting that needs more than a click: speed, pitch."
-    >
-      <ControlPopover
-        label="Speed"
-        value={`${speed.toFixed(2)}×`}
-        trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} open={open} value={`${speed.toFixed(2)}×`} />}
-        footer={{ note: "The clip keeps its speed until you make it again.", label: "Make it again", icon: <ArrowClockwise />, onClick: () => {} }}
-      >
-        <Slider value={speed * 100} min={50} max={200} step={5} onChange={(e) => setSpeed(+e.target.value / 100)} aria-label="Speed" style={{ width: "100%" }} />
-      </ControlPopover>
-    </Example>
-  );
-}
-
 
 const PAUSES = [0.25, 0.5, 1, 1.5, 2];
 
@@ -599,101 +527,105 @@ function Stage({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-start gap-6">{children}</div>;
 }
 
-/** Trial (Dec 4): faces in menus. Tangi Voice uses 32 px (Speak's voice picker: one-line and two-line rows) and 26 px
- *  (the small picker on a project's lines). The suggestion makes every face 32. Try each picker, then flip the switch. */
-function FacesInMenus() {
+
+/** A picture before a row's words, at every size a menu uses, each a real menu to open. The switch is the Dec 4 trial:
+ *  32 for every face. */
+function PicturesInRows() {
   const [set, setSet] = useState<"now" | "suggested">("now");
-  const [big, setBig] = useState("serena");
-  const [small, setSmall] = useState("serena");
+  const [feel, setFeel] = useState("laugh");
+  const [lang, setLang] = useState("en");
+  const [one, setOne] = useState("tangi");
+  const [two, setTwo] = useState("ryan");
+  const [small, setSmall] = useState("tangi");
   useEffect(() => {
     if (set === "suggested") document.documentElement.dataset.faceTrial = "32";
     else delete document.documentElement.dataset.faceTrial;
     return () => void delete document.documentElement.dataset.faceTrial;
   }, [set]);
-  const face = (id: string, i?: number) => (i == null ? FRIENDS.find((f) => f.id === id)!.url : voiceCover(id, i));
-  const groups = [
-    { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: face("tangi"), description: undefined as string | undefined }] },
-    {
-      title: "AI voices",
-      options: [
-        { value: "ryan", label: "Ryan", avatar: face("ryan", 0), description: "Dynamic, with real rhythm" },
-        { value: "aiden", label: "Aiden", avatar: face("aiden", 1), description: "Sunny and clear" },
-      ],
-    },
+  const friend = (id: string) => FRIENDS.find((f) => f.id === id)!;
+  const faces = ["tangi", "pom", "blu", "berry"].map((id) => ({ value: id, label: friend(id).name, avatar: friend(id).url }));
+  const ai = [
+    { value: "ryan", label: "Ryan", avatar: voiceCover("ryan", 0), description: "Dynamic, with real rhythm" },
+    { value: "aiden", label: "Aiden", avatar: voiceCover("aiden", 1), description: "Sunny and clear" },
+    { value: "vivian", label: "Vivian", avatar: voiceCover("vivian", 3), description: "Bright, with a little edge" },
   ];
-  const flat = groups.flatMap((g) => g.options).map((o) => ({ value: o.value, label: o.label, avatar: o.avatar }));
+  const s32 = set === "suggested";
+  const cols: { name: string; px: number; picker: ReactNode }[] = [
+    {
+      name: "Icon or emoji",
+      px: 18,
+      picker: <Picker label="Feeling" variant="outline" align="start" value={feel} onChange={setFeel} options={FEELINGS.slice(0, 5).map((f) => ({ value: f.id, label: f.name, icon: <span>{f.emoji}</span> }))} />,
+    },
+    {
+      name: "Flag",
+      px: 18,
+      picker: <Picker label="Language" variant="outline" align="start" value={lang} onChange={setLang} options={LANGUAGES.slice(0, 5).map((l) => ({ value: l.id, label: l.name, icon: FLAGS[l.id] }))} />,
+    },
+    { name: "Face, one line", px: s32 ? 32 : 28, picker: <Picker label="Voice" variant="outline" align="start" value={one} onChange={setOne} options={faces} /> },
+    { name: "Face, two lines", px: 32, picker: <Picker label="Voice" variant="outline" align="start" menuWidth={280} value={two} onChange={setTwo} options={ai} /> },
+    { name: "Face, small picker", px: s32 ? 32 : 26, picker: <Picker label="Voice" size="sm" align="start" value={small} onChange={setSmall} options={faces} /> },
+  ];
   return (
-    <Example title="Faces in menus" use="Open each picker to see its faces. Speak's voice picker shows one-line and two-line rows; a project line's picker is the small one.">
-      <div className="mb-5 w-fit">
-        <Segmented<"now" | "suggested"> label="Face sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now: 32 and 26" }, { value: "suggested", label: "Suggested: 32 everywhere" }]} />
+    <Example
+      title="Pictures at the start of a row"
+      use="An icon, emoji, flag or face before the words. Open each one to see its size."
+    >
+      <div className="mb-6 w-fit">
+        <Segmented<"now" | "suggested"> label="Face sizes" value={set} onChange={setSet} options={[{ value: "now", label: "Now: 28, 32 and 26" }, { value: "suggested", label: "Suggested: 32 everywhere" }]} />
       </div>
-      <div className="flex flex-wrap items-start gap-10">
-        <div className="flex flex-col items-start gap-2">
-          <Picker label="Voice" variant="outline" peek align="start" menuWidth={300} value={big} onChange={setBig} options={[]} groups={groups} />
-          <span className="text-ink-faint text-xs">Speak · one and two lines</span>
-        </div>
-        <div className="flex flex-col items-start gap-2">
-          <Picker label="Voice" size="sm" align="start" menuWidth={240} value={small} onChange={setSmall} options={flat} />
-          <span className="text-ink-faint text-xs">A project line · small picker</span>
-        </div>
+      <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
+        {cols.map((c) => (
+          <div key={c.name} className="flex flex-col items-start gap-2">
+            <div className="flex h-10 items-center">{c.picker}</div>
+            <span className="text-ink-dull text-xs">
+              {c.name} · {c.px}
+            </span>
+          </div>
+        ))}
       </div>
     </Example>
   );
 }
 
 export function RichMenusPage() {
-  const [feelingId, setFeelingId] = useState("laugh");
   const [active, setActive] = useState(0);
-  const [quality, setQuality] = useState("feelings");
-  const [open, setOpen] = useState("feelings");
-  const [model, setModel] = useState("turbo");
-  const [lang, setLang] = useState("en");
+  const [quality, setQuality] = useState("natural");
+  const [model, setModel] = useState("qwen");
+  const [lang, setLang] = useState("fa");
   return (
-    <Page title="Menus with pictures">
-      <FacesInMenus />
-      <Example
-        title="Rows with a picture"
-        use="An icon, emoji, flag or face before the words."
-      >
-        <Stage>
-          <FeelingsMenu value={feelingId} onPick={setFeelingId} onRemove={() => setFeelingId("")} />
-        </Stage>
-      </Example>
-      <Example
-        title="Rows in groups"
-        use="Short titles split the rows into groups."
-      >
+    <Page title="Inside a menu">
+      <PicturesInRows />
+      <Example title="Rows in groups" use="Short titles split the rows into groups.">
         <Stage>
           <ColonMenu items={COLON} active={active} onActive={setActive} onPick={() => {}} />
         </Stage>
       </Example>
       <Example
         title="Two lines, three lines and a second level"
-        use="A second line says what it's for, a third adds a detail. A row can open a second menu beside it."
+        use="Open Quality. A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
+        note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
       >
-        <div className="min-h-[480px]">
-        <QualityMenu
-          options={QUALITIES}
+        <QualityPicker
+          options={PICKER_QUALITIES}
           value={quality}
-          open={open}
-          onOpen={setOpen}
-          models={MODELS[open as keyof typeof MODELS]}
-          model={quality === open ? model : undefined}
-          onPickModel={(m) => (setQuality(open), setModel(m))}
-          modelsTitle={open === "feelings" ? "Models that support feelings" : `${QUALITIES.find((q) => q.id === open)?.title} models`}
+          model={model}
+          onPick={(q, m) => (setQuality(q), m && setModel(m))}
+          tooltip={PICKER_QUALITIES.find((q) => q.id === quality)?.hint}
         />
-        </div>
       </Example>
       <RowActionExample />
-      <PickersInText />
-      <SpeedExample />
       <Example
         title="Search on top"
-        use="A long list people search."
+        use="A long list people search. Open the language."
+        note="Opens on the pick. Before searching it shows the most-spoken languages; a search looks through all of them. One action can sit at the bottom."
       >
-        <Stage>
-          <LanguageMenu languages={ALL_LANGUAGES} value={lang} onPick={setLang} placeholder="Find a language (646)" maxHeight={300} />
-        </Stage>
+        <LanguagePicker
+          languages={ALL_LANGUAGES}
+          featured={FEATURED}
+          value={lang}
+          onPick={setLang}
+          footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={close} />}
+        />
       </Example>
     </Page>
   );

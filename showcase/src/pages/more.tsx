@@ -1,8 +1,10 @@
 import { useState } from "react";
 import {
+  ArrowClockwise,
   Button,
   CodeBlock,
   ContextMenu,
+  ControlPopover,
   Copy,
   FilterBar,
   Folder,
@@ -19,6 +21,7 @@ import {
   PencilSimple,
   Play,
   Picker,
+  PickerTrigger,
   Plus,
   Popover,
   SearchField,
@@ -26,6 +29,7 @@ import {
   SettingsGroup,
   SettingsRow,
   Skeleton,
+  Slider,
   Spinner,
   Split,
   StatusBar,
@@ -57,13 +61,15 @@ const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 // ---------- Menus & popovers ----------
 
 export function Menus() {
+  const [speed, setSpeed] = useState(1);
   return (
     <Page title="Menus & popovers">
       <Example
-        title="Menu" use="Actions on one thing, opened from a button."
+        title="Menu"
+        use="Actions on one thing, from a button or a right-click. Right-click the card."
         note="40 px rows with 16 px text and an ink wash on hover. Delete rows are red. A row can open a second menu."
       >
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-8">
           <Menu label="Voice actions" trigger={<Button size="icon" aria-label="More" title="More"><More /></Button>}>
             <MenuItem icon={PencilSimple} onSelect={() => {}} keys="↵">
               Rename
@@ -84,10 +90,6 @@ export function Menus() {
               Delete
             </MenuItem>
           </Menu>
-        </div>
-      </Example>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Example title="Right-click menu" use="The same actions on right click. Right-click the card.">
           <ContextMenu
             label="Clip actions"
             nativeOnSelection
@@ -116,37 +118,47 @@ export function Menus() {
               </div>
             </div>
           </ContextMenu>
-        </Example>
-        <Example title="Popover" use="A few settings or details.">
-          <Popover label="Speed" width={260} trigger={<Button>Speed</Button>}>
+        </div>
+      </Example>
+      <Example
+        title="Popover"
+        use="A few words and buttons, one control like Speed, or pictures to pick from."
+        note="One control: its name and value on top, the control under them, one action at the bottom. Its pill has no caret: it opens a control, not a list. Under something centred on its own (a big picture), the popover is centred too."
+      >
+        <div className="flex flex-wrap items-center gap-8">
+          <Popover label="Export" width={260} trigger={<Button>Export</Button>}>
             {(close) => (
               <div className="flex flex-col gap-3">
-                <div className="font-semibold">Speed</div>
-                <p className="text-ink-dull m-0 text-sm">How fast the voice reads.</p>
+                <div className="font-semibold">Export</div>
+                <p className="text-ink-dull m-0 text-sm">Save the clip as a file.</p>
                 <div className="flex justify-end gap-2">
                   <Button size="sm" variant="ghost" onClick={close}>
                     Cancel
                   </Button>
                   <Button size="sm" variant="primary" onClick={close}>
-                    Done
+                    Export
                   </Button>
                 </div>
               </div>
             )}
           </Popover>
-        </Example>
-        <Example title="Centred under a picture" use="A menu from something centred on its own (a big picture).">
-          <div className="flex justify-center">
-            <Popover align="center" label="Picture" width={240} trigger={<button type="button" aria-label="Change picture" className="cursor-pointer rounded-full border-0 bg-transparent p-0"><img src={FRIENDS[4].url} alt="" width={64} height={64} /></button>}>
-              <div className="grid grid-cols-4 gap-2">
-                {FRIENDS.slice(0, 8).map((f) => (
-                  <img key={f.id} src={f.url} alt={f.name} width={40} height={40} />
-                ))}
-              </div>
-            </Popover>
-          </div>
-        </Example>
-      </div>
+          <ControlPopover
+            label="Speed"
+            value={`${speed.toFixed(2)}×`}
+            trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} open={open} value={`${speed.toFixed(2)}×`} />}
+            footer={{ note: "The clip keeps its speed until you make it again.", label: "Make it again", icon: <ArrowClockwise />, onClick: () => {} }}
+          >
+            <Slider value={speed * 100} min={50} max={200} step={5} onChange={(e) => setSpeed(+e.target.value / 100)} aria-label="Speed" style={{ width: "100%" }} />
+          </ControlPopover>
+          <Popover align="center" label="Picture" width={240} trigger={<button type="button" aria-label="Change picture" className="cursor-pointer rounded-full border-0 bg-transparent p-0"><img src={FRIENDS[4].url} alt="" width={64} height={64} /></button>}>
+            <div className="grid grid-cols-4 gap-2">
+              {FRIENDS.slice(0, 8).map((f) => (
+                <img key={f.id} src={f.url} alt={f.name} width={40} height={40} />
+              ))}
+            </div>
+          </Popover>
+        </div>
+      </Example>
     </Page>
   );
 }
