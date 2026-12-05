@@ -52,9 +52,8 @@ export function ToastsAcrossApps() {
   const rows = TOASTS.filter((t) => shown(t.app) && (app === "all" || t.app === app));
   const empty = LISTED.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
-    <section className="mt-16">
-      <h2 className="tg-section-title mb-4">Toasts in each app</h2>
-      <div className="mb-8">
+    <Page title="Toasts across apps">
+      <div>
       <Segmented
         label="App"
         value={app}
@@ -87,7 +86,7 @@ export function ToastsAcrossApps() {
           </div>
         </Section>
       ))}
-    </section>
+    </Page>
   );
 }
 

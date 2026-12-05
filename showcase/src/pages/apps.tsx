@@ -3,7 +3,6 @@ import { BrowserIcon, Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Ic
 import { Button, Chip, Dot, Table, type Column } from "@tangi/design/react";
 import checked from "../apps-check.json";
 import { shown } from "../hidden";
-import { ToastsAcrossApps } from "./catalog";
 
 type Finding = { rule: string; file: string; line: number; detail: string };
 type AppResult = { name: string; path: string; icon: string; missing?: boolean; notChecked?: boolean; check?: boolean; error?: string; installed?: string | null; newest?: string | null; synced?: string | null; behind?: boolean; files?: number; findings?: Finding[] };
@@ -130,8 +129,6 @@ export function Apps() {
       <Table className="mt-4" label="Apps and their drift" columns={columns} rows={results.apps} rowKey={(a) => a.name} selected={open ?? ""} onRowClick={(a) => setOpen(a.name)} />
 
       {app && <AppDrift app={app} />}
-
-      <ToastsAcrossApps />
     </div>
   );
 }

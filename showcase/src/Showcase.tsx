@@ -62,7 +62,7 @@ const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")
   APPS.filter((a) => shown(a.name)).map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
 import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, StoryCardExample, WalkthroughPage } from "./pages/pieces";
-import { ShortcutsPage } from "./pages/catalog";
+import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
 const Icons = lazy(() => import("./pages/icons"));
@@ -202,7 +202,7 @@ const AREAS: Area[] = [
     blurb: "Toasts, notices, dialogs, tooltips and the walkthrough.",
     icon: Notification02Icon,
     pages: [
-      { id: "toasts", label: "Toasts", page: Toasts },
+      { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
       { id: "notices", label: "Notices", page: page("Notices", NoticeExample, SpeechBubbleExample) },
       { id: "dialogs", label: "Dialogs", page: Dialogs },
       { id: "tooltip", label: "Tooltips", page: both(Tooltips, page("Key hints", KeysExample)) },

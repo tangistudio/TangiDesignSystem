@@ -25,7 +25,7 @@ export const COMPONENTS: Record<string, Finding> = {
   Textarea: { tag: "dupe", note: "GrowTextarea does the same and grows.", see: ["GrowTextarea", "#/inputs/pickers"] },
   Select: { tag: "dupe", note: "Picker does the same, in our style.", see: ["Picker", "#/inputs/pickers"] },
   Waveform: { tag: "dupe", note: "WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },
-  ToastGallery: { tag: "dupe", note: "The Apps page shows the same, for every app.", see: ["Toasts in each app", "#/apps"] },
+  ToastGallery: { tag: "dupe", note: "Toasts across apps shows the same, for every app.", see: ["Toasts across apps", "#/messages/toasts"] },
   // Leftovers
   SpeechBubble: { tag: "stale", note: "The apps dropped it. Voice still has one in MemoryRow." },
   // Not in Tangi Voice
