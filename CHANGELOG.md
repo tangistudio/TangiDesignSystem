@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: on Menus, "Two lines, three lines and a second level" and "Search on top" show their menus open (the Quality menu with Feelings' models beside it, the language menu with its search), instead of behind a pill. No change for apps.
+
 - Showcase: the made-up Export popover (words with Cancel and Export) is gone from the Popover card; no app has one. The card shows what apps use: one control (Speed) and pictures to pick from. No change for apps.
 
 - Showcase: Tangi Downloader and Tangi (Moosh) Planner are on hold and hidden everywhere in the showcase (Apps, toasts, shortcuts, app icons, icons in use, the home line), from one list in `showcase/src/hidden.ts`. They stay in `scripts/apps.json`, so `check`, `update` and the drift scan still reach them; remove them from that list to bring them back. No change for apps.

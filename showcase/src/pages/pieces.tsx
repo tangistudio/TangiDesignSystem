@@ -25,9 +25,9 @@ import {
   SaidPill,
   Trash,
   pauseLabel,
-  LanguagePicker,
+  LanguageMenu,
   PopoverFooter,
-  QualityPicker,
+  QualityMenu,
   feelingPillHtml,
   pausePillHtml,
   LayoutTile,
@@ -528,6 +528,9 @@ function Stage({ children }: { children: ReactNode }) {
 }
 
 
+/** The Quality menu shown open, Feelings and its models picked. */
+const OPEN_QUALITIES = PICKER_QUALITIES.map((q) => (q.id === "feelings" ? { ...q, disabled: false, disabledReason: undefined } : q));
+
 /** A picture before a row's words, at every size a menu uses, each a real menu to open. The switch is the Dec 4 trial:
  *  32 for every face. */
 function PicturesInRows() {
@@ -589,9 +592,10 @@ function PicturesInRows() {
 
 export function RichMenusPage() {
   const [active, setActive] = useState(0);
-  const [quality, setQuality] = useState("natural");
-  const [model, setModel] = useState("qwen");
+  const [quality, setQuality] = useState("feelings");
+  const [model, setModel] = useState("turbo");
   const [lang, setLang] = useState("fa");
+  const [openRow, setOpenRow] = useState("feelings");
   return (
     <Page title="Inside a menu">
       <PicturesInRows />
@@ -602,29 +606,34 @@ export function RichMenusPage() {
       </Example>
       <Example
         title="Two lines, three lines and a second level"
-        use="Open Quality. A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
+        use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
         note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
       >
-        <QualityPicker
-          options={PICKER_QUALITIES}
-          value={quality}
-          model={model}
-          onPick={(q, m) => (setQuality(q), m && setModel(m))}
-          tooltip={PICKER_QUALITIES.find((q) => q.id === quality)?.hint}
-        />
+        <div className="min-h-[440px]">
+          <QualityMenu
+            options={OPEN_QUALITIES}
+            value={quality}
+            open={openRow}
+            onOpen={setOpenRow}
+            model={model}
+            onPickModel={(m, q) => (setQuality(q), setModel(m))}
+          />
+        </div>
       </Example>
       <RowActionExample />
       <Example
         title="Search on top"
-        use="A long list people search. Open the language."
+        use="A long list people search."
         note="Opens on the pick. Before searching it shows the most-spoken languages; a search looks through all of them. One action can sit at the bottom."
       >
-        <LanguagePicker
+        <LanguageMenu
           languages={ALL_LANGUAGES}
           featured={FEATURED}
           value={lang}
           onPick={setLang}
-          footer={(close) => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={close} />}
+          placeholder="Find a language"
+          maxHeight={360}
+          footer={() => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={() => {}} />}
         />
       </Example>
     </Page>
