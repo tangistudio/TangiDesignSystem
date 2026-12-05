@@ -821,6 +821,18 @@
     display: block;
     font-size: var(--tangi-text-sm);
   }
+  /* A message's action pill in the catalog, as on the toast. */
+  .tg-messages__action {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 10px;
+    border: 1px solid var(--tangi-app-line-soft);
+    border-radius: var(--tangi-radius-pill);
+    color: var(--tangi-ink);
+    font-size: var(--tangi-text-xs);
+    font-weight: 500;
+    vertical-align: 1px;
+  }
   .tg-messages__where {
     display: block;
     color: var(--tangi-ink-faint);
@@ -2209,6 +2221,36 @@
     height: 8px;
     border-radius: 50%;
     background-color: var(--tg-dot, var(--tangi-accent));
+  }
+  /* Busy: a soft halo in the dot's colour swells and settles (2.2 s); with reduced motion it stays still, a little out. */
+  .tg-dot[data-busy] {
+    position: relative;
+  }
+  .tg-dot[data-busy]::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: inherit;
+    content: "";
+    animation: tg-dot-halo 2.2s ease-in-out infinite;
+  }
+  @keyframes tg-dot-halo {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.35;
+    }
+    50% {
+      transform: scale(2.4);
+      opacity: 0.14;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-dot[data-busy]::before {
+      animation: none;
+      transform: scale(1.8);
+      opacity: 0.25;
+    }
   }
 
   /* Segmented control: a few views of the same thing (By project / By day / Board). */

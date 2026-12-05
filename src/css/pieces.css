@@ -874,7 +874,14 @@
 
   /* ---------- Card with Tangi on top (TangiCard): a script someone reads aloud. A plain white card, like Tangi Voice's (Dec 2). ---------- */
   .tg-story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tg-story__card {
     position: relative;
+    z-index: 1;
+    width: 100%;
     box-sizing: border-box;
     padding: 40px 56px 24px;
     border-radius: var(--tangi-radius-card);
@@ -891,13 +898,14 @@
   .tg-story__text[data-dim] {
     opacity: 0.35;
   }
+  /* The art (Tangi, 84 px) sits above the card, which tucks over its bottom 20 px (decided Dec 5, like Tangi Voice). */
   .tg-story__art {
-    position: absolute;
-    top: 0;
-    left: 50%;
     display: flex;
-    transform: translate(-50%, -62%);
+    justify-content: center;
     pointer-events: none;
+  }
+  .tg-story__art + .tg-story__card {
+    margin-top: -20px;
   }
   .tg-story__action {
     position: absolute;

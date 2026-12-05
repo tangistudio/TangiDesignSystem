@@ -7,5 +7,6 @@
   "whenToUse": "AppFrame's logo in every Tangi app.",
   "similar": "AppFrame",
   "notes": "Decided Dec 5 (Sepideh). This changes two guideline lines: §7 says the mascot is never in toolbars or menus, and c22f319 said a logo spot uses the small faceless tangerine. Still drawing, not the moving <Tangi>.",
-  "proposed": "2026-12-05"
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5): AppFrame shows Tangi's still drawing as the logo by default; guidelines updated (the one place the mascot sits in the frame). Voice can drop its own logo prop."
 }

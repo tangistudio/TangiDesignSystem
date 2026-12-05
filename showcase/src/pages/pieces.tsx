@@ -398,9 +398,9 @@ export function ScriptBoxExample() {
 export function TangiCardExample() {
   return (
       <Example title="Card with Tangi on top" use="Tangi (or any art) sitting on the card's top edge. The words are centred.">
-        <div className="mx-auto max-w-2xl pt-14">
+        <div className="mx-auto max-w-2xl">
           <TangiCard
-            art={<Tangi height={90} followPointer={false} />}
+            art={<Tangi height={84} followPointer={false} />}
             action={
               <Button size="icon" variant="ghost" aria-label="Script language" title="Script language">
                 <Translate />
@@ -661,7 +661,7 @@ export function WalkthroughPage() {
       </Example>
       <Example title="3. Read the script" note="The card with Tangi on top." use="A script someone reads out loud.">
         <div className="mx-auto max-w-2xl pt-14">
-          <TangiCard art={<Tangi height={90} followPointer={false} />}>{STORY}</TangiCard>
+          <TangiCard art={<Tangi height={84} followPointer={false} />}>{STORY}</TangiCard>
         </div>
       </Example>
     </Page>

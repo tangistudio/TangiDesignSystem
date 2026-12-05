@@ -15,6 +15,10 @@ import { House } from "./icons.js";
 import { motionMs, near, reducedMotion } from "./slide.js";
 import { Rail, RailButton, SlideMark, SlidePill, type LayoutKind, type RailLook } from "./pieces.js";
 import { pushEscape } from "./escape.js";
+import { FRIENDS } from "./friends.js";
+
+/** Every Tangi app's logo is Tangi, the mascot's still drawing (decided Dec 5), unless an app passes its own. */
+const TANGI_LOGO = FRIENDS.find((f) => f.id === "tangi")!.url;
 
 /** A main place in the app. `keys`: its shortcut (e.g. "mod+1"), shown in its tip; `badge`: a quiet count beside its
  *  name where there's room (the Floatie menu). */
@@ -227,7 +231,7 @@ export function AppFrame<T extends string>({
   onGo,
   settings,
   look = "peach",
-  logo,
+  logo = <img src={TANGI_LOGO} alt="" data-app-logo="" />,
   name,
   pageWidth = "centred",
   dockTuck = "small",

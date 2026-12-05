@@ -4,6 +4,11 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **The app logo is Tangi** (decided Dec 5): `AppFrame` shows Tangi's still drawing (`assets/friends/02-tangi.svg`) in its logo spot by default; pass `logo` to use another. Guidelines: the one place the mascot sits in the frame. **Migration (Voice):** drop the `logo` prop (it's now the default).
+- **`TangiCard`**: Tangi is 84 px and the card tucks over its bottom 20 px (decided Dec 5, like Voice's recording script). The art now sits above the card instead of inside it; `className` goes on the wrapper. **Migration (Voice):** switch the recording script to `TangiCard` with `art={<Tangi height={84} />}` and drop the hand-made box.
+- **`Dot busy`**: a soft halo in the dot's colour swells and settles (2.2 s; still with reduced motion), for a status that's working right now. Showcase: Loading. **Migration (Voice):** replace `StatusDot`'s live-halo span with `<Dot busy />` and drop the `live-halo` CSS.
+- **Toast actions in catalogs**: `message()` takes `{ action: "Try again" }` as its last argument (still `icon` true/false too); `ToastGallery` draws the action pill on the toast and `MessageCatalog` shows it after the words. **Migration (Voice):** move the action labels out of the `where` text into `{ action }`.
+
 - **Menu width: two sizes** (decided Dec 4): `Menu`, `ContextMenu`, `MenuSub`, `Picker`, `QualityPicker` (and its second level) and `LanguagePicker` are 200 px when their rows fit, else 256 px, measured as they open. A field picker's list stays as wide as the field; passing `width` / `menuWidth` still sets one. **Migration (Voice):** delete `src/app/theme/menuWidth.ts` and its `useMenuWidthOnRoot()`, and drop set widths on menus (like `MenuSub width={248}`).
 - `MenuSub beside` (trial): its second menu sits 4 px beside the menu instead of overlapping it by about 10 px. The showcase's Menus page shows both; one stays once Sepideh compares them.
 

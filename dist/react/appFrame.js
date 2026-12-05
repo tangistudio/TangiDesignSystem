@@ -6,6 +6,9 @@ import { House } from "./icons.js";
 import { motionMs, near, reducedMotion } from "./slide.js";
 import { Rail, RailButton, SlideMark, SlidePill } from "./pieces.js";
 import { pushEscape } from "./escape.js";
+import { FRIENDS } from "./friends.js";
+/** Every Tangi app's logo is Tangi, the mascot's still drawing (decided Dec 5), unless an app passes its own. */
+const TANGI_LOGO = FRIENDS.find((f) => f.id === "tangi").url;
 const IDLE_MS = 2500;
 /** How close (px) the pointer has to come to the tucked dock to bring it back. */
 const NEAR = 90;
@@ -168,7 +171,7 @@ function Floatie({ all, current, onGo, logo, settingsId }) {
  *  (the gear at the end). `logo` goes first and leads to the first place; in Floatie it's the menu button. `name` is
  *  the app's name beside the logo in Top, on wide windows. The page is a CSS container (titles step down under
  *  34 rem), `pageWidth` centred (up to 1024 px) or full; its padding is 64 px, shrinking on narrow pages. */
-export function AppFrame({ layout, places, current, onGo, settings, look = "peach", logo, name, pageWidth = "centred", dockTuck = "small", label = "Main", className, style, children, }) {
+export function AppFrame({ layout, places, current, onGo, settings, look = "peach", logo = _jsx("img", { src: TANGI_LOGO, alt: "", "data-app-logo": "" }), name, pageWidth = "centred", dockTuck = "small", label = "Main", className, style, children, }) {
     const page = useRef(null);
     const dock = useRef(null);
     const { tucked, reveal } = useDockTucked(dock, page, current, layout === "dock", dockTuck);

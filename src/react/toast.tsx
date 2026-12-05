@@ -191,19 +191,29 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }: { offset?:
   );
 }
 
-/** One message in an app's catalog: its kind, where it shows up, the words (a function for variables), a sample. */
-export type Message<A extends unknown[] = []> = { kind: ToastKind; where: string; text: (...args: A) => string; sample?: A; icon?: boolean };
+/** One message in an app's catalog: its kind, where it shows up, the words (a function for variables), a sample, and
+ *  the label of its action pill if it has one ("Try again", "Undo"), so a design page draws it the way it really shows. */
+export type Message<A extends unknown[] = []> = { kind: ToastKind; where: string; text: (...args: A) => string; sample?: A; icon?: boolean; action?: string };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyMessage = Message<any[]>;
 type ArgsOf<M> = M extends Message<infer A> ? A : never;
 
-/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
-export const message = <A extends unknown[] = []>(kind: ToastKind, where: string, text: (...args: A) => string, sample?: A, icon?: boolean): Message<A> => ({
+/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]), and with an action
+ *  pill: message("error", "Save audio fails", () => "Couldn't save the clip.", [], { action: "Try again" }). The last
+ *  argument can still be just `icon` (true or false). */
+export const message = <A extends unknown[] = []>(
+  kind: ToastKind,
+  where: string,
+  text: (...args: A) => string,
+  sample?: A,
+  opts?: boolean | { icon?: boolean; action?: string },
+): Message<A> => ({
   kind,
   where,
   text,
   sample,
-  icon,
+  icon: typeof opts === "boolean" ? opts : opts?.icon,
+  action: typeof opts === "object" ? opts.action : undefined,
 });
 
 
@@ -233,7 +243,10 @@ export function MessageCatalog<M extends Record<string, AnyMessage>>({ messages,
               {m.kind}
             </span>
             <span className="tg-messages__text">
-              <span className="tg-messages__words">{m.text(...sample)}</span>
+              <span className="tg-messages__words">
+                {m.text(...sample)}
+                {m.action && <span className="tg-messages__action">{m.action}</span>}
+              </span>
               <span className="tg-messages__where">
                 {m.where} · <code>{id}</code>
               </span>
@@ -257,7 +270,7 @@ export function ToastGallery<M extends Record<string, AnyMessage>>({ messages, c
         const text = m.text(...((m.sample ?? []) as unknown[]));
         return (
           <figure key={id} className="tg-toast-gallery__item">
-            <Toast kind={m.kind} icon={m.icon} onClose={m.kind === "error" ? () => {} : undefined}>
+            <Toast kind={m.kind} icon={m.icon} action={m.action ? { label: m.action, onClick: () => {} } : undefined} onClose={m.kind === "error" ? () => {} : undefined}>
               {text}
             </Toast>
             <figcaption>

@@ -99,12 +99,12 @@ export function StartPills({ label, className, ...rest }) {
     return _jsx("div", { role: label ? "radiogroup" : undefined, "aria-label": label, className: cx("tg-start-pills", className), ...rest });
 }
 // ---------- Card with Tangi on top ----------
-/** A card with Tangi (or any art) sitting on its top edge: centred 18 px lines on a plain card, like a script someone
- *  reads aloud. New lines in the text are kept (a blank
+/** A card with Tangi (or any art) on its top edge: centred 18 px lines on a plain card, like a script someone reads
+ *  aloud. The card tucks over the art's bottom 20 px (decided Dec 5; give Tangi `height={84}`). New lines in the text are kept (a blank
  *  line starts a new paragraph). `art` sits on the top edge (the tangerines); `action` in the top-right corner (the
  *  script's language). `dim` fades it while the mic wakes up. */
 export function TangiCard({ art, action, dim, className, children, ...rest }) {
-    return (_jsxs("div", { className: cx("tg-story", className), ...rest, children: [art && _jsx("div", { className: "tg-story__art", children: art }), action && _jsx("div", { className: "tg-story__action", children: action }), _jsx("div", { className: "tg-story__text", "data-dim": dim || undefined, children: children })] }));
+    return (_jsxs("div", { className: cx("tg-story", className), ...rest, children: [art && _jsx("div", { className: "tg-story__art", children: art }), _jsxs("div", { className: "tg-story__card", children: [action && _jsx("div", { className: "tg-story__action", children: action }), _jsx("div", { className: "tg-story__text", "data-dim": dim || undefined, children: children })] })] }));
 }
 /** @deprecated Old name of `TangiCard`. */
 export const StoryCard = TangiCard;

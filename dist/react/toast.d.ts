@@ -54,18 +54,25 @@ export declare function Toaster({ offset, gap, visibleToasts }: {
     gap?: number;
     visibleToasts?: number;
 }): import("react").ReactPortal | null;
-/** One message in an app's catalog: its kind, where it shows up, the words (a function for variables), a sample. */
+/** One message in an app's catalog: its kind, where it shows up, the words (a function for variables), a sample, and
+ *  the label of its action pill if it has one ("Try again", "Undo"), so a design page draws it the way it really shows. */
 export type Message<A extends unknown[] = []> = {
     kind: ToastKind;
     where: string;
     text: (...args: A) => string;
     sample?: A;
     icon?: boolean;
+    action?: string;
 };
 type AnyMessage = Message<any[]>;
 type ArgsOf<M> = M extends Message<infer A> ? A : never;
-/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
-export declare const message: <A extends unknown[] = []>(kind: ToastKind, where: string, text: (...args: A) => string, sample?: A, icon?: boolean) => Message<A>;
+/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]), and with an action
+ *  pill: message("error", "Save audio fails", () => "Couldn't save the clip.", [], { action: "Try again" }). The last
+ *  argument can still be just `icon` (true or false). */
+export declare const message: <A extends unknown[] = []>(kind: ToastKind, where: string, text: (...args: A) => string, sample?: A, opts?: boolean | {
+    icon?: boolean;
+    action?: string;
+}) => Message<A>;
 type Show = (text: string, opts: {
     kind: ToastKind;
     icon?: boolean;

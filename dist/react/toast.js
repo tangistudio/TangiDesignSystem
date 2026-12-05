@@ -117,13 +117,16 @@ export function Toaster({ offset = 28, gap = 10, visibleToasts = 3 }) {
                 }, onPointerEnter: () => setHover(true), onPointerLeave: () => setHover(false), children: _jsx(Toast, { kind: t.kind, icon: t.icon, action: t.action, onClose: Number.isFinite(t.duration) ? undefined : () => toast.dismiss(t.id), children: t.text }) }, t.id));
         }) }), document.body);
 }
-/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]) */
-export const message = (kind, where, text, sample, icon) => ({
+/** message("success", "Settings → Free up space", (size: string) => `Freed ${size}`, ["4.5 GB"]), and with an action
+ *  pill: message("error", "Save audio fails", () => "Couldn't save the clip.", [], { action: "Try again" }). The last
+ *  argument can still be just `icon` (true or false). */
+export const message = (kind, where, text, sample, opts) => ({
     kind,
     where,
     text,
     sample,
-    icon,
+    icon: typeof opts === "boolean" ? opts : opts?.icon,
+    action: typeof opts === "object" ? opts.action : undefined,
 });
 /**
  * Turns a catalog into notify("freed", "4.5 GB"). Shows with <Toaster /> by default; pass `show` to use another
@@ -140,7 +143,7 @@ export function MessageCatalog({ messages, notify }) {
     return (_jsx("div", { className: "tg-messages", children: Object.keys(messages).map((id) => {
             const m = messages[id];
             const sample = (m.sample ?? []);
-            return (_jsxs("div", { className: "tg-messages__row", children: [_jsx("span", { className: "tg-messages__kind", "data-kind": m.kind, children: m.kind }), _jsxs("span", { className: "tg-messages__text", children: [_jsx("span", { className: "tg-messages__words", children: m.text(...sample) }), _jsxs("span", { className: "tg-messages__where", children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }), _jsx(Button, { size: "sm", variant: "secondary", onClick: () => notify(id, ...sample), children: "Show" })] }, id));
+            return (_jsxs("div", { className: "tg-messages__row", children: [_jsx("span", { className: "tg-messages__kind", "data-kind": m.kind, children: m.kind }), _jsxs("span", { className: "tg-messages__text", children: [_jsxs("span", { className: "tg-messages__words", children: [m.text(...sample), m.action && _jsx("span", { className: "tg-messages__action", children: m.action })] }), _jsxs("span", { className: "tg-messages__where", children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }), _jsx(Button, { size: "sm", variant: "secondary", onClick: () => notify(id, ...sample), children: "Show" })] }, id));
         }) }));
 }
 /** Every message in a catalog drawn as a real toast, side by side, so all the words can be reviewed at once. */
@@ -148,7 +151,7 @@ export function ToastGallery({ messages, className }) {
     return (_jsx("div", { className: cx("tg-toast-gallery", className), children: Object.keys(messages).map((id) => {
             const m = messages[id];
             const text = m.text(...(m.sample ?? []));
-            return (_jsxs("figure", { className: "tg-toast-gallery__item", children: [_jsx(Toast, { kind: m.kind, icon: m.icon, onClose: m.kind === "error" ? () => { } : undefined, children: text }), _jsxs("figcaption", { children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }, id));
+            return (_jsxs("figure", { className: "tg-toast-gallery__item", children: [_jsx(Toast, { kind: m.kind, icon: m.icon, action: m.action ? { label: m.action, onClick: () => { } } : undefined, onClose: m.kind === "error" ? () => { } : undefined, children: text }), _jsxs("figcaption", { children: [m.where, " \u00B7 ", _jsx("code", { children: id })] })] }, id));
         }) }));
 }
 /**

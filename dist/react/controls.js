@@ -26,8 +26,10 @@ export function Chip({ icon: I, tone, variant = "neutral", className, style, chi
 export function Count({ className, ...rest }) {
     return _jsx("span", { className: cx("tg-count", className), ...rest });
 }
-export function Dot({ tone, color, className, style }) {
-    return _jsx("span", { "aria-hidden": true, className: cx("tg-dot", className), style: { "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } });
+/** A status dot. `busy`: something is working right now (the voice engine waking up, speaking, learning): a soft halo in
+ *  the dot's colour swells and settles behind it (decided Dec 5). */
+export function Dot({ tone, color, busy, className, style }) {
+    return _jsx("span", { "aria-hidden": true, "data-busy": busy || undefined, className: cx("tg-dot", className), style: { "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } });
 }
 /** A few views of the same content (By project / By day / Board). */
 /** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */

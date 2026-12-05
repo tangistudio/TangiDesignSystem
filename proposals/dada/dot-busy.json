@@ -8,5 +8,6 @@
   "whenNotToUse": "A status that's just on or off; a plain Dot is enough.",
   "similar": "Dot",
   "notes": "Voice draws it as the package Dot plus a span with the live-halo animation (index.css:338, 2.2 s ease-in-out, scale 1 to 2.4, opacity 0.35 to 0.14; reduced motion: a still halo at scale 1.8, 25%). The halo takes the dot's colour. Suggested API: <Dot busy />.",
-  "proposed": "2026-11-26"
+  "proposed": "2026-11-26",
+  "decision": "Added (Dec 5): <Dot busy /> with the halo (2.2 s, scale 1 to 2.4; still with reduced motion). Showcase: Loading."
 }

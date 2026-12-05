@@ -90,8 +90,10 @@ export function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
   return <span className={cx("tg-count", className)} {...rest} />;
 }
 
-export function Dot({ tone, color, className, style }: { tone?: Tone; color?: string; className?: string; style?: CSSProperties }) {
-  return <span aria-hidden className={cx("tg-dot", className)} style={{ "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } as CSSProperties} />;
+/** A status dot. `busy`: something is working right now (the voice engine waking up, speaking, learning): a soft halo in
+ *  the dot's colour swells and settles behind it (decided Dec 5). */
+export function Dot({ tone, color, busy, className, style }: { tone?: Tone; color?: string; busy?: boolean; className?: string; style?: CSSProperties }) {
+  return <span aria-hidden data-busy={busy || undefined} className={cx("tg-dot", className)} style={{ "--tg-dot": color ?? (tone ? `var(--tangi-${tone})` : undefined), ...style } as CSSProperties} />;
 }
 
 /** `count`: a small number after the label ("Mine 4"). */

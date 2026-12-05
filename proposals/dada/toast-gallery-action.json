@@ -7,5 +7,6 @@
   "whenToUse": "An app's message catalog on its design page, so every toast is reviewed with its real button.",
   "similar": "ToastGallery",
   "notes": "Today the gallery draws every toast without its action, so a toast that ships with Try again or Open Storage settings looks shorter than it is (Nov 11 width check needed the real buttons). Suggested API: an optional action label on message(), e.g. message('error', where, text, sample, { action: 'Try again' }), drawn as the toast's action pill in ToastGallery. Voice keeps the label in the 'where' text today ('… · Try again').",
-  "proposed": "2026-11-26"
+  "proposed": "2026-11-26",
+  "decision": "Added (Dec 5): message(..., { action }) draws the action pill in ToastGallery and MessageCatalog."
 }

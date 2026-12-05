@@ -22,9 +22,12 @@ export declare function Chip({ icon: I, tone, variant, className, style, childre
     variant?: "neutral" | "accent" | "outline";
 }): import("react").JSX.Element;
 export declare function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
-export declare function Dot({ tone, color, className, style }: {
+/** A status dot. `busy`: something is working right now (the voice engine waking up, speaking, learning): a soft halo in
+ *  the dot's colour swells and settles behind it (decided Dec 5). */
+export declare function Dot({ tone, color, busy, className, style }: {
     tone?: Tone;
     color?: string;
+    busy?: boolean;
     className?: string;
     style?: CSSProperties;
 }): import("react").JSX.Element;

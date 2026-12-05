@@ -6,6 +6,7 @@ import {
   ContextMenu,
   ControlPopover,
   Copy,
+  Dot,
   FilterBar,
   Folder,
   Gear,
@@ -225,6 +226,19 @@ export function Loading() {
             </Button>
             <span className="text-ink-dull inline-flex items-center gap-2 text-sm">
               <Spinner size={14} /> Starting the voice engine…
+            </span>
+          </div>
+        </Example>
+        <Example title="Busy dot" use="A live status that's working right now. A plain dot is enough for on or off.">
+          <div className="flex flex-wrap items-center gap-6 text-sm">
+            <span className="inline-flex items-center gap-2">
+              <Dot tone="green" /> Ready
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Dot busy /> Waking up
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Dot tone="green" busy /> Speaking
             </span>
           </div>
         </Example>
