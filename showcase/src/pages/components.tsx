@@ -349,7 +349,6 @@ function VoicePickerExample() {
         align="start"
         variant="outline"
         peek
-        menuWidth={320}
         options={[]}
         groups={[
           { title: "Your voices", options: [{ value: "serena", label: "Serena", avatar: <Avatar kind="fruit" src={friend("tangi")} size={32} />, description: "Recorded Nov 12 · English" }] },
@@ -387,7 +386,6 @@ function ManyPickerExample() {
         title="Leave out"
         variant="outline"
         align="start"
-        menuWidth={220}
         leading={<EyeSlash />}
         none="Nothing"
         value={left}
@@ -423,7 +421,7 @@ function PickerExample() {
       <div className="flex flex-wrap items-start gap-8">
         {look(
           "Toolbar or card",
-          <Picker label="Microphone" value={mic} onChange={setMic} align="start" menuWidth={260} options={[{ value: "default", label: "System default" }, { value: "mbp", label: "MacBook Pro Microphone" }, { value: "airpods", label: "AirPods Pro" }]} />,
+          <Picker label="Microphone" value={mic} onChange={setMic} align="start" options={[{ value: "default", label: "System default" }, { value: "mbp", label: "MacBook Pro Microphone" }, { value: "airpods", label: "AirPods Pro" }]} />,
         )}
         {look(
           "On the page",
@@ -433,7 +431,6 @@ function PickerExample() {
             value={mood}
             onChange={setMood}
             align="start"
-            menuWidth={220}
             options={[
               { value: "all", label: "All moods" },
               { value: "calm", label: "Calm", icon: <Moon /> },
@@ -443,7 +440,7 @@ function PickerExample() {
           />,
         )}
         {look("In a form", <Picker variant="field" label="Quality" value={quality} onChange={setQuality} options={qualities} />, true)}
-        {look("In a row of chips", <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={qualities} align="start" menuWidth={200} />)}
+        {look("In a row of chips", <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={qualities} align="start" />)}
       </div>
     </Example>
   );

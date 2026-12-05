@@ -22,7 +22,7 @@ import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
-import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 import { useSlide } from "./slide.js";
 
@@ -825,7 +825,7 @@ const FLYOUT_GAP = GAP;
 
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width, children }: { row: { current: HTMLElement | null }; label: string; width: number; children: ReactNode }) {
+function Flyout({ row, label, width: given, children }: { row: { current: HTMLElement | null }; label: string; width?: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<CSSProperties>({ visibility: "hidden" });
   const [side, setSide] = useState<"left" | "right">("right");
@@ -834,6 +834,9 @@ function Flyout({ row, label, width, children }: { row: { current: HTMLElement |
     const r = row.current;
     const panel = el?.offsetParent as HTMLElement | null;
     if (!el || !r || !panel) return;
+    // The menu width (200 or 256 px) unless one is given.
+    const width = given ?? fitMenuWidth(el);
+    el.style.width = `${width}px`;
     const p = panel.getBoundingClientRect();
     const first = el.querySelector<HTMLElement>('[role="option"]');
     const firstAt = first ? first.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
@@ -851,10 +854,10 @@ function Flyout({ row, label, width, children }: { row: { current: HTMLElement |
     const right = roomRight >= width || (roomLeft < width && roomRight >= roomLeft);
     const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
     setSide(right ? "right" : "left");
-    setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left });
-  }, [row, width]);
+    setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
+  }, [row, given]);
   return (
-    <div ref={ref} role="listbox" aria-label={label} data-side={side} className="tg-popover tg-menu tg-quality__flyout" style={{ width, ...pos }}>
+    <div ref={ref} role="listbox" aria-label={label} data-side={side} className="tg-popover tg-menu tg-quality__flyout" style={{ width: given, ...pos }}>
       {children}
     </div>
   );
@@ -880,7 +883,7 @@ function QualityRow({
   hasLevel: boolean;
   groups?: ModelGroup[];
   title?: ReactNode;
-  flyoutWidth: number;
+  flyoutWidth?: number;
   onEnter: () => void;
   onClick: () => void;
   onPickModel?: (model: string, option: string) => void;
@@ -964,7 +967,7 @@ export const QualityMenu = forwardRef<
     className?: string;
     style?: CSSProperties;
   }
->(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth = 320, className, style }, ref) {
+>(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, className, style }, ref) {
   const [peek, setPeek] = useState<string>();
   const shown = open ?? peek;
   const later = useRef<number | undefined>(undefined);
@@ -1035,7 +1038,7 @@ export function QualityPicker({
   tooltip,
   disabled,
   disabledReason,
-  width = 352,
+  width,
   flyoutWidth,
   align = "start",
   className,
@@ -1257,7 +1260,7 @@ export function LanguagePicker({
   prefix,
   disabled,
   disabledReason,
-  width = 320,
+  width,
   maxHeight = 440,
   align = "start",
   className,

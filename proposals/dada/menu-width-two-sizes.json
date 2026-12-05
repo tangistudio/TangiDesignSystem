@@ -8,5 +8,6 @@
   "whenNotToUse": "Field pickers: their list stays as wide as the field.",
   "similar": "Menu",
   "notes": "Decided Dec 4 (Design options → Menu width → Two sizes). Voice resizes each menu right after the package places it, keeping the edge that lines up with its opener; that file goes once the package does it.",
-  "proposed": "2026-12-05"
+  "proposed": "2026-12-05",
+  "decision": "Added (Dec 5): menus and picker lists are 200 px when rows fit, else 256 px, in the package. Voice can delete menuWidth.ts."
 }

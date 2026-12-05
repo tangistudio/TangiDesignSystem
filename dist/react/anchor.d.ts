@@ -2,11 +2,17 @@ import { type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type Reac
 /** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
 export declare const GAP = 4;
 export declare const EDGE = 16;
+/** Menu width (decided Dec 4): every menu and picker list is 200 px when its rows fit, else 256 px (voices, long
+ *  names). Measured from the rows' natural width; a menu given its own width keeps it, a field's list is the field's. */
+export declare const MENU_NARROW = 200;
+export declare const MENU_WIDE = 256;
+export declare function fitMenuWidth(el: HTMLElement): number;
 /**
  * Where a menu that opens from a trigger goes: below it when it fits, otherwise on the side with more room, capped to
  * that room (and to `max`) so its rows scroll instead of leaving the window. Above the trigger it's pinned by its bottom
  * edge, so a list that gets shorter (a search) stays next to the pill. Also closes it on Esc (refocusing the trigger),
- * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger.
+ * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger; no width gives it the menu
+ * width (200 or 256 px, see `fitMenuWidth`).
  */
 export declare function useAnchoredMenu({ open, anchor, menu, width, align, max, minWidth, onClose, onOpen, }: {
     open: boolean;
@@ -14,7 +20,7 @@ export declare function useAnchoredMenu({ open, anchor, menu, width, align, max,
     menu: {
         current: HTMLElement | null;
     };
-    width: number | "trigger";
+    width?: number | "trigger";
     align?: "start" | "center" | "end";
     max?: number;
     /** The narrowest it gets (a `"trigger"` width on a narrow trigger), still kept inside the window. */

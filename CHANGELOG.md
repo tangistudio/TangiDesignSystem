@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Menu width: two sizes** (decided Dec 4): `Menu`, `ContextMenu`, `MenuSub`, `Picker`, `QualityPicker` (and its second level) and `LanguagePicker` are 200 px when their rows fit, else 256 px, measured as they open. A field picker's list stays as wide as the field; passing `width` / `menuWidth` still sets one. **Migration (Voice):** delete `src/app/theme/menuWidth.ts` and its `useMenuWidthOnRoot()`, and drop set widths on menus (like `MenuSub width={248}`).
+- `MenuSub beside` (trial): its second menu sits 4 px beside the menu instead of overlapping it by about 10 px. The showcase's Menus page shows both; one stays once Sepideh compares them.
+
 - **All outline** (decided Dec 5): secondary buttons and picker pills lose their grey fill and are a line, like outline: `app-line-soft` around them, the theme tint (`app-hover`) on hover and while their menu is open. Only primary and danger keep a fill. `outline` now looks the same as secondary and still works. **Every control line is `app-line-soft`** (60%): buttons, pickers, field pickers and text fields (so a field picker still looks exactly like a text field). **Migration (Voice):** delete the "All outline" and "Outline line 60%" overrides in `index.css` (marked tangi-exception).
 - **Faces in menus are 28 px** everywhere (decided Dec 5): one-line and two-line rows and small pickers (were 28 / 32 / 26). A face drawn at another size inside the slot fills it. The showcase's face-size trial is gone. **Migration (Voice):** delete the "Voice menu faces: All 28" override.
 - Showcase: the Review tab lists only pieces waiting for a decision; decided ones leave the list (their decision stays in the proposal's json). Buttons drops the Outline card (it's the same as Secondary now).

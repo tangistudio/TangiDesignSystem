@@ -555,7 +555,7 @@ function PicturesInRows() {
       picker: <Picker label="Language" variant="outline" align="start" value={lang} onChange={setLang} options={LANGUAGES.slice(0, 5).map((l) => ({ value: l.id, label: l.name, icon: FLAGS[l.id] }))} />,
     },
     { name: "Face, one line", px: 28, picker: <Picker label="Voice" variant="outline" align="start" value={one} onChange={setOne} options={faces} /> },
-    { name: "Face, two lines", px: 28, picker: <Picker label="Voice" variant="outline" align="start" menuWidth={280} value={two} onChange={setTwo} options={ai} /> },
+    { name: "Face, two lines", px: 28, picker: <Picker label="Voice" variant="outline" align="start" value={two} onChange={setTwo} options={ai} /> },
     { name: "Face, small picker", px: 28, picker: <Picker label="Voice" size="sm" align="start" value={small} onChange={setSmall} options={faces} /> },
   ];
   return (

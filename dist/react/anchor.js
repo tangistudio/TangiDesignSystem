@@ -5,12 +5,22 @@ import { pushEscape } from "./escape.js";
 /** 8 px from the trigger, 16 px from the window edges: the same for every menu and popover. */
 export const GAP = 4;
 export const EDGE = 16;
+/** Menu width (decided Dec 4): every menu and picker list is 200 px when its rows fit, else 256 px (voices, long
+ *  names). Measured from the rows' natural width; a menu given its own width keeps it, a field's list is the field's. */
+export const MENU_NARROW = 200;
+export const MENU_WIDE = 256;
+export function fitMenuWidth(el) {
+    el.style.width = "max-content";
+    const natural = Math.ceil(el.getBoundingClientRect().width);
+    return Math.min(natural <= MENU_NARROW ? MENU_NARROW : MENU_WIDE, innerWidth - 2 * EDGE);
+}
 const HIDDEN = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
 /**
  * Where a menu that opens from a trigger goes: below it when it fits, otherwise on the side with more room, capped to
  * that room (and to `max`) so its rows scroll instead of leaving the window. Above the trigger it's pinned by its bottom
  * edge, so a list that gets shorter (a search) stays next to the pill. Also closes it on Esc (refocusing the trigger),
- * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger.
+ * a click outside or a window resize. `width: "trigger"` makes it as wide as the trigger; no width gives it the menu
+ * width (200 or 256 px, see `fitMenuWidth`).
  */
 export function useAnchoredMenu({ open, anchor, menu, width, align = "start", max = 460, minWidth = 0, onClose, onOpen, }) {
     const [style, setStyle] = useState(HIDDEN);
@@ -24,7 +34,7 @@ export function useAnchoredMenu({ open, anchor, menu, width, align = "start", ma
         if (!open || !t || !el)
             return void setStyle(HIDDEN);
         const r = t.getBoundingClientRect();
-        const w = Math.min(Math.max(width === "trigger" ? r.width : width, minWidth), innerWidth - 2 * EDGE);
+        const w = Math.min(Math.max(width === "trigger" ? r.width : (width ?? fitMenuWidth(el)), minWidth), innerWidth - 2 * EDGE);
         el.style.width = `${w}px`;
         el.style.maxHeight = "none";
         const height = el.getBoundingClientRect().height;

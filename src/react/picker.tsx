@@ -135,7 +135,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
     align = "end",
     variant = "secondary",
     className,
-    menuWidth = 256,
+    menuWidth,
     footer,
     title,
     groups,

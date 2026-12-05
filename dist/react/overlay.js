@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { cx } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
+import { fitMenuWidth } from "./anchor.js";
 const GAP = 4;
 const EDGE = 16;
 /** Places a floating box next to an anchor: on `side`, lined up at `align`, flipped when it wouldn't fit and kept
@@ -32,15 +33,18 @@ function place(a, box, side, align) {
 const HIDDEN = { position: "fixed", left: 0, top: 0, visibility: "hidden" };
 /** A floating box drawn on <body>. Closes on Esc, a click outside, scroll-away resize. Use Popover or Menu instead of
  *  this directly. */
-function Floating({ anchor, side, align, onClose, className, style, children, role, ignore, onKeyDown, autoFocus, label, onPointerEnter, onPointerLeave, }) {
+function Floating({ anchor, side, align, onClose, className, style, children, role, ignore, onKeyDown, autoFocus, label, onPointerEnter, onPointerLeave, fit, }) {
     const box = useRef(null);
     const [pos, setPos] = useState(HIDDEN);
     useLayoutEffect(() => {
         const a = anchor();
         if (!a || !box.current)
             return;
+        const w = fit ? fitMenuWidth(box.current) : undefined;
+        if (w)
+            box.current.style.width = `${w}px`;
         const r = box.current.getBoundingClientRect();
-        setPos(place(a, { width: r.width, height: r.height }, side, align));
+        setPos({ ...place(a, { width: r.width, height: r.height }, side, align), ...(w ? { width: w } : {}) });
     }, []);
     useEffect(() => {
         autoFocus?.();
@@ -112,7 +116,7 @@ function moveFocus(e, onLeft) {
 }
 /** A list of actions that opens from a trigger (a "⋯" button, a toolbar button). Items: MenuItem, MenuSub,
  *  MenuSeparator, MenuLabel. Arrow keys move, → opens a sub-menu, Esc closes. */
-export function Menu({ trigger, children, align = "start", label, width = 220, }) {
+export function Menu({ trigger, children, align = "start", label, width, }) {
     const [open, setOpen] = useState(false);
     const host = useRef(null);
     const close = (refocus = true) => {
@@ -124,13 +128,13 @@ export function Menu({ trigger, children, align = "start", label, width = 220, }
                     "aria-expanded": open,
                     "aria-haspopup": "menu",
                     onClick: (e) => (trigger.props.onClick?.(e), setOpen((o) => !o)),
-                }) }), open && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => rectOf(host.current?.firstElementChild ?? null), ignore: () => host.current, side: "bottom", align: align, onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: children }) }))] }));
+                }) }), open && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => rectOf(host.current?.firstElementChild ?? null), ignore: () => host.current, side: "bottom", align: align, onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, fit: width == null, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: children }) }))] }));
 }
 /** Wraps an area so right-clicking it opens a menu at the pointer (Shift+F10 or the context-menu key too). */
 /** Right-click menu. While it's open, the thing it belongs to gets `data-open`, so a card keeps its hover look.
  *  `nativeOnSelection`: when the person has already selected text inside it, the system's text menu (Copy, Look Up,
  *  Writing Tools) opens instead, for rows with editable words. */
-export function ContextMenu({ children, menu, label, width = 220, nativeOnSelection = false, }) {
+export function ContextMenu({ children, menu, label, width, nativeOnSelection = false, }) {
     const [at, setAt] = useState(null);
     const native = useRef(false);
     const close = () => setAt(null);
@@ -159,7 +163,7 @@ export function ContextMenu({ children, menu, label, width = 220, nativeOnSelect
                         setAt({ x: r.left + 12, y: r.top + 12 });
                     }
                 },
-            }), at && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => ({ left: at.x, right: at.x, top: at.y - GAP, bottom: at.y - GAP }), side: "bottom", align: "start", onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: menu }, `${at.x},${at.y}`) }))] }));
+            }), at && (_jsx(MenuContext.Provider, { value: { close }, children: _jsx(Floating, { anchor: () => ({ left: at.x, right: at.x, top: at.y - GAP, bottom: at.y - GAP }), side: "bottom", align: "start", onClose: close, role: "menu", label: label, className: "tg-popover tg-menu", style: { width }, fit: width == null, onKeyDown: moveFocus, autoFocus: () => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus()), children: menu }, `${at.x},${at.y}`) }))] }));
 }
 /** Desktop apps (Tauri, Electron): right-click opens nothing where the app has no menu, so the web view's own menu
  *  ("Reload", "Inspect Element") never shows. Text being typed in or selected keeps the system's text menu, and a
@@ -193,7 +197,7 @@ export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, 
         }, children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), description ? (_jsxs("span", { className: "tg-menu__label tg-menu__label--two", children: [children, _jsx("span", { className: "tg-menu__description", children: description })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), keys && _jsx("span", { className: "tg-menu__keys", children: keys })] }));
 }
 /** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
-export function MenuSub({ icon: I, label, children, width = 200 }) {
+export function MenuSub({ icon: I, label, children, width, beside, }) {
     const [open, setOpen] = useState(false);
     const row = useRef(null);
     const id = useId();
@@ -201,7 +205,12 @@ export function MenuSub({ icon: I, label, children, width = 200 }) {
     const parent = useContext(MenuContext);
     const show = () => (clearTimeout(timer.current), setOpen(true));
     const hide = () => (clearTimeout(timer.current), (timer.current = setTimeout(() => setOpen(false), 160)));
-    return (_jsxs(_Fragment, { children: [_jsxs("button", { ref: row, type: "button", role: "menuitem", tabIndex: -1, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": open ? id : undefined, className: "tg-menu__item", "data-open": open || undefined, onPointerEnter: show, onPointerLeave: hide, onClick: show, onKeyDown: (e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show()), children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: label }), _jsx(CaretRight, { size: 14, className: "tg-menu__caret" })] }), open && (_jsx(MenuContext.Provider, { value: parent, children: _jsx(Floating, { anchor: () => rectOf(row.current), ignore: () => row.current, side: "right", align: "start", onClose: (refocus) => (setOpen(false), refocus && row.current?.focus()), role: "menu", className: "tg-popover tg-menu", style: { width }, onKeyDown: (e) => moveFocus(e, () => (setOpen(false), row.current?.focus())), onPointerEnter: show, onPointerLeave: hide, autoFocus: () => requestAnimationFrame(() => rows(document.getElementById(id))[0]?.focus()), children: _jsx("div", { id: id, role: "none", style: { display: "contents" }, children: children }) }) }))] }));
+    return (_jsxs(_Fragment, { children: [_jsxs("button", { ref: row, type: "button", role: "menuitem", tabIndex: -1, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": open ? id : undefined, className: "tg-menu__item", "data-open": open || undefined, onPointerEnter: show, onPointerLeave: hide, onClick: show, onKeyDown: (e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show()), children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: label }), _jsx(CaretRight, { size: 14, className: "tg-menu__caret" })] }), open && (_jsx(MenuContext.Provider, { value: parent, children: _jsx(Floating, { anchor: () => {
+                        const r = rectOf(row.current);
+                        const menu = row.current?.closest(".tg-menu")?.getBoundingClientRect();
+                        // place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves a 4 px gap.
+                        return r && beside && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
+                    }, ignore: () => row.current, side: "right", align: "start", onClose: (refocus) => (setOpen(false), refocus && row.current?.focus()), role: "menu", className: "tg-popover tg-menu", style: { width }, fit: width == null, onKeyDown: (e) => moveFocus(e, () => (setOpen(false), row.current?.focus())), onPointerEnter: show, onPointerLeave: hide, autoFocus: () => requestAnimationFrame(() => rows(document.getElementById(id))[0]?.focus()), children: _jsx("div", { id: id, role: "none", style: { display: "contents" }, children: children }) }) }))] }));
 }
 export const MenuSeparator = () => _jsx("div", { role: "separator", className: "tg-menu__separator" });
 export const MenuLabel = ({ children }) => (_jsx("div", { role: "presentation", className: "tg-menu__heading", children: children }));

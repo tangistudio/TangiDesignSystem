@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { cx, type IconLike } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
+import { fitMenuWidth } from "./anchor.js";
 
 const GAP = 4;
 const EDGE = 16;
@@ -67,6 +68,7 @@ function Floating({
   label,
   onPointerEnter,
   onPointerLeave,
+  fit,
 }: {
   anchor: () => Anchor | null;
   side: Side;
@@ -82,14 +84,18 @@ function Floating({
   label?: string;
   onPointerEnter?: () => void;
   onPointerLeave?: () => void;
+  /** Takes the menu width (200 or 256 px) from its rows. */
+  fit?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<CSSProperties>(HIDDEN);
   useLayoutEffect(() => {
     const a = anchor();
     if (!a || !box.current) return;
+    const w = fit ? fitMenuWidth(box.current) : undefined;
+    if (w) box.current.style.width = `${w}px`;
     const r = box.current.getBoundingClientRect();
-    setPos(place(a, { width: r.width, height: r.height }, side, align));
+    setPos({ ...place(a, { width: r.width, height: r.height }, side, align), ...(w ? { width: w } : {}) });
   }, []);
   useEffect(() => {
     autoFocus?.();
@@ -210,7 +216,7 @@ export function Menu({
   children,
   align = "start",
   label,
-  width = 220,
+  width,
 }: {
   trigger: ReactElement<{ onClick?: (e: React.MouseEvent) => void; "aria-expanded"?: boolean; "aria-haspopup"?: string }>;
   children: ReactNode;
@@ -245,6 +251,7 @@ export function Menu({
             label={label}
             className="tg-popover tg-menu"
             style={{ width }}
+            fit={width == null}
             onKeyDown={moveFocus}
             autoFocus={() => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus())}
           >
@@ -264,7 +271,7 @@ export function ContextMenu({
   children,
   menu,
   label,
-  width = 220,
+  width,
   nativeOnSelection = false,
 }: {
   children: ReactElement<{ onContextMenu?: (e: React.MouseEvent) => void; onMouseDown?: (e: React.MouseEvent) => void; onKeyDown?: (e: React.KeyboardEvent) => void; "data-open"?: string }>;
@@ -315,6 +322,7 @@ export function ContextMenu({
             label={label}
             className="tg-popover tg-menu"
             style={{ width }}
+            fit={width == null}
             onKeyDown={moveFocus}
             autoFocus={() => requestAnimationFrame(() => rows(document.querySelector('[data-tg-floating][role="menu"]'))[0]?.focus())}
           >
@@ -394,7 +402,21 @@ export function MenuItem({
 }
 
 /** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
-export function MenuSub({ icon: I, label, children, width = 200 }: { icon?: IconLike; label: ReactNode; children: ReactNode; width?: number }) {
+export function MenuSub({
+  icon: I,
+  label,
+  children,
+  width,
+  beside,
+}: {
+  icon?: IconLike;
+  label: ReactNode;
+  children: ReactNode;
+  width?: number;
+  /** Trial (Dec 5): the second menu sits 4 px beside the menu it opens from, instead of overlapping it by about 10 px
+   *  (it's placed from the row today). Compared on the showcase's Menus page; one of the two stays. */
+  beside?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const row = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -426,7 +448,12 @@ export function MenuSub({ icon: I, label, children, width = 200 }: { icon?: Icon
       {open && (
         <MenuContext.Provider value={parent}>
           <Floating
-            anchor={() => rectOf(row.current)}
+            anchor={() => {
+              const r = rectOf(row.current);
+              const menu = row.current?.closest(".tg-menu")?.getBoundingClientRect();
+              // place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves a 4 px gap.
+              return r && beside && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
+            }}
             ignore={() => row.current}
             side="right"
             align="start"
@@ -434,6 +461,7 @@ export function MenuSub({ icon: I, label, children, width = 200 }: { icon?: Icon
             role="menu"
             className="tg-popover tg-menu"
             style={{ width }}
+            fit={width == null}
             onKeyDown={(e) => moveFocus(e, () => (setOpen(false), row.current?.focus()))}
             onPointerEnter={show}
             onPointerLeave={hide}

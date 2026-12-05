@@ -23,7 +23,7 @@ export function pickSummary(labels, none = "None") {
     return labels.slice(0, 2).join(", ") + (labels.length > 2 ? ` +${labels.length - 2}` : "");
 }
 export function Picker(props) {
-    const { options, label, align = "end", variant = "secondary", className, menuWidth = 256, footer, title, groups, size = "lg", leading, prefix, tooltip, disabled, disabledReason, peek, } = props;
+    const { options, label, align = "end", variant = "secondary", className, menuWidth, footer, title, groups, size = "lg", leading, prefix, tooltip, disabled, disabledReason, peek, } = props;
     const picked = props.multiple ? props.value : [props.value];
     const isPicked = (v) => picked.includes(v);
     const toggle = (v) => props.multiple ? props.onChange(isPicked(v) ? props.value.filter((x) => x !== v) : [...props.value, v]) : props.onChange(v);

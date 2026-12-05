@@ -8,7 +8,7 @@ import { OptionCheck, Picked, SearchField } from "./controls.js";
 import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
-import { EDGE, GAP, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
+import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
 import { useSlide } from "./slide.js";
 const Hourglass = icon(HourglassIcon, "Hourglass");
@@ -342,7 +342,7 @@ export function PersonalUse({ note = "Free for personal use only." }) {
 const FLYOUT_GAP = GAP;
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width, children }) {
+function Flyout({ row, label, width: given, children }) {
     const ref = useRef(null);
     const [pos, setPos] = useState({ visibility: "hidden" });
     const [side, setSide] = useState("right");
@@ -352,6 +352,9 @@ function Flyout({ row, label, width, children }) {
         const panel = el?.offsetParent;
         if (!el || !r || !panel)
             return;
+        // The menu width (200 or 256 px) unless one is given.
+        const width = given ?? fitMenuWidth(el);
+        el.style.width = `${width}px`;
         const p = panel.getBoundingClientRect();
         const first = el.querySelector('[role="option"]');
         const firstAt = first ? first.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
@@ -371,9 +374,9 @@ function Flyout({ row, label, width, children }) {
         const right = roomRight >= width || (roomLeft < width && roomRight >= roomLeft);
         const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
         setSide(right ? "right" : "left");
-        setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left });
-    }, [row, width]);
-    return (_jsx("div", { ref: ref, role: "listbox", "aria-label": label, "data-side": side, className: "tg-popover tg-menu tg-quality__flyout", style: { width, ...pos }, children: children }));
+        setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
+    }, [row, given]);
+    return (_jsx("div", { ref: ref, role: "listbox", "aria-label": label, "data-side": side, className: "tg-popover tg-menu tg-quality__flyout", style: { width: given, ...pos }, children: children }));
 }
 function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWidth, onEnter, onClick, onPickModel, }) {
     const row = useRef(null);
@@ -385,7 +388,7 @@ function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWi
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
  *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
  *  `PersonalUse`. The picked row shows the tick and the ›, like every row with a second level. */
-export const QualityMenu = forwardRef(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth = 320, className, style }, ref) {
+export const QualityMenu = forwardRef(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, className, style }, ref) {
     const [peek, setPeek] = useState();
     const shown = open ?? peek;
     const later = useRef(undefined);
@@ -411,7 +414,7 @@ export const QualityMenu = forwardRef(function QualityMenu({ options, value, ope
  * row in a form (its menu as wide as it), or `size="sm"` with a `prefix` ("Quality") as a small chip. Picking a model in
  * the second level picks its row too. Placed like `Picker`.
  */
-export function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label = "Quality", placeholder = "…", variant = "outline", size = "lg", prefix, tooltip, disabled, disabledReason, width = 352, flyoutWidth, align = "start", className, }) {
+export function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label = "Quality", placeholder = "…", variant = "outline", size = "lg", prefix, tooltip, disabled, disabledReason, width, flyoutWidth, align = "start", className, }) {
     const [open, setOpen] = useState(false);
     const trigger = useRef(null);
     const menu = useRef(null);
@@ -484,7 +487,7 @@ export const LanguageMenu = forwardRef(function LanguageMenu({ languages, value,
 });
 /** A language as an outline pill that opens a `LanguageMenu`, placed like `Picker` (at most 440 px tall, capped to the
  *  room on its side). `tooltip` says why it's set ("Tangi heard this language in your text"). */
-export function LanguagePicker({ languages, value, onPick, featured, placeholder, empty, footer, label = "Language", tooltip, variant = "outline", size = "lg", prefix, disabled, disabledReason, width = 320, maxHeight = 440, align = "start", className, }) {
+export function LanguagePicker({ languages, value, onPick, featured, placeholder, empty, footer, label = "Language", tooltip, variant = "outline", size = "lg", prefix, disabled, disabledReason, width, maxHeight = 440, align = "start", className, }) {
     const [open, setOpen] = useState(false);
     const trigger = useRef(null);
     const menu = useRef(null);

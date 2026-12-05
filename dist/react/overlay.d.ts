@@ -71,11 +71,14 @@ export declare function MenuItem({ icon: I, children, onSelect, danger, disabled
     description?: ReactNode;
 }): import("react").JSX.Element;
 /** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
-export declare function MenuSub({ icon: I, label, children, width }: {
+export declare function MenuSub({ icon: I, label, children, width, beside, }: {
     icon?: IconLike;
     label: ReactNode;
     children: ReactNode;
     width?: number;
+    /** Trial (Dec 5): the second menu sits 4 px beside the menu it opens from, instead of overlapping it by about 10 px
+     *  (it's placed from the row today). Compared on the showcase's Menus page; one of the two stays. */
+    beside?: boolean;
 }): import("react").JSX.Element;
 export declare const MenuSeparator: () => import("react").JSX.Element;
 export declare const MenuLabel: ({ children }: {
