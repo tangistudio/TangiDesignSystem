@@ -8,80 +8,66 @@ export type Finding = { tag: Tag; note: string; see?: [string, string] };
 
 export const TAG_LABEL: Record<Tag, string> = { unused: "Not in Voice", dupe: "Duplicate", stale: "Leftover", off: "Inconsistent" };
 
-/** Components, by export name. */
+/** Components, by export name. Checked Dec 5 against what Tangi Voice, Tangi Flags and Tangi Studio import from the
+ *  package and use (Tweak doesn't use the package yet). */
 export const COMPONENTS: Record<string, Finding> = {
   // Duplicates
-  Tile: { tag: "dupe", note: "Same job as StartPill, which won the review.", see: ["StartPill", "#/buttons/tiles"] },
-  StartPill: { tag: "dupe", note: "Same job as Tile. Keep one.", see: ["Tile", "#/buttons/tiles"] },
-  MenuPanel: { tag: "dupe", note: "A second way to build a menu. Menu does the same.", see: ["Menu", "#/menus/menus"] },
-  MenuRow: { tag: "dupe", note: "Same as MenuItem.", see: ["MenuItem", "#/menus/menus"] },
+  MenuPanel: { tag: "dupe", note: "A menu drawn in place. Menu does the same from a trigger; Voice still uses it for the pause menu (PauseText.tsx).", see: ["Menu", "#/menus/menus"] },
+  MenuRow: { tag: "dupe", note: "Same as MenuItem. Voice still uses it (PauseText.tsx, ProjectSettings.tsx).", see: ["MenuItem", "#/menus/menus"] },
   MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
-  Tabs: { tag: "dupe", note: "Pill tabs look like Segmented.", see: ["Segmented", "#/inputs/pickers"] },
-  Count: { tag: "dupe", note: "A grey tag, now the same size as Chip. Could be a Chip, so there's one tag.", see: ["Chip", "#/content/chips"] },
+  Count: { tag: "dupe", note: "A grey tag, the same size as Chip; no app uses it. Segmented takes a count now.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
-  PersonalUse: { tag: "dupe", note: "A Chip with a tooltip.", see: ["Chip", "#/content/chips"] },
-  Card: { tag: "dupe", note: "Now looks exactly like Panel (the feature card is gone). Could be removed in a major release.", see: ["Panel", "#/content/cards"] },
-  Textarea: { tag: "dupe", note: "GrowTextarea does the same and grows.", see: ["GrowTextarea", "#/inputs/pickers"] },
-  Select: { tag: "dupe", note: "Picker does the same, in our style.", see: ["Picker", "#/inputs/pickers"] },
-  Waveform: { tag: "dupe", note: "WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },
-  ToastGallery: { tag: "dupe", note: "Toasts across apps shows the same, for every app.", see: ["Toasts across apps", "#/messages/toasts"] },
+  Card: { tag: "dupe", note: "Panel is the same thing; the showcase shows Card. One could go in a major release." },
+  Waveform: { tag: "dupe", note: "Only Voice's landing page uses it. WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },
   // Leftovers
+  Tile: { tag: "stale", note: "Deprecated: Big choices are ThemeTile, LayoutTile, PickTile and StartPill. Only an old Studio page still uses it." },
+  Tabs: { tag: "stale", note: "Pill tabs are deprecated (Segmented has a count). Line tabs aren't shown and no app uses them." },
+  RadioGroup: { tag: "stale", note: "Not shown and no app uses it: choose one is a Segmented or a Picker." },
+  Select: { tag: "stale", note: "Never in forms (it opens the browser's menu). Use Picker." },
+  SpeechBubble: { tag: "stale", note: "Deprecated: only a Voice Design option trial (MemoryRow) uses it. It lives in Figma." },
+  Notice: { tag: "stale", note: "Deprecated: a heads-up is a toast." },
   // Not in Tangi Voice
-  Chip: { tag: "unused", note: "Not in Tangi Voice." },
-  Progress: { tag: "unused", note: "Copied from Voice but Voice still runs its original (ui.tsx), not this one." },
+  Chip: { tag: "unused", note: "Not in Tangi Voice. Tangi Studio uses it." },
+  Table: { tag: "unused", note: "Not in Tangi Voice. Tangi Flags uses it." },
+  PickTile: { tag: "unused", note: "From Tangi Flags, which still builds its own tiles (design/app.jsx)." },
   CopyField: { tag: "unused", note: "Not used by any app yet." },
-  DayPicker: { tag: "unused", note: "Not used yet." },
-  List: { tag: "unused", note: "Not in Tangi Voice." },
-  ListRow: { tag: "unused", note: "Not in Tangi Voice." },
-  Board: { tag: "unused", note: "Not used yet." },
-  SettingsGroup: { tag: "unused", note: "Voice still runs its own settings rows (Settings.tsx), not this one." },
-  SettingsRow: { tag: "unused", note: "Voice still runs its own settings rows (Settings.tsx), not this one." },
-  RadioGroup: { tag: "unused", note: "Not used by any app yet." },
-  GrowTextarea: { tag: "unused", note: "Copied from Voice but Voice still runs its original (kit.tsx), not this one." },
+  DayPicker: { tag: "unused", note: "Not used by any app yet." },
+  List: { tag: "unused", note: "Not used by any app yet." },
+  ListRow: { tag: "unused", note: "Not used by any app yet." },
+  Board: { tag: "unused", note: "Not used by any app yet." },
+  GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
   Spinner: { tag: "unused", note: "Not used by any app yet." },
   Skeleton: { tag: "unused", note: "Not used by any app yet." },
+  RecordingBars: { tag: "unused", note: "Voice still draws its own bars while recording." },
+  ScriptBox: { tag: "unused", note: "Voice still draws its own script box on Speak." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Split: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   StatusBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  Table: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   LogList: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   FilterBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   CodeBlock: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  ThemeTile: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Settings.tsx), not this one." },
-  LayoutTile: { tag: "unused", note: "Copied from Voice but Voice still runs its original (layoutChoice.tsx), not this one." },
-  Rail: { tag: "unused", note: "Copied from Voice but Voice still runs its original (AppShell.tsx), not this one." },
-  TangiCard: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Onboarding.tsx), not this one." },
-  RecordingBars: { tag: "unused", note: "Copied from Voice but Voice still runs its original (Onboarding.tsx), not this one." },
-  ScriptBox: { tag: "unused", note: "Copied from Voice but Voice still runs its original (PauseEditor.tsx), not this one." },
-  FeelingsMenu: { tag: "unused", note: "Copied from Voice but Voice still runs its original (FeelingMenu.tsx), not this one." },
-  ColonMenu: { tag: "unused", note: "Copied from Voice but Voice still runs its original (FeelingMenu.tsx), not this one." },
-  QualityMenu: { tag: "unused", note: "Copied from Voice but Voice still runs its original (QualityPicker.tsx), not this one." },
-  LanguageMenu: { tag: "unused", note: "Copied from Voice but Voice still runs its original (LanguagePicker.tsx), not this one." },
-  Walkthrough: { tag: "unused", note: "Copied from Voice but Voice still runs its original (RecordTips.tsx), not this one." },
-  LtrPill: { tag: "unused", note: "Keeps a size like 4.5 GB in order inside Farsi text. Voice's sizes are in scripts people type, which it can't wrap, so no app needs it yet." },
+  LtrPill: { tag: "unused", note: "Keeps a size like 4.5 GB in order inside Farsi text. No app needs it yet." },
 };
 
 /** Colour tokens, by name. */
 export const TOKENS: Record<string, Finding> = {
-  "on-accent": { tag: "unused", note: "No words sit on the orange any more." },
+  recording: { tag: "stale", note: "Made for the old brown Stop button. Nothing uses it; it goes once the recording bars' colour is decided." },
+  "recording-hover": { tag: "stale", note: "Goes with recording." },
+  "on-recording": { tag: "stale", note: "Goes with recording." },
 };
 
 /** Which pieces each showcase page shows, by page id. */
 export const PAGE_ITEMS: Record<string, string[]> = {
-  tiles: ["Tile", "ThemeTile", "LayoutTile", "StartPill"],
-  inputs: ["Textarea", "Select", "ScriptBox", "TangiCard", "RecordingBars", "CopyField"],
-  pickers: ["Select", "Tabs", "RadioGroup", "GrowTextarea"],
-  settings: ["SettingsGroup", "SettingsRow"],
-  menus: ["MenuPanel", "MenuRow", "MenuTitle", "FeelingsMenu", "ColonMenu", "QualityMenu", "LanguageMenu", "PersonalUse"],
-  walkthrough: ["Walkthrough"],
-  navigation: ["Rail", "AppFrame"],
+  tiles: ["PickTile"],
+  inputs: ["GrowTextarea", "ScriptBox", "CopyField"],
+  menus: ["MenuPanel", "MenuRow", "MenuTitle"],
   cards: ["Card"],
   lists: ["List", "ListRow"],
-  chips: ["Chip", "Count", "PausePill", "FeelingPill"],
+  chips: ["Chip", "Count"],
   tables: ["Table", "LogList", "FilterBar", "LevelTag"],
   board: ["Board"],
-  progress: ["Progress", "Waveform"],
+  progress: ["RecordingBars", "Waveform"],
   loading: ["Spinner", "Skeleton"],
   workbench: ["Toolbar", "Tree", "Split", "StatusBar", "Table", "LogList", "FilterBar", "CodeBlock"],
   toolbars: ["Toolbar", "StatusBar"],
@@ -91,14 +77,11 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   type: ["LtrPill"],
 };
 
-/** Inconsistencies found on Nov 17: things that disagree with each other or with GUIDELINES, by page id. */
+/** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   menus: [["Menu corners", { tag: "off", note: "The menu box has its own 20 px corners; every other surface uses a radius token (lg 16, xl 22)." }]],
-  pickers: [["Segmented corners", { tag: "off", note: "Each option has 9 px corners, which isn't a token. The control around it uses md (12)." }]],
   tree: [["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }]],
   loading: [["Skeleton corners", { tag: "off", note: "8 px, not a token." }]],
-  tooltip: [["Key cap corners", { tag: "off", note: "Keys inside a tooltip are 7 px; Keys elsewhere use md (12). One key cap." }]],
-  dialogs: [["Shadow", { tag: "off", note: "Dialogs and menus have drop shadows. You prefer flat; open on the Review tab." }]],
 };
 
 /** Whole pages that are leftovers or explorations. */

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: the audit dots are checked again against what Voice, Flags and Studio really import and use (Dec 5). No change for apps.
+
 - **`Table rowActions`** (decided Dec 5, from Tangi Flags): a row's few actions in a last column with no header; they show while the row is pointed at or focused (the row takes the hover tint) and always on touch screens. Showcase: Tools → Tables.
 - **`PickTile` / `PickTiles`** (decided Dec 5, from Tangi Flags): the Look tile frame with any picture inside. Showcase: Big choices → Picture tiles. **Migration (Flags):** use `<PickTile>` for the palette tiles instead of the hand-built `tg-pick-tile` buttons.
 - Showcase: Review no longer shows screenshot lists as blank cards; Leaf green has a picture.
