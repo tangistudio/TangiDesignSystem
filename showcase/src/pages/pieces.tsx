@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import {
   AppFrame,
   Segmented,
+  PersonalUse,
   FRIENDS,
   Copy,
   ArrowClockwise,
@@ -606,9 +607,8 @@ function RowActionExample() {
   const [pick, setPick] = useState(1);
   return (
     <Example
-      title="Rows with their own button"
-      note="A MenuRow's action sits before the Picked mark. Clicking it doesn't pick the row; Up, Down, Home and End move between rows, Enter or Space picks."
-      use="A quiet delete or edit on one row."
+      title="Something at the end of a row"
+      use="A button (delete, edit) or a mark with a tip (free for personal use), before the tick. Both quiet, same size."
     >
       <Stage>
         <MenuPanel aria-label="Pause after sentence 3" data-row-action>
@@ -618,6 +618,12 @@ function RowActionExample() {
               {pauseLabel(s)}
             </MenuRow>
           ))}
+        </MenuPanel>
+        <MenuPanel aria-label="Models">
+          <MenuTitle>Models</MenuTitle>
+          <MenuRow>Chatterbox Turbo</MenuRow>
+          <MenuRow selected action={<PersonalUse />}>OmniVoice</MenuRow>
+          <MenuRow action={<PersonalUse />}>Fish Audio S2 Pro</MenuRow>
         </MenuPanel>
       </Stage>
     </Example>
@@ -689,27 +695,24 @@ export function RichMenusPage() {
     <Page title="Menus with pictures">
       <MenuPictureSizes />
       <Example
-        title="Feelings menu"
-        note="An 18 px emoji on each row. The pick is the picker's tint and tick."
-        use="Adding or changing a feeling."
+        title="Rows with a picture"
+        use="An icon, emoji, flag or face before the words."
       >
         <Stage>
           <FeelingsMenu value={feelingId} onPick={setFeelingId} onRemove={() => setFeelingId("")} />
         </Stage>
       </Example>
       <Example
-        title="Colon menu"
-        note="Opens on a colon that starts a word, so 10:30 never opens it."
-        use="Quick inserts while typing."
+        title="Rows in groups"
+        use="Short titles split the rows into groups."
       >
         <Stage>
           <ColonMenu items={COLON} active={active} onActive={setActive} onPick={() => {}} />
         </Stage>
       </Example>
       <Example
-        title="Quality menu with models"
-        note="Each row opens the models it can use. Models free for personal use only carry a small chip."
-        use="Picking an option and, one level in, how it's made."
+        title="Two lines, three lines and a second level"
+        use="A second line says what it's for, a third adds a detail. A row can open a second menu beside it."
       >
         <div className="min-h-[480px]">
         <QualityMenu
@@ -729,8 +732,7 @@ export function RichMenusPage() {
       <SpeedExample />
       <FieldPopoverExample />
       <Example
-        title="Language menu"
-        note="Search on top and each language's own name under it."
+        title="Search on top"
         use="A long list people search."
       >
         <Stage>

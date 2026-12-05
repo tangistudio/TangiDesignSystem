@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: menu examples are named by what they're made of, not by the app's use: Rows with a picture, Rows in groups, Two lines, three lines and a second level, Something at the end of a row (a delete button and the personal-use mark side by side), Search on top. No change for apps.
+
 - Showcase trial: Menus has a Picture sizes card listing the picture in a menu row by kind (icon, emoji, flag, face one line, two lines, small picker) with a switch between now (five sizes) and suggested (three: 18, 24, 32). No change for apps until it's decided.
 
 - Showcase: examples no longer print what you picked ("Picked: Duplicate", "You picked Record"). No change for apps.
