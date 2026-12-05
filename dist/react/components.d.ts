@@ -59,7 +59,8 @@ export declare function EmptyState({ title, children, action, mascot, art, inlin
 export declare function SpeechBubble({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
 /** "mod+enter" → "⌘↵" on a Mac, "Ctrl+↵" on Windows and Linux. Pass `os` to show another computer's keys. */
 export declare function keyLabel(combo: string, os?: OS): string;
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
+/** A shortcut as soft keycaps, one per key, the same in tooltips and shortcut lists (decided Dec 5):
+ *  <Keys combo="mod+enter" /> → ⌘ ↵ on a Mac (glyphs for ⌘ ⌥ ↵), Ctrl ↵ elsewhere. */
 export declare function Keys({ combo, os, className }: {
     combo: string;
     os?: OS;

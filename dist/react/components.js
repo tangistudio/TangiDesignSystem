@@ -3,6 +3,7 @@ import { forwardRef, useEffect, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
+import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
@@ -67,9 +68,18 @@ export function keyLabel(combo, os = OS) {
     });
     return parts.join(mac ? "" : "+");
 }
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
-export function Keys({ combo, os, className }) {
-    return _jsx("kbd", { className: cx("tg-keys", className), children: keyLabel(combo, os) });
+/** A shortcut as soft keycaps, one per key, the same in tooltips and shortcut lists (decided Dec 5):
+ *  <Keys combo="mod+enter" /> → ⌘ ↵ on a Mac (glyphs for ⌘ ⌥ ↵), Ctrl ↵ elsewhere. */
+export function Keys({ combo, os = OS, className }) {
+    const mac = os === "mac";
+    const glyphs = mac ? { mod: KeyCommand, cmd: KeyCommand, alt: KeyOption, enter: KeyEnter } : { enter: KeyEnter };
+    return (_jsx("kbd", { className: cx("tg-keys", className), "aria-label": keyLabel(combo, os), children: combo
+            .toLowerCase()
+            .split("+")
+            .map((k, i) => {
+            const G = glyphs[k];
+            return (_jsx("span", { "aria-hidden": true, children: G ? _jsx(G, { size: 12, weight: "bold" }) : keyLabel(k, os) }, i));
+        }) }));
 }
 const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));
 export function Waveform({ playing = false, className }) {

@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { keyLabel } from "./components.js";
-import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
-import { OS } from "./platform.js";
+import { Keys } from "./components.js";
 
 /* Cosy, the Tangi tooltip. Timing and placement, shared by every tooltip:
    - shows after 500 ms of hovering, at once on keyboard focus; if another tip closed in the last 400 ms it shows at
@@ -21,26 +19,9 @@ let lastHidden = 0;
 const tipDelay = () => (Date.now() - lastHidden < TIP_SKIP ? 0 : TIP_DELAY);
 const markHidden = () => void (lastHidden = Date.now());
 
-const isMac = OS === "mac";
-const GLYPHS: Record<string, typeof KeyCommand> = isMac ? { mod: KeyCommand, cmd: KeyCommand, alt: KeyOption, enter: KeyEnter } : { enter: KeyEnter };
-
-/** Flat keycaps for a shortcut inside a tooltip: one cap per key, glyphs on a Mac. */
+/** A shortcut inside a tooltip: the same keycaps as everywhere (`Keys`). */
 export function TipKeys({ combo }: { combo: string }) {
-  return (
-    <kbd className="tg-tip__keys" aria-label={keyLabel(combo)}>
-      {combo
-        .toLowerCase()
-        .split("+")
-        .map((k) => {
-          const G = GLYPHS[k];
-          return (
-            <span key={k} aria-hidden>
-              {G ? <G size={12} weight="bold" /> : keyLabel(k)}
-            </span>
-          );
-        })}
-    </kbd>
-  );
+  return <Keys combo={combo} />;
 }
 
 /** The bubble itself, drawn on <body> and placed against `target` once its real size is known. */

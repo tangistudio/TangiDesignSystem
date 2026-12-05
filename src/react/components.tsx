@@ -5,6 +5,7 @@ export type IconLike = ComponentType<{ size?: number }>;
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
+import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -125,9 +126,26 @@ export function keyLabel(combo: string, os: OS = OS) {
   return parts.join(mac ? "" : "+");
 }
 
-/** A little key hint, e.g. <Keys combo="mod+enter" /> → ⌘↵ (Ctrl+↵ on Windows and Linux). */
-export function Keys({ combo, os, className }: { combo: string; os?: OS; className?: string }) {
-  return <kbd className={cx("tg-keys", className)}>{keyLabel(combo, os)}</kbd>;
+/** A shortcut as soft keycaps, one per key, the same in tooltips and shortcut lists (decided Dec 5):
+ *  <Keys combo="mod+enter" /> → ⌘ ↵ on a Mac (glyphs for ⌘ ⌥ ↵), Ctrl ↵ elsewhere. */
+export function Keys({ combo, os = OS, className }: { combo: string; os?: OS; className?: string }) {
+  const mac = os === "mac";
+  const glyphs: Record<string, typeof KeyCommand> = mac ? { mod: KeyCommand, cmd: KeyCommand, alt: KeyOption, enter: KeyEnter } : { enter: KeyEnter };
+  return (
+    <kbd className={cx("tg-keys", className)} aria-label={keyLabel(combo, os)}>
+      {combo
+        .toLowerCase()
+        .split("+")
+        .map((k, i) => {
+          const G = glyphs[k];
+          return (
+            <span key={i} aria-hidden>
+              {G ? <G size={12} weight="bold" /> : keyLabel(k, os)}
+            </span>
+          );
+        })}
+    </kbd>
+  );
 }
 
 const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));

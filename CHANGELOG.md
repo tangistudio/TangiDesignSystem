@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One keycap look** (decided Dec 5): `Keys` now draws the tooltip's soft keycaps, one rounded cap per key with ⌘ ⌥ ↵ glyphs on a Mac (was one flat box with the keys as text), so shortcut lists, Settings → Shortcuts and tooltips match. `TipKeys` is the same as `Keys`. Menu rows keep their plain faint "⌘D". Showcase: the Tooltips page's Key hints card is gone (the Shortcuts page shows them). No code change for apps: update and Voice's Settings → Shortcuts follows.
+
 - **Notices are gone** (decided Dec 5): `Notice` and `SpeechBubble` are deprecated (they still work) and the showcase's Notices page is removed; its old address opens Toasts. A heads-up or a problem is a toast (`kind: "heads-up"` or `"error"`). The speech bubble lives in Figma (Tangi Studio Landing Page → Design System to check). **Migration (Voice):** drop the "tangerine" Memory row look that uses `SpeechBubble` when that trial ends.
 
 - **`ProjectFolder`, `FolderArt`, `folderColor`, `FOLDER_COLORS`** (decided Dec 5, from Voice's Projects): a project as a folder drawing in its colour, its name, then the voices' faces and a short line; pointing at it lifts the script and a voice file out (still with reduced motion). Showcase: Cards. **Migration (Voice):** build `FolderCard` on `ProjectFolder` (keep your rename and right-click menu around it) and import `FolderArt` / `folderColor` from the package instead of `folders.tsx`.

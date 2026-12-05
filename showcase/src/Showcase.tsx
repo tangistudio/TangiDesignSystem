@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, KeysExample, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, SoundExamples, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, SoundExamples, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -204,7 +204,7 @@ const AREAS: Area[] = [
     pages: [
       { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
       { id: "dialogs", label: "Dialogs", page: Dialogs },
-      { id: "tooltip", label: "Tooltips", page: both(Tooltips, page("Key hints", KeysExample)) },
+      { id: "tooltip", label: "Tooltips", page: Tooltips },
       { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
     ],
   },

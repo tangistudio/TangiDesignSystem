@@ -498,21 +498,34 @@
     text-align: center;
     white-space: pre-line;
   }
-  /* A shortcut reads left to right even inside Farsi or Arabic. */
+  /* Keys: soft keycaps, one per key: 20 px tall, radius 7, 12 px glyphs, no lip (the tooltip's look, decided Dec 5 for
+     every shortcut). A shortcut reads left to right even inside Farsi or Arabic. */
   .tg-keys {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     direction: ltr;
     unicode-bidi: isolate;
     white-space: nowrap;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background-color: rgba(0, 0, 0, 0.05);
     font-family: var(--tangi-font-sans);
-    font-size: var(--tangi-text-tiny);
-    font-weight: 500;
-    letter-spacing: 0.025em;
+    vertical-align: middle;
   }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-keys {
+  .tg-keys > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    min-width: 20px;
+    box-sizing: border-box;
+    padding: 0 5px;
+    border-radius: 7px;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-tiny);
+    font-weight: 600;
+    line-height: 1;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-keys > span {
     background-color: rgba(255, 255, 255, 0.1);
   }
 
@@ -2765,31 +2778,6 @@
     letter-spacing: 0;
     pointer-events: none;
     animation: tg-fade-in var(--tangi-motion-base) ease;
-  }
-  /* Flat keycaps: 20 px tall, radius 7, 12 px glyphs, no lip. */
-  .tg-tip__keys {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-family: var(--tangi-font-sans);
-  }
-  .tg-tip__keys > span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 20px;
-    min-width: 20px;
-    box-sizing: border-box;
-    padding: 0 5px;
-    border-radius: 7px;
-    background-color: rgba(0, 0, 0, 0.06);
-    color: var(--tangi-ink-dull);
-    font-size: var(--tangi-text-tiny);
-    font-weight: 600;
-    line-height: 1;
-  }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-tip__keys > span {
-    background-color: rgba(255, 255, 255, 0.1);
   }
   @media (prefers-reduced-motion: reduce) {
     .tg-tip {

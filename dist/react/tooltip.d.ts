@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode } from "react";
 export declare const TIP_DELAY = 500;
-/** Flat keycaps for a shortcut inside a tooltip: one cap per key, glyphs on a Mac. */
+/** A shortcut inside a tooltip: the same keycaps as everywhere (`Keys`). */
 export declare function TipKeys({ combo }: {
     combo: string;
 }): import("react").JSX.Element;

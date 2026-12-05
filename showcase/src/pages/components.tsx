@@ -945,20 +945,3 @@ export function SoundExamples() {
   );
 }
 
-export function KeysExample() {
-  return (
-    <Example title="Key hints">
-      <div className="space-y-2 text-sm">
-        {[
-          ["Generate", "mod+enter"],
-          ["Close", "escape"],
-          ["Shortcuts", "shift+/"],
-        ].map(([l, k]) => (
-          <div key={k} className="flex max-w-52 items-center justify-between">
-            {l} <Keys combo={k} />
-          </div>
-        ))}
-      </div>
-    </Example>
-  );
-}
