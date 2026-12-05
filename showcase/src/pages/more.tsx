@@ -154,10 +154,11 @@ const Download04 = (p: { size?: number }) => <Icon icon={Download04Icon} {...p} 
 export function SettingsRowsExample() {
   const [mode, setMode] = useState<"system" | "light" | "dark">("system");
   const [sounds, setSounds] = useState(true);
+  const [clean, setClean] = useState(true);
   return (
-    <Example title="Settings rows" use="A settings screen: a label and one line of hint, the control on the right.">
-        <SettingsGroup title="Look" description="How Tangi looks on this Mac.">
-          <SettingsRow label="Mode" hint="Follow your Mac or pick one.">
+    <Example title="Settings rows" use="A settings screen: groups with a title, each row a label and one line of hint, the control on the right.">
+        <SettingsGroup title="Look">
+          <SettingsRow label="Mode" hint="Follows your Mac, light right now.">
             <Segmented
               label="Mode"
               value={mode}
@@ -169,18 +170,13 @@ export function SettingsRowsExample() {
               ]}
             />
           </SettingsRow>
-          <SettingsRow label="Ready sound" hint="A little chime when a clip is ready.">
-            <Switch checked={sounds} onChange={(e) => setSounds(e.target.checked)} aria-label="Ready sound" />
-          </SettingsRow>
-          <SettingsRow label="Microphone" hint="Used for new voices.">
-            <Picker label="Microphone" value="default" onChange={() => {}} options={[{ value: "default", label: "System default" }]} />
+          <SettingsRow label="Sound" hint="A chime when a clip is ready.">
+            <Switch checked={sounds} onChange={(e) => setSounds(e.target.checked)} aria-label="Sound" />
           </SettingsRow>
         </SettingsGroup>
-        <SettingsGroup title="Your files">
-          <SettingsRow label="Delete all my data" hint="Your voices, clips and projects, from this Mac.">
-            <Button variant="danger">
-              <Trash /> Delete…
-            </Button>
+        <SettingsGroup title="Microphone">
+          <SettingsRow label="Clean up noise and echo" hint="Turns down fans, hiss and room echo.">
+            <Switch checked={clean} onChange={(e) => setClean(e.target.checked)} aria-label="Clean up noise and echo" />
           </SettingsRow>
         </SettingsGroup>
     </Example>
