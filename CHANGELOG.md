@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: the made-up Export popover (words with Cancel and Export) is gone from the Popover card; no app has one. The card shows what apps use: one control (Speed) and pictures to pick from. No change for apps.
+
 - Showcase: Tangi Downloader and Tangi (Moosh) Planner are on hold and hidden everywhere in the showcase (Apps, toasts, shortcuts, app icons, icons in use, the home line), from one list in `showcase/src/hidden.ts`. They stay in `scripts/apps.json`, so `check`, `update` and the drift scan still reach them; remove them from that list to bring them back. No change for apps.
 
 - Menu rows with more than one line (`MenuRow` with `meta` / `about`: models, languages, Quality) have three lines at most, each one line. The tick, ⓘ and › sit beside the name only, so picking a model or showing the personal-use mark no longer pushes its last line onto a fourth line; a line too long for the menu ends in … The picture (flag, icon) sits beside the name. No code change for apps: update and the rows follow. **Check (Voice):** keep each model's and language's lines short enough to fit the menu.

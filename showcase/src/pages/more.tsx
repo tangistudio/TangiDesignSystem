@@ -122,26 +122,10 @@ export function Menus() {
       </Example>
       <Example
         title="Popover"
-        use="A few words and buttons, one control like Speed, or pictures to pick from."
+        use="One control like Speed, or pictures to pick from."
         note="One control: its name and value on top, the control under them, one action at the bottom. Its pill has no caret: it opens a control, not a list. Under something centred on its own (a big picture), the popover is centred too."
       >
         <div className="flex flex-wrap items-center gap-8">
-          <Popover label="Export" width={260} trigger={<Button>Export</Button>}>
-            {(close) => (
-              <div className="flex flex-col gap-3">
-                <div className="font-semibold">Export</div>
-                <p className="text-ink-dull m-0 text-sm">Save the clip as a file.</p>
-                <div className="flex justify-end gap-2">
-                  <Button size="sm" variant="ghost" onClick={close}>
-                    Cancel
-                  </Button>
-                  <Button size="sm" variant="primary" onClick={close}>
-                    Export
-                  </Button>
-                </div>
-              </div>
-            )}
-          </Popover>
           <ControlPopover
             label="Speed"
             value={`${speed.toFixed(2)}×`}
