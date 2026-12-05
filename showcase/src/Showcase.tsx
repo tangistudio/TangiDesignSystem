@@ -42,7 +42,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsPage, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -100,7 +100,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 );
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
-  "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus",
+  "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
   "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/notices",
 };
 
@@ -184,7 +184,6 @@ const AREAS: Area[] = [
     pages: [
       { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
       { id: "pickers", label: "Choices", page: Pickers },
-      { id: "settings", label: "Settings", page: SettingsPage },
     ],
   },
   {
@@ -225,7 +224,7 @@ const AREAS: Area[] = [
     icon: DashboardSquare01Icon,
     pages: [
       { id: "cards", label: "Cards", page: both(Cards, more(StoryCardExample)) },
-      { id: "lists", label: "Lists", page: Lists },
+      { id: "lists", label: "Lists", page: both(Lists, more(SettingsRowsExample)) },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
       { id: "board", label: "Board", page: BoardPage },
     ],
@@ -686,7 +685,7 @@ function Home() {
           <Tile to="#/messages/toasts" name="Toast" kind="Messages">
             <Toast kind="success">Freed 4.5 GB</Toast>
           </Tile>
-          <Tile to="#/inputs/settings" name="Settings row" kind="Inputs">
+          <Tile to="#/content/lists" name="Settings row" kind="Content">
             <div className="bg-app-box flex w-64 items-center gap-3 rounded-2xl px-4 py-3">
               <div className="flex-1">
                 <div className="text-sm font-medium">Ready sound</div>

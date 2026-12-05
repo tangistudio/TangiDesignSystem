@@ -112,8 +112,8 @@ const P: Record<string, Peek> = {
       </div>
     ),
   },
-  SettingsGroup: { to: "#/inputs/settings", preview: settingsRow },
-  SettingsRow: { to: "#/inputs/settings", preview: settingsRow },
+  SettingsGroup: { to: "#/content/lists", preview: settingsRow },
+  SettingsRow: { to: "#/content/lists", preview: settingsRow },
   Tabs: { to: "#/inputs/pickers", preview: tabs },
   RadioGroup: {
     to: "#/inputs/pickers",

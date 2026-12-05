@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: Settings rows (`SettingsGroup`, `SettingsRow`) moved onto the Lists page; the separate Settings page is gone (its old address opens Lists). No change for apps.
+
 - Showcase: Choices only shows what apps use: the Tabs and Radio group examples are gone (the components stay in the package until an app needs them). No change for apps.
 
 - `Segmented` options take a `count` ("Mine 4"). `Tabs variant="pill"` is deprecated: it's a segmented control; use `Segmented` with `count`. Showcase: the segmented card shows one plain example with icons and one with a label and a count.

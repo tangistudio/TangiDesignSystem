@@ -82,9 +82,9 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     ),
   },
   {
-    href: "#/inputs/settings",
-    label: "Settings",
-    kind: "Inputs",
+    href: "#/content/lists",
+    label: "Settings rows",
+    kind: "Content",
     classes: ["settings"],
     preview: (
       <div className="bg-app-box flex w-56 items-center gap-3 rounded-2xl px-4 py-3">

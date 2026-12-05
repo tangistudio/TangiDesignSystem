@@ -150,12 +150,12 @@ const Download04 = (p: { size?: number }) => <Icon icon={Download04Icon} {...p} 
 
 // ---------- Settings, tabs, radios, growing text ----------
 
-export function SettingsPage() {
+/** Settings rows: a titled group, each row a label and hint on the left, the control on the right. Lives with the lists. */
+export function SettingsRowsExample() {
   const [mode, setMode] = useState<"system" | "light" | "dark">("system");
   const [sounds, setSounds] = useState(true);
   return (
-    <Page title="Settings">
-      <Example>
+    <Example title="Settings rows" use="A settings screen: a label and one line of hint, the control on the right.">
         <SettingsGroup title="Look" description="How Tangi looks on this Mac.">
           <SettingsRow label="Mode" hint="Follow your Mac or pick one.">
             <Segmented
@@ -183,8 +183,7 @@ export function SettingsPage() {
             </Button>
           </SettingsRow>
         </SettingsGroup>
-      </Example>
-    </Page>
+    </Example>
   );
 }
 
