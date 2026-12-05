@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Avatar, FRIENDS, voiceCover, Switch, Tangi, TangiHop, VoiceBars, WarningCircle, type VoiceLink } from "@tangi/design/react";
+import { Avatar, FRIENDS, Play, Segmented, Stop, voiceCover, Tangi, TangiHop, VoiceBars, type VoiceLink } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 
 
@@ -67,35 +67,52 @@ export function Mascot() {
 const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f6eadf"/><circle cx="32" cy="26" r="11" fill="#b49886"/><rect x="14" y="40" width="36" height="24" rx="12" fill="#b49886"/></svg>')}`;
 
 /** The Avatar component's kinds, shown on Content → Lists. */
-export function AvatarKinds() {
-  const [playing, setPlaying] = useState(true);
-  const pear = FRIENDS.find((f) => f.id === "berry")!.url;
-  const COVER = voiceCover("serena", 4);
+type PlayLook = "now" | "badge" | "ring";
+const PLAY_LOOKS: { value: PlayLook; label: string }[] = [
+  { value: "now", label: "Now" },
+  { value: "badge", label: "Suggested: a play badge" },
+  { value: "ring", label: "A ring" },
+];
+
+/** Trial (Dec 5): a list of clips you played, each led by its voice's picture, which plays and stops it. One look for
+ *  photos, AI covers and fruit friends alike: switch between Voice's look now and the suggestions. */
+export function PlayedVoices() {
+  const [look, setLook] = useState<PlayLook>("badge");
+  const [on, setOn] = useState<string | undefined>("b");
+  useEffect(() => {
+    document.documentElement.dataset.avatarPlay = look;
+    return () => void delete document.documentElement.dataset.avatarPlay;
+  }, [look]);
+  const friend = (id: string) => FRIENDS.find((f) => f.id === id)!.url;
+  const rows = [
+    { id: "a", name: "Serena", kind: "cover", src: voiceCover("serena", 4), text: "Welcome back to the show.", when: "2 min ago" },
+    { id: "b", name: "Tangi", kind: "fruit", src: friend("tangi"), text: "Here's a little story about two tangerines.", when: "1 hour ago" },
+    { id: "c", name: "Sepi", kind: "photo", src: PHOTO, text: "Thanks for listening, see you next week.", when: "Yesterday" },
+    { id: "d", name: "Berry", kind: "fruit", src: friend("berry"), text: "Let's get into it.", when: "Monday" },
+  ] as const;
   return (
-    <Example title="Avatar" note="A voice's picture: an AI cover, a photo, a fruit friend or an orb. Playing adds the glow.">
-      <div className="flex flex-wrap items-center gap-8 text-sm">
-        {(
-          [
-            ["cover", COVER, "AI cover"],
-            ["photo", PHOTO, "Photo"],
-            ["fruit", pear, "Fruit friend"],
-          ] as const
-        ).map(([kind, src, label]) => (
-          <span key={kind} className="flex items-center gap-3">
-            <Avatar src={src} kind={kind} size={48} playing={playing} />
-            {label}
-          </span>
-        ))}
-        <span className="flex items-center gap-3" data-orbs>
-          {[20, 140, 220, 300].map((hue) => (
-            <Avatar key={hue} kind="orb" hue={hue} size={48} playing={playing} />
-          ))}
-          <Avatar kind="orb" hue={60} size={48} muted badge={<WarningCircle size={18} style={{ color: "var(--tangi-status-error)" }} />} />
-          Orbs (the last one muted, with a badge)
-        </span>
-        <label className="text-ink-dull flex items-center gap-2">
-          <Switch checked={playing} onChange={(e) => setPlaying(e.target.checked)} /> Playing
-        </label>
+    <Example title="Voices you played" use="A list of clips. The voice's picture plays and stops it. Point at a picture, then try each look.">
+      <div className="mb-5 w-fit">
+        <Segmented<PlayLook> label="Playing look" value={look} onChange={setLook} options={PLAY_LOOKS} />
+      </div>
+      <div className="ds-played flex flex-col gap-1">
+        {rows.map((r) => {
+          const playing = on === r.id;
+          return (
+            <div key={r.id} className="ds-played__row" data-on={playing || undefined}>
+              <button type="button" className="ds-played__pic" aria-label={playing ? `Stop ${r.name}` : `Play ${r.name}`} title={playing ? "Stop" : "Play"} onClick={() => setOn(playing ? undefined : r.id)}>
+                <Avatar src={r.src} kind={r.kind} size={44} playing={playing} />
+                <span className="ds-played__mark">{playing ? <Stop weight="fill" size={12} /> : <Play weight="fill" size={12} />}</span>
+              </button>
+              <div className="min-w-0 flex-1">
+                <p className="m-0 truncate text-base">{r.text}</p>
+                <p className="text-ink-faint m-0 mt-0.5 truncate text-sm">
+                  <span className="text-ink-dull font-medium">{r.name}</span> · {r.when}
+                </p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Example>
   );

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Orbs are gone (decided Dec 5): a voice with no picture shows Tangi. `Avatar kind="orb"` is deprecated and now draws Tangi's picture, so apps lose the blob shapes as soon as they update. **Migration (Voice):** stop making orbs: a voice without a picture gets Tangi (`friendSrc("tangi")`, already the default for new voices), and drop the orb choice from the picture picker. Showcase: the Avatar card on Lists is now "Voices you played", a list of clips with a trial switch for how a picture plays (Voice's look now, a play badge, a ring), the same for photos, covers and fruit friends.
+
 - Showcase: Cards shows one Card (Panel and Feature card looked the same once cards went flat). `Panel` and `Card` both still work. No change for apps.
 
 - `StoryCard` is now `TangiCard`: a card with Tangi (or any art) on its top edge, named for what it is rather than one use. `StoryCard` still works as a deprecated alias. **Migration:** rename `StoryCard` to `TangiCard`. Showcase: Cards shows one empty state (was four), and the page header moved to Navigation, next to the app frame.

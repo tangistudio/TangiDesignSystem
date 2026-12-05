@@ -70,7 +70,7 @@ import {
 import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
-import { AvatarKinds } from "./mascot";
+import { PlayedVoices } from "./mascot";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
@@ -615,7 +615,7 @@ export function Lists() {
         </Panel>
       </Example>
       <ScriptLinesExample />
-      <AvatarKinds />
+      <PlayedVoices />
     </Page>
   );
 }

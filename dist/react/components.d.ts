@@ -90,14 +90,16 @@ export type AvatarProps = AvatarCommon & ({
     kind?: "cover" | "photo" | "fruit";
     src: string;
     hue?: never;
-} | {
+}
+/** @deprecated Orbs are gone (Dec 5): a voice with no picture shows Tangi. Use `kind="fruit"` with Tangi's picture. */
+ | {
     kind: "orb";
     hue: number;
     src?: string;
 });
-/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring),
- *  "fruit" (a fruit friend, not cropped) or "orb" (no picture: a soft blob drawn from `hue`, which also picks one of six
- *  shapes; with a `src` it shows that as a photo). `playing` adds a soft accent glow; `muted` greys it out; `badge` sits
- *  on its top-right edge. */
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
+ *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
+ *  still works and draws Tangi too. `playing` adds a soft accent glow; `muted` greys it out; `badge` sits on its
+ *  top-right edge. */
 export declare function Avatar(props: AvatarProps): import("react").JSX.Element;
 export {};

@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { forwardRef, useEffect, useId, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
+import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
@@ -84,43 +85,17 @@ export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, 
     }, [armed]);
     return (_jsx(Button, { size: "sm", variant: armed ? "danger" : "ghost", title: title, "aria-label": title, onClick: () => (armed ? (setArmed(false), onConfirm()) : setArmed(true)), className: className, children: armed ? sure : children }));
 }
-/** The six blob shapes an orb can take (Tangi Voice's voices): lobes, how deep they go, where they start. */
-const ORB_SHAPES = [
-    { lobes: 6, amp: 0.1, phase: 0 }, // flower
-    { lobes: 5, amp: 0.13, phase: 0.6 }, // cloud
-    { lobes: 8, amp: 0.07, phase: 0.2 }, // scalloped
-    { lobes: 7, amp: 0.12, phase: 1 }, // petal
-    { lobes: 4, amp: 0.14, phase: 0.4 }, // soft clover
-    { lobes: 9, amp: 0.06, phase: 0 }, // sun
-];
-const orbPaths = new Map();
-function orbPath(i) {
-    const hit = orbPaths.get(i);
-    if (hit)
-        return hit;
-    const { lobes, amp, phase } = ORB_SHAPES[i % ORB_SHAPES.length];
-    const pts = Array.from({ length: 96 }, (_, k) => {
-        const a = (k / 96) * Math.PI * 2;
-        const r = 44 * (1 - amp) + 44 * amp * Math.cos(lobes * a + phase);
-        return `${(50 + Math.cos(a) * r).toFixed(2)} ${(50 + Math.sin(a) * r).toFixed(2)}`;
-    });
-    const d = `M${pts.join("L")}Z`;
-    orbPaths.set(i, d);
-    return d;
-}
-/** A soft blob tinted by `hue`; the hue also picks one of six shapes. */
-function Orb({ hue, size, playing, muted, className }) {
-    const id = `tg-orb${useId().replace(/:/g, "")}`;
-    const shape = Math.abs(Math.round(hue / 20)) % ORB_SHAPES.length;
-    return (_jsxs("svg", { width: size, height: size, viewBox: "0 0 100 100", "aria-hidden": true, "data-playing": playing || undefined, "data-muted": muted || undefined, className: cx("tg-avatar tg-avatar--orb", className), children: [_jsx("defs", { children: _jsxs("radialGradient", { id: id, cx: "32%", cy: "26%", r: "80%", children: [_jsx("stop", { offset: "0", stopColor: `hsl(${hue} 95% 78%)` }), _jsx("stop", { offset: "0.6", stopColor: `hsl(${hue} 85% 58%)` }), _jsx("stop", { offset: "1", stopColor: `hsl(${hue} 75% 42%)` })] }) }), _jsx("path", { d: orbPath(shape), fill: `url(#${id})`, stroke: `hsl(${hue} 70% 34%)`, strokeWidth: "2.5", strokeLinejoin: "round" }), _jsx("ellipse", { cx: "36", cy: "32", rx: "11", ry: "6", fill: "#fff", opacity: "0.45", transform: "rotate(-30 36 32)" })] }));
-}
-/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring),
- *  "fruit" (a fruit friend, not cropped) or "orb" (no picture: a soft blob drawn from `hue`, which also picks one of six
- *  shapes; with a `src` it shows that as a photo). `playing` adds a soft accent glow; `muted` greys it out; `badge` sits
- *  on its top-right edge. */
+/** The picture a voice with no picture of its own shows: Tangi. */
+const TANGI_PICTURE = FRIENDS.find((f) => f.id === "tangi").url;
+/** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
+ *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
+ *  still works and draws Tangi too. `playing` adds a soft accent glow; `muted` greys it out; `badge` sits on its
+ *  top-right edge. */
 export function Avatar(props) {
-    const { size = 32, kind = "photo", playing, muted, badge, alt = "", className } = props;
-    const pic = kind === "orb" && !props.src ? (_jsx(Orb, { hue: props.hue ?? 0, size: size, playing: playing, muted: muted, className: badge == null ? className : undefined })) : (_jsx("img", { src: props.src, alt: alt, width: size, height: size, draggable: false, "data-playing": playing || undefined, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind === "orb" ? "photo" : kind}`, badge == null && className) }));
+    const { size = 32, playing, muted, badge, alt = "", className } = props;
+    const noPicture = props.kind === "orb" && !props.src;
+    const kind = noPicture ? "fruit" : props.kind === "orb" ? "photo" : (props.kind ?? "photo");
+    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-playing": playing || undefined, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && className) }));
     if (badge == null)
         return pic;
     return (_jsxs("span", { className: cx("tg-avatar-wrap", className), children: [pic, _jsx("span", { className: "tg-avatar__badge", children: badge })] }));

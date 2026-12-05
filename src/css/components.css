@@ -2646,7 +2646,8 @@
   }
 
   /* Avatar: a voice's picture in a circle. AI covers have no outline; uploaded photos keep a thin 10% ring; fruit
-     friends aren't cropped. Playing: covers and fruit glow softly in the accent, photos get a soft accent ring. */
+     friends (and Tangi, for a voice with no picture) aren't cropped. Playing: covers and fruit glow softly in the
+     accent, photos get a soft accent ring. */
   .tg-avatar {
     display: block;
     flex-shrink: 0;
@@ -2661,12 +2662,8 @@
     border-radius: 0;
     object-fit: contain;
   }
-  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit, .tg-avatar--orb)[data-playing] {
+  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit)[data-playing] {
     filter: drop-shadow(0 0 6px var(--tangi-accent));
-  }
-  /* Orb: a soft blob drawn from a hue, not cropped. */
-  .tg-avatar--orb {
-    border-radius: 0;
   }
   /* Muted: a broken voice (a silent recording), grey and faded wherever it shows. */
   .tg-avatar[data-muted] {
