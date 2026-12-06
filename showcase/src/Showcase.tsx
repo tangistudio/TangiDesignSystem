@@ -42,7 +42,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DensityPage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -183,7 +183,7 @@ const AREAS: Area[] = [
     blurb: "Text fields, choices and settings.",
     icon: InputTextIcon,
     pages: [
-      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
+      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample, DropZoneExample)) },
       { id: "pickers", label: "Choices", page: Pickers },
     ],
   },

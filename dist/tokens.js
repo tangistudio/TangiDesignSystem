@@ -13,9 +13,6 @@ export const tokens = {
       "splash-juice": "#fec396",
       "on-accent": "#2a160b",
       "on-pick": "#ffffff",
-      "recording": "#722f00",
-      "recording-hover": "#8a3b08",
-      "on-recording": "#fff7eb",
       "ink": "#2b211a",
       "ink-dull": "#534a42",
       "ink-faint": "#7c6f65",
@@ -125,9 +122,6 @@ export const tokens = {
       "splash-juice": "#fec396",
       "on-accent": "#2a160b",
       "on-pick": "#2a160b",
-      "recording": "#722f00",
-      "recording-hover": "#8a3b08",
-      "on-recording": "#fff7eb",
       "ink": "#f2efec",
       "ink-dull": "#c7c2bd",
       "ink-faint": "#96908c",
@@ -278,21 +272,6 @@ export const tokens = {
       "group": "Accent",
       "kind": "core",
       "use": "The tick on Picked, checkboxes and option checks: white in light, dark brown in dark."
-    },
-    "recording": {
-      "group": "Buttons",
-      "kind": "core",
-      "use": "The Stop / recording button only."
-    },
-    "recording-hover": {
-      "group": "Buttons",
-      "kind": "core",
-      "use": "Recording button hover."
-    },
-    "on-recording": {
-      "group": "Buttons",
-      "kind": "core",
-      "use": "Text on Stop recording: always cream."
     },
     "ink": {
       "group": "Text",
@@ -1037,8 +1016,8 @@ export const tokens = {
     }
   },
   "brand": {
-    "tangerine": "#ff7c21",
-    "tangerine-light": "#fe9d41",
+    "tangerine": "#fa8007",
+    "tangerine-light": "#fa8007",
     "leaf": "#a5d07d",
     "leaf-dark": "#719450",
     "mascot-ink": "#722f00",
@@ -1047,8 +1026,8 @@ export const tokens = {
     "burnt": "#8a3707"
   },
   "brandMeta": {
-    "tangerine": "Mascot body (big tangerine). Illustration only.",
-    "tangerine-light": "Mascot body (small tangerine) and voice bars.",
+    "tangerine": "Tangi's orange (its body) and the recording bars: the one tangerine colour (decided Dec 5). Illustration only.",
+    "tangerine-light": "Old name, now the same as tangerine (decided Dec 5: one tangerine colour). Use tangerine.",
     "leaf": "Mascot leaf.",
     "leaf-dark": "Mascot leaf veins.",
     "mascot-ink": "Mascot eyes and mouth.",
@@ -1574,12 +1553,6 @@ export const tokens = {
       },
       {
         "theme": "light",
-        "text": "on-recording",
-        "on": "recording",
-        "ratio": 9.31
-      },
-      {
-        "theme": "light",
         "text": "card-ink",
         "on": "app-box",
         "ratio": 14.68
@@ -1709,12 +1682,6 @@ export const tokens = {
         "text": "on-accent",
         "on": "accent",
         "ratio": 7.97
-      },
-      {
-        "theme": "dark",
-        "text": "on-recording",
-        "on": "recording",
-        "ratio": 9.31
       },
       {
         "theme": "dark",

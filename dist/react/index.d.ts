@@ -26,3 +26,4 @@ export { Tangi, TangiHop, TangiRig, TANGI_SIZE, type Rig, type Pose } from "./ma
 export { VoiceBars, type VoiceLink, type VoiceFrame } from "./mascot/VoiceBars.js";
 export { TANGI_SVG, TANGI_COLORS } from "./mascot/tangiArt.js";
 export * from "./folder.js";
+export * from "./drop.js";

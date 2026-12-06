@@ -51,11 +51,7 @@ export const COMPONENTS: Record<string, Finding> = {
 };
 
 /** Colour tokens, by name. */
-export const TOKENS: Record<string, Finding> = {
-  recording: { tag: "stale", note: "Made for the old brown Stop button. Nothing uses it; it goes once the recording bars' colour is decided." },
-  "recording-hover": { tag: "stale", note: "Goes with recording." },
-  "on-recording": { tag: "stale", note: "Goes with recording." },
-};
+export const TOKENS: Record<string, Finding> = {};
 
 /** Which pieces each showcase page shows, by page id. */
 export const PAGE_ITEMS: Record<string, string[]> = {

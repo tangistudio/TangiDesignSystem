@@ -6,8 +6,8 @@
 .tangi-theme,
 [data-theme="light"] {
   color-scheme: light;
-  --tangi-tangerine: #ff7c21;
-  --tangi-tangerine-light: #fe9d41;
+  --tangi-tangerine: #fa8007;
+  --tangi-tangerine-light: #fa8007;
   --tangi-leaf: #a5d07d;
   --tangi-leaf-dark: #719450;
   --tangi-mascot-ink: #722f00;
@@ -202,9 +202,6 @@
   --tangi-splash-juice: #fec396;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #ffffff;
-  --tangi-recording: #722f00;
-  --tangi-recording-hover: #8a3b08;
-  --tangi-on-recording: #fff7eb;
   --tangi-ink: #2b211a;
   --tangi-ink-dull: #534a42;
   --tangi-ink-faint: #7c6f65;
@@ -323,9 +320,6 @@
   --tangi-splash-juice: #fec396;
   --tangi-on-accent: #2a160b;
   --tangi-on-pick: #2a160b;
-  --tangi-recording: #722f00;
-  --tangi-recording-hover: #8a3b08;
-  --tangi-on-recording: #fff7eb;
   --tangi-ink: #f2efec;
   --tangi-ink-dull: #c7c2bd;
   --tangi-ink-faint: #96908c;

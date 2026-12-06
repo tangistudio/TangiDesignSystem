@@ -4,6 +4,11 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One focus ring** (decided Dec 5): a 2 px `accent` outline with a 2 px gap on everything focusable (buttons, pills, tiles, switches, option checks, radios, sliders, field pickers, the rail and the app frame's tabs, menu row buttons). The 2 px ring with no gap, the inner ring, the soft glow on `Select` and the faint ring on sliders are gone. Rows inside a list (menu, table, tree) show keyboard focus with the row tint. No code change for apps: drop any focus styles of your own.
+- **`useFileDrop` + `DropOverlay`** (decided Dec 5, from Voice): the whole window as a drop zone while a file that fits is dragged over. Showcase: Text fields → Drop zone over the window. **Migration (Voice):** import both from `@tangi/design/react` and delete `src/app/fileDrop.tsx`.
+- **One tangerine colour** (decided Dec 5): `tangerine` is Tangi's own orange (#FA8007, was #FF7C21) and the recording bars use it (`RecordingBars`, `VoiceBars`; were #FE9D41 and #FFA043). `tangerine-light` is now the same colour, kept so nothing breaks.
+- **Removed: `recording`, `recording-hover`, `on-recording`** (the old brown Stop button's colours; nothing used them). **Migration (Voice):** delete `.recording-button` in `tangi.css` and the three recording swatches on the design page.
+
 - **Every text box looks like the script box** (decided Dec 5): `Input`, `Textarea`, `GrowTextarea` and `Picker variant="field"` lose their resting line on the page (they keep the soft line on white surfaces: cards, dialogs, popovers, `bg-app-box`, `tg-on-box`), share the script box's hover (accent 16%) and typing (28%) line, no longer turn cream while typing, and have no resize handle. Multi-line boxes have 24 px corners (was 12). The showcase's note-corner trial is gone. No code change for apps.
 
 - Showcase: the audit dots are checked again against what Voice, Flags and Studio really import and use (Dec 5). No change for apps.

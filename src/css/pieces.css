@@ -21,7 +21,8 @@
     outline: none;
   }
   .tg-pick-tile:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-pick-tile[aria-checked="true"] {
     color: var(--tangi-ink);
@@ -133,7 +134,7 @@
     justify-content: center;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tg-theme-strong);
-    color: var(--tg-theme-tick, var(--tangi-on-recording));
+    color: var(--tg-theme-tick, var(--tangi-on-accent-bright));
   }
   .tg-theme-tile__strong > svg {
     height: 80%;
@@ -199,7 +200,8 @@
     color: var(--tangi-ink);
   }
   .tg-rail__item:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-rail__pill {
     display: flex;
@@ -227,7 +229,8 @@
     transition: background-color var(--tangi-motion-base) ease, color var(--tangi-motion-base) ease;
   }
   .tg-rail__button:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-rail__button:hover {
     color: var(--tangi-ink);
@@ -348,8 +351,9 @@
     -webkit-tap-highlight-color: transparent;
   }
   .tg-app-frame :is(.tg-app-frame__logo, .tg-app-frame__tab, .tg-app-frame__dock-item, .tg-app-frame__mini-item, .tg-app-frame__floatie-button, .tg-app-frame__floatie-item):focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
+    box-shadow: none;
   }
   .tg-app-frame__icon {
     position: relative;
@@ -834,7 +838,8 @@
     background-image: linear-gradient(var(--tangi-app-hover), var(--tangi-app-hover));
   }
   .tg-start-pill:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-start-pill[aria-checked="true"],
   .tg-start-pill[aria-pressed="true"] {
@@ -883,6 +888,56 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+  }
+
+  /* ---------- Drop zone over the window (DropOverlay) ---------- */
+  .tg-drop {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--tangi-app) 50%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--tangi-ink);
+    text-align: center;
+    pointer-events: none;
+    animation: tg-fade-in 200ms ease both;
+  }
+  .tg-drop[data-leaving] {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .tg-drop__frame {
+    position: absolute;
+    inset: 16px;
+    border: 2px dashed var(--tangi-accent);
+    border-radius: var(--tangi-radius-card);
+  }
+  .tg-drop__icon {
+    color: var(--tangi-accent);
+  }
+  .tg-drop__title {
+    margin: 16px 0 0;
+    font-size: var(--tangi-text-4xl);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.11;
+  }
+  .tg-drop__what {
+    margin: 4px 0 0;
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-lg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-drop,
+    .tg-drop[data-leaving] {
+      animation: none;
+      transition: none;
+    }
   }
 
   /* ---------- Project folder: the folder drawing, the name and one line with faces and a short line ---------- */
@@ -935,7 +990,8 @@
     outline: none;
   }
   .tg-project-folder:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-project-folder__art {
     width: 100%;
@@ -1065,7 +1121,7 @@
     width: 20px;
     height: var(--tg-bar-h, 30px);
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-tangerine-light);
+    background-color: var(--tangi-tangerine);
     transition: height var(--tangi-motion-fast) linear;
   }
   .tg-rec__bars[data-idle] .tg-rec__bar {
@@ -1404,7 +1460,8 @@
     color: var(--tangi-ink);
   }
   .tg-menu__action-button:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   /* Its icon fills when the button itself is pointed at, not the whole row. */
   .tg-menu__item .tg-menu__action .tg-menu__action-button:not(:hover):not(:focus-visible) .tg-icon-fill.tg-icon-fill {

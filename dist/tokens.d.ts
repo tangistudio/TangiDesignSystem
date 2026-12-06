@@ -12,9 +12,6 @@ export declare const tokens: {
       "splash-juice": string;
       "on-accent": string;
       "on-pick": string;
-      "recording": string;
-      "recording-hover": string;
-      "on-recording": string;
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
@@ -124,9 +121,6 @@ export declare const tokens: {
       "splash-juice": string;
       "on-accent": string;
       "on-pick": string;
-      "recording": string;
-      "recording-hover": string;
-      "on-recording": string;
       "ink": string;
       "ink-dull": string;
       "ink-faint": string;
@@ -274,21 +268,6 @@ export declare const tokens: {
       "use": string;
     };
     "on-pick": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
-    "recording": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
-    "recording-hover": {
-      "group": string;
-      "kind": string;
-      "use": string;
-    };
-    "on-recording": {
       "group": string;
       "kind": string;
       "use": string;

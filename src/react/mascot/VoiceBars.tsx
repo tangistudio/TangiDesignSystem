@@ -31,7 +31,8 @@ const HERO_MAX = 76;
 const MIN_BAR = W * 0.62;
 const ROUND = W * 0.95;
 
-const BAR = "#FFA043";
+/** The bars are Tangi's own orange (decided Dec 5: one tangerine colour). */
+const BAR = "var(--tangi-tangerine, #fa8007)";
 
 const T_CROUCH = 0.14;
 const T_AIR = 0.6;

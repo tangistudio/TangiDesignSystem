@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowClockwise,
   Button,
@@ -6,6 +6,8 @@ import {
   ContextMenu,
   ControlPopover,
   Copy,
+  DropOverlay,
+  useFileDrop,
   Dot,
   FilterBar,
   Folder,
@@ -201,6 +203,27 @@ export function SettingsRowsExample() {
             <Switch checked={clean} onChange={(e) => setClean(e.target.checked)} aria-label="Clean up noise and echo" />
           </SettingsRow>
         </SettingsGroup>
+    </Example>
+  );
+}
+
+/** The window as a drop zone: drag a picture onto this page, or show it for a moment. */
+export function DropZoneExample() {
+  const [got, setGot] = useState<string>();
+  const [peek, setPeek] = useState(false);
+  const dragging = useFileDrop({ fits: (t) => t.startsWith("image/"), onFile: (f) => setGot(f.name) });
+  useEffect(() => {
+    if (!peek) return;
+    const t = setTimeout(() => setPeek(false), 1800);
+    return () => clearTimeout(t);
+  }, [peek]);
+  return (
+    <Example title="Drop zone over the window" use="Dropping a file anywhere: a document on Projects, a photo for a voice's picture. Drag a picture onto this page.">
+      <div className="flex flex-wrap items-center gap-4">
+        <Button onClick={() => setPeek(true)}>Show it</Button>
+        <span className="text-ink-dull text-sm">{got ? `Dropped ${got}` : "Files that don't fit get the not-allowed cursor and no cover."}</span>
+      </div>
+      <DropOverlay show={dragging || peek} what="A photo for the voice's picture." />
     </Example>
   );
 }

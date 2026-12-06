@@ -362,8 +362,6 @@
   --tangi-ink: #1f1d1b;
   --tangi-ink-dull: #5a5650;
   --tangi-ink-faint: #716d67;
-  --tangi-recording: #2c2c30;
-  --tangi-recording-hover: #3a3a3f;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
@@ -411,8 +409,6 @@
   --tangi-ink: #1d1d1f;
   --tangi-ink-dull: #55555c;
   --tangi-ink-faint: #6b6b72;
-  --tangi-recording: #2c2c30;
-  --tangi-recording-hover: #3a3a3f;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
@@ -460,8 +456,6 @@
   --tangi-ink: #211d18;
   --tangi-ink-dull: #5c554c;
   --tangi-ink-faint: #746c62;
-  --tangi-recording: #2c2c30;
-  --tangi-recording-hover: #3a3a3f;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
@@ -864,8 +858,6 @@
   --tangi-ink: #f5f2ee;
   --tangi-ink-dull: #cbc5be;
   --tangi-ink-faint: #9a938b;
-  --tangi-recording: #722f00;
-  --tangi-recording-hover: #8a3b08;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
@@ -914,8 +906,6 @@
   --tangi-ink: #f2f2f5;
   --tangi-ink-dull: #c4c4cb;
   --tangi-ink-faint: #909097;
-  --tangi-recording: #722f00;
-  --tangi-recording-hover: #8a3b08;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
@@ -964,8 +954,6 @@
   --tangi-ink: #f7f2ec;
   --tangi-ink-dull: #cfc6bc;
   --tangi-ink-faint: #9e948a;
-  --tangi-recording: #722f00;
-  --tangi-recording-hover: #8a3b08;
   --tangi-splash: var(--tangi-accent-bright);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);

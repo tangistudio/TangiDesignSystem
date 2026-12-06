@@ -761,8 +761,8 @@
     background: var(--tangi-accent);
   }
   .tg-slider:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--tangi-accent) 40%, transparent);
-    outline-offset: 4px;
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
     border-radius: 4px;
   }
 
@@ -882,7 +882,8 @@
     background-color: var(--tangi-app-selected);
   }
   .tg-option-check:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-option-check__box {
     display: flex;
@@ -1230,7 +1231,8 @@
     color: var(--tangi-ink);
   }
   .tg-tabs__tab:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
     border-radius: var(--tangi-radius-pill);
   }
   .tg-tabs__count {
@@ -1271,7 +1273,8 @@
     background-color: var(--tangi-app-hover);
   }
   .tg-radio:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-radio:disabled {
     opacity: 0.45;
@@ -1399,8 +1402,9 @@
   .tg-tree__row[aria-selected="true"] {
     background-color: var(--tangi-app-selected);
   }
+  /* Rows inside a list show keyboard focus with the row tint, like menu rows (a ring outside them would be cut off). */
   .tg-tree__row:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--tangi-accent);
+    background-color: var(--tangi-app-hover);
   }
   .tg-tree__row[data-folder] {
     font-weight: 600;
@@ -1642,7 +1646,7 @@
     background-color: var(--tangi-app-selected);
   }
   .tg-table tbody tr:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--tangi-accent);
+    background-color: var(--tangi-app-hover);
   }
   .tg-table__empty {
     height: 80px;
@@ -1948,7 +1952,8 @@
     border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
   }
   .tg-picker--field:focus-visible {
-    box-shadow: 0 0 0 2px var(--tangi-accent);
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-picker--field:disabled {
     color: var(--tangi-ink-dull);
@@ -2216,6 +2221,7 @@
   }
   .tg-switch:focus-visible {
     outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-switch {
     appearance: none;
@@ -2424,8 +2430,11 @@
     outline: none;
   }
   .tg-select:focus {
-    border-color: var(--tangi-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tangi-accent) 20%, transparent);
+    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
+  }
+  .tg-select:focus-visible {
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-select--inline {
     width: auto;
