@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **A pill that starts with a face has even room around it** (decided Dec 5): a button or picker whose first thing is an avatar (`tg-picker__avatar`, `Avatar`) gets left padding equal to the room above and below it (5 px large, 4 px medium, 3 px small) instead of 10 to 12 px. Flags and icons don't change. No code change for apps; remove any padding of your own on Voice's small voice picker.
+
 - **Showcase: the chip picker and the Speed popover are off** (decided Dec 5): only Voice's Speak "Compact row" design option uses them, which isn't picked yet. `Picker prefix` and `ControlPopover` still work. No code change for apps.
 
 - **One picker pill** (decided Dec 5): since "All outline", `variant="outline"` and the default secondary pill look the same, so the showcase shows one "A pill" look and `outline` is deprecated on `Button` and `Picker` (it still works). **Migration:** drop `variant="outline"` from buttons and pickers when you next touch them; nothing changes on screen.
