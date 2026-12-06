@@ -195,15 +195,20 @@ const lum = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/** Illustration colours by where they're used. Colours that only build the gradients aren't shown flat: the
- *  gradients show them (tokens keep them for voiceCover). */
-const ART_USES: [string, string[]][] = [
-  ["Making a voice", ["art-tangerine-sparkle", "art-tangerine-juice", "art-ripe-cream", "art-washes-ink"]],
-  [
-    "Folders",
-    ["art-pastels-coral", "art-pastels-peach", "art-pastels-apricot", "art-pastels-marigold", "art-pastels-butter", "art-pastels-pistachio", "art-folders-paper", "art-folders-shadow", "art-folders-script-ink", "art-folders-script-line", "art-folders-play", "art-folders-bars"],
-  ],
+/** Illustration colours by where they're used, each with the short name shown inside its box. Colours that only
+ *  build the gradients aren't shown flat: the gradients show them (tokens keep them for voiceCover). */
+const ART_USES: [string, [string, string][]][] = [
+  ["Voice setup", [["art-tangerine-sparkle", "sparkle"], ["art-tangerine-juice", "juice"], ["art-ripe-cream", "cream"], ["art-washes-ink", "ink"]]],
+  ["Folders", [["art-pastels-coral", "coral"], ["art-pastels-peach", "peach"], ["art-pastels-apricot", "apricot"], ["art-pastels-marigold", "marigold"], ["art-pastels-butter", "butter"], ["art-pastels-pistachio", "pistachio"]]],
+  ["Folder art", [["art-folders-paper", "paper"], ["art-folders-shadow", "shadow"], ["art-folders-script-ink", "words"], ["art-folders-script-line", "lines"], ["art-folders-play", "play"], ["art-folders-bars", "bars"]]],
 ];
+/** What each row is, on hover of its name. */
+const ART_ABOUT: Record<string, string> = {
+  "Voice setup": "Confetti and the dark title when a voice is ready",
+  Folders: "A project folder's colour",
+  "Folder art": "The script and voice file inside a folder",
+  "AI voices": "AI voice pictures",
+};
 
 /** A gradient tile, the same shape as a colour swatch. Hover shows its name and the copy icon; click copies the name. */
 function CopyGradient({ name, src }: { name: string; src: string }) {
@@ -217,6 +222,7 @@ function CopyGradient({ name, src }: { name: string; src: string }) {
         className="group relative flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-cover bg-center"
         style={{ backgroundImage: `url("${src}")`, color: "#2a160b" }}
       >
+        <span className={`absolute text-xs font-semibold transition-opacity ${copied ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0"}`}>{name}</span>
         <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>{copied ? <Check /> : <Copy />}</span>
       </button>
     </Tooltip>
@@ -225,38 +231,35 @@ function CopyGradient({ name, src }: { name: string; src: string }) {
 
 function IllustrationColours() {
   const art = tokens.art.colors.light as Record<string, string>;
+  // The same grid as the palette above: the name, then nine equal boxes.
   const row = (title: string, children: ReactNode) => (
-    <div key={title} className="grid grid-cols-[120px_1fr] gap-1.5">
-      <span className="pt-2.5 text-sm font-medium">{title}</span>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-x-1.5 gap-y-2">{children}</div>
+    <div key={title} className={`grid ${PALETTE_GRID} items-center gap-1.5`}>
+      <span className="text-sm font-medium" title={ART_ABOUT[title]}>
+        {title}
+      </span>
+      {children}
     </div>
   );
   return (
     <Section title="Illustration colours" intro="For drawings only, never UI.">
-      <div className="space-y-3">
+      <div className="space-y-1.5">
         {ART_USES.map(([title, names]) =>
           row(
             title,
-            names.map((n) => (
-              <div key={n} className="min-w-0">
-                <CopySwatch name={n} hex={art[n]} dark={lum(art[n]) < 0.35} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />
-                <div className="text-ink-faint text-tiny mt-0.5 leading-tight break-words">{n.replace(/^art-[a-z]+-/, "")}</div>
-              </div>
-            )),
+            names.map(([n, short]) => <CopySwatch key={n} name={n} hex={art[n]} label={short} dark={lum(art[n]) < 0.42} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />),
           ),
         )}
         {row(
           "AI voices",
-          GRADIENTS.map((g, i) => (
-            <div key={g.name} className="min-w-0">
-              <CopyGradient name={g.name} src={voiceCover(g.name, i)} />
-            </div>
-          )),
+          GRADIENTS.map((g, i) => <CopyGradient key={g.name} name={g.name} src={voiceCover(g.name, i)} />),
         )}
       </div>
     </Section>
   );
 }
+
+/** The palette's grid, shared by the illustration colours so their boxes line up with it. */
+const PALETTE_GRID = "grid-cols-[96px_repeat(9,1fr)]";
 
 export function Palette() {
   const steps = tokens.palette.rampSteps;
@@ -264,7 +267,7 @@ export function Palette() {
   return (
     <Page title="Palette">
       <div className="space-y-1.5">
-        <div className="grid grid-cols-[80px_repeat(9,1fr)] gap-1.5 text-ink-faint text-tiny">
+        <div className={`grid ${PALETTE_GRID} gap-1.5 text-ink-faint text-tiny`}>
           <span />
           {steps.map((s) => (
             <span key={s} className="text-center">
@@ -273,7 +276,7 @@ export function Palette() {
           ))}
         </div>
         {["orange", ...hues.filter((h) => h !== "orange")].map((h) => (
-          <div key={h} className={`grid grid-cols-[80px_repeat(9,1fr)] items-center gap-1.5${h === "orange" ? " border-app-line mb-3 border-b pb-3" : ""}`}>
+          <div key={h} className={`grid ${PALETTE_GRID} items-center gap-1.5${h === "orange" ? " border-app-line mb-3 border-b pb-3" : ""}`}>
             <span className="text-sm font-medium">{h === "orange" ? "tangi" : h}</span>
             {steps.map((s) => (
               <CopySwatch key={s} name={`${h}-${s}`} hex={ramp[`${h}-${s}`]} dark={s >= 500 || (h === "orange" && s === 400)} label={h === "orange" ? ({ 400: "brand", 500: "accent" } as Record<number, string>)[s] : undefined} />
