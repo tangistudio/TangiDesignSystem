@@ -340,7 +340,7 @@ export function TreePage() {
 export function TablesPage() {
   return (
     <Page title="Tables">
-      <Example title="Table" use="Words left, numbers right, the last column on the right edge. 16 px at the edges, 32 px between columns. A row's buttons show after its name when you point at it.">
+      <Example title="Table" use="Words left, numbers right, the last column on the right edge. 24 px at both edges, 32 px between columns. A row's buttons show after its name when you point at it.">
         <Table
           label="Recordings"
           rows={[

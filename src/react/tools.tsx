@@ -252,7 +252,7 @@ export function StatusItem({ icon: I, tone, children, onClick, title }: { icon?:
 
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
 /** `align` (decided Dec 6): words left; numbers right; one same-size picture per cell (a flag, an icon) centred. The
- *  last column is right-aligned unless you say otherwise, so the table ends on a straight edge. */
+ *  last column is always right-aligned, so the table ends on a straight edge 24 px in. */
 export type Column<R> = { key: string; label: ReactNode; width?: number | string; align?: "left" | "center" | "right"; mono?: boolean; wrap?: boolean; render?: (row: R) => ReactNode };
 
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
@@ -280,7 +280,8 @@ export function Table<R>({
   label: string;
   className?: string;
 }) {
-  const alignOf = (c: Column<R>, i: number) => c.align ?? (i > 0 && i === columns.length - 1 ? "right" : undefined);
+  // The last column always ends on the right edge, so every table has the same room on both sides (decided Dec 6).
+  const alignOf = (c: Column<R>, i: number) => (i > 0 && i === columns.length - 1 ? "right" : c.align);
   return (
     <div className={cx("tg-table-wrap", className)}>
       <table className="tg-table" aria-label={label}>

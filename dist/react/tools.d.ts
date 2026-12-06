@@ -60,7 +60,7 @@ export declare function StatusItem({ icon: I, tone, children, onClick, title }: 
 }): import("react").JSX.Element;
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
 /** `align` (decided Dec 6): words left; numbers right; one same-size picture per cell (a flag, an icon) centred. The
- *  last column is right-aligned unless you say otherwise, so the table ends on a straight edge. */
+ *  last column is always right-aligned, so the table ends on a straight edge 24 px in. */
 export type Column<R> = {
     key: string;
     label: ReactNode;
