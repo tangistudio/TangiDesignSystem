@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Segmented controls hug their options** (decided Dec 5): `.tg-segmented` is `width: fit-content` (max 100%), so it never stretches across a row, card or popover with a gap after the last option. `tangi-design check` flags a stretched one (`segmented-stretch`). **Migration:** Voice: drop `full` from `Choice` in `src/app/kit.tsx` (nothing passes it). Studio: delete `.design-options .tg-segmented { width: 100%; }` and `.design-options .tg-segmented__option { flex: 1; }` from `src/style.css`. Flags: nothing to change.
+
 - **Accent chip words follow the theme** (decided Dec 5, a fix): `Chip variant="accent"` words were always orange, so Blue, Green or Purple showed orange words on a blue, green or purple pill. They're now the small accent ink (`accent` 72% with black in light, `accent` in dark, like `tg-accent-ink`). The same fix for `DayPicker`'s today. No code change for apps; remove any colour of your own on an accent chip.
 - **`Progress status`** (decided Dec 5): one line of status under the bar ("Sentence 1 of 2 · About 10 seconds left"), about 12 px from the bar to the letters, `ink-faint`, ellipsized. Centre the bar and its line together on what's beside them. **Migration (Voice):** Speak's player can use `<Progress text={null} status={status} … />` while the clip is made; keep your own glide down to the waveform's line when it comes in.
 

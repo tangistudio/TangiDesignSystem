@@ -2400,8 +2400,12 @@
     align-items: center;
     gap: 12px 32px;
   }
+  /* A segmented control always hugs its options (decided Dec 5): never stretched to fill a row, a card or a popover,
+     which leaves an empty gap after the last option. */
   .tg-segmented {
     display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
     gap: 2px;
     padding: 3px;
     border-radius: var(--tangi-radius-pill);

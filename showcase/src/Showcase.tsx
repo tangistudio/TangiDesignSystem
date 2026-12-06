@@ -306,7 +306,6 @@ function ThemeButton() {
     <Popover
       label="Theme"
       align="end"
-      width={260}
       trigger={
         <Button size="icon" variant="ghost" aria-label={`Theme: ${preference === "system" ? "the computer's" : preference}`} title="Light or dark">
           <I />
@@ -325,7 +324,6 @@ function ThemeButton() {
             { value: "dark", label: "Dark" },
           ]}
         />
-        <p className="text-ink-dull m-0 text-xs">{preference === "system" ? `Follows your computer: ${theme} right now.` : "Stays this way."}</p>
       </div>
     </Popover>
   );
