@@ -448,8 +448,8 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
   );
 }
 
-/** Trials: the showcase's own font, and how the apps' system font looks on Windows and Linux (trial-fonts/). */
-type ShowcaseFont = "system" | "manrope-poppins";
+/** How the components look with each computer's system font (trial-fonts/). The showcase's own words are always
+ *  Manrope and Poppins. */
 type AppFont = "mac" | "windows" | "ubuntu" | "gnome";
 function useStored<T extends string>(key: string, fallback: T, apply: (v: T) => void) {
   const [v, setV] = useState<T>(() => (localStorage.getItem(key) as T | null) ?? fallback);
@@ -458,9 +458,8 @@ function useStored<T extends string>(key: string, fallback: T, apply: (v: T) => 
 }
 function FontsButton() {
   const root = document.documentElement;
-  const [own, setOwn] = useStored<ShowcaseFont>("ds-trial-fonts", "system", (v) => (v === "system" ? delete root.dataset.trialFonts : (root.dataset.trialFonts = v)));
   const [app, setApp] = useStored<AppFont>("ds-app-font", "mac", (v) => (v === "mac" ? delete root.dataset.appFont : (root.dataset.appFont = v)));
-  const on = own !== "system" || app !== "mac";
+  const on = app !== "mac";
   return (
     <Popover
       label="Fonts"
@@ -475,13 +474,9 @@ function FontsButton() {
     >
       <div className="flex flex-col gap-4 text-sm">
         <div className="flex flex-col gap-2">
-          <div className="font-semibold">This site</div>
-          <Segmented<ShowcaseFont> label="This site" value={own} onChange={setOwn} options={[{ value: "system", label: "System font" }, { value: "manrope-poppins", label: "Manrope + Poppins" }]} />
-          <p className="text-ink-dull m-0 text-xs">Component examples keep the apps' font.</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="font-semibold">Apps on</div>
-          <Segmented<AppFont> label="Apps on" value={app} onChange={setApp} options={[{ value: "mac", label: "Mac" }, { value: "windows", label: "Windows" }, { value: "ubuntu", label: "Ubuntu" }, { value: "gnome", label: "GNOME" }]} />
+          <div className="font-semibold">Components on</div>
+          <p className="text-ink-dull m-0 text-xs">Buttons, cards, menus and every other component use the computer's own font. The docs' words stay Manrope and Poppins.</p>
+          <Segmented<AppFont> label="Components on" value={app} onChange={setApp} options={[{ value: "mac", label: "Mac" }, { value: "windows", label: "Windows" }, { value: "ubuntu", label: "Ubuntu" }, { value: "gnome", label: "GNOME" }]} />
           <p className="text-ink-dull m-0 text-xs">
             {app === "mac" && "SF Pro, the font on this Mac."}
             {app === "windows" && "Segoe UI. Shown with Selawik, its open stand-in."}

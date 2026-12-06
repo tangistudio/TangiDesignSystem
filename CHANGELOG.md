@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase (decided Dec 5): the docs' own words are always Manrope (titles) and Poppins (everything else); the "This site" font switch is gone. Components (buttons, cards, menus, every example) use the apps' font, and the Fonts popover's "Components on" switch (Mac, Windows, Ubuntu, GNOME) changes only them. No change for apps.
+
 - **One focus ring** (decided Dec 5): a 2 px `accent` outline with a 2 px gap on everything focusable (buttons, pills, tiles, switches, option checks, radios, sliders, field pickers, the rail and the app frame's tabs, menu row buttons). The 2 px ring with no gap, the inner ring, the soft glow on `Select` and the faint ring on sliders are gone. Rows inside a list (menu, table, tree) show keyboard focus with the row tint. No code change for apps: drop any focus styles of your own.
 - **`useFileDrop` + `DropOverlay`** (decided Dec 5, from Voice): the whole window as a drop zone while a file that fits is dragged over. Showcase: Text fields → Drop zone over the window. **Migration (Voice):** import both from `@tangi/design/react` and delete `src/app/fileDrop.tsx`.
 - **One tangerine colour** (decided Dec 5): `tangerine` is Tangi's own orange (#FA8007, was #FF7C21) and the recording bars use it (`RecordingBars`, `VoiceBars`; were #FE9D41 and #FFA043). `tangerine-light` is now the same colour, kept so nothing breaks.
