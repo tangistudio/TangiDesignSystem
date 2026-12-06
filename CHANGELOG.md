@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Text boxes get a little more room** (decided Dec 5): words start 16 px in, in every `Input`, `Textarea`, `GrowTextarea` and `Picker variant="field"` (was 12 px); boxes of several lines have 12 px above and below (was 8 px). Heights don't change for one-line fields. No code change for apps; remove any padding of your own on these.
+- **Showcase:** the drop zone over the window moved from Text fields to Dialogs (both cover the window). The growing text box says it grows as you type.
+
 - **Tiles fill their container** (decided Dec 5): `PickTiles` and `LayoutTiles` now have as many columns as tiles, stretched across the row (three picture tiles left a fourth column empty). Theme tiles stay five to a row. No code change for apps.
 
 - **A busy button you can stop** (decided Dec 5, from Tangi Voice): `Button busy onStop={…}` stays clickable and shows a small stop square inside the ring on hover and focus; clicking calls `onStop`. `progress` (0 to 1) fills the ring instead of spinning. Every busy button now draws `BusyRing`, the thin 18 px ring from Voice's sentence card (was the thicker `Spinner`). **Migration (Voice):** VoiceEngine's download button: `<Button size="icon-sm" variant="ghost" busy={m.downloading} onStop={…} progress={pct / 100} title={m.downloading ? "Stop" : "Download"}>`; SentenceWave's RedoRing button: `busy onStop={() => stopPart(take, open)} progress={done}` (or `BusyRing` in your own button) instead of RedoRing and the hand-made square.

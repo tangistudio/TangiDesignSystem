@@ -430,11 +430,12 @@
   /* ---------- Inputs ---------- */
   /* Every box you type in looks like Speak's script box (decided Dec 5): the white fill on the page with no line, a
      faint theme line on hover and a stronger one while typing. On a white surface (a card, a dialog, a popover) the
-     fill can't show the edge, so there it keeps the soft line. Corners: 24 px, like cards. */
+     fill can't show the edge, so there it keeps the soft line. Corners: 24 px, like cards. Words start 16 px in, in
+     every box (decided Dec 5); a box of several lines has 12 px above and below them. */
   .tg-input {
     width: 100%;
     box-sizing: border-box;
-    padding: 8px 12px;
+    padding: 8px 16px;
     border: 1px solid transparent;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
@@ -1992,7 +1993,7 @@
     min-height: 42px;
     align-items: center;
     gap: 8px;
-    padding: 0 12px;
+    padding: 0 16px;
     border: 1px solid transparent;
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-input);
@@ -2524,6 +2525,8 @@
   }
   /* Controls are round; a box you write several lines in keeps a soft corner. */
   textarea.tg-input {
+    padding-top: 12px;
+    padding-bottom: 12px;
     border-radius: var(--tangi-radius-card);
     min-height: 88px;
     resize: none;

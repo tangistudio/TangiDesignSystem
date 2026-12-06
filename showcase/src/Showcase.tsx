@@ -183,7 +183,7 @@ const AREAS: Area[] = [
     blurb: "Text fields, choices and settings.",
     icon: InputTextIcon,
     pages: [
-      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample, DropZoneExample)) },
+      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
       { id: "pickers", label: "Choices", page: Pickers },
     ],
   },
@@ -203,7 +203,7 @@ const AREAS: Area[] = [
     icon: Notification02Icon,
     pages: [
       { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
-      { id: "dialogs", label: "Dialogs", page: Dialogs },
+      { id: "dialogs", label: "Dialogs", page: both(Dialogs, more(DropZoneExample)) },
       { id: "tooltip", label: "Tooltips", page: Tooltips },
       { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
     ],

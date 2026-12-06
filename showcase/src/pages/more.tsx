@@ -213,7 +213,7 @@ export function DropZoneExample() {
 export function GrowTextExample() {
   const [script, setScript] = useState("Hi! It's me.\nThe real me, not my clone… yet.");
   return (
-    <Example title="Growing text box" use="From 2 lines up to 8, then it scrolls.">
+    <Example title="Growing text box" note="It grows by itself as you type: from 2 lines up to 8, then it scrolls. Type a few lines." use="Something people write that can be short or long, like a voice's script.">
       <GrowTextarea value={script} onChange={(e) => setScript(e.target.value)} minRows={2} maxRows={8} aria-label="Script" />
     </Example>
   );
