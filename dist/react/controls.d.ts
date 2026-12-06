@@ -41,11 +41,13 @@ export declare function Dot({ tone, color, busy, className, style }: {
     style?: CSSProperties;
 }): import("react").JSX.Element;
 /** `count`: a small number after the label ("Mine 4"). */
+/** `tip`: a hover name, for an icon-only option (give `label` as hidden text for screen readers then). */
 export type SegmentedOption<T extends string> = {
     value: T;
     label: ReactNode;
     icon?: IconLike;
     count?: ReactNode;
+    tip?: string;
 };
 /** A few views of the same content (By project / By day / Board). */
 /** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */

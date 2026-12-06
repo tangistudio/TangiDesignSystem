@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`Segmented` option `tip`** (Dec 6): a hover name for an icon-only option (pass the label as hidden text). **Showcase:** every page shows one theme, picked in the header, which is now three icons (System, Light, Dark) instead of a button and a popover; only the colour token cards still show a token's light and dark values. No code change for apps.
+
 - **One recipe for coloured pills** (decided Dec 6): `Chip tone="…"` now mixes the palette's 500 (300 in dark) the same way as the accent badge (fill 16% on the box, words 72% with black), instead of the duller `*-faint`/`*-ink` pair, so an orange pill and the Tangi "Recommended" badge look the same. Same height, font and corners as before. No code change for apps.
 
 - **Folder colours follow the theme, from the package** (decided Dec 6, from Tangi Voice): new `themeFolderColors(theme)` returns a colour theme's folder colours from the palette (its hue at three depths plus its two neighbours on the wheel; Stone and Cocoa warmed with peach and honey), or the Sunset pastels (`FOLDER_COLORS`) for the Tangi theme. Use `folderColor(id, themeFolderColors(theme))`. **Migration (Voice):** delete `THEME_NEIGHBOURS` and `themeFolderColors` from src/app/screens/folders.tsx and import the package's (it returns `FOLDER_COLORS` instead of `undefined` for Tangi, so `useFolderColors` becomes `look.theme !== false ? themeFolderColors(color) : FOLDER_COLORS`).

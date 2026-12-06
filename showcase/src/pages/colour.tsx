@@ -121,10 +121,9 @@ function Themes() {
       }
     >
       <div className="ds-card" data-tangi-theme={theme === "tangi" ? undefined : theme}>
-        <div className="ds-card__stage md:grid-cols-2">
-          {(["tangi-light", "tangi-dark"] as const).map((t) => (
-            <div key={t} className={`${t} bg-app text-ink p-4`}>
-              <div className="text-ink-faint text-tiny mb-3">{t === "tangi-light" ? "Light" : "Dark"}</div>
+        <div className="ds-card__stage">
+          {[0].map((t) => (
+            <div key={t} className="bg-app text-ink p-4">
               <div className="flex text-sm">
                 <div className="w-28 space-y-1 py-1 pr-3">
                   <div className="bg-app-selected rounded-lg px-2 py-1.5">Speak</div>

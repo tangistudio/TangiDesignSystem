@@ -41,7 +41,7 @@ export function Dot({ tone, color, busy, className, style }) {
 /** A few views of the same content (By project / By day / Board). */
 /** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
 export function Segmented({ options, value, onChange, label, showLabel = false, className }) {
-    const group = (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", !showLabel && className), children: options.map(({ value: v, label: l, icon: I, count }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, onClick: () => onChange(v), children: [I && _jsx(I, {}), l, count != null && _jsx("span", { className: "tg-tabs__count", children: count })] }, v))) }));
+    const group = (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", !showLabel && className), children: options.map(({ value: v, label: l, icon: I, count, tip }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, title: tip, onClick: () => onChange(v), children: [I && _jsx(I, {}), l, count != null && _jsx("span", { className: "tg-tabs__count", children: count })] }, v))) }));
     if (!showLabel)
         return group;
     return (_jsxs("div", { className: cx("tg-labelled", className), children: [_jsx("span", { className: "tg-labelled__label", "aria-hidden": true, children: label }), group] }));

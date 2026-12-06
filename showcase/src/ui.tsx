@@ -68,16 +68,12 @@ export function Example({ title, note, use, children, pad = true }: { title?: st
   );
 }
 
-/** Light and dark side by side, using subtree theming. `stack` puts them one above the other, for wide rows. */
-export function BothThemes({ children, className = "", stack = false, themeId }: { children: ReactNode; className?: string; stack?: boolean; themeId?: string }) {
+/** Was light and dark side by side. Every page now shows one theme, the one picked in the header (decided Dec 6), so
+ *  this just holds its children. */
+export function BothThemes({ children, className = "", themeId }: { children: ReactNode; className?: string; stack?: boolean; themeId?: string }) {
   return (
-    <div data-tangi-theme={themeId} className={`grid gap-3 ${stack ? "" : "md:grid-cols-2"} ${className}`}>
-      {(["tangi-light", "tangi-dark"] as const).map((cls) => (
-        <div key={cls} className={`${cls} bg-app text-ink border-app-line rounded-3xl border p-5`}>
-          <div className="tg-label mb-3">{cls === "tangi-light" ? "Light" : "Dark"}</div>
-          {children}
-        </div>
-      ))}
+    <div data-tangi-theme={themeId} className={className}>
+      {children}
     </div>
   );
 }

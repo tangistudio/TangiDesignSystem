@@ -110,14 +110,15 @@ export function Dot({ tone, color, busy, className, style }: { tone?: Tone; colo
 }
 
 /** `count`: a small number after the label ("Mine 4"). */
-export type SegmentedOption<T extends string> = { value: T; label: ReactNode; icon?: IconLike; count?: ReactNode };
+/** `tip`: a hover name, for an icon-only option (give `label` as hidden text for screen readers then). */
+export type SegmentedOption<T extends string> = { value: T; label: ReactNode; icon?: IconLike; count?: ReactNode; tip?: string };
 /** A few views of the same content (By project / By day / Board). */
 /** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
 export function Segmented<T extends string>({ options, value, onChange, label, showLabel = false, className }: { options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; label: string; showLabel?: boolean; className?: string }) {
   const group = (
     <div role="group" aria-label={label} className={cx("tg-segmented", !showLabel && className)}>
-      {options.map(({ value: v, label: l, icon: I, count }) => (
-        <button key={v} type="button" className="tg-segmented__option" aria-pressed={v === value} onClick={() => onChange(v)}>
+      {options.map(({ value: v, label: l, icon: I, count, tip }) => (
+        <button key={v} type="button" className="tg-segmented__option" aria-pressed={v === value} title={tip} onClick={() => onChange(v)}>
           {I && <I />}
           {l}
           {count != null && <span className="tg-tabs__count">{count}</span>}

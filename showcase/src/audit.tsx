@@ -90,13 +90,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   ],
   chips: [
     ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
-    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
-  ],
-  walkthrough: [
-    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
-  ],
-  navigation: [
-    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
   ],
   tooltip: [
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
@@ -136,7 +129,6 @@ export const AT: Record<string, string> = {
   MenuPanel: "Something at the end of a row",
   MenuRow: "Something at the end of a row",
   MenuTitle: "Something at the end of a row",
-  "Light and dark side by side": ".tangi-light",
   "Menu box": ".tg-menu",
   "Row height with a face": "Pictures at the start of a row",
   "Search box in a menu": "Search on top",

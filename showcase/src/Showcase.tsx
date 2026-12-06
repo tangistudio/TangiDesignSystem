@@ -298,34 +298,22 @@ function AreaMark({ area, size = 40 }: { area: Area; size?: number }) {
   );
 }
 
-/** Light, dark or the computer's own setting (the default: it follows the browser and changes with it). */
+/** Light, dark or the computer's own setting (the default: it follows the browser and changes with it). Right in the
+ *  header as three icons, so switching is one click (decided Dec 6). */
 function ThemeButton() {
-  const { theme, preference, setPreference } = useTheme("system");
-  const I = preference === "system" ? Laptop : theme === "dark" ? Moon : Sun;
+  const { preference, setPreference } = useTheme("system");
   return (
-    <Popover
-      label="Theme"
-      align="end"
-      trigger={
-        <Button size="icon" variant="ghost" aria-label={`Theme: ${preference === "system" ? "the computer's" : preference}`} title="Light or dark">
-          <I />
-        </Button>
-      }
-    >
-      <div className="flex flex-col gap-2 text-sm">
-        <div className="font-semibold">Look</div>
-        <Segmented<ThemePreference>
-          label="Look"
-          value={preference}
-          onChange={setPreference}
-          options={[
-            { value: "system", label: "System" },
-            { value: "light", label: "Light" },
-            { value: "dark", label: "Dark" },
-          ]}
-        />
-      </div>
-    </Popover>
+    <Segmented<ThemePreference>
+      label="Look"
+      value={preference}
+      onChange={setPreference}
+      className="ds-theme-switch"
+      options={[
+        { value: "system", label: <span className="sr-only">System</span>, icon: Laptop, tip: "System" },
+        { value: "light", label: <span className="sr-only">Light</span>, icon: Sun, tip: "Light" },
+        { value: "dark", label: <span className="sr-only">Dark</span>, icon: Moon, tip: "Dark" },
+      ]}
+    />
   );
 }
 
