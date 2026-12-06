@@ -39,7 +39,6 @@ export const COMPONENTS: Record<string, Finding> = {
   LogList: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   FilterBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   CodeBlock: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  LtrPill: { tag: "unused", note: "Voice does keep sizes like 4.5 GB in order inside Farsi text, but with keepNumbersLtr, which finds them and draws the same tg-ltr span by itself. LtrPill is the hand-placed version; no app needs that yet." },
 };
 
 /** Colour tokens, by name. */
@@ -61,7 +60,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   tree: ["Tree"],
   splits: ["Split"],
   code: ["CodeBlock"],
-  type: ["LtrPill"],
 };
 
 /** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
@@ -152,7 +150,6 @@ export const AT: Record<string, string> = {
   LogList: ".tg-log",
   FilterBar: ".tg-filter-bar",
   CodeBlock: ".tg-code",
-  LtrPill: ".tg-ltr",
 };
 
 const findExample = (at: string) => {

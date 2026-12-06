@@ -164,7 +164,8 @@ export function ScriptText({ children, lang, className, style }) {
     const p = scriptProps(children, { lang });
     return (_jsx("span", { dir: p.dir, lang: p.lang, className: className, style: { ...p.style, ...style }, children: keepNumbersLtr(children) }));
 }
-/** A piece inside right-to-left text that should still read left to right (a pause pill, a size, a shortcut). */
+/** @deprecated Use `keepNumbersLtr(text)`: it finds every size or number in the text and keeps it left to right by
+ *  itself, for text people typed and text the app writes alike. No app uses this one. */
 export function LtrPill({ children, style, className }) {
     return (_jsx("span", { dir: "ltr", className: className ? `tg-ltr ${className}` : "tg-ltr", style: style, children: children }));
 }

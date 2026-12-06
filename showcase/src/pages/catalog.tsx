@@ -9,7 +9,6 @@ import {
   Keys,
   OS as THIS_OS,
   type OS,
-  LtrPill,
   PausePill,
   SHARED_SHORTCUTS,
   SHORTCUTS,
@@ -26,6 +25,7 @@ import {
   type CatalogToast,
   type SharedShortcut,
   type TangiApp,
+  keepNumbersLtr,
 } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
 import { shown } from "../hidden";
@@ -249,10 +249,10 @@ export function RightToLeft() {
             <ScriptText className="block">Made with سپیده’s voice</ScriptText>
           </div>
         </Example>
-        <Example title="Numbers and keys in right-to-left text" note="Pauses and shortcuts stay left to right on their own. Wrap a size in LtrPill.">
+        <Example title="Numbers and keys in right-to-left text" note="Pauses and shortcuts stay left to right on their own. Sizes too, once the text goes through keepNumbersLtr.">
           <p {...scriptProps(PARAGRAPH)} className="text-base leading-loose">
             سلام <PausePill seconds={1} /> دنیا،
-            حجم <LtrPill>4.5 GB</LtrPill> آزاد شد. <Keys combo="mod+enter" />
+            {" "}{keepNumbersLtr("حجم 4.5 GB آزاد شد.")} <Keys combo="mod+enter" />
           </p>
         </Example>
         <Example title="A right-to-left field" note="It turns as people type.">

@@ -96,7 +96,8 @@ export declare function ScriptText({ children, lang, className, style }: {
     className?: string;
     style?: CSSProperties;
 }): import("react").JSX.Element;
-/** A piece inside right-to-left text that should still read left to right (a pause pill, a size, a shortcut). */
+/** @deprecated Use `keepNumbersLtr(text)`: it finds every size or number in the text and keeps it left to right by
+ *  itself, for text people typed and text the app writes alike. No app uses this one. */
 export declare function LtrPill({ children, style, className }: {
     children: ReactNode;
     style?: CSSProperties;
