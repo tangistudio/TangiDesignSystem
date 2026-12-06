@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type ComponentType, type CSSProperties, type HTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type ComponentType, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from "react";
 import { type IconLike } from "./components.js";
 import { type PickerVariant } from "./picker.js";
 /** A theme's two colours: `strong` (its buttons) and `soft` (its light tint; defaults to strong mixed into the card). */
@@ -129,13 +129,15 @@ export declare function RecordingBars({ level, onStop, onCancel, stopLabel, canc
 }): import("react").JSX.Element;
 /** The one big place people type what to say: a white card with 18 px text and a footer for its controls (`footer`
  *  on the left: voice, quality, language; `actions` on the right: feeling, pause, Make clip). Pass `children` to use
- *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. */
+ *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. `boxRef` reaches the box itself (to
+ *  measure it), with or without your own editor. */
 export declare const ScriptBox: import("react").ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & {
     footer?: ReactNode;
     actions?: ReactNode;
     children?: ReactNode;
     boxClassName?: string;
     boxStyle?: CSSProperties;
+    boxRef?: Ref<HTMLDivElement>;
 } & import("react").RefAttributes<HTMLTextAreaElement>>;
 type InlinePillProps = Omit<HTMLAttributes<HTMLElement>, "children"> & {
     open?: boolean;

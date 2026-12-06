@@ -1,0 +1,10 @@
+{
+  "id": "script-box-ref",
+  "app": "dada",
+  "name": "ScriptBox: a ref to the box",
+  "what": "ScriptBox forwards its ref to its own textarea, which isn't drawn when you pass children (your own editor), so there's no way to reach the box. Speak sizes its text against the box (to stop at Tune's height) and has to find it with closest('.tg-script-box'). Ask: a boxRef prop (or forward the ref to the box when children are passed).",
+  "source": "src/app/screens/Speak.tsx:1190",
+  "similar": "ScriptBox",
+  "proposed": "2026-12-06",
+  "decision": "Done (Dec 6): ScriptBox boxRef."
+}

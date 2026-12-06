@@ -141,9 +141,10 @@ export function RecordingBars({ level, onStop, onCancel, stopLabel = "Stop recor
 // ---------- Script box ----------
 /** The one big place people type what to say: a white card with 18 px text and a footer for its controls (`footer`
  *  on the left: voice, quality, language; `actions` on the right: feeling, pause, Make clip). Pass `children` to use
- *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. */
-export const ScriptBox = forwardRef(function ScriptBox({ footer, actions, children, boxClassName, boxStyle, className, rows = 4, ...rest }, ref) {
-    return (_jsxs("div", { className: cx("tg-script-box tg-on-box", boxClassName), style: boxStyle, children: [children ?? _jsx("textarea", { ref: ref, rows: rows, className: cx("tg-script-box__text", className), ...rest }), (footer || actions) && (_jsxs("div", { className: "tg-script-box__footer", children: [footer, actions && _jsx("div", { className: "tg-script-box__actions", children: actions })] }))] }));
+ *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. `boxRef` reaches the box itself (to
+ *  measure it), with or without your own editor. */
+export const ScriptBox = forwardRef(function ScriptBox({ footer, actions, children, boxClassName, boxStyle, boxRef, className, rows = 4, ...rest }, ref) {
+    return (_jsxs("div", { ref: boxRef, className: cx("tg-script-box tg-on-box", boxClassName), style: boxStyle, children: [children ?? _jsx("textarea", { ref: ref, rows: rows, className: cx("tg-script-box__text", className), ...rest }), (footer || actions) && (_jsxs("div", { className: "tg-script-box__footer", children: [footer, actions && _jsx("div", { className: "tg-script-box__actions", children: actions })] }))] }));
 });
 /** A pause's label: "No pause", "0.5 s", "1 s". */
 export const pauseLabel = (s) => (s <= 0 ? "No pause" : `${+s.toFixed(2)} s`);

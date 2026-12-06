@@ -12,6 +12,9 @@ import {
   TipKeys,
   Copy,
   Trash,
+  FRIENDS,
+  PickerTrigger,
+  voiceCover,
 } from "@tangi/design/react";
 
 /** Live pictures for design-system review items, drawn with the real components in the current theme. */
@@ -35,7 +38,40 @@ function Labelled({ items }: { items: [string, ReactNode, string][] }) {
   );
 }
 
+/** Face pills with a given left and right padding (large, then small), in light and dark. */
+const FACE_OPTIONS: [string, string, [number, number], [number, number]][] = [
+  ["A · Before", "12 px on both sides (10 on the small one).", [12, 12], [10, 10]],
+  ["B · Now", "The face as far from the left as from the top; the right end as before.", [5, 12], [3, 10]],
+  ["C · In between", "8 px on the left (6 on the small one); the right end as before.", [8, 12], [6, 10]],
+  ["D · Snug both ends", "Even on the left, and the caret pulled in to match.", [5, 8], [3, 6]],
+];
+function FacePills() {
+  const tangi = FRIENDS.find((f) => f.id === "tangi")!.url;
+  const pill = (src: string, name: string, pad: [number, number], small?: boolean) => (
+    <PickerTrigger size={small ? "sm" : "lg"} leading={<img className="tg-picker__avatar" src={src} alt="" style={small ? { width: 22, height: 22 } : undefined} />} value={name} style={{ paddingLeft: pad[0], paddingRight: pad[1] }} />
+  );
+  return (
+    <div className="grid w-full gap-5">
+      {FACE_OPTIONS.map(([name, about, big, small]) => (
+        <div key={name} className="grid gap-2">
+          <div className="text-sm">
+            <span className="font-medium">{name}</span> <span className="text-ink-dull">· {about}</span>
+          </div>
+          {(["tangi-light", "tangi-dark"] as const).map((t) => (
+            <div key={t} className={`${t} bg-app text-ink flex items-center gap-3 overflow-x-auto rounded-2xl p-3`}>
+              {pill(tangi, "Tangi", big)}
+              {pill(voiceCover("ryan", 0), "Ryan", big)}
+              {pill(tangi, "Sara 2nd try", small, true)}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export const REVIEW_VISUALS: Record<string, ReactNode> = {
+  "face-pill-padding": <FacePills />,
   "focus-ring": (
     <Labelled
       items={[

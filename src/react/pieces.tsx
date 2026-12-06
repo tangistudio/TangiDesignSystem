@@ -396,13 +396,14 @@ export function RecordingBars({
 
 /** The one big place people type what to say: a white card with 18 px text and a footer for its controls (`footer`
  *  on the left: voice, quality, language; `actions` on the right: feeling, pause, Make clip). Pass `children` to use
- *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. */
+ *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. `boxRef` reaches the box itself (to
+ *  measure it), with or without your own editor. */
 export const ScriptBox = forwardRef<
   HTMLTextAreaElement,
-  TextareaHTMLAttributes<HTMLTextAreaElement> & { footer?: ReactNode; actions?: ReactNode; children?: ReactNode; boxClassName?: string; boxStyle?: CSSProperties }
->(function ScriptBox({ footer, actions, children, boxClassName, boxStyle, className, rows = 4, ...rest }, ref) {
+  TextareaHTMLAttributes<HTMLTextAreaElement> & { footer?: ReactNode; actions?: ReactNode; children?: ReactNode; boxClassName?: string; boxStyle?: CSSProperties; boxRef?: Ref<HTMLDivElement> }
+>(function ScriptBox({ footer, actions, children, boxClassName, boxStyle, boxRef, className, rows = 4, ...rest }, ref) {
   return (
-    <div className={cx("tg-script-box tg-on-box", boxClassName)} style={boxStyle}>
+    <div ref={boxRef} className={cx("tg-script-box tg-on-box", boxClassName)} style={boxStyle}>
       {children ?? <textarea ref={ref} rows={rows} className={cx("tg-script-box__text", className)} {...rest} />}
       {(footer || actions) && (
         <div className="tg-script-box__footer">

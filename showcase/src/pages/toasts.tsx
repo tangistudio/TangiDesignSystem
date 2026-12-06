@@ -21,14 +21,14 @@ export function Toasts() {
         title="Kinds"
         use={`Plain and short: what happened and, if needed, the one thing to do. Problems start with "Couldn't …" plus the reason. An icon only where it helps: none for information or with an emoji.`}
       >
-        <div className="grid w-fit grid-cols-[max-content_max-content_max-content] items-center gap-x-8 gap-y-4">
+        <div className="grid w-full grid-cols-[1fr_1fr_auto] items-center gap-x-8 gap-y-4">
           {KINDS.map((k) => (
             <div key={k.name} className="contents">
               <Toast kind={k.kind} action={k.undo ? undo : undefined} onClose={k.close ? () => {} : undefined}>
                 {k.text}
               </Toast>
               <span className="text-ink-dull text-sm">{k.name}</span>
-              <Button size="sm" onClick={() => toast(k.text, { kind: k.kind, action: k.undo ? undo : undefined })}>
+              <Button size="sm" className="justify-self-end" onClick={() => toast(k.text, { kind: k.kind, action: k.undo ? undo : undefined })}>
                 Show
               </Button>
             </div>

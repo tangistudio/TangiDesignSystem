@@ -69,7 +69,7 @@ export function ToastsAcrossApps() {
         <Section key={group} title={group}>
           <div className="bg-app border-app-line divide-app-line divide-y rounded-3xl border">
             {list.map((t) => (
-              <div key={t.app + t.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
+              <div key={t.app + t.id} className="flex flex-wrap items-center gap-4 px-6 py-4">
                 <div className="min-w-0 flex-1">
                   <Toast kind={t.kind} action={actionOf(t)} onClose={t.kind === "error" ? () => {} : undefined}>
                     {t.words}
