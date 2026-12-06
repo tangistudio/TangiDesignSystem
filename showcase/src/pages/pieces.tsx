@@ -38,7 +38,6 @@ import {
   Laptop,
   Moon,
   Sun,
-  Microphone,
   PausePill,
   Picker,
   Rail,
@@ -51,7 +50,6 @@ import {
   Tangi,
   ThemeTile,
   ThemeTiles,
-  UploadSimple,
   VoiceSpark,
   Walkthrough,
   RECORD_TIPS,
@@ -659,20 +657,9 @@ export function WalkthroughPage() {
   return (
     <Page title="Walkthrough">
       <Example
-        title="1. Pick a way in"
-        note="Start pills for the first step."
-        use="A first step with a few ways in."
-      >
-        <StartPills>
-          <StartPill icon={Microphone} label="Record" onClick={() => setShowing(true)} />
-          <StartPill icon={Laptop} label="System audio" />
-          <StartPill icon={UploadSimple} label="Upload" />
-        </StartPills>
-      </Example>
-      <Example
-        title="2. Before you start"
+        title="Tips"
         note="Six short tips, each with an ink doodle and one touch in the theme colour, in hand-drawn boxes. Break each tip's lines by hand."
-        use="Before a first recording."
+        use="A few tips before someone tries something for the first time."
       >
         <div className="flex justify-center">
           <Walkthrough inline tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(true)} />
@@ -681,11 +668,6 @@ export function WalkthroughPage() {
           <Button onClick={() => setShowing(true)}>Open it as a dialog</Button>
         </div>
         {showing && <Walkthrough tips={RECORD_TIPS} hide={hide} onHide={setHide} onDone={() => setShowing(false)} />}
-      </Example>
-      <Example title="3. Read the script" note="The card with Tangi on top." use="A script someone reads out loud.">
-        <div className="mx-auto max-w-2xl pt-14">
-          <TangiCard art={<Tangi height={84} followPointer={false} />}>{STORY}</TangiCard>
-        </div>
       </Example>
     </Page>
   );
