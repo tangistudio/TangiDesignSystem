@@ -638,7 +638,7 @@ export function RichMenusPage() {
           onPick={setLang}
           placeholder="Find a language"
           maxHeight={360}
-          footer={() => <PopoverFooter primary note="This voice was recorded in English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={() => {}} />}
+          footer={() => <PopoverFooter primary note="This voice speaks English." icon={<VoiceSpark />} label={`Record in ${ALL_LANGUAGES.find((l) => l.id === lang)?.name}`} onClick={() => {}} />}
         />
       </Example>
     </Page>

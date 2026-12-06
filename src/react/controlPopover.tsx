@@ -9,7 +9,7 @@ import { PickerTrigger } from "./picker.js";
 export function PopoverFooter({ note, label, icon, primary = false, onClick, className }: { note?: ReactNode; label: ReactNode; icon?: ReactNode; primary?: boolean; onClick: () => void; className?: string }) {
   return (
     <div className={cx("tg-popover-footer", className)}>
-      {note != null && <p className="tg-popover-footer__note">{note}</p>}
+      {note != null && <p className="tg-popover-footer__note" title={typeof note === "string" ? note : undefined}>{note}</p>}
       <Button variant={primary ? "primary" : "secondary"} className="tg-popover-footer__button" onClick={onClick}>
         {icon}
         {label}

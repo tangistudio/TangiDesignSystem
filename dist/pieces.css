@@ -1616,11 +1616,16 @@
     padding: 8px var(--tg-popover-pad, 8px) 0;
     border-top: 1px solid var(--tangi-app-line);
   }
+  /* The note over the button is one line, always (decided Dec 5): write it short enough to fit; if it doesn't, it ends in …
+     and its full words show on hover. */
   .tg-popover-footer__note {
     margin: 0;
     padding: 2px 12px 8px;
+    overflow: hidden;
     color: var(--tangi-ink-dull);
     font-size: var(--tangi-text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .tg-popover-footer__button.tg-button {
     width: 100%;

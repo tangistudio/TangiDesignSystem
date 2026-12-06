@@ -7,7 +7,7 @@ import { PickerTrigger } from "./picker.js";
 /** The one action at the bottom of a small popover or menu (New voice, Make it again, Record in Persian): after a
  *  full-width line, an optional one-line `note` over one full-width large button, secondary or `primary`, with an icon. */
 export function PopoverFooter({ note, label, icon, primary = false, onClick, className }) {
-    return (_jsxs("div", { className: cx("tg-popover-footer", className), children: [note != null && _jsx("p", { className: "tg-popover-footer__note", children: note }), _jsxs(Button, { variant: primary ? "primary" : "secondary", className: "tg-popover-footer__button", onClick: onClick, children: [icon, label] })] }));
+    return (_jsxs("div", { className: cx("tg-popover-footer", className), children: [note != null && _jsx("p", { className: "tg-popover-footer__note", title: typeof note === "string" ? note : undefined, children: note }), _jsxs(Button, { variant: primary ? "primary" : "secondary", className: "tg-popover-footer__button", onClick: onClick, children: [icon, label] })] }));
 }
 /**
  * One setting behind a pill (Speed, Pitch): the pill opens a small popover with the setting's name on the left and its
