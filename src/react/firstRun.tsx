@@ -300,7 +300,8 @@ export function AppSketch<T extends string>({
  *  stands centred over the window. Reduced motion: it rests peeking and fades on Done. */
 function Peek({ w, leaving, spot }: { w: number; leaving: boolean; spot: RefObject<HTMLDivElement | null> }) {
   const hid = `translate(${w * 0.14}px, 6px) rotate(0deg)`;
-  const peek = `translate(${w * 0.14}px, ${-PEEK_H * 0.6}px) rotate(-4deg)`;
+  // High enough that Tangi's eyes show over the window's edge (decided Dec 6).
+  const peek = `translate(${w * 0.14}px, ${-PEEK_H * 0.78}px) rotate(-4deg)`;
   const join = `translate(${(w - PEEK_H) / 2}px, ${-PEEK_H - 14}px) rotate(0deg)`;
   useLayoutEffect(() => {
     const el = spot.current;

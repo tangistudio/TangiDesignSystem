@@ -1981,8 +1981,9 @@
     justify-content: center;
     margin-top: 32px;
   }
+  /* The same gap as between the title and the choices (decided Dec 6); Tangi peeks into it. */
   .tg-sketch--room {
-    margin-top: 56px;
+    margin-top: 32px;
   }
   .tg-sketch__box {
     position: relative;
