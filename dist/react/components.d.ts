@@ -5,7 +5,9 @@ export type IconLike = ComponentType<{
 }>;
 import { OS } from "./platform.js";
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "link" | "danger" | "danger-solid"
+export type ButtonVariant = "primary" | "secondary"
+/** @deprecated Looks the same as `secondary` since "All outline" (Dec 5): leave `variant` out. */
+ | "outline" | "ghost" | "link" | "danger" | "danger-solid"
 /** @deprecated Use `primary`. */
  | "recording"
 /** @deprecated Use `secondary`. */

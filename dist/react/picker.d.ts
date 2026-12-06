@@ -22,6 +22,7 @@ export type PickerGroup<T extends string> = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 };
+/** `outline` looks the same as `secondary` since "All outline" (Dec 5) and is kept so nothing breaks: leave it out. */
 export type PickerVariant = "secondary" | "outline" | "field";
 /** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
  *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open.

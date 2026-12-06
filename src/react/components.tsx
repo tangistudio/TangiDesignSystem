@@ -12,6 +12,7 @@ export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Bool
 export type ButtonVariant =
   | "primary"
   | "secondary"
+  /** @deprecated Looks the same as `secondary` since "All outline" (Dec 5): leave `variant` out. */
   | "outline"
   | "ghost"
   | "link"

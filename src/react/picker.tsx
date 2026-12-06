@@ -33,6 +33,7 @@ export type PickerGroup<T extends string> = {
 
 const MAX_MENU = 460;
 
+/** `outline` looks the same as `secondary` since "All outline" (Dec 5) and is kept so nothing breaks: leave it out. */
 export type PickerVariant = "secondary" | "outline" | "field";
 
 /** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the

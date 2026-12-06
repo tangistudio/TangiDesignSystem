@@ -468,9 +468,8 @@ function ManyPickerExample() {
   );
 }
 
-/** One Picker, four looks: the menu is always the same, only the closed button changes with where it sits. */
+/** One Picker, three looks: the menu is always the same, only the closed button changes with where it sits. */
 function PickerExample() {
-  const [mic, setMic] = useState("default");
   const [mood, setMood] = useState("all");
   const [quality, setQuality] = useState("natural");
   const qualities = [
@@ -484,17 +483,12 @@ function PickerExample() {
     </div>
   );
   return (
-    <Example title="Picker" use="Choosing one of many. Same menu every time; the button changes with where it sits.">
+    <Example title="Picker" use="Choosing one of many. Same menu every time: a pill on the page, in a toolbar or a card; a field in a form; a small chip in a row of chips.">
       <div className="flex flex-wrap items-start gap-8">
         {look(
-          "Toolbar or card",
-          <Picker label="Microphone" value={mic} onChange={setMic} align="start" options={[{ value: "default", label: "System default" }, { value: "mbp", label: "MacBook Pro Microphone" }, { value: "airpods", label: "AirPods Pro" }]} />,
-        )}
-        {look(
-          "On the page",
+          "A pill",
           <Picker
             label="Mood"
-            variant="outline"
             value={mood}
             onChange={setMood}
             align="start"
