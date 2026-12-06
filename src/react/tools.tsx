@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { cx, type IconLike } from "./components.js";
-import { CaretDown, CaretRight, X } from "./icons.js";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { Button, cx, type IconLike } from "./components.js";
+import { CaretDown, CaretRight, Check, Copy, X } from "./icons.js";
 
 // ---------- Toolbar ----------
 
@@ -431,27 +431,94 @@ export function tokenize(code: string): [string, string][] {
 }
 
 /** A read-only code snippet in the Tangi code colours (`code-*` tokens), with optional line numbers. */
-export function CodeBlock({ code, lineNumbers, className }: { code: string; lineNumbers?: boolean; className?: string }) {
+export function CodeBlock({
+  code,
+  lineNumbers,
+  copy,
+  wrap,
+  plain,
+  maxLines,
+  className,
+}: {
+  code: string;
+  /** For code people read in a tool and point at by line. Not for code they copy. */
+  lineNumbers?: boolean;
+  /** A copy button in the corner: for anything people paste somewhere else. It always copies all of it. */
+  copy?: boolean;
+  /** Long lines wrap instead of scrolling sideways. */
+  wrap?: boolean;
+  /** No syntax colours, for text that isn't code (an agent's instructions, a list of steps). */
+  plain?: boolean;
+  /** Past this many lines the block stops, with "Show all" under it. */
+  maxLines?: number;
+  className?: string;
+}) {
   const lines = code.replace(/\n$/, "").split("\n");
+  const pre = useRef<HTMLPreElement>(null);
+  const [long, setLong] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  useLayoutEffect(() => {
+    const el = pre.current;
+    if (!el || maxLines === undefined) return setLong(false);
+    // Counted in drawn lines, so wrapped text folds at the same height as short lines.
+    const check = () => {
+      const cs = getComputedStyle(el);
+      const drawn = (el.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / parseFloat(cs.lineHeight);
+      setLong(drawn > maxLines + 2);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [code, maxLines]);
+  const onCopy = () => {
+    void navigator.clipboard?.writeText(code);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1200);
+  };
   return (
-    <pre className={cx("tg-code", className)} data-lines={lineNumbers || undefined}>
-      <code>
-        {lines.map((l, i) => (
-          <span key={i} className="tg-code__line">
-            {tokenize(l).map(([k, t], j) =>
-              k === "plain" ? (
-                t
-              ) : (
-                <span key={j} className={`tg-tk-${k}`}>
-                  {t}
-                </span>
-              ),
-            )}
-            {"\n"}
-          </span>
-        ))}
-      </code>
-    </pre>
+    <div className={cx("tg-code-box", className)} data-copy={copy || undefined} data-long={long || undefined}>
+      <pre
+        ref={pre}
+        className="tg-code"
+        data-lines={lineNumbers || undefined}
+        data-wrap={wrap || undefined}
+        style={long && !open ? { maxHeight: `calc(${maxLines}lh + 14px)`, overflow: "hidden" } : undefined}
+      >
+        <code>
+          {lines.map((l, i) => (
+            <span key={i} className="tg-code__line">
+              {plain
+                ? l
+                : tokenize(l).map(([k, t], j) =>
+                    k === "plain" ? (
+                      t
+                    ) : (
+                      <span key={j} className={`tg-tk-${k}`}>
+                        {t}
+                      </span>
+                    ),
+                  )}
+              {"\n"}
+            </span>
+          ))}
+        </code>
+      </pre>
+      {copy && (
+        <Button variant="ghost" size="icon-sm" className="tg-code__copy" aria-label={copied ? "Copied" : "Copy"} title={copied ? "Copied" : "Copy"} onClick={onCopy}>
+          {copied ? <Check /> : <Copy />}
+        </Button>
+      )}
+      {long && (
+        <div className="tg-code__more">
+          <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? "Show less" : "Show all"}
+            <CaretDown style={{ transform: open ? "rotate(180deg)" : undefined }} />
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -99,10 +99,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
     ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
   ],
-  code: [
-    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
-    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
-  ],
   logs: [
     ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
   ],

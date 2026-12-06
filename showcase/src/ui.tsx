@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
-import { Button, CaretDown, Check, Copy, Tooltip } from "@tangi/design/react";
+import { Check, CodeBlock, Copy, Tooltip } from "@tangi/design/react";
 import componentsOnly from "../../src/css/components.css?raw";
 import piecesCss from "../../src/css/pieces.css?raw";
 /** Both stylesheets, so a token used only by a piece (the feeling pill's `tag` corners) counts too. */
@@ -37,56 +37,10 @@ export function Section({ title, intro, actions, children }: { title?: string; i
   );
 }
 
-/** Code people copy. A long one stops at 21 lines (as tall as Get started's) with "Show all" under it: people copy
- *  it, they don't read it (decided Dec 6). Copy always takes all of it. */
-const CODE_LINES = 21;
-
+/** Code people copy: the package's CodeBlock with a copy button, plain words and no line numbers. A long one stops at
+ *  21 lines (as tall as Get started's) with "Show all" under it: people copy it, they don't read it (decided Dec 6). */
 export function Code({ children, wrap }: { children: string; wrap?: boolean }) {
-  const [copied, setCopied] = useState(false);
-  const [long, setLong] = useState(false);
-  const [open, setOpen] = useState(false);
-  const pre = useRef<HTMLPreElement>(null);
-  useLayoutEffect(() => {
-    const el = pre.current;
-    if (!el) return;
-    const check = () => {
-      const cs = getComputedStyle(el);
-      const lines = (el.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / parseFloat(cs.lineHeight);
-      setLong(lines > CODE_LINES + 2);
-    };
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [children]);
-  const cut = long && !open;
-  return (
-    <div className="bg-code-bg group relative rounded-xl">
-      <pre
-        ref={pre}
-        className={`text-code-ink pt-3 pr-12 pl-4 font-mono text-xs leading-relaxed ${long ? "pb-0" : "pb-3"} ${wrap ? "whitespace-pre-wrap" : "overflow-x-auto"}`}
-        style={cut ? { maxHeight: `calc(${CODE_LINES}lh + 12px)`, overflow: "hidden" } : undefined}
-      >
-        {children}
-      </pre>
-      {long && (
-        <div className="px-2 pt-1 pb-2">
-          <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            {open ? "Show less" : "Show all"}
-            <CaretDown style={{ transform: open ? "rotate(180deg)" : undefined }} />
-          </Button>
-        </div>
-      )}
-      <button
-        aria-label={copied ? "Copied" : "Copy"}
-        title={copied ? "Copied" : "Copy"}
-        className="text-ink-faint hover:text-ink hover:bg-app-hover absolute top-1.5 right-1.5 flex size-8 cursor-pointer items-center justify-center rounded-lg"
-        onClick={() => navigator.clipboard?.writeText(children).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)))}
-      >
-        {copied ? <Check /> : <Copy />}
-      </button>
-    </div>
-  );
+  return <CodeBlock code={children} copy plain wrap={wrap} maxLines={21} />;
 }
 
 /** A live example, the one card every component page uses: a title, one short line saying what it's for, then the

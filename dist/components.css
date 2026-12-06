@@ -1831,6 +1831,35 @@
     line-height: 1.6;
     tab-size: 2;
   }
+  /* CodeBlock: the box around the code, so the copy button and "Show all" sit on the same fill. One look for code to
+     copy (copy, no line numbers) and code in a tool (line numbers), decided Dec 6. */
+  .tg-code-box {
+    position: relative;
+    border-radius: var(--tangi-radius-lg);
+    background-color: var(--tangi-code-bg);
+  }
+  .tg-code-box > .tg-code {
+    border-radius: 0;
+    background-color: transparent;
+  }
+  .tg-code-box[data-copy] > .tg-code {
+    padding-right: 52px;
+  }
+  .tg-code-box[data-long] > .tg-code {
+    padding-bottom: 0;
+  }
+  .tg-code[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .tg-code__copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .tg-code__more {
+    padding: 4px 8px 8px;
+  }
   .tg-code[data-lines] {
     counter-reset: tg-line;
   }

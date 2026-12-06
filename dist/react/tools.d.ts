@@ -115,9 +115,18 @@ export declare function FilterBar({ className, children, label, ...rest }: HTMLA
 /** Splits code into coloured pieces (a light TypeScript/JSON/YAML pass, good enough for snippets). */
 export declare function tokenize(code: string): [string, string][];
 /** A read-only code snippet in the Tangi code colours (`code-*` tokens), with optional line numbers. */
-export declare function CodeBlock({ code, lineNumbers, className }: {
+export declare function CodeBlock({ code, lineNumbers, copy, wrap, plain, maxLines, className, }: {
     code: string;
+    /** For code people read in a tool and point at by line. Not for code they copy. */
     lineNumbers?: boolean;
+    /** A copy button in the corner: for anything people paste somewhere else. It always copies all of it. */
+    copy?: boolean;
+    /** Long lines wrap instead of scrolling sideways. */
+    wrap?: boolean;
+    /** No syntax colours, for text that isn't code (an agent's instructions, a list of steps). */
+    plain?: boolean;
+    /** Past this many lines the block stops, with "Show all" under it. */
+    maxLines?: number;
     className?: string;
 }): import("react").JSX.Element;
 /**

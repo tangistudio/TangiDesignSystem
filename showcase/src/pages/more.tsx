@@ -434,7 +434,10 @@ export function LogsPage() {
 export function CodePage() {
   return (
     <Page title="Code">
-      <Example>
+      <Example title="Code to copy" use="Commands and text people paste somewhere else, like Get started. A copy button, no line numbers; a long one folds after 21 lines.">
+        <CodeBlock code={"pnpm add github:saboursepideh/tangi-design-system\nnpx tangi-design update"} copy />
+      </Example>
+      <Example title="Code in a tool" use="Reading code inside a tool, like Tangi Tweak. Line numbers, so people can point at a line.">
         <CodeBlock code={CODE} lineNumbers />
       </Example>
     </Page>

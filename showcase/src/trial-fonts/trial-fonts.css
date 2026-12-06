@@ -30,7 +30,7 @@ body {
 :is(h1, h2, h3, .tg-page-title, .tg-section-title, .ds-hero__title, .ds-stats__n, .ds-brand) {
   font-family: "Trial Manrope", "Tangi Shabnam", system-ui, sans-serif;
 }
-:is([class^="tg-"], [class*=" tg-"]):not(.tg-page-title, .tg-section-title, .tg-frame, .tg-page-panel),
+:is([class^="tg-"], [class*=" tg-"]):not(.tg-page-title, .tg-section-title, .tg-frame, .tg-page-panel, .tg-code, .tg-code *),
 :is(.ds-demo, .ds-card__stage),
 :is(.ds-demo, .ds-card__stage) :is(h1, h2, h3, .tg-page-title, .tg-section-title) {
   font-family: var(--tangi-font-sans);
