@@ -584,22 +584,8 @@ export function Pickers() {
 export function Chips() {
   return (
     <Page title="Chips & pills">
-      <Example title="Which one" use="Three kinds, each with one job. A badge is a pill in the theme colour.">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {(
-            [
-              ["Label", "Names a group. Text only, no box.", <span className="tg-label">Your voices</span>],
-              ["Badge", "Marks one thing as special in a list, like the model Tangi recommends.", <Chip variant="accent">Recommended</Chip>],
-              ["Pill in text", "Sits inside what people wrote.", <span className="text-sm">Hello <FeelingPill emoji="😂" word="laugh" /> there</span>],
-            ] as const
-          ).map(([name, job, show]) => (
-            <div key={name} className="bg-app-box rounded-2xl p-4">
-              <div className="flex h-10 items-center">{show}</div>
-              <div className="mt-2 text-sm font-medium">{name}</div>
-              <div className="text-ink-dull text-xs">{job}</div>
-            </div>
-          ))}
-        </div>
+      <Example title="Badge" use="Marks one thing as special in a list, like the model Tangi recommends. A pill in the theme colour.">
+        <Chip variant="accent">Recommended</Chip>
       </Example>
       <ColourTags />
     </Page>

@@ -2370,12 +2370,20 @@
   }
   /* Accent chip: the theme's accent in its fill and its words (the small accent ink, like .tg-accent-ink), so it's blue
      words on a blue pill in the Blue theme (decided Dec 5; was always orange words). */
+  /* Coloured pills (decided Dec 6): one recipe for every colour, the badge included. The fill is the colour at 16% on
+     the box, the words the colour at 72% with black (the colour itself in dark). The badge's colour is the theme's
+     accent; a `tone` pill's is its palette 500 (300 in dark), so the orange pill matches the Tangi badge. */
   .tg-chip--accent {
-    --tg-chip-bg: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
-    --tg-chip-ink: color-mix(in srgb, var(--tangi-accent) 72%, black);
+    --tg-hue: var(--tangi-accent);
+    --tg-hue-dark: var(--tangi-accent);
   }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-chip--accent {
-    --tg-chip-ink: var(--tangi-accent);
+  .tg-chip:is(.tg-chip--accent, [data-tone]) {
+    --tg-chip-bg: color-mix(in srgb, var(--tg-hue) 16%, var(--tangi-app-box));
+    --tg-chip-ink: color-mix(in srgb, var(--tg-hue) 72%, black);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-chip:is(.tg-chip--accent, [data-tone]) {
+    --tg-chip-bg: color-mix(in srgb, var(--tg-hue-dark) 16%, var(--tangi-app-box));
+    --tg-chip-ink: var(--tg-hue-dark);
   }
   .tg-chip--outline {
     --tg-chip-bg: transparent;

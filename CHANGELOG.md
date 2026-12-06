@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One recipe for coloured pills** (decided Dec 6): `Chip tone="…"` now mixes the palette's 500 (300 in dark) the same way as the accent badge (fill 16% on the box, words 72% with black), instead of the duller `*-faint`/`*-ink` pair, so an orange pill and the Tangi "Recommended" badge look the same. Same height, font and corners as before. No code change for apps.
+
 - **Folder colours follow the theme, from the package** (decided Dec 6, from Tangi Voice): new `themeFolderColors(theme)` returns a colour theme's folder colours from the palette (its hue at three depths plus its two neighbours on the wheel; Stone and Cocoa warmed with peach and honey), or the Sunset pastels (`FOLDER_COLORS`) for the Tangi theme. Use `folderColor(id, themeFolderColors(theme))`. **Migration (Voice):** delete `THEME_NEIGHBOURS` and `themeFolderColors` from src/app/screens/folders.tsx and import the package's (it returns `FOLDER_COLORS` instead of `undefined` for Tangi, so `useFolderColors` becomes `look.theme !== false ? themeFolderColors(color) : FOLDER_COLORS`).
 
 - **First run: one gap** (decided Dec 6): the app drawing sits 32 px under the choices, the same as the choices under the title (was 56 px), and Tangi peeks higher so its eyes clear the window's edge. Where Tangi peeks from is being tried in Voice's Design options.

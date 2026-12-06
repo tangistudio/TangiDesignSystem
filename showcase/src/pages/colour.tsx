@@ -290,10 +290,10 @@ export function Palette() {
   );
 }
 
-/** Each palette colour as a tag: lives on Chips & pills. */
+/** The pill in each palette colour, the same recipe as the badge: lives on Chips & pills. */
 export function ColourTags() {
   return (
-    <Example title="Coloured tags" use="Each colour as a tag, for labels like Done or Today.">
+    <Example title="Pill colours" use="The colours a pill can be. The orange one matches the badge in the Tangi theme.">
       <BothThemes>
         <div className="flex flex-wrap gap-2">
           {hues.map((h) => (

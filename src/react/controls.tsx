@@ -20,7 +20,7 @@ import { pushEscape } from "./escape.js";
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
 const toneVars = (tone?: Tone): CSSProperties | undefined =>
-  tone ? ({ "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } as CSSProperties) : undefined;
+  tone ? ({ "--tg-hue": `var(--tangi-${tone}-500)`, "--tg-hue-dark": `var(--tangi-${tone}-300)` } as CSSProperties) : undefined;
 
 export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, "type">>(function Checkbox({ className, ...rest }, ref) {
   return <input ref={ref} type="checkbox" className={cx("tg-checkbox", className)} {...rest} />;
@@ -79,7 +79,7 @@ export function Chip({
   ...rest
 }: HTMLAttributes<HTMLSpanElement> & { icon?: IconLike; tone?: Tone; variant?: "neutral" | "accent" | "outline" }) {
   return (
-    <span className={cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className)} style={{ ...toneVars(tone), ...style }} {...rest}>
+    <span className={cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className)} data-tone={tone} style={{ ...toneVars(tone), ...style }} {...rest}>
       {I && <I size={12} />}
       {children}
     </span>

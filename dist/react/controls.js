@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState, } from "react";
 import { cx, Button } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
 import { pushEscape } from "./escape.js";
-const toneVars = (tone) => tone ? { "--tg-chip-bg": `var(--tangi-${tone}-faint)`, "--tg-chip-ink": `var(--tangi-${tone}-ink)` } : undefined;
+const toneVars = (tone) => tone ? { "--tg-hue": `var(--tangi-${tone}-500)`, "--tg-hue-dark": `var(--tangi-${tone}-300)` } : undefined;
 export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, type: "checkbox", className: cx("tg-checkbox", className), ...rest });
 });
@@ -21,7 +21,7 @@ export const Switch = forwardRef(function Switch({ className, ...rest }, ref) {
 });
 /** Small label for dates, tags and statuses. `variant="accent"` for "Today"-style highlights, `tone` for a palette colour. */
 export function Chip({ icon: I, tone, variant = "neutral", className, style, children, ...rest }) {
-    return (_jsxs("span", { className: cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className), style: { ...toneVars(tone), ...style }, ...rest, children: [I && _jsx(I, { size: 12 }), children] }));
+    return (_jsxs("span", { className: cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className), "data-tone": tone, style: { ...toneVars(tone), ...style }, ...rest, children: [I && _jsx(I, { size: 12 }), children] }));
 }
 export function Count({ className, ...rest }) {
     return _jsx("span", { className: cx("tg-count", className), ...rest });
