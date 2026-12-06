@@ -1,5 +1,5 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { forwardRef, useEffect, useId, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
@@ -114,24 +114,25 @@ export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, 
 const TANGI_PICTURE = FRIENDS.find((f) => f.id === "tangi").url;
 /** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
  *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
- *  still works and draws Tangi too. `playing` rings it in the accent (decided Dec 5: "Button and ring"); `muted` greys
+ *  still works and draws Tangi too. `playing` puts a soft accent circle behind it (decided Dec 6, "Soft ring"); `muted` greys
  *  it out; `badge` sits on its top-right edge. A picture that plays when clicked is an `AvatarPlay`. */
 export function Avatar(props) {
     const { size = 32, playing, muted, badge, alt = "", className } = props;
     const noPicture = props.kind === "orb" && !props.src;
     const kind = noPicture ? "fruit" : props.kind === "orb" ? "photo" : (props.kind ?? "photo");
-    // A fruit friend isn't round, so its playing ring traces its own outline (decided Dec 5): an SVG filter grows its
-    // shape by 2 px (the gap, left see-through) and 4 px, and paints the difference in the accent.
-    const ringId = `tg-ring${useId().replace(/:/g, "")}`;
-    const traced = kind === "fruit" && playing !== undefined;
-    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-muted": muted || undefined, "data-traced": traced || undefined, style: traced ? { "--tg-ring": `url(#${ringId})` } : undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className) }));
+    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className) }));
     if (badge == null && playing === undefined)
         return pic;
-    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), "data-playing": playing || undefined, "data-traced": traced || undefined, children: [traced && (_jsx("svg", { className: "tg-avatar__ring", "aria-hidden": true, width: "0", height: "0", children: _jsxs("filter", { id: ringId, x: "-25%", y: "-25%", width: "150%", height: "150%", colorInterpolationFilters: "sRGB", children: [_jsx("feGaussianBlur", { in: "SourceAlpha", stdDeviation: "1.4", result: "gapBlur" }), _jsx("feComponentTransfer", { in: "gapBlur", result: "gap", children: _jsx("feFuncA", { type: "linear", slope: "50", intercept: "-3.35" }) }), _jsx("feGaussianBlur", { in: "SourceAlpha", stdDeviation: "2.6", result: "outerBlur" }), _jsx("feComponentTransfer", { in: "outerBlur", result: "outer", children: _jsx("feFuncA", { type: "linear", slope: "50", intercept: "-2.6" }) }), _jsx("feComposite", { in: "outer", in2: "gap", operator: "out", result: "band" }), _jsx("feFlood", { className: "tg-avatar__ring-colour" }), _jsx("feComposite", { in2: "band", operator: "in", result: "ring" }), _jsxs("feMerge", { children: [_jsx("feMergeNode", { in: "ring" }), _jsx("feMergeNode", { in: "SourceGraphic" })] })] }) })), pic, badge != null && _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
+    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), "data-playing": playing || undefined, children: [pic, badge != null && _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
 }
-/** A voice's picture that plays it when clicked ("Button and ring", decided Dec 5): a small white button with the
- *  accent play glyph shows on hover and focus, and while it plays the picture gets the accent ring and the button shows
- *  Stop. `busy` (the voice is being made) shows a Spinner in the button. Photos, covers and fruit look the same. */
-export function AvatarPlay({ playing = false, busy, label, onClick, className, ...avatar }) {
-    return (_jsxs("button", { type: "button", onClick: onClick, "aria-label": playing || busy ? `Stop ${label}` : `Play ${label}`, title: playing || busy ? "Stop" : "Play", "data-on": playing || busy || undefined, className: cx("tg-avatar-play", className), children: [_jsx(Avatar, { ...avatar, playing: playing }), _jsx("span", { className: "tg-avatar-play__button", "aria-hidden": true, children: busy ? _jsx(BusyRing, { size: 14 }) : playing ? _jsx(Stop, { variant: "filled", size: 12 }) : _jsx(Play, { variant: "filled", size: 12 }) })] }));
+/** A voice's picture that plays it when clicked: a small white button with the accent play glyph shows on hover and
+ *  focus, and while it plays a soft accent circle sits behind the picture (decided Dec 6, "Soft ring") and the button
+ *  shows Stop. `busy` (the voice is being made) shows the busy ring. Photos, covers and fruit look the same. `corner`:
+ *  one small button of its own (Change picture) on the picture's lower right, over the picture and under the play
+ *  button (decided Dec 6). */
+export function AvatarPlay({ playing = false, busy, label, onClick, corner, className, ...avatar }) {
+    const play = (_jsxs("button", { type: "button", onClick: onClick, "aria-label": playing || busy ? `Stop ${label}` : `Play ${label}`, title: playing || busy ? "Stop" : "Play", "data-on": playing || busy || undefined, className: cx("tg-avatar-play", className), children: [_jsx(Avatar, { ...avatar, playing: playing }), _jsx("span", { className: "tg-avatar-play__button", "aria-hidden": true, children: busy ? _jsx(BusyRing, { size: 14 }) : playing ? _jsx(Stop, { variant: "filled", size: 12 }) : _jsx(Play, { variant: "filled", size: 12 }) })] }));
+    if (corner == null)
+        return play;
+    return (_jsxs("span", { className: "tg-avatar-play-wrap", "data-on": playing || busy || undefined, children: [play, _jsx("span", { className: "tg-avatar-play__corner", children: corner })] }));
 }

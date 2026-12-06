@@ -1,0 +1,13 @@
+{
+  "id": "soft-playing-ring",
+  "app": "dada",
+  "name": "Soft playing ring",
+  "what": "While a voice plays, a soft circle of the theme colour sits behind its picture (4 px out, accent at 22%, no line), the same for photos, AI covers and fruit friends.",
+  "source": "src/index.css:542",
+  "whenToUse": "Avatar playing and AvatarPlay, everywhere a voice picture shows it's playing.",
+  "whenNotToUse": "Selection or focus: those keep their own rings.",
+  "similar": "Avatar",
+  "notes": "Sepideh's decision, Dec 6: replaces both the traced outline on fruit friends (it looked cut off) and the 2 px outline on photos. Voice draws it with a ::before on .tg-avatar-wrap (inset -4px, border-radius 50%, color-mix accent 22%, fades in with --tangi-motion-base), the avatar above it (z-index 1) and AvatarPlay's button above that (z-index 2). The traced ring's SVG filter is switched off. Voice keeps this override (tangi-exception) until the package draws it.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): soft ring in the package; the camera sits on the picture, under the play button (AvatarPlay corner)."
+}

@@ -132,16 +132,19 @@ export type AvatarProps = AvatarCommon & ({
 });
 /** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
  *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
- *  still works and draws Tangi too. `playing` rings it in the accent (decided Dec 5: "Button and ring"); `muted` greys
+ *  still works and draws Tangi too. `playing` puts a soft accent circle behind it (decided Dec 6, "Soft ring"); `muted` greys
  *  it out; `badge` sits on its top-right edge. A picture that plays when clicked is an `AvatarPlay`. */
 export declare function Avatar(props: AvatarProps): import("react").JSX.Element;
-/** A voice's picture that plays it when clicked ("Button and ring", decided Dec 5): a small white button with the
- *  accent play glyph shows on hover and focus, and while it plays the picture gets the accent ring and the button shows
- *  Stop. `busy` (the voice is being made) shows a Spinner in the button. Photos, covers and fruit look the same. */
-export declare function AvatarPlay({ playing, busy, label, onClick, className, ...avatar }: AvatarProps & {
+/** A voice's picture that plays it when clicked: a small white button with the accent play glyph shows on hover and
+ *  focus, and while it plays a soft accent circle sits behind the picture (decided Dec 6, "Soft ring") and the button
+ *  shows Stop. `busy` (the voice is being made) shows the busy ring. Photos, covers and fruit look the same. `corner`:
+ *  one small button of its own (Change picture) on the picture's lower right, over the picture and under the play
+ *  button (decided Dec 6). */
+export declare function AvatarPlay({ playing, busy, label, onClick, corner, className, ...avatar }: AvatarProps & {
     playing?: boolean;
     busy?: boolean;
     label: string;
     onClick: () => void;
+    corner?: ReactNode;
 }): import("react").JSX.Element;
 export {};

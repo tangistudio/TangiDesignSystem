@@ -629,6 +629,23 @@ section > div:not([class]) {
 .ds-played__row:hover {
   background-color: var(--tangi-app-hover);
 }
+.ds-played__camera {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--tangi-app-box);
+  box-shadow: 0 0 0 1px var(--tangi-app-line-soft);
+  color: var(--tangi-ink-dull);
+  cursor: pointer;
+}
+.ds-played__camera:hover {
+  color: var(--tangi-ink);
+}
 .ds-played__row[data-on] {
   background-color: var(--tangi-app-selected);
 }

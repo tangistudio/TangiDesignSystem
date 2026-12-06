@@ -2958,37 +2958,24 @@
     display: inline-flex;
     flex-shrink: 0;
     border-radius: 50%;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    transition: outline-color var(--tangi-motion-base) ease;
   }
-  .tg-avatar-wrap[data-playing] {
-    outline-color: var(--tangi-accent);
-  }
-  /* A fruit friend's ring traces its own outline instead of a circle (decided Dec 5): the SVG filter in the wrap draws
-     it; the colour fades in while it plays. */
-  .tg-avatar-wrap[data-traced] {
-    outline: none;
-  }
-  .tg-avatar[data-traced] {
-    filter: var(--tg-ring);
-  }
-  .tg-avatar[data-traced][data-muted] {
-    filter: grayscale(1) var(--tg-ring);
-  }
-  .tg-avatar__ring {
+  /* Playing ("Soft ring", decided Dec 6): a soft circle of the theme colour behind the picture, 4 px out, no line, the
+     same for photos, covers and fruit friends. The picture sits above it. */
+  .tg-avatar-wrap::before {
+    content: "";
     position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
+    inset: -4px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--tangi-accent) 22%, transparent);
+    opacity: 0;
+    transition: opacity var(--tangi-motion-base) ease;
   }
-  .tg-avatar__ring-colour {
-    flood-color: var(--tangi-accent);
-    flood-opacity: 0;
-    transition: flood-opacity var(--tangi-motion-base) ease;
+  .tg-avatar-wrap[data-playing]::before {
+    opacity: 1;
   }
-  .tg-avatar-wrap[data-playing] .tg-avatar__ring-colour {
-    flood-opacity: 1;
+  .tg-avatar-wrap > .tg-avatar {
+    position: relative;
+    z-index: 1;
   }
   /* AvatarPlay: the picture plays it. A small app-box button with the accent glyph shows on hover, on focus and while
      it plays; the ring comes from the Avatar. Its own focus is that button, so the picture keeps one ring only. */
@@ -3008,6 +2995,7 @@
   }
   .tg-avatar-play__button {
     position: absolute;
+    z-index: 3;
     top: 50%;
     left: 50%;
     display: flex;
@@ -3023,6 +3011,28 @@
     transition: opacity var(--tangi-motion-base) ease;
   }
   .tg-avatar-play:is(:hover, :focus-visible, [data-on]) .tg-avatar-play__button {
+    opacity: 1;
+  }
+  /* A picture's own small button (Change picture): on the picture's lower right, over the picture and the soft ring,
+     under the play button; it shows while the picture is pointed at or focused. */
+  .tg-avatar-play-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .tg-avatar-play__corner {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    opacity: 0;
+    transition: opacity var(--tangi-motion-base) ease;
+  }
+  .tg-avatar-play__corner > * {
+    position: static !important;
+  }
+  .tg-avatar-play-wrap:is(:hover, :focus-within) .tg-avatar-play__corner {
     opacity: 1;
   }
   .tg-avatar-play:focus-visible .tg-avatar-play__button {
