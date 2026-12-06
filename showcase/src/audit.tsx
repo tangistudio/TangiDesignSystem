@@ -62,6 +62,7 @@ export const PAGE_ITEMS: Record<string, string[]> = {
 /** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   menus: [
+    ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
     ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside and 20 px corners; pickers have 8 px inside and 24 px corners (the card size). So a menu's words start 46 px from its edge, a picker's 48 px. One box for both." }],
     ["Row height with a face", { tag: "off", note: "A voice picker's rows are 44 px tall (a 28 px face plus 8 px above and below); every other menu row is 40 px." }],
     ["Search box in a menu", { tag: "off", note: "The language menu's search box has the full app-line; every other text box has no line (or the soft line on white)." }],
@@ -69,6 +70,7 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   ],
   inputs: [["Heights", { tag: "off", note: "A search field is 34 px tall, text fields and field pickers 42 px, buttons 36 px. Search is a text box too." }]],
   pickers: [
+    ["Sections", { tag: "off", note: "This page splits its examples under section titles; most pages list them straight. Pick one way for every page." }],
     ["Picked in a segmented control", { tag: "off", note: "The picked option is white (app-box); everywhere else the picked thing is app-selected (rows, nav, start pills)." }],
   ],
   tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
@@ -78,7 +80,45 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   ],
   type: [["Sizes off the scale", { tag: "off", note: "A few pieces set their own text size: the folder's \"+2\" at 11 px (not on the scale), small pause and said pills at 12 px, menu emoji at 16 px and flag rows at 14 px. They should use text tokens." }]],
   motion: [["A fixed time", { tag: "off", note: "The drop cover fades out in 200 ms written by hand; everything else uses a motion token." }]],
-  tree: [["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }]],
+  tree: [
+    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+    ["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }],
+  ],
+  buttons: [
+    ["Sections", { tag: "off", note: "This page splits its examples under section titles; most pages list them straight. Pick one way for every page." }],
+  ],
+  chips: [
+    ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
+    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
+  ],
+  walkthrough: [
+    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
+  ],
+  navigation: [
+    ["Light and dark side by side", { tag: "off", note: "Some examples here show light and dark side by side; most pages show one and use the theme switch in the header. Pick one way." }],
+  ],
+  tooltip: [
+    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
+  ],
+  toolbars: [
+    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+  ],
+  splits: [
+    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+  ],
+  code: [
+    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+  ],
+  logs: [
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+  ],
+  dense: [
+    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
+  ],
 };
 
 /** Whole pages that are leftovers or explorations. */
@@ -96,6 +136,7 @@ export const AT: Record<string, string> = {
   MenuPanel: "Something at the end of a row",
   MenuRow: "Something at the end of a row",
   MenuTitle: "Something at the end of a row",
+  "Light and dark side by side": ".tangi-light",
   "Menu box": ".tg-menu",
   "Row height with a face": "Pictures at the start of a row",
   "Search box in a menu": "Search on top",

@@ -99,7 +99,7 @@ export function PillsPage() {
       <Example
         title="Pause and feeling pills"
         note="They sit inside the words as one solid piece, in the theme colour."
-        use="A tag inside text, like a pause or a laugh."
+        use="A pill inside text, like a pause or a laugh."
       >
         <p className="m-0 max-w-2xl text-lg leading-relaxed">
           Welcome back. Today we're looking at three small changes.{" "}
