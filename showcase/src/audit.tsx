@@ -75,7 +75,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   ],
   tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
   type: [["Sizes off the scale", { tag: "off", note: "A few pieces set their own text size: the folder's \"+2\" at 11 px (not on the scale), small pause and said pills at 12 px, menu emoji at 16 px and flag rows at 14 px. They should use text tokens." }]],
-  motion: [["A fixed time", { tag: "off", note: "The drop cover fades out in 200 ms written by hand; everything else uses a motion token." }]],
   tree: [
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
     ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],

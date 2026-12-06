@@ -905,11 +905,11 @@
     color: var(--tangi-ink);
     text-align: center;
     pointer-events: none;
-    animation: tg-fade-in 200ms ease both;
+    animation: tg-fade-in var(--tangi-motion-base) var(--tangi-motion-ease) both;
   }
   .tg-drop[data-leaving] {
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity var(--tangi-motion-exit) var(--tangi-motion-ease);
   }
   .tg-drop__frame {
     position: absolute;

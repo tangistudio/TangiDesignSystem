@@ -65,7 +65,9 @@ export function DropOverlay({ show, what, title = "Drop it here" }) {
     useEffect(() => {
         if (show)
             return setShown(true);
-        const t = setTimeout(() => setShown(false), 200);
+        // Stays until its fade out (motion-exit) has run.
+        const exit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tangi-motion-exit")) || 200;
+        const t = setTimeout(() => setShown(false), exit);
         return () => clearTimeout(t);
     }, [show]);
     if (!shown || typeof document === "undefined")

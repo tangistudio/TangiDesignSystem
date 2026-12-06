@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Every time is a motion token** (decided Dec 6): the drop cover fades in on `motion-base` (150 ms, was 200) and out on `motion-exit` (200 ms, same as before), with the theme's ease. No code change for apps.
+
 - **Every corner is a token** (decided Dec 6): `radius-sm` is now 6 px (was 4) and covers key caps (were 7), status bar items and a tree's × (were 6); tree rows and the floatie's rows use `md` (were 10 and 12); menus use `card` 24 px like pickers (were 20); the tucked dock, skeleton, log highlight and slider use tokens too; buttons use `pill` (they were `xl`, which already drew a pill). The radius tokens' descriptions now say what really uses them. No code change for apps; `rounded-sm` in an app grows from 4 to 6 px.
 
 - **App icon skill: where icon work lives** (Dec 6): every pass now goes in the "🍊 Tangi App Icons" Figma file on the In Progress page as a dated Round frame from the template, with light, dark and real Dock stages. No code change for apps.
