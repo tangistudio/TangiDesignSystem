@@ -43,7 +43,6 @@ import {
   Picker,
   Rail,
   RailButton,
-  RecordingBars,
   ScriptBox,
   SpeakWave,
   StartPill,
@@ -424,27 +423,6 @@ export function TangiCardExample() {
           >
             {STORY}
           </TangiCard>
-        </div>
-      </Example>
-  );
-}
-
-/** The bars while the mic records: lives with progress and sound. */
-export function RecordingBarsExample() {
-  const [level, setLevel] = useState<number>();
-  return (
-      <Example
-        title="Recording bars"
-        note="Seven tangerine bars move with the mic. Stop recording is the normal primary button."
-        use="While the mic is recording."
-      >
-        <RecordingBars level={level} onCancel={() => setLevel(undefined)} onStop={() => setLevel(undefined)} />
-        <div className="mt-6 flex items-center justify-center gap-3 text-sm">
-          <span className="text-ink-dull">Level</span>
-          <input type="range" min={0} max={1} step={0.01} value={level ?? 0} onChange={(e) => setLevel(+e.target.value)} aria-label="Mic level" />
-          <Button size="sm" variant="ghost" onClick={() => setLevel(undefined)}>
-            Idle
-          </Button>
         </div>
       </Example>
   );

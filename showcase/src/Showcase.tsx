@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, SoundExamples, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -61,7 +61,7 @@ import { shown } from "./hidden";
 const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
   APPS.filter((a) => shown(a.name)).map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
-import { AppFramePage, PickTilesPage, PillsPage, RailPage, RecordingBarsExample, RichMenusPage, ScriptBoxExample, TangiCardExample, WalkthroughPage } from "./pages/pieces";
+import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptBoxExample, TangiCardExample, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
@@ -233,10 +233,10 @@ const AREAS: Area[] = [
     id: "progress",
     section: "Components",
     label: "Progress",
-    blurb: "Progress, sound and loading.",
+    blurb: "Progress and loading.",
     icon: Loading03Icon,
     pages: [
-      { id: "progress", label: "Progress & sound", page: both(ProgressPage, page("Sound", RecordingBarsExample, SoundExamples)) },
+      { id: "progress", label: "Progress", page: ProgressPage },
       { id: "loading", label: "Loading", page: Loading },
     ],
   },

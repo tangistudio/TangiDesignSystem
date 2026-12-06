@@ -123,7 +123,8 @@ export const StoryCard = TangiCard;
 const BAR_SHAPE = [0.55, 0.72, 0.86, 1, 0.86, 0.72, 0.55];
 const BAR_MIN = 20;
 const barMax = (i) => (i === 3 ? 76 : 46);
-/** Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
+/** @deprecated An old exploration (Dec 5): Tangi Voice records with the mascot's `VoiceBars`. Not shown in the showcase.
+ *  Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
  *  them. Give `level` (0 to 1, the mic's loudness) to move them with the voice; without it they breathe gently.
  *  Still when the system asks for reduced motion. */
 export function RecordingBars({ level, onStop, onCancel, stopLabel = "Stop recording", cancelLabel = "Cancel", className, }) {

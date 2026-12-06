@@ -101,17 +101,19 @@ export const SearchField = forwardRef(function SearchField({ className, placehol
                     onKeyDown?.(e);
                 } }), has && (_jsx("button", { type: "button", className: "tg-search__clear", "aria-label": "Clear", title: "Clear", onClick: clear, children: _jsx(X, { size: 14 }) }))] }));
 });
-/** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
- *  `text={null}` drops the words, only where they're shown somewhere else nearby. `status` adds a line under the bar. */
-/** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */
+/** A bar that fills up, always with one line of words under it (decided Dec 5): the percent by default, or `text`
+ *  ("About 2 min left", "Sentence 1 of 2 · About 10 seconds left"), about 12 px from the bar to the letters.
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. Centre the bar and its line together
+ *  on what sits beside them (a Play button). `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the
+ *  fill's easing, for a value that already moves every frame. */
 export function Progress({ value, max = 1, tone, label, text, status, size, glide = true, className }) {
     const pct = Math.max(0, Math.min(100, (value / max) * 100));
-    const words = text === undefined ? `${Math.round(pct)}%` : text;
-    const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, "data-size": size, "data-glide": glide ? undefined : "off", className: cx("tg-progress", words === null && status == null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
-    const row = words === null ? (bar) : (_jsxs("div", { className: cx("tg-progress-row", status == null && className), children: [bar, _jsx("span", { className: "tg-progress-row__text", children: words })] }));
-    if (status == null)
-        return row;
-    return (_jsxs("div", { className: cx("tg-progress-stack", className), children: [row, _jsx("p", { className: "tg-progress-stack__text", children: status })] }));
+    const given = status ?? text;
+    const words = given === undefined ? `${Math.round(pct)}%` : given;
+    const bar = (_jsx("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, "aria-valuetext": typeof words === "string" ? words : undefined, "data-size": size, "data-glide": glide ? undefined : "off", className: cx("tg-progress", words === null && className), children: _jsx("span", { style: { width: `${pct}%`, ...(tone && { "--tg-progress": `var(--tangi-${tone})` }) } }) }));
+    if (words === null)
+        return bar;
+    return (_jsxs("div", { className: cx("tg-progress-stack", className), children: [bar, _jsx("p", { className: "tg-progress-stack__text", children: words })] }));
 }
 /** A long wait where one thing is being made (a voice): the 8 px bar with a tangerine leaf riding its tip and two small
  *  stars twinkling beside it, then a line with where it's at on the left and the percentage on the right (decided

@@ -2575,17 +2575,9 @@
   .tg-progress[data-glide="off"] > span {
     transition: none;
   }
-  /* Progress always says how far along it is: the bar can't do it alone (its fill is too close to the track). */
-  .tg-progress-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .tg-progress-row > .tg-progress {
-    flex: 1;
-  }
-  /* A status line under the bar ("Sentence 1 of 2 · About 10 seconds left"): about 12 px from the bar to the letters
-     (decided Dec 5). Centre the bar and its line together on what sits beside them (a Play button). */
+  /* Progress always says how far along it is (the fill is too close to its track to read alone), in one line under
+     the bar ("Sentence 1 of 2 · About 10 seconds left"): about 12 px from the bar to the letters (decided Dec 5). Centre
+     the bar and its line together on what sits beside them (a Play button). */
   .tg-progress-stack {
     display: flex;
     flex-direction: column;
@@ -2598,12 +2590,6 @@
     font-size: var(--tangi-text-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .tg-progress-row__text {
-    flex-shrink: 0;
-    color: var(--tangi-ink-dull);
-    font-size: var(--tangi-text-xs);
-    font-variant-numeric: tabular-nums;
   }
   .tg-progress > span {
     display: block;

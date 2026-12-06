@@ -96,7 +96,7 @@ type Peek = { to: string; preview: ReactNode };
 const P: Record<string, Peek> = {
   CopyField: { to: "#/messages/notices", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
   Slider: { to: "#/messages/notices", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
-  WaveDots: { to: "#/messages/notices", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
+  WaveDots: { to: "#/progress/loading", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
   Menu: { to: "#/menus/menus", preview: menu },
   ContextMenu: { to: "#/menus/menus", preview: menu },
   MenuItem: { to: "#/menus/menus", preview: menu },

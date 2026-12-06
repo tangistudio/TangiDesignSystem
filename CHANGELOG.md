@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Progress words always sit under the bar** (decided Dec 5): `Progress`'s `text` (or the percent) is one `ink-faint` line about 12 px under the bar, never beside it; `status` is the same as `text` now (deprecated). No app showed words beside a bar, so nothing changes in the apps; `.tg-progress-row` is gone.
+- **Old explorations off the Progress page** (decided Dec 5): `Waveform` (only Tangi Voice's landing page uses it) and `RecordingBars` (Voice records with the mascot's `VoiceBars`) are deprecated and no longer shown. Waiting dots (`WaveDots`, used by Voice) moved to the Loading page; the page is now just "Progress".
+
 - **One gap for every menu: 4 px** (decided Dec 5). Menus, pickers and popovers already opened 4 px from what opened them; `MenuSub`'s second menu now sits 4 px beside its menu too (it overlapped it by about 10 px), like `QualityMenu`'s. `beside` is always on and deprecated. **Migration:** drop `beside` from `MenuSub`; remove any offset of your own on a menu or second level.
 - **No tooltip on top of an open menu** (decided Dec 5): `TitleTips` and `Tooltip` don't show a button's tip while its menu, picker or popover is open (`aria-expanded="true"`). No code change for apps that use the package's menus; a trigger you built yourself needs `aria-expanded`. Shown on the Tooltips page.
 

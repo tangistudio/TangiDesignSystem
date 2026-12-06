@@ -34,6 +34,7 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  WaveDots,
   Split,
   StatusBar,
   StatusItem,
@@ -230,6 +231,12 @@ export function Loading() {
               <Spinner size={14} /> Starting the voice engine…
             </span>
           </div>
+        </Example>
+        <Example title="Waiting dots" use="After a waiting word, while something is being made.">
+          <span className="text-ink-dull">
+            Making your voice
+            <WaveDots />
+          </span>
         </Example>
         <Example title="Busy dot" use="A live status that's working right now. A plain dot is enough for on or off.">
           <div className="flex flex-wrap items-center gap-6 text-sm">

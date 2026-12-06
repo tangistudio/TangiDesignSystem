@@ -3,7 +3,6 @@ import {
   EyeSlash,
   CopyField,
   Slider,
-  WaveDots,
   ButtonGroup,
   Board,
   BoardCard,
@@ -34,7 +33,6 @@ import {
   Tangi,
   Textarea,
   Table,
-  Waveform,
   Option,
   Picked,
   ConfirmDialog,
@@ -654,20 +652,20 @@ function LeafExample() {
 
 export function ProgressPage() {
   return (
-    <Page title="Progress & sound">
-      <Example title="Progress bar" use="Anything that takes a while: downloads, making a voice, a week of tasks.">
-        <div className="max-w-md space-y-4">
+    <Page title="Progress">
+      <Example title="Progress bar" use="Anything that takes a while: downloads, making a voice, a week of tasks." note="One line under the bar says how far along it is: the percent, the time left or a count.">
+        <div className="grid max-w-md gap-6">
           <Progress value={0.35} label="Downloading" />
           <Progress value={0.6} label="Making your voice" text="About 2 min left" />
           <Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />
         </div>
       </Example>
-      <Example title="Progress bar with a line under it" use="Something being made beside its Play button. The bar and its line sit centred on the button together.">
+      <Example title="Beside a button" use="Something being made beside its Play button. The bar and its line sit centred on the button together.">
         <div className="bg-app-box flex max-w-lg items-center gap-4 rounded-3xl p-4">
           <Button size="icon-lg" variant="primary" disabled aria-label="Play">
             <Play />
           </Button>
-          <Progress value={0.45} text={null} label="Making the clip" status="Sentence 1 of 2 · About 10 seconds left" className="min-w-0 flex-1" />
+          <Progress value={0.45} label="Making the clip" text="Sentence 1 of 2 · About 10 seconds left" className="min-w-0 flex-1" />
         </div>
       </Example>
       <LeafExample />
@@ -1001,19 +999,4 @@ export function SliderExample() {
   );
 }
 
-export function SoundExamples() {
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Example title="Waiting dots">
-        <span className="text-ink-dull">
-          Making your voice
-          <WaveDots />
-        </span>
-      </Example>
-      <Example title="Waveform">
-        <Waveform playing />
-      </Example>
-    </div>
-  );
-}
 

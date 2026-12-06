@@ -18,7 +18,6 @@ export const COMPONENTS: Record<string, Finding> = {
   Count: { tag: "dupe", note: "A grey tag, the same size as Chip; no app uses it. Segmented takes a count now.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
   Card: { tag: "dupe", note: "Panel is the same thing; the showcase shows Card. One could go in a major release." },
-  Waveform: { tag: "dupe", note: "Only Voice's landing page uses it. WaveDots and RecordingBars also show sound.", see: ["RecordingBars", "#/progress/progress"] },
   // Leftovers
   Tile: { tag: "stale", note: "Deprecated: Big choices are ThemeTile, LayoutTile, PickTile and StartPill. Only an old Studio page still uses it." },
   Tabs: { tag: "stale", note: "Pill tabs are deprecated (Segmented has a count). Line tabs aren't shown and no app uses them." },
@@ -38,7 +37,6 @@ export const COMPONENTS: Record<string, Finding> = {
   GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
   Spinner: { tag: "unused", note: "Not used by any app yet." },
   Skeleton: { tag: "unused", note: "Not used by any app yet." },
-  RecordingBars: { tag: "unused", note: "Voice still draws its own bars while recording." },
   ScriptBox: { tag: "unused", note: "Speak's script box is Voice's main box, but Voice draws it itself (PauseEditor.tsx, which also holds the pause pills), not with this one. Voice should switch to it." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
@@ -63,7 +61,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   chips: ["Chip", "Count"],
   tables: ["Table", "LogList", "FilterBar", "LevelTag"],
   board: ["Board"],
-  progress: ["RecordingBars", "Waveform"],
   loading: ["Spinner", "Skeleton"],
   workbench: ["Toolbar", "Tree", "Split", "StatusBar", "Table", "LogList", "FilterBar", "CodeBlock"],
   toolbars: ["Toolbar", "StatusBar"],

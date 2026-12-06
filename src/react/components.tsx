@@ -166,6 +166,8 @@ export function Keys({ combo, os = OS, className }: { combo: string; os?: OS; cl
 
 const heights = Array.from({ length: 56 }, (_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.53)));
 
+/** @deprecated An old exploration (Dec 5): no Tangi app uses it, only Tangi Voice's landing page. Kept so that page
+ *  still works; not shown in the showcase. */
 export function Waveform({ playing = false, className }: { playing?: boolean; className?: string }) {
   return (
     <div className={cx("tg-waveform", playing && "tg-waveform--playing", className)} aria-hidden>

@@ -72,6 +72,8 @@ export declare function Keys({ combo, os, className }: {
     os?: OS;
     className?: string;
 }): import("react").JSX.Element;
+/** @deprecated An old exploration (Dec 5): no Tangi app uses it, only Tangi Voice's landing page. Kept so that page
+ *  still works; not shown in the showcase. */
 export declare function Waveform({ playing, className }: {
     playing?: boolean;
     className?: string;

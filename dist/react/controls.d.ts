@@ -79,15 +79,17 @@ export declare function Field({ label, optional, hint, error, children, classNam
 export declare const SearchField: import("react").ForwardRefExoticComponent<Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
     onClear?: () => void;
 } & import("react").RefAttributes<HTMLInputElement>>;
-/** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
- *  `text={null}` drops the words, only where they're shown somewhere else nearby. `status` adds a line under the bar. */
-/** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */
+/** A bar that fills up, always with one line of words under it (decided Dec 5): the percent by default, or `text`
+ *  ("About 2 min left", "Sentence 1 of 2 · About 10 seconds left"), about 12 px from the bar to the letters.
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. Centre the bar and its line together
+ *  on what sits beside them (a Play button). `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the
+ *  fill's easing, for a value that already moves every frame. */
 export declare function Progress({ value, max, tone, label, text, status, size, glide, className }: {
     value: number;
     max?: number;
     tone?: Tone;
     label?: string;
-    text?: ReactNode; /** One line of status under the bar, about 12 px below it ("Sentence 1 of 2 · About 10 seconds left"). */
+    text?: ReactNode; /** @deprecated The same as `text` now: the words always sit under the bar. */
     status?: ReactNode;
     size?: "lg";
     glide?: boolean;

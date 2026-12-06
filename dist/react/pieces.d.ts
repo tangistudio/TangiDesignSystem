@@ -115,7 +115,8 @@ export declare function TangiCard({ art, action, dim, className, children, ...re
 }): import("react").JSX.Element;
 /** @deprecated Old name of `TangiCard`. */
 export declare const StoryCard: typeof TangiCard;
-/** Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
+/** @deprecated An old exploration (Dec 5): Tangi Voice records with the mascot's `VoiceBars`. Not shown in the showcase.
+ *  Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
  *  them. Give `level` (0 to 1, the mic's loudness) to move them with the voice; without it they breathe gently.
  *  Still when the system asks for reduced motion. */
 export declare function RecordingBars({ level, onStop, onCancel, stopLabel, cancelLabel, className, }: {
