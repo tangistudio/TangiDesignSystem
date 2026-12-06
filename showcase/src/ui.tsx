@@ -3,7 +3,10 @@ import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
 import { Check, Copy, Tooltip } from "@tangi/design/react";
-import componentsCss from "../../src/css/components.css?raw";
+import componentsOnly from "../../src/css/components.css?raw";
+import piecesCss from "../../src/css/pieces.css?raw";
+/** Both stylesheets, so a token used only by a piece (the feeling pill's `tag` corners) counts too. */
+const componentsCss = componentsOnly + "\n" + piecesCss;
 
 /** No `title`: a part of a merged page that needs no heading of its own (its search says what it is). */
 export function Page({ title, intro, children }: { title?: string; intro?: ReactNode; children: ReactNode }) {

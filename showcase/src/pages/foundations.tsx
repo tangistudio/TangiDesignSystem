@@ -137,11 +137,11 @@ export function Shape() {
       </Section>
       <Section title="Elevation" intro="Three levels. Nothing else gets a shadow.">
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="bg-app-box border-app-line rounded-card border p-5 text-sm">
+          <div className="bg-app-box rounded-card p-5 text-sm">
             Flat
             <br />
-            <span className="text-ink-faint text-xs">Panels, cards, settings, tooltips. A line, no shadow.</span>
-            <code className="text-ink-faint mt-2 block text-tiny">border app-line</code>
+            <span className="text-ink-faint text-xs">Cards: just their fill. Tooltips and controls keep their line. No shadow.</span>
+            <code className="text-ink-faint mt-2 block text-tiny">no shadow</code>
           </div>
           <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-float)" }}>
             Pops up

@@ -63,7 +63,7 @@ export const PAGE_ITEMS: Record<string, string[]> = {
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   menus: [
     ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
-    ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside and 20 px corners; pickers have 8 px inside and 24 px corners (the card size). So a menu's words start 46 px from its edge, a picker's 48 px. One box for both." }],
+    ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside; pickers have 8 px. So a menu's words start 46 px from its edge, a picker's 48 px. (Corners now match: 24 px.)" }],
     ["Row height with a face", { tag: "off", note: "A voice picker's rows are 44 px tall (a 28 px face plus 8 px above and below); every other menu row is 40 px." }],
     ["Search box in a menu", { tag: "off", note: "The language menu's search box has the full app-line; every other text box has no line (or the soft line on white)." }],
     ["Small buttons in a row", { tag: "off", note: "Buttons inside a row hover in three different greys: a row's own button (ink 10%), a picker's bottom button (control grey) and the search's × (control grey 9%). Every other hover is app-hover." }],
@@ -74,16 +74,11 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
     ["Picked in a segmented control", { tag: "off", note: "The picked option is white (app-box); everywhere else the picked thing is app-selected (rows, nav, start pills)." }],
   ],
   tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
-  shape: [
-    ["Corner names", { tag: "off", note: "The radius tokens say md (12) is for inputs, segmented and nav items, lg (16) for board cards and xl (22) for buttons. Today inputs are 24, segmented and nav are fully round, buttons are pills and menu rows use lg. The descriptions need rewriting." }],
-    ["Corners off the scale", { tag: "off", note: "Key caps 7 px, tree rows 10 px, status bar and tree × 6 px, the floatie's rows 12 px, the menu box 20 px: none of them use a radius token." }],
-  ],
   type: [["Sizes off the scale", { tag: "off", note: "A few pieces set their own text size: the folder's \"+2\" at 11 px (not on the scale), small pause and said pills at 12 px, menu emoji at 16 px and flag rows at 14 px. They should use text tokens." }]],
   motion: [["A fixed time", { tag: "off", note: "The drop cover fades out in 200 ms written by hand; everything else uses a motion token." }]],
   tree: [
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
     ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
-    ["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }],
   ],
   buttons: [
     ["Sections", { tag: "off", note: "This page splits its examples under section titles; most pages list them straight. Pick one way for every page." }],
@@ -147,7 +142,6 @@ export const AT: Record<string, string> = {
   ScriptBox: ".tg-script-box",
   Toolbar: ".tg-toolbar",
   Tree: ".tg-tree",
-  "Row corners": ".tg-tree",
   Split: ".tg-split",
   StatusBar: ".tg-statusbar",
   LogList: ".tg-log",

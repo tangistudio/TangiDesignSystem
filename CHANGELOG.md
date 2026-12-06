@@ -4,6 +4,10 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Every corner is a token** (decided Dec 6): `radius-sm` is now 6 px (was 4) and covers key caps (were 7), status bar items and a tree's × (were 6); tree rows and the floatie's rows use `md` (were 10 and 12); menus use `card` 24 px like pickers (were 20); the tucked dock, skeleton, log highlight and slider use tokens too; buttons use `pill` (they were `xl`, which already drew a pill). The radius tokens' descriptions now say what really uses them. No code change for apps; `rounded-sm` in an app grows from 4 to 6 px.
+
+- **App icon skill: where icon work lives** (Dec 6): every pass now goes in the "🍊 Tangi App Icons" Figma file on the In Progress page as a dated Round frame from the template, with light, dark and real Dock stages. No code change for apps.
+
 - **`Segmented` option `tip`** (Dec 6): a hover name for an icon-only option (pass the label as hidden text). **Showcase:** every page shows one theme, picked in the header, which is now three icons (System, Light, Dark) instead of a button and a popover; only the colour token cards still show a token's light and dark values. No code change for apps.
 
 - **One recipe for coloured pills** (decided Dec 6): `Chip tone="…"` now mixes the palette's 500 (300 in dark) the same way as the accent badge (fill 16% on the box, words 72% with black), instead of the duller `*-faint`/`*-ink` pair, so an orange pill and the Tangi "Recommended" badge look the same. Same height, font and corners as before. No code change for apps.

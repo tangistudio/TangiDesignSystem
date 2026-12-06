@@ -1377,7 +1377,7 @@ export const tokens = {
     "7xl": "5rem"
   },
   "radius": {
-    "sm": "4px",
+    "sm": "6px",
     "tag": "10px",
     "md": "12px",
     "lg": "16px",
@@ -1387,14 +1387,14 @@ export const tokens = {
     "pill": "9999px"
   },
   "radiusMeta": {
-    "sm": "Checkboxes and tiny drawings.",
-    "tag": "The pause and feeling pills inside text. Labels on their own (chips, counts) are fully round.",
-    "md": "Inputs, selects, segmented controls, nav items, key caps.",
-    "lg": "Board cards and day buttons.",
-    "xl": "Buttons (a pill at 36 px) and tile icon wells.",
-    "2xl": "Old name for card (24 px). Every big surface has one corner size; use card.",
-    "card": "Every big surface: panels, cards, dialogs, tiles, speech bubbles.",
-    "pill": "Search, progress, switches, dots."
+    "sm": "Small things about 20 px tall: key caps, status bar items, a tree's ×; tiny drawings.",
+    "tag": "Pills inside text (pause and feeling pills).",
+    "md": "Tooltips, picture tiles, tree rows and the floatie's rows.",
+    "lg": "Rows in menus and lists, toasts, picked rows and day buttons.",
+    "xl": "Tile icon wells and a picker's bottom button when it has two lines (buttons are fully round).",
+    "2xl": "Old name for card (24 px). Use card.",
+    "card": "Every big surface: cards, dialogs, menus, popovers, tables and text boxes of several lines.",
+    "pill": "Fully round: buttons, fields, nav, chips, segmented controls, search, switches, progress, dots."
   },
   "textMeta": {
     "tiny": "11 px. Keyboard keys and log level tags only.",
