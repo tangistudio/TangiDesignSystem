@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Folder colours follow the theme, from the package** (decided Dec 6, from Tangi Voice): new `themeFolderColors(theme)` returns a colour theme's folder colours from the palette (its hue at three depths plus its two neighbours on the wheel; Stone and Cocoa warmed with peach and honey), or the Sunset pastels (`FOLDER_COLORS`) for the Tangi theme. Use `folderColor(id, themeFolderColors(theme))`. **Migration (Voice):** delete `THEME_NEIGHBOURS` and `themeFolderColors` from src/app/screens/folders.tsx and import the package's (it returns `FOLDER_COLORS` instead of `undefined` for Tangi, so `useFolderColors` becomes `look.theme !== false ? themeFolderColors(color) : FOLDER_COLORS`).
+
 - **First run: one gap** (decided Dec 6): the app drawing sits 32 px under the choices, the same as the choices under the title (was 56 px), and Tangi peeks higher so its eyes clear the window's edge. Where Tangi peeks from is being tried in Voice's Design options.
 
 - **Soft playing ring** (decided Dec 6, from Tangi Voice): `Avatar playing` is now a soft circle of the theme colour behind the picture (accent 22%, 4 px out, no line) for every kind. It replaces the 2 px outline and the traced outline on fruit friends. New `AvatarPlay corner`: one small button of the picture's own (Change picture), on its lower right, over the picture and under the play button, shown on hover. **Migration (Voice):** delete your `.tg-avatar-wrap::before` override (tangi-exception in src/index.css) and pass the camera (AvatarSlot trigger) as `corner` instead of placing it at -right-1.5 -bottom-1.5 outside the picture.

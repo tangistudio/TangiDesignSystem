@@ -1,9 +1,37 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId } from "react";
-import { ART } from "@tangi/design/tokens";
+import { ART, tokens } from "@tangi/design/tokens";
 import { cx } from "./components.js";
 /** Folder colours: Sunset, the warm pastels (ART.folderPalettes.sunset). */
 export const FOLDER_COLORS = ART.folderPalettes.sunset;
+/** Each colour theme's neighbours on the colour wheel (stone, the grey theme, pairs with cocoa). */
+const THEME_NEIGHBOURS = {
+    blue: ["teal", "purple"],
+    teal: ["green", "blue"],
+    green: ["teal", "amber"],
+    amber: ["orange", "green"],
+    red: ["orange", "pink"],
+    pink: ["purple", "red"],
+    purple: ["blue", "pink"],
+    stone: ["cocoa", "amber"],
+    cocoa: ["stone", "orange"],
+};
+/** Folder colours that follow the colour theme (decided Dec 6, from Tangi Voice): the theme's own hue at three depths
+ *  with its two neighbours on the colour wheel, all from the palette, ordered so folders side by side differ. Stone
+ *  and cocoa get a little peach and honey so they don't look dead. The Tangi theme (or an unknown one) gets
+ *  `FOLDER_COLORS`, the Sunset pastels. Pass the result to `folderColor`. */
+export function themeFolderColors(theme) {
+    const n = theme ? THEME_NEIGHBOURS[theme] : undefined;
+    if (!n)
+        return FOLDER_COLORS;
+    const r = tokens.palette.ramp;
+    const c = (h, s) => r[`${h}-${s}`];
+    if (theme === "stone")
+        return [c("stone", 300), c("cocoa", 300), c("orange", 200), c("stone", 400), c("amber", 200), c("cocoa", 400), c("stone", 200)];
+    if (theme === "cocoa")
+        return [c("cocoa", 300), c("orange", 200), c("cocoa", 400), c("amber", 200), c("cocoa", 200), c("stone", 300), c("orange", 300)];
+    return [c(theme, 300), c(n[0], 300), c(theme, 400), c(n[1], 200), c(theme, 200), c(n[0], 400), c(n[1], 300)];
+}
 const F = ART.colors.folders;
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, k) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * k).toString(16).padStart(2, "0")).join("");

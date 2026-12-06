@@ -205,7 +205,7 @@ const ART_USES: [string, [string, string][]][] = [
 /** What each row is, on hover of its name. */
 const ART_ABOUT: Record<string, string> = {
   "Voice setup": "Confetti and the dark title when a voice is ready",
-  Folders: "A project folder's colour",
+  Folders: "Folder colours in the Tangi theme; colour themes use the palette above",
   "Folder art": "The script and voice file inside a folder",
   "AI voices": "AI voice pictures",
 };
