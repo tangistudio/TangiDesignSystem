@@ -5,5 +5,6 @@
   "what": "A voice picker that starts with a face: how much room on its left, and whether the right end (the caret) changes too.",
   "source": "src/css/components.css (.tg-button:where(:has(> .tg-picker__avatar ...)))",
   "notes": "Dec 5: B (even with the top) is in the package now, but its left and right ends look uneven. Pick one: A before, B now, C in between, D snug at both ends.",
-  "proposed": "2026-12-06"
+  "proposed": "2026-12-06",
+  "decision": "C, In between (Dec 6): 8 px left (6 small), right end as before."
 }

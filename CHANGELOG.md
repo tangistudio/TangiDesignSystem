@@ -14,7 +14,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 - **`ScriptBox boxRef`** (from Tangi Voice, Dec 6): a ref to the box itself, so an app that passes its own editor as children can measure the box without `closest('.tg-script-box')`.
 
-- **A pill that starts with a face has even room around it** (decided Dec 5): a button or picker whose first thing is an avatar (`tg-picker__avatar`, `Avatar`) gets left padding equal to the room above and below it (5 px large, 4 px medium, 3 px small) instead of 10 to 12 px. Flags and icons don't change. No code change for apps; remove any padding of your own on Voice's small voice picker.
+- **A pill that starts with a face has a little less room on its left** (decided Dec 6, "In between"): a button or picker whose first thing is an avatar (`tg-picker__avatar`, `Avatar`) gets 8 px on its left (7 medium, 6 small) instead of 10 to 12 px; the right end is unchanged. Flags and icons don't change. No code change for apps; remove any padding of your own on Voice's small voice picker.
 
 - **Showcase: the chip picker and the Speed popover are off** (decided Dec 5): only Voice's Speak "Compact row" design option uses them, which isn't picked yet. `Picker prefix` and `ControlPopover` still work. No code change for apps.
 

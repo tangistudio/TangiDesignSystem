@@ -1960,17 +1960,17 @@
     border-radius: 50%;
     object-fit: cover;
   }
-  /* A pill that starts with a face (a voice picker's picture) has the same room on its left as above and below it
-     (decided Dec 5); a flag or an icon keeps the usual padding, like any icon. Kept as weak as a size class, so a
+  /* A pill that starts with a face (a voice picker's picture) has a little less room on its left than a word does:
+     8 px (6 on a small pill), "In between" (decided Dec 6); a flag or an icon keeps the usual padding, like any icon. Kept as weak as a size class, so a
      component's own padding (a script line's voice picker) still wins. */
   .tg-button:where(:has(> :first-child:is(.tg-picker__avatar, .tg-avatar, .tg-avatar-wrap)):not(.tg-picker--peek)) {
-    padding-left: 5px;
+    padding-left: 8px;
   }
   .tg-button--md:where(:has(> :first-child:is(.tg-picker__avatar, .tg-avatar, .tg-avatar-wrap)):not(.tg-picker--peek)) {
-    padding-left: 4px;
+    padding-left: 7px;
   }
   .tg-button--sm:where(:has(> :first-child:is(.tg-picker__avatar, .tg-avatar, .tg-avatar-wrap)):not(.tg-picker--peek)) {
-    padding-left: 3px;
+    padding-left: 6px;
   }
   /* Peek: the picked avatar on the pill's left end, tilted and over the top edge, with an outline in the surface colour
      so it reads as in front of the pill (Tangi Voice's voice picker). It lifts a little on hover. */
