@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Flag } from "tangi-flags";
 import {
   AppFrame,
@@ -573,6 +573,33 @@ function PicturesInRows() {
   );
 }
 
+/** As tall as the menus drawn inside it, the second level included, so the example has no empty room under it and
+ *  grows when a folded group opens. */
+function FitsMenus({ children }: { children: ReactNode }) {
+  const area = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const fit = () => {
+      const top = el.getBoundingClientRect().top;
+      const bottom = Math.max(0, ...[...el.querySelectorAll(".tg-menu, .tg-menu-panel, .tg-popover")].map((m) => m.getBoundingClientRect().bottom - top));
+      setHeight(Math.ceil(bottom) + 8);
+    };
+    const watch = new MutationObserver(() => requestAnimationFrame(fit));
+    watch.observe(el, { subtree: true, childList: true, attributes: true });
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(el);
+    fit();
+    return () => (watch.disconnect(), sizes.disconnect());
+  }, []);
+  return (
+    <div ref={area} style={{ minHeight: height }}>
+      {children}
+    </div>
+  );
+}
+
 export function RichMenusPage() {
   const [active, setActive] = useState(0);
   const [quality, setQuality] = useState("feelings");
@@ -589,10 +616,10 @@ export function RichMenusPage() {
       </Example>
       <Example
         title="Two lines, three lines and a second level"
-        use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it: the recommended model on top, the others folded until you open them."
+        use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
         note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
       >
-        <div className="min-h-[600px]">
+        <FitsMenus>
           <QualityMenu
             options={OPEN_QUALITIES}
             value={quality}
@@ -601,7 +628,7 @@ export function RichMenusPage() {
             model={model}
             onPickModel={(m, q) => (setQuality(q), setModel(m))}
           />
-        </div>
+        </FitsMenus>
       </Example>
       <RowActionExample />
       <Example
