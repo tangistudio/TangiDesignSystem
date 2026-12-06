@@ -468,7 +468,7 @@ function ManyPickerExample() {
   );
 }
 
-/** One Picker, three looks: the menu is always the same, only the closed button changes with where it sits. */
+/** One Picker, two looks: the menu is always the same, only the closed button changes with where it sits. */
 function PickerExample() {
   const [mood, setMood] = useState("all");
   const [quality, setQuality] = useState("natural");
@@ -483,7 +483,7 @@ function PickerExample() {
     </div>
   );
   return (
-    <Example title="Picker" use="Choosing one of many. Same menu every time: a pill on the page, in a toolbar or a card; a field in a form; a small chip in a row of chips.">
+    <Example title="Picker" use="Choosing one of many. Same menu every time: a pill on the page, in a toolbar or a card; a field in a form.">
       <div className="flex flex-wrap items-start gap-8">
         {look(
           "A pill",
@@ -501,7 +501,6 @@ function PickerExample() {
           />,
         )}
         {look("In a form", <Picker variant="field" label="Quality" value={quality} onChange={setQuality} options={qualities} />, true)}
-        {look("In a row of chips", <Picker size="sm" prefix="Quality" label="Quality" value={quality} onChange={setQuality} options={qualities} align="start" />)}
       </div>
     </Example>
   );

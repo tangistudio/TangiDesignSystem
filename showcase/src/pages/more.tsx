@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowClockwise,
   Button,
   CodeBlock,
   ContextMenu,
-  ControlPopover,
   Copy,
   DropOverlay,
   useFileDrop,
@@ -24,14 +22,12 @@ import {
   PencilSimple,
   Play,
   Picker,
-  PickerTrigger,
   Plus,
   Popover,
   SearchField,
   Segmented,
   SettingsGroup,
   SettingsRow,
-  Slider,
   Spinner,
   WaveDots,
   Split,
@@ -66,7 +62,6 @@ const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 // ---------- Menus & popovers ----------
 
 export function Menus() {
-  const [speed, setSpeed] = useState(1);
   return (
     <Page title="Menus & popovers">
       <Example
@@ -127,18 +122,10 @@ export function Menus() {
       </Example>
       <Example
         title="Popover"
-        use="One control like Speed, or pictures to pick from."
-        note="One control: its name and value on top, the control under them, one action at the bottom. Its pill has no caret: it opens a control, not a list. Under something centred on its own (a big picture), the popover is centred too."
+        use="Pictures to pick from, like a voice's picture."
+        note="Under something centred on its own (a big picture), the popover is centred too."
       >
         <div className="flex flex-wrap items-center gap-8">
-          <ControlPopover
-            label="Speed"
-            value={`${speed.toFixed(2)}×`}
-            trigger={({ open }) => <PickerTrigger variant="secondary" size="sm" prefix="Speed" caret={false} open={open} value={`${speed.toFixed(2)}×`} />}
-            footer={{ note: "The clip keeps its speed until you make it again.", label: "Make it again", icon: <ArrowClockwise />, onClick: () => {} }}
-          >
-            <Slider value={speed * 100} min={50} max={200} step={5} onChange={(e) => setSpeed(+e.target.value / 100)} aria-label="Speed" style={{ width: "100%" }} />
-          </ControlPopover>
           <Popover align="center" label="Picture" width={240} trigger={<button type="button" aria-label="Change picture" className="cursor-pointer rounded-full border-0 bg-transparent p-0"><img src={FRIENDS[4].url} alt="" width={64} height={64} /></button>}>
             <div className="grid grid-cols-4 gap-2">
               {FRIENDS.slice(0, 8).map((f) => (

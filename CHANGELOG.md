@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: the chip picker and the Speed popover are off** (decided Dec 5): only Voice's Speak "Compact row" design option uses them, which isn't picked yet. `Picker prefix` and `ControlPopover` still work. No code change for apps.
+
 - **One picker pill** (decided Dec 5): since "All outline", `variant="outline"` and the default secondary pill look the same, so the showcase shows one "A pill" look and `outline` is deprecated on `Button` and `Picker` (it still works). **Migration:** drop `variant="outline"` from buttons and pickers when you next touch them; nothing changes on screen.
 
 - **Text boxes get a little more room** (decided Dec 5): words start 16 px in, in every `Input`, `Textarea`, `GrowTextarea` and `Picker variant="field"` (was 12 px); boxes of several lines have 12 px above and below (was 8 px). Heights don't change for one-line fields. No code change for apps; remove any padding of your own on these.
