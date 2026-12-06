@@ -196,8 +196,8 @@ export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, 
             onSelect?.();
         }, children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), description ? (_jsxs("span", { className: "tg-menu__label tg-menu__label--two", children: [children, _jsx("span", { className: "tg-menu__description", children: description })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), keys && _jsx("span", { className: "tg-menu__keys", children: keys })] }));
 }
-/** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
-export function MenuSub({ icon: I, label, children, width, beside, }) {
+/** A row that opens a second menu 4 px beside its menu, lined up with the row: on hover, → or Enter. ← or Esc goes back. */
+export function MenuSub({ icon: I, label, children, width, }) {
     const [open, setOpen] = useState(false);
     const row = useRef(null);
     const id = useId();
@@ -208,8 +208,17 @@ export function MenuSub({ icon: I, label, children, width, beside, }) {
     return (_jsxs(_Fragment, { children: [_jsxs("button", { ref: row, type: "button", role: "menuitem", tabIndex: -1, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": open ? id : undefined, className: "tg-menu__item", "data-open": open || undefined, onPointerEnter: show, onPointerLeave: hide, onClick: show, onKeyDown: (e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show()), children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: label }), _jsx(CaretRight, { size: 14, className: "tg-menu__caret" })] }), open && (_jsx(MenuContext.Provider, { value: parent, children: _jsx(Floating, { anchor: () => {
                         const r = rectOf(row.current);
                         const menu = row.current?.closest(".tg-menu")?.getBoundingClientRect();
-                        // place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves a 4 px gap.
-                        return r && beside && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
+                        // Lined up with its row: the second menu's first row (not its title) sits level with the row that opened
+                        // it, like QualityMenu's. place() lifts a side menu 8 px, so the anchor moves by the rest.
+                        const sub = document.getElementById(id);
+                        const box = sub?.closest(".tg-menu")?.getBoundingClientRect();
+                        const first = sub?.querySelector(".tg-menu__item")?.getBoundingClientRect();
+                        const lift = box && first ? first.top - box.top - 8 : 0;
+                        if (r && lift)
+                            (r.top -= lift), (r.bottom -= lift);
+                        // One gap for every menu (decided Dec 5): 4 px from what opened it, so the second level sits 4 px beside its
+                        // menu. place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves 4 px.
+                        return r && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
                     }, ignore: () => row.current, side: "right", align: "start", onClose: (refocus) => (setOpen(false), refocus && row.current?.focus()), role: "menu", className: "tg-popover tg-menu", style: { width }, fit: width == null, onKeyDown: (e) => moveFocus(e, () => (setOpen(false), row.current?.focus())), onPointerEnter: show, onPointerLeave: hide, autoFocus: () => requestAnimationFrame(() => rows(document.getElementById(id))[0]?.focus()), children: _jsx("div", { id: id, role: "none", style: { display: "contents" }, children: children }) }) }))] }));
 }
 export const MenuSeparator = () => _jsx("div", { role: "separator", className: "tg-menu__separator" });

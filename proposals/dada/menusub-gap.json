@@ -7,5 +7,5 @@
   "similar": "MenuSub",
   "notes": "Found Dec 2 after 0fc4171 (menus open 4 px from what opened them). MenuSub places itself from the row (place(): left = a.right - 4), not the menu's edge plus GAP.",
   "proposed": "2026-12-05",
-  "decision": "Trial (Dec 5): MenuSub beside sits 4 px from its menu; shown next to today's on the Menus page. Sepideh picks one."
+  "decision": "Beside, 4 px (Dec 5): one gap for every menu."
 }

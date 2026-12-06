@@ -349,7 +349,7 @@ export const ColonMenu = forwardRef(function ColonMenu({ items, active = 0, onAc
 export function PersonalUse({ note = "Free for personal use only." }) {
     return (_jsx(Tooltip, { label: note, children: _jsx("span", { className: "tg-personal-use", role: "img", "aria-label": note, children: _jsx(Info, { size: 18 }) }) }));
 }
-/** The same 8 px as a menu from its trigger, so the second level reads as attached to its row. */
+/** The same 4 px as a menu from its trigger (one gap for every menu, decided Dec 5). */
 const FLYOUT_GAP = GAP;
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */

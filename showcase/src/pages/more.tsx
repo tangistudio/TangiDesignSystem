@@ -123,27 +123,6 @@ export function Menus() {
           </ContextMenu>
         </div>
       </Example>
-      <Example title="Second menu: now or beside" use="Trial: open Move to in each. Now, the second menu overlaps its menu by about 10 px; beside, it sits 4 px from it. One of them stays.">
-        <div className="flex flex-wrap items-center gap-10">
-          {([false, true] as const).map((beside) => (
-            <div key={String(beside)} className="flex flex-col items-start gap-2">
-              <Menu label={beside ? "Beside" : "Now"} trigger={<Button size="icon" aria-label="More" title="More"><More /></Button>}>
-                <MenuItem icon={PencilSimple} onSelect={() => {}}>
-                  Rename
-                </MenuItem>
-                <MenuSub icon={Folder} label="Move to" beside={beside}>
-                  <MenuItem onSelect={() => {}}>Podcast intro</MenuItem>
-                  <MenuItem onSelect={() => {}}>Bedtime stories</MenuItem>
-                </MenuSub>
-                <MenuItem icon={Trash} danger onSelect={() => {}}>
-                  Delete
-                </MenuItem>
-              </Menu>
-              <span className="text-ink-dull text-xs">{beside ? "Beside, 4 px" : "Now, overlaps"}</span>
-            </div>
-          ))}
-        </div>
-      </Example>
       <Example
         title="Popover"
         use="One control like Speed, or pictures to pick from."

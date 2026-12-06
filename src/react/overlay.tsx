@@ -401,20 +401,18 @@ export function MenuItem({
   );
 }
 
-/** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
+/** A row that opens a second menu 4 px beside its menu, lined up with the row: on hover, → or Enter. ← or Esc goes back. */
 export function MenuSub({
   icon: I,
   label,
   children,
   width,
-  beside,
 }: {
   icon?: IconLike;
   label: ReactNode;
   children: ReactNode;
   width?: number;
-  /** Trial (Dec 5): the second menu sits 4 px beside the menu it opens from, instead of overlapping it by about 10 px
-   *  (it's placed from the row today). Compared on the showcase's Menus page; one of the two stays. */
+  /** @deprecated Always on now (decided Dec 5): the second menu sits 4 px beside its menu. */
   beside?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -451,8 +449,16 @@ export function MenuSub({
             anchor={() => {
               const r = rectOf(row.current);
               const menu = row.current?.closest(".tg-menu")?.getBoundingClientRect();
-              // place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves a 4 px gap.
-              return r && beside && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
+              // Lined up with its row: the second menu's first row (not its title) sits level with the row that opened
+              // it, like QualityMenu's. place() lifts a side menu 8 px, so the anchor moves by the rest.
+              const sub = document.getElementById(id);
+              const box = sub?.closest(".tg-menu")?.getBoundingClientRect();
+              const first = sub?.querySelector(".tg-menu__item")?.getBoundingClientRect();
+              const lift = box && first ? first.top - box.top - 8 : 0;
+              if (r && lift) (r.top -= lift), (r.bottom -= lift);
+              // One gap for every menu (decided Dec 5): 4 px from what opened it, so the second level sits 4 px beside its
+              // menu. place() puts a side menu 4 px over the anchor's edge, so moving the edges 8 px out leaves 4 px.
+              return r && menu ? { ...r, left: menu.left - 8, right: menu.right + 8 } : r;
             }}
             ignore={() => row.current}
             side="right"

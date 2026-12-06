@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **One gap for every menu: 4 px** (decided Dec 5). Menus, pickers and popovers already opened 4 px from what opened them; `MenuSub`'s second menu now sits 4 px beside its menu too (it overlapped it by about 10 px), like `QualityMenu`'s. `beside` is always on and deprecated. **Migration:** drop `beside` from `MenuSub`; remove any offset of your own on a menu or second level.
+- **No tooltip on top of an open menu**: `TitleTips` and `Tooltip` don't show a button's tip while its menu is open (`aria-expanded="true"`). No code change for apps that use the package's menus.
+
 - **Segmented controls hug their options** (decided Dec 5): `.tg-segmented` is `width: fit-content` (max 100%), so it never stretches across a row, card or popover with a gap after the last option. `tangi-design check` flags a stretched one (`segmented-stretch`). **Migration:** Voice: drop `full` from `Choice` in `src/app/kit.tsx` (nothing passes it). Studio: delete `.design-options .tg-segmented { width: 100%; }` and `.design-options .tg-segmented__option { flex: 1; }` from `src/style.css`. Flags: nothing to change.
 
 - **Accent chip words follow the theme** (decided Dec 5, a fix): `Chip variant="accent"` words were always orange, so Blue, Green or Purple showed orange words on a blue, green or purple pill. They're now the small accent ink (`accent` 72% with black in light, `accent` in dark, like `tg-accent-ink`). The same fix for `DayPicker`'s today. No code change for apps; remove any colour of your own on an accent chip.

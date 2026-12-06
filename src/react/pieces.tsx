@@ -851,7 +851,7 @@ export type ModelOption = { id: string; name: string; by?: string; size?: string
  *  pick (decided Dec 5: Other models folds). Keep its state yourself with `open` + `onOpenChange`. */
 export type ModelGroup = { title?: ReactNode; options: ModelOption[]; disabled?: boolean; foldable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void };
 
-/** The same 8 px as a menu from its trigger, so the second level reads as attached to its row. */
+/** The same 4 px as a menu from its trigger (one gap for every menu, decided Dec 5). */
 const FLYOUT_GAP = GAP;
 
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with

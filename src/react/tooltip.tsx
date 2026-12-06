@@ -61,7 +61,8 @@ export function Tooltip({ label, combo, children, className, style }: { label: R
   const [target, setTarget] = useState<DOMRect>();
   const show = (delay: number) => {
     clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => host.current && setTarget(host.current.getBoundingClientRect()), delay);
+    // No tip while what it names has its menu open: it would sit on top of the menu.
+    timer.current = window.setTimeout(() => host.current && !host.current.querySelector('[aria-expanded="true"]') && setTarget(host.current.getBoundingClientRect()), delay);
   };
   const hide = () => {
     clearTimeout(timer.current);
@@ -120,6 +121,8 @@ export function TitleTips() {
       // A title, or just data-keys on a button that already says what it does (then the tip shows only the keys).
       const next = (target as Element | null)?.closest?.<HTMLElement>("[title], [data-keys]");
       if (!next || next === el) return;
+      // No tip while what it names has its menu open: it would sit on top of the menu.
+      if (next.getAttribute("aria-expanded") === "true") return;
       restore();
       const text = next.getAttribute("title") ?? "";
       const keys = next.dataset.keys || undefined;
@@ -129,7 +132,7 @@ export function TitleTips() {
         el.dataset.tgTitle = text;
         el.removeAttribute("title");
       }
-      timer = window.setTimeout(() => el && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
+      timer = window.setTimeout(() => el && el.getAttribute("aria-expanded") !== "true" && setTip({ text, keys, target: el.getBoundingClientRect() }), delay);
     };
     const over = (e: PointerEvent) => start(e.target, tipDelay());
     const out = (e: PointerEvent) => el && !el.contains(e.relatedTarget as Node) && restore();

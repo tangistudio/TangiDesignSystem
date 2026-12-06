@@ -70,14 +70,13 @@ export declare function MenuItem({ icon: I, children, onSelect, danger, disabled
     /** A second, quieter line under the label ("Dynamic, with real rhythm"). */
     description?: ReactNode;
 }): import("react").JSX.Element;
-/** A row that opens a second menu beside it ("Flyout"): on hover, → or Enter. ← or Esc goes back. */
-export declare function MenuSub({ icon: I, label, children, width, beside, }: {
+/** A row that opens a second menu 4 px beside its menu, lined up with the row: on hover, → or Enter. ← or Esc goes back. */
+export declare function MenuSub({ icon: I, label, children, width, }: {
     icon?: IconLike;
     label: ReactNode;
     children: ReactNode;
     width?: number;
-    /** Trial (Dec 5): the second menu sits 4 px beside the menu it opens from, instead of overlapping it by about 10 px
-     *  (it's placed from the row today). Compared on the showcase's Menus page; one of the two stays. */
+    /** @deprecated Always on now (decided Dec 5): the second menu sits 4 px beside its menu. */
     beside?: boolean;
 }): import("react").JSX.Element;
 export declare const MenuSeparator: () => import("react").JSX.Element;
