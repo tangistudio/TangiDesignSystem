@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import {
-  BoardCard,
   Button,
   Card,
   Chip,
@@ -177,18 +176,6 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
         <Chip variant="accent">Today</Chip>
         <Chip tone="green">Done</Chip>
         <Chip>Tue</Chip>
-      </div>
-    ),
-  },
-  {
-    href: "#/content/board",
-    label: "Board",
-    kind: "Content",
-    classes: ["board", "day"],
-    preview: (
-      <div className="w-52">
-        <div className="text-ink-dull mb-2 text-xs font-medium">Today</div>
-        <BoardCard>Write the intro</BoardCard>
       </div>
     ),
   },

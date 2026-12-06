@@ -5,8 +5,6 @@ import {
   Slider,
   ButtonGroup,
   Board,
-  BoardCard,
-  BoardColumn,
   Button,
   Card,
   Checkbox,
@@ -721,52 +719,6 @@ function ScriptLinesExample() {
         ))}
       </ScriptLines>
     </Example>
-  );
-}
-
-export function BoardPage() {
-  return (
-    <Page title="Board">
-      <Example
-      >
-        <Board>
-          <BoardColumn title="Not started" count={2}>
-            <BoardCard>
-              <div className="flex items-center justify-between">
-                <Checkbox aria-label="Done" />
-                <Dot tone="orange" />
-              </div>
-              Polish the end-to-end flow
-              <div className="flex gap-2">
-                <Chip icon={Cal} variant="accent">
-                  Today
-                </Chip>
-              </div>
-            </BoardCard>
-            <BoardCard dragging>
-              <div className="flex items-center justify-between">
-                <Checkbox aria-label="Done" />
-                <Dot tone="purple" />
-              </div>
-              Shape one ribbon suggestion
-              <div className="flex gap-2">
-                <Chip icon={Cal}>Thu</Chip>
-              </div>
-            </BoardCard>
-          </BoardColumn>
-          <BoardColumn title="In progress" count={0} empty="Drag something here when you start it." />
-          <BoardColumn title="Done" count={1}>
-            <BoardCard>
-              <div className="flex items-center justify-between">
-                <Checkbox defaultChecked aria-label="Done" />
-                <Dot tone="green" />
-              </div>
-              <span className="text-ink-faint line-through">Give Heidi a shower</span>
-            </BoardCard>
-          </BoardColumn>
-        </Board>
-      </Example>
-    </Page>
   );
 }
 

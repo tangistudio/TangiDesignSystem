@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
+import { Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -102,7 +102,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "content/board": "content/cards", board: "content/cards",
 };
 
 const AREAS: Area[] = [
@@ -227,7 +227,6 @@ const AREAS: Area[] = [
       { id: "lists", label: "Lists", page: both(Lists, more(SettingsRowsExample)) },
       { id: "tables", label: "Tables", page: TablesPage },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
-      { id: "board", label: "Board", page: BoardPage },
     ],
   },
   {

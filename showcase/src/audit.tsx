@@ -29,7 +29,6 @@ export const COMPONENTS: Record<string, Finding> = {
   PickTile: { tag: "unused", note: "From Tangi Flags, which still builds its own tiles (design/app.jsx)." },
   CopyField: { tag: "unused", note: "Not used by any app yet." },
   DayPicker: { tag: "unused", note: "Not used by any app yet." },
-  Board: { tag: "unused", note: "Not used by any app yet." },
   GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
   ScriptBox: { tag: "unused", note: "Speak's script box is Voice's main box, but Voice draws it itself (PauseEditor.tsx, which also holds the pause pills), not with this one. Voice should switch to it." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
@@ -52,7 +51,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   menus: ["MenuPanel", "MenuRow", "MenuTitle"],
   tables: ["Table"],
   logs: ["LogList", "FilterBar", "LevelTag"],
-  board: ["Board"],
   workbench: ["Toolbar", "Tree", "Split", "StatusBar", "Table", "LogList", "FilterBar", "CodeBlock"],
   toolbars: ["Toolbar", "StatusBar"],
   tree: ["Tree"],
@@ -63,7 +61,23 @@ export const PAGE_ITEMS: Record<string, string[]> = {
 
 /** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
-  menus: [["Menu corners", { tag: "off", note: "The menu box has its own 20 px corners; every other surface uses a radius token (lg 16, xl 22)." }]],
+  menus: [
+    ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside and 20 px corners; pickers have 8 px inside and 24 px corners (the card size). So a menu's words start 46 px from its edge, a picker's 48 px. One box for both." }],
+    ["Row height with a face", { tag: "off", note: "A voice picker's rows are 44 px tall (a 28 px face plus 8 px above and below); every other menu row is 40 px." }],
+    ["Search box in a menu", { tag: "off", note: "The language menu's search box has the full app-line; every other text box has no line (or the soft line on white)." }],
+    ["Small buttons in a row", { tag: "off", note: "Buttons inside a row hover in three different greys: a row's own button (ink 10%), a picker's bottom button (control grey) and the search's × (control grey 9%). Every other hover is app-hover." }],
+  ],
+  inputs: [["Heights", { tag: "off", note: "A search field is 34 px tall, text fields and field pickers 42 px, buttons 36 px. Search is a text box too." }]],
+  pickers: [
+    ["Picked in a segmented control", { tag: "off", note: "The picked option is white (app-box); everywhere else the picked thing is app-selected (rows, nav, start pills)." }],
+  ],
+  tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
+  shape: [
+    ["Corner names", { tag: "off", note: "The radius tokens say md (12) is for inputs, segmented and nav items, lg (16) for board cards and xl (22) for buttons. Today inputs are 24, segmented and nav are fully round, buttons are pills and menu rows use lg. The descriptions need rewriting." }],
+    ["Corners off the scale", { tag: "off", note: "Key caps 7 px, tree rows 10 px, status bar and tree × 6 px, the floatie's rows 12 px, the menu box 20 px: none of them use a radius token." }],
+  ],
+  type: [["Sizes off the scale", { tag: "off", note: "A few pieces set their own text size: the folder's \"+2\" at 11 px (not on the scale), small pause and said pills at 12 px, menu emoji at 16 px and flag rows at 14 px. They should use text tokens." }]],
+  motion: [["A fixed time", { tag: "off", note: "The drop cover fades out in 200 ms written by hand; everything else uses a motion token." }]],
   tree: [["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }]],
 };
 
@@ -82,7 +96,13 @@ export const AT: Record<string, string> = {
   MenuPanel: "Something at the end of a row",
   MenuRow: "Something at the end of a row",
   MenuTitle: "Something at the end of a row",
-  "Menu corners": ".tg-menu",
+  "Menu box": ".tg-menu",
+  "Row height with a face": "Pictures at the start of a row",
+  "Search box in a menu": "Search on top",
+  "Small buttons in a row": "Something at the end of a row",
+  "Heights": ".tg-search",
+  "Picked in a segmented control": ".tg-segmented",
+  "Frame line": ".tg-table",
   Chip: ".tg-chip",
   Count: ".tg-count",
   LevelTag: ".tg-level",
@@ -92,7 +112,6 @@ export const AT: Record<string, string> = {
   CopyField: ".tg-copy-field",
   GrowTextarea: ".tg-grow",
   ScriptBox: ".tg-script-box",
-  Board: ".tg-board",
   Toolbar: ".tg-toolbar",
   Tree: ".tg-tree",
   "Row corners": ".tg-tree",

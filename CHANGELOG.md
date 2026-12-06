@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: Board page removed** (decided Dec 6): no Tangi app has a board yet. `Board`, `BoardColumn` and `BoardCard` still work and come back to the showcase when an app needs one.
+
 - **Showcase: Chips & pills shows badges, not status tags** (decided Dec 6): Label, Badge (`Chip variant="accent"`, "Recommended") and Pill in text. Done, Design, dates, counts and dots are gone from the page (planner-style, no app uses them yet). No code change for apps.
 
 - **Table rules** (decided Dec 6, like Tangi Flags): `rowActions` now sit right after the first column instead of at the end, so the last column ends on the table's right edge; the last column is right-aligned unless it has its own `align`. Spacing: 16 px at the table's edges, 32 px between columns. No code change for apps; Flags can drop its own actions column for `rowActions` when it next touches the table.
