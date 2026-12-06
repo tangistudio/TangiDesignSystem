@@ -2890,6 +2890,31 @@
   .tg-avatar-wrap[data-playing] {
     outline-color: var(--tangi-accent);
   }
+  /* A fruit friend's ring traces its own outline instead of a circle (decided Dec 5): the SVG filter in the wrap draws
+     it; the colour fades in while it plays. */
+  .tg-avatar-wrap[data-traced] {
+    outline: none;
+  }
+  .tg-avatar[data-traced] {
+    filter: var(--tg-ring);
+  }
+  .tg-avatar[data-traced][data-muted] {
+    filter: grayscale(1) var(--tg-ring);
+  }
+  .tg-avatar__ring {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .tg-avatar__ring-colour {
+    flood-color: var(--tangi-accent);
+    flood-opacity: 0;
+    transition: flood-opacity var(--tangi-motion-base) ease;
+  }
+  .tg-avatar-wrap[data-playing] .tg-avatar__ring-colour {
+    flood-opacity: 1;
+  }
   /* AvatarPlay: the picture plays it. A small app-box button with the accent glyph shows on hover, on focus and while
      it plays; the ring comes from the Avatar. Its own focus is that button, so the picture keeps one ring only. */
   .tg-avatar-play {

@@ -324,11 +324,13 @@ export function DayPicker({
   );
 }
 
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
 export function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div role="list" className={cx("tg-list", className)} {...rest} />;
 }
 
-/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+ *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & { leading?: ReactNode; meta?: ReactNode; done?: boolean }) {
   return (
     <div role="listitem" className={cx("tg-row", className)} data-done={done || undefined} {...rest}>

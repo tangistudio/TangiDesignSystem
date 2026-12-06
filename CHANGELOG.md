@@ -4,6 +4,9 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **A fruit friend's playing ring follows its shape** (decided Dec 5): `Avatar kind="fruit"` with `playing` draws a 2 px `accent` outline that traces the fruit (an SVG filter), with the same 2 px see-through gap, instead of a circle. Photos and covers keep the circle. No code change for apps.
+- **`List` and `ListRow` off the Lists page** (decided Dec 5): no Tangi app uses them, so they're deprecated until one does. No code change for apps.
+
 - **Showcase: Tables have their own page** (Content → Tables): the table with row actions on hover and the empty table (moved from Cards). Tools' page is now "Logs & filters" (old `#/tools/tables` links open Tables). No code change for apps.
 
 - **Skeleton off the Loading page** (decided Dec 5): no Tangi app uses it, so `Skeleton` is deprecated and no longer shown until an app needs one. `Spinner` stays (Voice engine, busy buttons, `AvatarPlay`); its example is now a `busy` button. No code change for apps.

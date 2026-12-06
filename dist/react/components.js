@@ -1,5 +1,5 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useEffect, useId, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
@@ -109,10 +109,14 @@ export function Avatar(props) {
     const { size = 32, playing, muted, badge, alt = "", className } = props;
     const noPicture = props.kind === "orb" && !props.src;
     const kind = noPicture ? "fruit" : props.kind === "orb" ? "photo" : (props.kind ?? "photo");
-    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className) }));
+    // A fruit friend isn't round, so its playing ring traces its own outline (decided Dec 5): an SVG filter grows its
+    // shape by 2 px (the gap, left see-through) and 4 px, and paints the difference in the accent.
+    const ringId = `tg-ring${useId().replace(/:/g, "")}`;
+    const traced = kind === "fruit" && playing !== undefined;
+    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-muted": muted || undefined, "data-traced": traced || undefined, style: traced ? { "--tg-ring": `url(#${ringId})` } : undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className) }));
     if (badge == null && playing === undefined)
         return pic;
-    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), "data-playing": playing || undefined, children: [pic, badge != null && _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
+    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), "data-playing": playing || undefined, "data-traced": traced || undefined, children: [traced && (_jsx("svg", { className: "tg-avatar__ring", "aria-hidden": true, width: "0", height: "0", children: _jsxs("filter", { id: ringId, x: "-25%", y: "-25%", width: "150%", height: "150%", colorInterpolationFilters: "sRGB", children: [_jsx("feGaussianBlur", { in: "SourceAlpha", stdDeviation: "1.4", result: "gapBlur" }), _jsx("feComponentTransfer", { in: "gapBlur", result: "gap", children: _jsx("feFuncA", { type: "linear", slope: "50", intercept: "-3.35" }) }), _jsx("feGaussianBlur", { in: "SourceAlpha", stdDeviation: "2.6", result: "outerBlur" }), _jsx("feComponentTransfer", { in: "outerBlur", result: "outer", children: _jsx("feFuncA", { type: "linear", slope: "50", intercept: "-2.6" }) }), _jsx("feComposite", { in: "outer", in2: "gap", operator: "out", result: "band" }), _jsx("feFlood", { className: "tg-avatar__ring-colour" }), _jsx("feComposite", { in2: "band", operator: "in", result: "ring" }), _jsxs("feMerge", { children: [_jsx("feMergeNode", { in: "ring" }), _jsx("feMergeNode", { in: "SourceGraphic" })] })] }) })), pic, badge != null && _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
 }
 /** A voice's picture that plays it when clicked ("Button and ring", decided Dec 5): a small white button with the
  *  accent play glyph shows on hover and focus, and while it plays the picture gets the accent ring and the button shows

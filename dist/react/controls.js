@@ -131,10 +131,12 @@ export function DayPicker({ days, value, onChange, today = new Date(), locale, c
     const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
     return (_jsx("div", { role: "group", "aria-label": "Days", className: cx("tg-days", className), children: days.map(({ date, dots = 0, caption }) => (_jsxs("button", { type: "button", className: "tg-day", "aria-pressed": same(date, value), "aria-current": same(date, today) ? "date" : undefined, onClick: () => onChange?.(date), children: [_jsx("span", { className: "tg-day__weekday", children: weekday.format(date) }), _jsx("span", { className: "tg-day__date", children: date.getDate() }), _jsx("span", { className: "tg-day__dots", "aria-hidden": true, children: Array.from({ length: Math.min(dots, 4) }, (_, i) => (_jsx("span", {}, i))) }), caption && _jsx("span", { className: "tg-day__caption", children: caption })] }, date.toDateString()))) }));
 }
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
 export function List({ className, ...rest }) {
     return _jsx("div", { role: "list", className: cx("tg-list", className), ...rest });
 }
-/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+ *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export function ListRow({ leading, children, meta, done, className, ...rest }) {
     return (_jsxs("div", { role: "listitem", className: cx("tg-row", className), "data-done": done || undefined, ...rest, children: [leading, _jsx("span", { className: "tg-row__label", children: children }), meta && _jsx("span", { className: "tg-row__meta", children: meta })] }));
 }

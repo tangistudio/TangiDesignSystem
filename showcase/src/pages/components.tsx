@@ -659,34 +659,8 @@ export function ProgressPage() {
 }
 
 export function Lists() {
-  const [done, setDone] = useState<Record<string, boolean>>({ shower: true });
-  const rows: [string, string, ReactNode][] = [
-    ["shower", "Give Heidi a shower", <span key="d" className="inline-flex items-center gap-1"><Check size={12} /> Done</span>],
-    ["laundry", "Do the laundry", <Chip key="c" icon={Cal} variant="accent">Today</Chip>],
-    ["chicken", "Marinate the chicken", <Chip key="c" icon={Cal}>Tue</Chip>],
-    ["rock", "Find a rock for Heidi's play area", <span key="r">When there's room</span>],
-  ];
   return (
     <Page title="Lists">
-      <Example>
-        <Panel>
-          <div className="mb-2 flex items-center gap-3">
-            <Dot tone="green" />
-            <h3 className="tg-section-title">Home & family</h3>
-            <Count>1/4</Count>
-          </div>
-          <List>
-            {rows.map(([id, label, meta]) => (
-              <ListRow key={id} leading={<Checkbox checked={!!done[id]} onChange={(e) => setDone((d) => ({ ...d, [id]: e.target.checked }))} aria-label={label} />} meta={meta} done={!!done[id]}>
-                {label}
-              </ListRow>
-            ))}
-            <ListRow className="tg-row--add" leading={<Plus />}>
-              Add a little something
-            </ListRow>
-          </List>
-        </Panel>
-      </Example>
       <VoiceRowsExample />
       <ScriptLinesExample />
       <PlayedVoices />

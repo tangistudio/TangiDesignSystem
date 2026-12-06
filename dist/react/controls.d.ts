@@ -119,8 +119,10 @@ export declare function DayPicker({ days, value, onChange, today, locale, classN
     locale?: string;
     className?: string;
 }): import("react").JSX.Element;
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
 export declare function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
-/** A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+ *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export declare function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
     leading?: ReactNode;
     meta?: ReactNode;

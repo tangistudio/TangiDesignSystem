@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useState, type ButtonHTMLAttributes, type CSSProperties, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
 
 /** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
 export type IconLike = ComponentType<{ size?: number }>;
@@ -230,6 +230,10 @@ export function Avatar(props: AvatarProps) {
   const { size = 32, playing, muted, badge, alt = "", className } = props;
   const noPicture = props.kind === "orb" && !props.src;
   const kind = noPicture ? "fruit" : props.kind === "orb" ? "photo" : (props.kind ?? "photo");
+  // A fruit friend isn't round, so its playing ring traces its own outline (decided Dec 5): an SVG filter grows its
+  // shape by 2 px (the gap, left see-through) and 4 px, and paints the difference in the accent.
+  const ringId = `tg-ring${useId().replace(/:/g, "")}`;
+  const traced = kind === "fruit" && playing !== undefined;
   const pic = (
     <img
       src={noPicture ? TANGI_PICTURE : props.src}
@@ -238,12 +242,36 @@ export function Avatar(props: AvatarProps) {
       height={size}
       draggable={false}
       data-muted={muted || undefined}
+      data-traced={traced || undefined}
+      style={traced ? ({ "--tg-ring": `url(#${ringId})` } as CSSProperties) : undefined}
       className={cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className)}
     />
   );
   if (badge == null && playing === undefined) return pic;
   return (
-    <span className={cx("tg-avatar-wrap", className)} data-playing={playing || undefined}>
+    <span className={cx("tg-avatar-wrap", className)} data-playing={playing || undefined} data-traced={traced || undefined}>
+      {traced && (
+        <svg className="tg-avatar__ring" aria-hidden width="0" height="0">
+          <filter id={ringId} x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+            {/* Grown round, not square: a blur turned back into a hard edge. */}
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="gapBlur" />
+            <feComponentTransfer in="gapBlur" result="gap">
+              <feFuncA type="linear" slope="50" intercept="-3.35" />
+            </feComponentTransfer>
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="outerBlur" />
+            <feComponentTransfer in="outerBlur" result="outer">
+              <feFuncA type="linear" slope="50" intercept="-2.6" />
+            </feComponentTransfer>
+            <feComposite in="outer" in2="gap" operator="out" result="band" />
+            <feFlood className="tg-avatar__ring-colour" />
+            <feComposite in2="band" operator="in" result="ring" />
+            <feMerge>
+              <feMergeNode in="ring" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </svg>
+      )}
       {pic}
       {badge != null && <span className="tg-avatar__badge">{badge}</span>}
     </span>
