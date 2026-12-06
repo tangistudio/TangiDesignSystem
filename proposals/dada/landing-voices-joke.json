@@ -1,0 +1,10 @@
+{
+  "id": "landing-voices-joke",
+  "app": "dada",
+  "name": "A joke line on the landing page's Voices",
+  "what": "From the old Voice check page (still true Dec 6). The app's Voices page now says \"Your own voices and AI voices.\", but the landing page's copy of it (Try Tangi) still says \"Yours, plus a few tireless robot friends.\" GUIDELINES: helpful, not cute; the tangerines bring the fun. Fix: use the app's line. Picture: the old app screen with the same line.",
+  "source": "src/landing/TryTangi.tsx:217",
+  "whenToUse": "Any words on the landing page that copy an app screen.",
+  "similar": "Voice & words",
+  "proposed": "2026-12-06"
+}

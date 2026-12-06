@@ -1,0 +1,10 @@
+{
+  "id": "free-space-bar",
+  "app": "dada",
+  "name": "The free-space bar reads as a download",
+  "what": "From the old Voice check page (still true Dec 6). Not enough room / Nearly enough: an 8 px accent bar filled to 60% (3.1 of 5.2 GB) looks like \"60% downloaded\", the same as Make it's loading bar (Voice copies it on purpose). But nothing is downloading: it shows free space against what's needed. Options: a neutral track with the free part in ink-faint and a tick at \"needed\"; or no bar, just \"3.1 GB free · 5.2 GB needed\". Picture: light (Not enough room) and dark (Nearly enough).",
+  "source": "src/app/opening/NoSpace.tsx:53",
+  "whenToUse": "Showing free space against what a download needs.",
+  "similar": "Progress",
+  "proposed": "2026-12-06"
+}

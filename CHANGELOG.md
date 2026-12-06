@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Voice check page removed** (decided Dec 6): of its 6 open items, 4 are fixed in Voice (the toast, the voice picker's title, the can't-record message and the walkthrough now come from the package). The 2 still true moved to Review: the free-space bar that reads as a download, and a joke line on the landing page. Showcase only.
+
 - **Log tags are chips** (decided Dec 6): `LevelTag` is now a `Chip` with a palette tone (debug stone, info blue, warn amber, error red), so it looks exactly like every other tag. Same props; no code change for apps.
 - **No separate Dense page** (decided Dec 6): each page that has a tighter look for tools (Buttons, Text fields, Choices, Menus, Tables) ends with a "Dense, in tools" example, apps beside tools. `tg-dense` itself is unchanged.
 
