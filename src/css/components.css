@@ -1677,15 +1677,18 @@
   .tg-table tbody tr[data-clickable]:hover {
     background-color: var(--tangi-app-hover);
   }
-  /* Row actions: a last column with no header. Its buttons show while the row is pointed at or holds keyboard focus,
-     and the row takes the hover tint; with no fine pointer (touch) they always show. */
+  /* Spacing (decided Dec 6): 16 px from the table's edges to the first and last column, 32 px between columns (16 on
+     each side). Words left, numbers right, one same-size picture centred; the last column ends on the right edge.
+     Row actions: a column with no header right after the first one (like Tangi Flags). Its buttons show while the row
+     is pointed at or holds keyboard focus, and the row takes the hover tint; with no fine pointer (touch) they always
+     show. */
   .tg-table th.tg-table__actions,
   .tg-table td.tg-table__actions {
     width: 1%;
     max-width: none;
     overflow: visible;
     padding-block: 0;
-    padding-inline: 8px 12px;
+    padding-inline: 0 16px;
     text-align: right;
     white-space: nowrap;
   }

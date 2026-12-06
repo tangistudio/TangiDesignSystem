@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Table rules** (decided Dec 6, like Tangi Flags): `rowActions` now sit right after the first column instead of at the end, so the last column ends on the table's right edge; the last column is right-aligned unless it has its own `align`. Spacing: 16 px at the table's edges, 32 px between columns. No code change for apps; Flags can drop its own actions column for `rowActions` when it next touches the table.
+
 - **One name for the white box: `Card`** (decided Dec 6): `Panel` drew exactly the same thing and is now deprecated (it still works). **Migration (Voice):** `<Panel …>` → `<Card …>` in Speak.tsx and theme/DesignSystem.tsx.
 
 - **`ScriptBox boxRef`** (from Tangi Voice, Dec 6): a ref to the box itself, so an app that passes its own editor as children can measure the box without `closest('.tg-script-box')`.

@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { cx } from "./components.js";
 import { CaretDown, CaretRight, X } from "./icons.js";
 // ---------- Toolbar ----------
@@ -130,9 +130,10 @@ export function StatusItem({ icon: I, tone, children, onClick, title }) {
 }
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
 export function Table({ columns, rows, rowKey, selected, onRowClick, rowActions, empty = "Nothing here yet.", label, className, }) {
-    return (_jsx("div", { className: cx("tg-table-wrap", className), children: _jsxs("table", { className: "tg-table", "aria-label": label, children: [_jsx("thead", { children: _jsxs("tr", { children: [columns.map((c) => (_jsx("th", { style: { width: c.width, textAlign: c.align }, children: c.label }, c.key))), rowActions && _jsx("th", { "aria-hidden": true, className: "tg-table__actions" })] }) }), _jsxs("tbody", { children: [rows.length === 0 && (_jsx("tr", { children: _jsx("td", { colSpan: columns.length + (rowActions ? 1 : 0), className: "tg-table__empty", children: empty }) })), rows.map((r) => {
+    const alignOf = (c, i) => c.align ?? (i > 0 && i === columns.length - 1 ? "right" : undefined);
+    return (_jsx("div", { className: cx("tg-table-wrap", className), children: _jsxs("table", { className: "tg-table", "aria-label": label, children: [_jsx("thead", { children: _jsx("tr", { children: columns.map((c, i) => (_jsxs(Fragment, { children: [_jsx("th", { style: { width: c.width, textAlign: alignOf(c, i) }, children: c.label }), i === 0 && rowActions && _jsx("th", { "aria-hidden": true, className: "tg-table__actions" })] }, c.key))) }) }), _jsxs("tbody", { children: [rows.length === 0 && (_jsx("tr", { children: _jsx("td", { colSpan: columns.length + (rowActions ? 1 : 0), className: "tg-table__empty", children: empty }) })), rows.map((r) => {
                             const k = rowKey(r);
-                            return (_jsxs("tr", { "aria-selected": selected === undefined ? undefined : k === selected, "data-clickable": onRowClick ? "" : undefined, tabIndex: onRowClick ? 0 : undefined, onClick: onRowClick && (() => onRowClick(r)), onKeyDown: onRowClick && ((e) => e.key === "Enter" && onRowClick(r)), children: [columns.map((c) => (_jsx("td", { style: { textAlign: c.align, fontVariantNumeric: c.align === "right" ? "tabular-nums" : undefined }, "data-mono": c.mono || undefined, "data-wrap": c.wrap || undefined, children: c.render ? c.render(r) : String(r[c.key] ?? "") }, c.key))), rowActions && (_jsx("td", { className: "tg-table__actions", onClick: (e) => e.stopPropagation(), children: _jsx("span", { className: "tg-table__actions-row", children: rowActions(r) }) }))] }, k));
+                            return (_jsx("tr", { "aria-selected": selected === undefined ? undefined : k === selected, "data-clickable": onRowClick ? "" : undefined, tabIndex: onRowClick ? 0 : undefined, onClick: onRowClick && (() => onRowClick(r)), onKeyDown: onRowClick && ((e) => e.key === "Enter" && onRowClick(r)), children: columns.map((c, i) => (_jsxs(Fragment, { children: [_jsx("td", { style: { textAlign: alignOf(c, i), fontVariantNumeric: alignOf(c, i) === "right" ? "tabular-nums" : undefined }, "data-mono": c.mono || undefined, "data-wrap": c.wrap || undefined, children: c.render ? c.render(r) : String(r[c.key] ?? "") }), i === 0 && rowActions && (_jsx("td", { className: "tg-table__actions", onClick: (e) => e.stopPropagation(), children: _jsx("span", { className: "tg-table__actions-row", children: rowActions(r) }) }))] }, c.key))) }, k));
                         })] })] }) }));
 }
 /** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */

@@ -59,7 +59,8 @@ export declare function StatusItem({ icon: I, tone, children, onClick, title }: 
     title?: string;
 }): import("react").JSX.Element;
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
-/** `align`: left for words and things of different widths, center for one same-size thing per cell (a flag, an icon), right for numbers you compare. */
+/** `align` (decided Dec 6): words left; numbers right; one same-size picture per cell (a flag, an icon) centred. The
+ *  last column is right-aligned unless you say otherwise, so the table ends on a straight edge. */
 export type Column<R> = {
     key: string;
     label: ReactNode;
@@ -76,8 +77,9 @@ export declare function Table<R>({ columns, rows, rowKey, selected, onRowClick, 
     rowKey: (row: R) => string;
     selected?: string;
     onRowClick?: (row: R) => void;
-    /** A row's few actions (ghost icon buttons), in a last column with no header. They show while the row is pointed at
-     *  or has keyboard focus, so the table stays calm; on touch screens they always show (decided Dec 5). */
+    /** A row's few actions (ghost icon buttons), right after the first column (the name), like Tangi Flags: they show
+     *  while the row is pointed at or has keyboard focus, so the table stays calm and its last column stays on the right
+     *  edge; on touch screens they always show (decided Dec 5, placed Dec 6). */
     rowActions?: (row: R) => ReactNode;
     empty?: ReactNode;
     label: string;

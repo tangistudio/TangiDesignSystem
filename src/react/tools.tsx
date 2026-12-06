@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cx, type IconLike } from "./components.js";
 import { CaretDown, CaretRight, X } from "./icons.js";
 
@@ -251,7 +251,8 @@ export function StatusItem({ icon: I, tone, children, onClick, title }: { icon?:
 // ---------- Table, log levels, highlight ----------
 
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
-/** `align`: left for words and things of different widths, center for one same-size thing per cell (a flag, an icon), right for numbers you compare. */
+/** `align` (decided Dec 6): words left; numbers right; one same-size picture per cell (a flag, an icon) centred. The
+ *  last column is right-aligned unless you say otherwise, so the table ends on a straight edge. */
 export type Column<R> = { key: string; label: ReactNode; width?: number | string; align?: "left" | "center" | "right"; mono?: boolean; wrap?: boolean; render?: (row: R) => ReactNode };
 
 /** A compact data table: column headers, thin row lines, hover and an optional selected row. Rows can be clicked. */
@@ -271,24 +272,26 @@ export function Table<R>({
   rowKey: (row: R) => string;
   selected?: string;
   onRowClick?: (row: R) => void;
-  /** A row's few actions (ghost icon buttons), in a last column with no header. They show while the row is pointed at
-   *  or has keyboard focus, so the table stays calm; on touch screens they always show (decided Dec 5). */
+  /** A row's few actions (ghost icon buttons), right after the first column (the name), like Tangi Flags: they show
+   *  while the row is pointed at or has keyboard focus, so the table stays calm and its last column stays on the right
+   *  edge; on touch screens they always show (decided Dec 5, placed Dec 6). */
   rowActions?: (row: R) => ReactNode;
   empty?: ReactNode;
   label: string;
   className?: string;
 }) {
+  const alignOf = (c: Column<R>, i: number) => c.align ?? (i > 0 && i === columns.length - 1 ? "right" : undefined);
   return (
     <div className={cx("tg-table-wrap", className)}>
       <table className="tg-table" aria-label={label}>
         <thead>
           <tr>
-            {columns.map((c) => (
-              <th key={c.key} style={{ width: c.width, textAlign: c.align }}>
-                {c.label}
-              </th>
+            {columns.map((c, i) => (
+              <Fragment key={c.key}>
+                <th style={{ width: c.width, textAlign: alignOf(c, i) }}>{c.label}</th>
+                {i === 0 && rowActions && <th aria-hidden className="tg-table__actions" />}
+              </Fragment>
             ))}
-            {rowActions && <th aria-hidden className="tg-table__actions" />}
           </tr>
         </thead>
         <tbody>
@@ -310,16 +313,18 @@ export function Table<R>({
                 onClick={onRowClick && (() => onRowClick(r))}
                 onKeyDown={onRowClick && ((e) => e.key === "Enter" && onRowClick(r))}
               >
-                {columns.map((c) => (
-                  <td key={c.key} style={{ textAlign: c.align, fontVariantNumeric: c.align === "right" ? "tabular-nums" : undefined }} data-mono={c.mono || undefined} data-wrap={c.wrap || undefined}>
-                    {c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}
-                  </td>
+                {columns.map((c, i) => (
+                  <Fragment key={c.key}>
+                    <td style={{ textAlign: alignOf(c, i), fontVariantNumeric: alignOf(c, i) === "right" ? "tabular-nums" : undefined }} data-mono={c.mono || undefined} data-wrap={c.wrap || undefined}>
+                      {c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}
+                    </td>
+                    {i === 0 && rowActions && (
+                      <td className="tg-table__actions" onClick={(e) => e.stopPropagation()}>
+                        <span className="tg-table__actions-row">{rowActions(r)}</span>
+                      </td>
+                    )}
+                  </Fragment>
                 ))}
-                {rowActions && (
-                  <td className="tg-table__actions" onClick={(e) => e.stopPropagation()}>
-                    <span className="tg-table__actions-row">{rowActions(r)}</span>
-                  </td>
-                )}
               </tr>
             );
           })}

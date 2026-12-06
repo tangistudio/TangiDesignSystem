@@ -340,7 +340,7 @@ export function TreePage() {
 export function TablesPage() {
   return (
     <Page title="Tables">
-      <Example title="Table" note="Every row has the same few actions: they show on the row you point at, so the table stays calm." use="A list of things with a few columns to compare (recordings, flags).">
+      <Example title="Table" use="Words left, numbers right, the last column on the right edge. 16 px at the edges, 32 px between columns. A row's buttons show after its name when you point at it.">
         <Table
           label="Recordings"
           rows={[
