@@ -1614,7 +1614,7 @@
     flex-shrink: 0;
     margin: 6px calc(-1 * var(--tg-popover-pad, 8px)) 0;
     padding: 8px var(--tg-popover-pad, 8px) 0;
-    border-top: 1px solid var(--tangi-app-line);
+    border-top: 1px solid var(--tangi-app-line-soft);
   }
   /* The note over the button is one line, always (decided Dec 5): write it short enough to fit; if it doesn't, it ends in …
      and its full words show on hover. */

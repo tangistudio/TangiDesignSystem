@@ -1054,11 +1054,12 @@
   .tg-menu__caret {
     color: var(--tangi-ink-faint);
   }
-  /* Dividers run edge to edge, like Tangi Voice's right-click menu. */
+  /* Dividers run edge to edge, like Tangi Voice's right-click menu, in the soft line like every divider between rows
+     (decided Dec 5). */
   .tg-menu__separator {
     height: 1px;
     margin: 4px -6px;
-    background-color: var(--tangi-app-line);
+    background-color: var(--tangi-app-line-soft);
   }
   /* A small title on top of a menu or picker ("Your voices"). */
   .tg-menu__title {
@@ -1365,7 +1366,7 @@
     width: 1px;
     height: 20px;
     margin: 0 6px;
-    background-color: var(--tangi-app-line);
+    background-color: var(--tangi-app-line-soft);
   }
   .tg-toolbar__status {
     display: inline-flex;
@@ -2080,7 +2081,7 @@
   .tg-picker__footer {
     margin: 8px -8px 0;
     padding: 8px 8px 0;
-    border-top: 1px solid var(--tangi-app-line);
+    border-top: 1px solid var(--tangi-app-line-soft);
   }
   /* The footer's one action (New voice): a full-width secondary button, like PopoverFooter's. */
   .tg-picker__action {

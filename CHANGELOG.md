@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Dividers inside menus are the soft line** (decided Dec 5): `MenuSeparator`, the line above a picker's or popover's bottom button and toolbar separators use `app-line-soft` (were `app-line`), like the dividers between settings rows. No code change for apps. **Check (Voice):** remove any menu divider colour of your own.
+
 - **`PopoverFooter` note is one line** (decided Dec 5): the line above a menu's bottom button never wraps; too long, it ends in … and shows its full words on hover. Write it to fit a 256 px menu. **Migration (Voice):** in the language menu, "This voice was recorded in English." becomes "This voice speaks English." (and the same for other languages); check other footer notes fit on one line.
 
 - **Language menu rows** (decided Dec 5): the flag sits centred on the name's line in every row (it sat 3 px high on rows with a second line), and a name with no second line ("English") has the same weight as the others. No code change for apps. **Check (Voice):** your language menu follows; keep showing the person's own country's flag when the language is spoken there.
