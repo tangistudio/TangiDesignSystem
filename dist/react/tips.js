@@ -12,7 +12,7 @@ export function TipDoodle({ name, size = 76, className, style }) {
 /** Tangi Voice's tips before a first recording, in Sepideh's order (Nov 21). Pass to <Walkthrough tips={RECORD_TIPS} />. */
 export const RECORD_TIPS = [
     { art: _jsx(TipDoodle, { name: "script" }), lines: ["Read it once first", "or bring your own words."] },
-    { art: _jsx(TipDoodle, { name: "quiet-door-stop" }), lines: ["Find a quiet room."] },
+    { art: _jsx(TipDoodle, { name: "quiet-door-stop" }), lines: ["Find a quiet room.", "Doors shut, fans off."] },
     { art: _jsx(TipDoodle, { name: "friend" }), lines: ["Talk like you're", "telling a friend."] },
     { art: _jsx(TipDoodle, { name: "soft" }), lines: ["No need to be loud.", "Your normal voice is best."] },
     { art: _jsx(TipDoodle, { name: "time-30" }), lines: ["About 30 seconds", "is plenty."] },

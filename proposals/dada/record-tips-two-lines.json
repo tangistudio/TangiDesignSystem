@@ -1,0 +1,11 @@
+{
+  "id": "record-tips-two-lines",
+  "app": "dada",
+  "name": "Before you start: every tip on two lines",
+  "what": "The quiet room tip gets a second line like the other five: \"Find a quiet room.\" / \"Doors shut, fans off.\"",
+  "source": "src/app/onboarding/RecordTips.tsx:11",
+  "similar": "Walkthrough",
+  "notes": "Sepideh, Dec 6: the tips' text should be more consistent; 'Find a quiet room.' was the only one-line tip. She picked the second line herself. Change in src/react/tips.tsx RECORD_TIPS: lines: [\"Find a quiet room.\", \"Doors shut, fans off.\"]. Changed from 'Shut the door, mute the fan.' the same day: that was longer than every other line; this one is shorter than 'Your normal voice is best.' Voice uses the package's RECORD_TIPS, so nothing changes in Voice.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): added to the design system."
+}

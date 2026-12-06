@@ -1,0 +1,11 @@
+{
+  "id": "art-colours-from-palette",
+  "app": "dada",
+  "name": "Art colours from the palette",
+  "what": "The voice-ready finish and the folder drawing use the palette's closest steps instead of art colours of their own, so the design system needs no extra art colours.",
+  "source": "src/app/theme/artColours.tsx:1",
+  "similar": "FolderArt",
+  "notes": "Sepideh's pick, Dec 6 ('not even much difference'), from the Design option 'Art colours'. Pictures: own (left) vs palette (right), light and dark rows. Finish: art.tangerine.sparkle → green-500 (closer than green-400), art.tangerine.juice → orange-400, art.ripe.cream (bar bubbles) → orange-300, art.washes.ink → cocoa-900 (contrast on every theme's 200 wash about 10:1, was 13:1). Folder art: art.folders.paper → orange-100, shadow (drop shadows and the back's 18% darkening) → orange-800, script-line → amber-200, play → tangerine, bars → orange-300. art.folders.script-ink isn't used by FolderArt, so it can go. All first choices; none looked worse. Voice overrides FolderArt's fills in index.css:703 and passes its own back colour (tangi-exception) until FolderArt and the tokens use these.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): added to the design system."
+}

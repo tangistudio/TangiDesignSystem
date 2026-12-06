@@ -425,6 +425,11 @@
   .tg-app-frame__page[data-bare] {
     border-radius: 0;
   }
+  /* Dock and Floatie: the page fills the window, so it has no edge. Side and Top keep .tg-page-panel's line. */
+  :is(.tg-app-frame[data-layout="dock"], .tg-app-frame[data-layout="floatie"]) .tg-app-frame__page,
+  .tg-app-frame__page[data-bare] {
+    box-shadow: none;
+  }
   .tg-app-frame[data-layout="dock"] .tg-app-frame__page {
     padding-bottom: 112px;
   }
@@ -875,9 +880,11 @@
   .tg-start-pill--swatch.tg-start-pill--well-only .tg-start-pill__well {
     background-color: transparent;
   }
+  /* A colour alone is as big as a named pill's circle (40 px), so a colour and a theme choice show the same circle with
+     the same ring of hover or picked fill around it (decided Dec 6). */
   .tg-start-pill--well-only .tg-start-pill__dot {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
   }
   /* Well-only pills (colours with no names) stay on one line. */
   .tg-start-pills:has(> .tg-start-pill--well-only) {
@@ -1955,7 +1962,10 @@
     width: 16px;
     background-color: var(--tangi-accent-bright);
   }
-  /* Tangi behind the app drawing: its box's top-left is moved by transform (FirstRun animates it). */
+  /* Tangi behind the app drawing. It peeks only when people are idle (decided Dec 6), each time from the next place:
+     data-place 0 the left side (leaning out, tilted), 1 the top left, 2 the top right, 3 the right side; data-out
+     while it's out. Hidden, it waits inside the window's outline, so moving to the next place is never seen. Places
+     are in the drawing's container units (cqw, cqh), so they fit any window size. */
   .tg-first-run__peek {
     position: absolute;
     top: 0;
@@ -1963,8 +1973,46 @@
     z-index: 0;
     width: 60px;
     height: 60px;
-    transform-origin: 50% 100%;
     pointer-events: none;
+  }
+  .tg-first-run__peek > * {
+    translate: 14cqw 6px;
+    transform-origin: 50% 100%;
+    transition:
+      translate var(--tangi-motion-tuck) var(--tangi-motion-ease-slide),
+      rotate var(--tangi-motion-tuck) var(--tangi-motion-ease-slide);
+  }
+  .tg-first-run__peek[data-place="0"] > * {
+    translate: 0px 30cqh;
+    transform-origin: 100% 100%;
+  }
+  .tg-first-run__peek[data-place="0"][data-out] > * {
+    translate: -34px 30cqh;
+    rotate: -18deg;
+  }
+  .tg-first-run__peek[data-place="1"][data-out] > * {
+    translate: 14cqw -47px;
+    rotate: -4deg;
+  }
+  .tg-first-run__peek[data-place="2"] > * {
+    translate: calc(86cqw - 60px) 6px;
+  }
+  .tg-first-run__peek[data-place="2"][data-out] > * {
+    translate: calc(86cqw - 60px) -47px;
+    rotate: 4deg;
+  }
+  .tg-first-run__peek[data-place="3"] > * {
+    translate: calc(100cqw - 60px) 30cqh;
+    transform-origin: 0% 100%;
+  }
+  .tg-first-run__peek[data-place="3"][data-out] > * {
+    translate: calc(100cqw - 26px) 30cqh;
+    rotate: 18deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-first-run__peek > * {
+      transition: none;
+    }
   }
   /* The welcome inside a first run: Tangi glides in, so it doesn't fade in too. */
   .tg-first-run .tg-welcome__tangi {
@@ -1988,6 +2036,7 @@
   .tg-sketch__box {
     position: relative;
     flex-shrink: 0;
+    container-type: size;
   }
   .tg-sketch__window {
     position: relative;
@@ -2082,6 +2131,15 @@
     min-height: 0;
     flex: 1;
     overflow: hidden;
+  }
+  /* Like the app's page edge: in Side and Top the drawing's page is inset 6 px in a box with the app-line (Dec 6). */
+  .tg-sketch__body:is([data-layout="side"], [data-layout="top"]) .tg-sketch__page {
+    margin: 0 6px 6px 0;
+    border-radius: var(--tangi-radius-md);
+    box-shadow: 0 0 0 1px var(--tangi-app-line);
+  }
+  .tg-sketch__body[data-layout="top"] .tg-sketch__page {
+    margin-left: 6px;
   }
   .tg-sketch__fade {
     height: 100%;

@@ -97,7 +97,7 @@ export const RailButton = forwardRef(function RailButton({ label, current, class
  *    the picked one takes the selected row colour and its icon fills.
  *  - A colour choice: `swatch` (a CSS colour) instead of `icon`; the well is tinted in that colour with a dot of it.
  *  - `hideLabel`: a 56 px circle with no words; the label becomes its name and tooltip. With `swatch` it is one
- *    28 px dot on the plain pill (no tinted well). A row of these stays on one line. */
+ *    40 px dot on the plain pill (no tinted well), as big as a named pill's circle. A row of these stays on one line. */
 export const StartPill = forwardRef(function StartPill({ icon: I, swatch, label, selected, hideLabel, className, style, type = "button", ...rest }, ref) {
     const name = typeof label === "string" ? label : undefined;
     const choice = selected !== undefined;

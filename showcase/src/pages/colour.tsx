@@ -197,9 +197,9 @@ const lum = (hex: string) => {
 /** Illustration colours by where they're used, each with the short name shown inside its box. Colours that only
  *  build the gradients aren't shown flat: the gradients show them (tokens keep them for voiceCover). */
 const ART_USES: [string, [string, string][]][] = [
-  ["Voice setup", [["art-tangerine-sparkle", "sparkle"], ["art-tangerine-juice", "juice"], ["art-ripe-cream", "cream"], ["art-washes-ink", "ink"]]],
+  ["Voice setup", [["art-tangerine-sparkle", "sparkle"], ["art-tangerine-juice", "juice"], ["art-tangerine-bubbles", "bubbles"], ["art-washes-ink", "ink"]]],
   ["Folders", [["art-pastels-coral", "coral"], ["art-pastels-peach", "peach"], ["art-pastels-apricot", "apricot"], ["art-pastels-marigold", "marigold"], ["art-pastels-butter", "butter"], ["art-pastels-pistachio", "pistachio"]]],
-  ["Folder art", [["art-folders-paper", "paper"], ["art-folders-shadow", "shadow"], ["art-folders-script-ink", "words"], ["art-folders-script-line", "lines"], ["art-folders-play", "play"], ["art-folders-bars", "bars"]]],
+  ["Folder art", [["art-folders-paper", "paper"], ["art-folders-shadow", "shadow"], ["art-folders-script-line", "lines"], ["art-folders-play", "play"], ["art-folders-bars", "bars"]]],
 ];
 /** What each row is, on hover of its name. */
 const ART_ABOUT: Record<string, string> = {

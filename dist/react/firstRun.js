@@ -119,41 +119,69 @@ export function AppSketch({ places, settings, layout, page = (p) => _jsx(SketchP
     return (_jsx("div", { ref: box, className: cx("tg-sketch", roomAbove && "tg-sketch--room", className), "data-leaving": leaving || undefined, style: style, children: w > 0 && (_jsxs("div", { className: "tg-sketch__box", "data-tangi-theme": look["data-tangi-theme"], style: { width: w, height: w / 1.6 }, children: [behind?.(w), _jsxs("div", { className: cx("tg-sketch__window", look.className), inert: leaving || undefined, children: [_jsxs("div", { className: "tg-sketch__bar", "aria-hidden": true, children: [_jsx("span", {}), _jsx("span", {}), _jsx("span", {})] }), _jsxs("div", { className: "tg-sketch__body", "data-layout": layout, children: [layout === "side" && (_jsxs("nav", { "aria-label": "Menu", className: "tg-sketch__rail", children: [mark, _jsx("div", { className: "tg-sketch__rail-places", children: places.map((p) => item(p, "side")) }), settings && _jsx("div", { className: "tg-sketch__end", children: item(settings, "icon") })] })), layout === "top" && (_jsxs("nav", { "aria-label": "Menu", className: "tg-sketch__topbar", children: [mark, _jsx("div", { className: "tg-sketch__top-places", children: places.map((p) => item(p, "pill")) }), settings && item(settings, "icon")] })), _jsx("div", { className: "tg-sketch__page", children: _jsx("div", { className: "tg-sketch__fade", children: shown && page(shown) }, String(shown?.id)) }), layout === "dock" && (_jsxs("nav", { "aria-label": "Menu", className: "tg-sketch__dock", children: [places.map((p) => item(p, "dock")), settings && (_jsxs(_Fragment, { children: [_jsx("span", { className: "tg-sketch__divider", "aria-hidden": true }), item(settings, "icon")] }))] })), layout === "floatie" && (_jsxs("nav", { "aria-label": "Menu", className: "tg-sketch__floatie", onMouseEnter: () => setFloatOpen(true), onMouseLeave: () => setFloatOpen(false), children: [_jsx("button", { type: "button", "aria-label": "Menu", "aria-expanded": floatOpen, className: "tg-sketch__mark", onClick: () => setFloatOpen((o) => !o), children: mark }), floatOpen && (_jsxs("div", { className: "tg-sketch__menu", children: [places.map((p) => item(p, "row")), settings && item(settings, "row")] }))] }))] })] })] })) }));
 }
 // ---------- Tangi peeking ----------
-/** Tangi hidden behind the app drawing, rising over its top edge now and then to peek in. On `leaving` it rises out and
- *  stands centred over the window. Reduced motion: it rests peeking and fades on Done. */
-function Peek({ w, leaving, spot }) {
-    const hid = `translate(${w * 0.14}px, 6px) rotate(0deg)`;
-    // High enough that Tangi's eyes show over the window's edge (decided Dec 6).
-    const peek = `translate(${w * 0.14}px, ${-PEEK_H * 0.78}px) rotate(-4deg)`;
-    const join = `translate(${(w - PEEK_H) / 2}px, ${-PEEK_H - 14}px) rotate(0deg)`;
+/** How long the pointer, keys and scrolling must be still before Tangi peeks ("a couple seconds"). */
+const IDLE_MS = 3000;
+/** The places Tangi peeks from, in turn: the left side, the top left, the top right, the right side (pieces.css). */
+const PLACES = 4;
+/** How long Tangi slides, hidden inside the window's outline, to its next place before coming out. */
+const MOVE_MS = 460;
+/** Tangi hidden behind the app drawing. It peeks only when people are idle (decided Dec 6): after 3 s with nothing
+ *  moving it comes out, each time from the next place, and goes back as soon as the pointer moves, a key is pressed or
+ *  the page scrolls. On `leaving` a Tangi that's out stands up straight where it is (FirstRun then glides it into the
+ *  welcome); a hidden one is hidden at once and the welcome's Tangi rises into place instead. */
+function Peek({ leaving, spot }) {
+    const [place, setPlace] = useState(1);
+    const [out, setOut] = useState(false);
+    useEffect(() => {
+        if (leaving)
+            return;
+        let n = -1;
+        let idle;
+        let move;
+        const wake = () => {
+            window.clearTimeout(idle);
+            window.clearTimeout(move);
+            setOut(false);
+            idle = window.setTimeout(() => {
+                n = (n + 1) % PLACES;
+                setPlace(n);
+                move = window.setTimeout(() => setOut(true), MOVE_MS);
+            }, IDLE_MS);
+        };
+        const events = ["pointermove", "pointerdown", "keydown", "wheel"];
+        events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+        wake();
+        return () => {
+            window.clearTimeout(idle);
+            window.clearTimeout(move);
+            events.forEach((e) => window.removeEventListener(e, wake));
+        };
+    }, [leaving]);
     useLayoutEffect(() => {
-        const el = spot.current;
-        if (!el)
+        const box = spot.current;
+        const tangi = box?.firstElementChild;
+        if (!leaving || !box || !tangi)
             return;
-        const from = getComputedStyle(el).transform;
-        el.getAnimations().forEach((a) => a.cancel());
-        const still = reducedMotion();
-        if (leaving) {
-            if (still)
-                el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
-            else
-                el.animate([{ transform: from === "none" ? hid : from }, { transform: join }], { duration: 550, easing: easeOf(el), fill: "forwards" });
-            return;
+        // Out if any of it shows past the window's edge right now (the click on Done counts as movement, so it may already
+        // be on its way back). It stays where it is and turns upright; a hidden one goes at once.
+        const win = box.closest(".tg-sketch")?.querySelector(".tg-sketch__window")?.getBoundingClientRect();
+        const t = tangi.getBoundingClientRect();
+        const shows = !!win && (t.top < win.top - 8 || t.left < win.left - 8 || t.right > win.right + 8);
+        const cs = getComputedStyle(tangi);
+        tangi.style.transition = "none";
+        tangi.style.translate = cs.translate === "none" ? "0px 0px" : cs.translate;
+        tangi.style.rotate = cs.rotate;
+        void tangi.offsetWidth;
+        tangi.style.transition = `rotate 300ms ${easeOf(tangi)}`;
+        tangi.style.rotate = "0deg";
+        if (shows && !reducedMotion())
+            delete box.dataset.gone;
+        else {
+            box.dataset.gone = "";
+            tangi.style.opacity = "0";
         }
-        el.style.transform = still ? peek : hid;
-        if (still)
-            return;
-        // Hidden, up (easing out), a look around, back down (easing in), hidden again: every 7 s.
-        el.animate([
-            { transform: hid, offset: 0 },
-            { transform: hid, offset: 0.28, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" },
-            { transform: peek, offset: 0.4 },
-            { transform: peek, offset: 0.76, easing: "cubic-bezier(0.6, 0, 0.8, 0.4)" },
-            { transform: hid, offset: 0.88 },
-            { transform: hid, offset: 1 },
-        ], { duration: 7000, delay: 500, iterations: Infinity });
-    }, [w, leaving]); // eslint-disable-line react-hooks/exhaustive-deps
-    return (_jsx("div", { ref: spot, className: "tg-first-run__peek", "aria-hidden": true, children: _jsx(Tangi, { height: PEEK_H }) }));
+    }, [leaving]); // eslint-disable-line react-hooks/exhaustive-deps
+    return (_jsx("div", { ref: spot, className: "tg-first-run__peek", "data-place": place, "data-out": out || undefined, "aria-hidden": true, children: _jsx(Tangi, { height: PEEK_H }) }));
 }
 // ---------- Welcome ----------
 /** The welcome, right after the first run (or whenever an app starts something new): Tangi, one big title and one
@@ -196,9 +224,10 @@ export function FirstRun({ places, settings, page, logo, onDone, onChange, picks
         if (leaving)
             return;
         setLeaving(true);
-        // Tangi rises out over the fading window, then glides up into the welcome.
+        // A Tangi that's peeking stays where it is while the window fades, then glides up into the welcome.
         window.setTimeout(() => {
-            from.current = spot.current?.getBoundingClientRect() ?? null;
+            const box = spot.current;
+            from.current = box && !box.hasAttribute("data-gone") ? (box.firstElementChild?.getBoundingClientRect() ?? null) : null;
             onDone(picks);
             if (welcome)
                 setStage("welcome");
@@ -225,14 +254,19 @@ export function FirstRun({ places, settings, page, logo, onDone, onChange, picks
         addEventListener("keydown", key);
         return () => removeEventListener("keydown", key);
     });
-    // The glide: from where Tangi stood over the window to its place in the welcome, growing to its size.
+    // The glide: from where Tangi peeked to its place in the welcome, in one curve, growing to its size. A Tangi that was
+    // hidden rises softly into its place just before the title instead.
     useLayoutEffect(() => {
         if (stage !== "welcome")
             return;
         const f = from.current;
         const to = root.current?.querySelector("[data-tg-welcome-tangi]");
-        if (!f || !to || reducedMotion())
+        if (!to || reducedMotion())
             return;
+        if (!f) {
+            to.animate([{ opacity: 0, transform: "translateY(18px) scale(0.85)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: easeOf(to), fill: "backwards" });
+            return;
+        }
         const r = to.getBoundingClientRect();
         if (!r.width)
             return;
@@ -243,5 +277,5 @@ export function FirstRun({ places, settings, page, logo, onDone, onChange, picks
     }, [stage]);
     const look = lookProps(resolved, picks.colour);
     const kind = step === null ? null : ["theme", "colour", "layout"][step];
-    return (_jsx("div", { ref: root, className: cx("tg-first-run", className), "data-tangi-theme": look["data-tangi-theme"], "data-leaving": leaving || undefined, style: style, children: _jsxs("div", { className: cx("tg-first-run__look", look.className), children: [stage === "splash" && _jsx(Splash, { onDone: () => setStage(0) }), stage === "welcome" && welcome, step !== null && (_jsxs("div", { className: "tg-first-run__steps", children: [_jsx("div", { className: "tg-first-run__fade", children: _jsxs("div", { className: "tg-first-run__head", children: [_jsx("h1", { className: "tg-page-title", children: STEPS[step] }), kind === "theme" && (_jsx(StartPills, { label: STEPS[step], className: "tg-first-run__choices", children: THEMES.map((t) => (_jsx(StartPill, { icon: t.icon, label: t.name, selected: picks.theme === t.id, onClick: () => set({ theme: t.id }) }, t.id))) })), kind === "colour" && (_jsx(StartPills, { label: STEPS[step], className: "tg-first-run__choices", children: colours.map((c) => (_jsx(StartPill, { swatch: c.swatch ?? ACCENTS[c.id]?.[resolved] ?? "var(--tangi-accent)", label: c.name, hideLabel: true, selected: picks.colour === c.id, onClick: () => set({ colour: c.id }) }, c.id))) })), kind === "layout" && (_jsx(LayoutTiles, { label: STEPS[step], className: "tg-first-run__choices tg-first-run__tiles", children: layouts.map((l) => (_jsx(LayoutTile, { kind: l, selected: picks.layout === l, onClick: () => set({ layout: l }) }, l))) }))] }, step) }), _jsx(AppSketch, { places: places, settings: settings, page: page, logo: logo, layout: picks.layout, start: kind === "colour" ? colourPlace : undefined, leaving: leaving, roomAbove: true, behind: (w) => _jsx(Peek, { w: w, leaving: leaving, spot: spot }) }, kind === "colour" ? "colour" : "app"), _jsxs("div", { className: "tg-first-run__fade tg-first-run__nav", inert: leaving || undefined, children: [_jsx(Button, { variant: "secondary", onClick: () => move(step - 1), style: step === 0 ? { visibility: "hidden" } : undefined, children: "Back" }), _jsx("span", { className: "tg-first-run__dots", role: "img", "aria-label": `Step ${step + 1} of ${STEPS.length}`, children: STEPS.map((_, i) => (_jsx("span", { "data-on": i === step || undefined }, i))) }), _jsxs(Button, { variant: "primary", onClick: () => (last ? finish.current() : move(step + 1)), children: [last ? "Done" : "Next", " ", _jsx(ArrowRight, {})] })] })] }))] }) }));
+    return (_jsx("div", { ref: root, className: cx("tg-first-run", className), "data-tangi-theme": look["data-tangi-theme"], "data-leaving": leaving || undefined, style: style, children: _jsxs("div", { className: cx("tg-first-run__look", look.className), children: [stage === "splash" && _jsx(Splash, { onDone: () => setStage(0) }), stage === "welcome" && welcome, step !== null && (_jsxs("div", { className: "tg-first-run__steps", children: [_jsx("div", { className: "tg-first-run__fade", children: _jsxs("div", { className: "tg-first-run__head", children: [_jsx("h1", { className: "tg-page-title", children: STEPS[step] }), kind === "theme" && (_jsx(StartPills, { label: STEPS[step], className: "tg-first-run__choices", children: THEMES.map((t) => (_jsx(StartPill, { icon: t.icon, label: t.name, selected: picks.theme === t.id, onClick: () => set({ theme: t.id }) }, t.id))) })), kind === "colour" && (_jsx(StartPills, { label: STEPS[step], className: "tg-first-run__choices", children: colours.map((c) => (_jsx(StartPill, { swatch: c.swatch ?? ACCENTS[c.id]?.[resolved] ?? "var(--tangi-accent)", label: c.name, hideLabel: true, selected: picks.colour === c.id, onClick: () => set({ colour: c.id }) }, c.id))) })), kind === "layout" && (_jsx(LayoutTiles, { label: STEPS[step], className: "tg-first-run__choices tg-first-run__tiles", children: layouts.map((l) => (_jsx(LayoutTile, { kind: l, selected: picks.layout === l, onClick: () => set({ layout: l }) }, l))) }))] }, step) }), _jsx(AppSketch, { places: places, settings: settings, page: page, logo: logo, layout: picks.layout, start: kind === "colour" ? colourPlace : undefined, leaving: leaving, roomAbove: true, behind: () => _jsx(Peek, { leaving: leaving, spot: spot }) }, kind === "colour" ? "colour" : "app"), _jsxs("div", { className: "tg-first-run__fade tg-first-run__nav", inert: leaving || undefined, children: [_jsx(Button, { variant: "secondary", onClick: () => move(step - 1), style: step === 0 ? { visibility: "hidden" } : undefined, children: "Back" }), _jsx("span", { className: "tg-first-run__dots", role: "img", "aria-label": `Step ${step + 1} of ${STEPS.length}`, children: STEPS.map((_, i) => (_jsx("span", { "data-on": i === step || undefined }, i))) }), _jsxs(Button, { variant: "primary", onClick: () => (last ? finish.current() : move(step + 1)), children: [last ? "Done" : "Next", " ", _jsx(ArrowRight, {})] })] })] }))] }) }));
 }

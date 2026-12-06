@@ -1,0 +1,12 @@
+{
+  "id": "tangi-peeks-by-step",
+  "app": "dada",
+  "name": "Tangi peeks from a new place",
+  "what": "On the first run, Tangi peeks only when people are idle: after 3 s with no pointer, key or scroll it comes out from behind the app drawing, each time from the next place (the left side leaning out tilted, the top left, the top right, the right side), and goes back as soon as anything moves.",
+  "source": "src/index.css:542",
+  "whenToUse": "FirstRun's peek, on every step.",
+  "similar": "FirstRun",
+  "notes": "Sepideh, Dec 6: 'always from a new location' and then 'only if people are not moving the cursor ... as soon as they move it it should go away'. Replaces the package's every-7-s peek. Places: left side out 34 px at 30% down, -18deg (origin bottom right); top left 14% in, up 53 px, -4deg; top right 86% in minus Tangi's width, up 53 px, +4deg; right side the mirror of the left. While hidden Tangi waits inside the window's outline, so it slides to the next place unseen (460 ms) before coming out (450 ms ease-slide). Voice: src/app/opening/peekPlaces.ts sets data-peek and data-idle on .tg-first-run; index.css moves Tangi inside the peek box with container units (the package cancels animations on the box). On Done (Sepideh: 'where the Tangi shows up could have been smoother'), in one move: a Tangi that's out (any of it past the window's edge; a click counts as movement, so it may be on its way back) stays where it is while the page clears, turns upright, then glides in one curve to its place over the welcome title, growing (650 ms); a hidden one is hidden at once (so the window fading never shows it) and the welcome's Tangi rises into place (18 px up, 85% to full size, fading in, 450 ms) just before the title. This replaces FirstRun's glide, which started from wherever the peek box was and stopped over the window's middle first. Voice: src/app/opening/peekPlaces.ts. Reduced motion: no glide.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): added to the design system."
+}

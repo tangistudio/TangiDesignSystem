@@ -1040,6 +1040,7 @@ export declare const tokens: {
       "light": {
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
+        "art-tangerine-bubbles": string;
         "art-pastels-coral": string;
         "art-pastels-peach": string;
         "art-pastels-apricot": string;
@@ -1059,7 +1060,6 @@ export declare const tokens: {
         "art-washes-ink": string;
         "art-folders-paper": string;
         "art-folders-shadow": string;
-        "art-folders-script-ink": string;
         "art-folders-script-line": string;
         "art-folders-play": string;
         "art-folders-bars": string;
@@ -1079,6 +1079,7 @@ export declare const tokens: {
       "dark": {
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
+        "art-tangerine-bubbles": string;
         "art-pastels-coral": string;
         "art-pastels-peach": string;
         "art-pastels-apricot": string;
@@ -1098,7 +1099,6 @@ export declare const tokens: {
         "art-washes-ink": string;
         "art-folders-paper": string;
         "art-folders-shadow": string;
-        "art-folders-script-ink": string;
         "art-folders-script-line": string;
         "art-folders-play": string;
         "art-folders-bars": string;
@@ -1120,10 +1120,17 @@ export declare const tokens: {
       "art-tangerine-sparkle": {
         "group": string;
         "use": string;
+        "ref": string;
       };
       "art-tangerine-juice": {
         "group": string;
         "use": string;
+        "ref": string;
+      };
+      "art-tangerine-bubbles": {
+        "group": string;
+        "use": string;
+        "ref": string;
       };
       "art-pastels-coral": {
         "group": string;
@@ -1192,27 +1199,27 @@ export declare const tokens: {
       "art-washes-ink": {
         "group": string;
         "use": string;
+        "ref": string;
       };
       "art-folders-paper": {
         "group": string;
         "use": string;
+        "ref": string;
       };
       "art-folders-shadow": {
         "group": string;
         "use": string;
         "ref": string;
       };
-      "art-folders-script-ink": {
-        "group": string;
-        "use": string;
-      };
       "art-folders-script-line": {
         "group": string;
         "use": string;
+        "ref": string;
       };
       "art-folders-play": {
         "group": string;
         "use": string;
+        "ref": string;
       };
       "art-folders-bars": {
         "group": string;
@@ -1461,8 +1468,9 @@ export declare const tokens: {
 export declare const ART: {
   readonly "colors": {
     readonly "tangerine": {
-      readonly "sparkle": "#8dbe5f";
-      readonly "juice": "#ffb066";
+      readonly "sparkle": "#67b36a";
+      readonly "juice": "#ff9043";
+      readonly "bubbles": "#fec396";
     };
     readonly "pastels": {
       readonly "coral": "#ff9e8a";
@@ -1485,15 +1493,14 @@ export declare const ART: {
       readonly "berry": "#f48fb1";
       readonly "lavender": "#c3b4f2";
       readonly "sky": "#8ec5f5";
-      readonly "ink": "#2b1a0e";
+      readonly "ink": "#3d3027";
     };
     readonly "folders": {
-      readonly "paper": "#fff7eb";
-      readonly "shadow": "#722f00";
-      readonly "script-ink": "#8a5a36";
-      readonly "script-line": "#e8cfb0";
-      readonly "play": "#fb7806";
-      readonly "bars": "#ffb98a";
+      readonly "paper": "#fff1e5";
+      readonly "shadow": "#723e14";
+      readonly "script-line": "#f3debd";
+      readonly "play": "#fa8007";
+      readonly "bars": "#fec396";
     };
     readonly "covers": {
       readonly "rose": "#f7b6d2";

@@ -1049,8 +1049,9 @@ export const tokens = {
   "art": {
     "colors": {
       "light": {
-        "art-tangerine-sparkle": "#8dbe5f",
-        "art-tangerine-juice": "#ffb066",
+        "art-tangerine-sparkle": "#67b36a",
+        "art-tangerine-juice": "#ff9043",
+        "art-tangerine-bubbles": "#fec396",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1067,13 +1068,12 @@ export const tokens = {
         "art-washes-berry": "#f48fb1",
         "art-washes-lavender": "#c3b4f2",
         "art-washes-sky": "#8ec5f5",
-        "art-washes-ink": "#2b1a0e",
-        "art-folders-paper": "#fff7eb",
-        "art-folders-shadow": "#722f00",
-        "art-folders-script-ink": "#8a5a36",
-        "art-folders-script-line": "#e8cfb0",
-        "art-folders-play": "#fb7806",
-        "art-folders-bars": "#ffb98a",
+        "art-washes-ink": "#3d3027",
+        "art-folders-paper": "#fff1e5",
+        "art-folders-shadow": "#723e14",
+        "art-folders-script-line": "#f3debd",
+        "art-folders-play": "#fa8007",
+        "art-folders-bars": "#fec396",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1088,8 +1088,9 @@ export const tokens = {
         "art-covers-ice-mist": "#f0f9fd"
       },
       "dark": {
-        "art-tangerine-sparkle": "#8dbe5f",
-        "art-tangerine-juice": "#ffb066",
+        "art-tangerine-sparkle": "#67b36a",
+        "art-tangerine-juice": "#ff9043",
+        "art-tangerine-bubbles": "#fec396",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1106,13 +1107,12 @@ export const tokens = {
         "art-washes-berry": "#f48fb1",
         "art-washes-lavender": "#c3b4f2",
         "art-washes-sky": "#8ec5f5",
-        "art-washes-ink": "#2b1a0e",
-        "art-folders-paper": "#fff7eb",
-        "art-folders-shadow": "#722f00",
-        "art-folders-script-ink": "#8a5a36",
-        "art-folders-script-line": "#e8cfb0",
-        "art-folders-play": "#fb7806",
-        "art-folders-bars": "#ffb98a",
+        "art-washes-ink": "#3d3027",
+        "art-folders-paper": "#fff1e5",
+        "art-folders-shadow": "#723e14",
+        "art-folders-script-line": "#f3debd",
+        "art-folders-play": "#fa8007",
+        "art-folders-bars": "#fec396",
         "art-covers-rose": "#f7b6d2",
         "art-covers-periwinkle": "#a9b8f7",
         "art-covers-aqua": "#8edde0",
@@ -1130,11 +1130,18 @@ export const tokens = {
     "meta": {
       "art-tangerine-sparkle": {
         "group": "tangerine",
-        "use": "Leaf-green stars and confetti in Voice's training finish."
+        "use": "Leaf-green stars and confetti in Voice's training finish. The palette's green-500 (decided Dec 6).",
+        "ref": "palette.green-500"
       },
       "art-tangerine-juice": {
         "group": "tangerine",
-        "use": "Juice-orange confetti in Voice's training finish."
+        "use": "Juice-orange confetti in Voice's training finish. The palette's orange-400 (decided Dec 6).",
+        "ref": "palette.orange-400"
+      },
+      "art-tangerine-bubbles": {
+        "group": "tangerine",
+        "use": "The bubbles in Voice's training bar. The palette's orange-300 (decided Dec 6; was ripe cream).",
+        "ref": "palette.orange-300"
       },
       "art-pastels-coral": {
         "group": "pastels",
@@ -1166,7 +1173,7 @@ export const tokens = {
       },
       "art-ripe-cream": {
         "group": "ripe",
-        "use": "Cream. Also the Tangerine wash's pith, Peel folders and the training bar's bubbles."
+        "use": "Cream. Also the Tangerine wash's pith and Peel folders."
       },
       "art-ripe-apricot": {
         "group": "ripe",
@@ -1202,33 +1209,33 @@ export const tokens = {
       },
       "art-washes-ink": {
         "group": "washes",
-        "use": "The heading on a light wash."
+        "use": "The heading on a light wash. The palette's cocoa-900 (decided Dec 6), about 10:1 on every wash.",
+        "ref": "palette.cocoa-900"
       },
       "art-folders-paper": {
         "group": "folders",
-        "use": "The script's paper, the play mark and the ink on a deep folder. Also the paper in covers."
+        "use": "The script's paper, the play mark and the ink on a deep folder. Also the paper in covers. The palette's orange-100.",
+        "ref": "palette.orange-100"
       },
       "art-folders-shadow": {
         "group": "folders",
-        "use": "What the back and tab are mixed toward, and the soft drop shadows.",
-        "ref": "brand.mascot-ink"
-      },
-      "art-folders-script-ink": {
-        "group": "folders",
-        "use": "The words on the script peeking out."
+        "use": "What the back and tab are mixed toward, and the soft drop shadows. The palette's orange-800.",
+        "ref": "palette.orange-800"
       },
       "art-folders-script-line": {
         "group": "folders",
-        "use": "The script's lines."
+        "use": "The script's lines. The palette's amber-200.",
+        "ref": "palette.amber-200"
       },
       "art-folders-play": {
         "group": "folders",
-        "use": "The voice file's play button."
+        "use": "The voice file's play button. The brand tangerine.",
+        "ref": "brand.tangerine"
       },
       "art-folders-bars": {
         "group": "folders",
-        "use": "The voice file's bars.",
-        "ref": "ripe.peach"
+        "use": "The voice file's bars. The palette's orange-300.",
+        "ref": "palette.orange-300"
       },
       "art-covers-rose": {
         "group": "covers",
@@ -1458,7 +1465,7 @@ export const tokens = {
     "loop": "Slow loops. Only deprecated pieces use it now (skeleton, recording bars).",
     "slide": "The chosen place's pill sliding from the old place to the new one (AppFrame, Rail), on ease-slide.",
     "ease-slide": "Starts briskly and settles gently, landing exactly on its place: no overshoot. The nav pill and the dock.",
-    "tuck": "The dock tucking away while you read. Nothing uses it yet."
+    "tuck": "Tucking away: Tangi going back behind the first run's drawing (and coming out), the dock while you read."
   },
   "layout": {
     "page-width": "1024px",
@@ -2059,8 +2066,9 @@ export const tokens = {
 export const ART = {
   "colors": {
     "tangerine": {
-      "sparkle": "#8dbe5f",
-      "juice": "#ffb066"
+      "sparkle": "#67b36a",
+      "juice": "#ff9043",
+      "bubbles": "#fec396"
     },
     "pastels": {
       "coral": "#ff9e8a",
@@ -2083,15 +2091,14 @@ export const ART = {
       "berry": "#f48fb1",
       "lavender": "#c3b4f2",
       "sky": "#8ec5f5",
-      "ink": "#2b1a0e"
+      "ink": "#3d3027"
     },
     "folders": {
-      "paper": "#fff7eb",
-      "shadow": "#722f00",
-      "script-ink": "#8a5a36",
-      "script-line": "#e8cfb0",
-      "play": "#fb7806",
-      "bars": "#ffb98a"
+      "paper": "#fff1e5",
+      "shadow": "#723e14",
+      "script-line": "#f3debd",
+      "play": "#fa8007",
+      "bars": "#fec396"
     },
     "covers": {
       "rose": "#f7b6d2",

@@ -220,6 +220,7 @@
   --color-burnt: var(--tangi-burnt);
   --color-art-tangerine-sparkle: var(--tangi-art-tangerine-sparkle);
   --color-art-tangerine-juice: var(--tangi-art-tangerine-juice);
+  --color-art-tangerine-bubbles: var(--tangi-art-tangerine-bubbles);
   --color-art-pastels-coral: var(--tangi-art-pastels-coral);
   --color-art-pastels-peach: var(--tangi-art-pastels-peach);
   --color-art-pastels-apricot: var(--tangi-art-pastels-apricot);
@@ -239,7 +240,6 @@
   --color-art-washes-ink: var(--tangi-art-washes-ink);
   --color-art-folders-paper: var(--tangi-art-folders-paper);
   --color-art-folders-shadow: var(--tangi-art-folders-shadow);
-  --color-art-folders-script-ink: var(--tangi-art-folders-script-ink);
   --color-art-folders-script-line: var(--tangi-art-folders-script-line);
   --color-art-folders-play: var(--tangi-art-folders-play);
   --color-art-folders-bars: var(--tangi-art-folders-bars);

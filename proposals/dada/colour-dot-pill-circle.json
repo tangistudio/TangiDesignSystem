@@ -1,0 +1,11 @@
+{
+  "id": "colour-dot-pill-circle",
+  "app": "dada",
+  "name": "Colour dot as big as the pill's circle",
+  "what": "A StartPill with only a colour (hideLabel + swatch) has its dot 40 px, the size of a named pill's circle, so a colour and a theme choice show the same circle inside the same 56 px pill, with the same ring of hover or picked fill around it.",
+  "source": "src/index.css:564",
+  "similar": "StartPill",
+  "notes": "Sepideh, Dec 6, on the first run: the theme pill's circle (40 px well) and the colour pill's dot (28 px) weren't consistent; the inner circle should be the colour and the outer the hover/picked effect, the same size. Change: .tg-start-pill--well-only .tg-start-pill__dot { width: 40px; height: 40px } (was 28). The pill stays 56 px, so the row's width doesn't change. Voice overrides it (tangi-exception) until the package draws it.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): added to the design system."
+}

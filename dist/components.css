@@ -2,14 +2,16 @@
 @layer components {
   /* ---------- App frame (Tangi Voice "Clear · soft") ---------- */
   /* The nav sits straight on the page colour, with no darker sidebar. The page is an inset panel in the same colour,
-     told apart only by a faint hairline edge. */
+     told apart by a 1 px app-line edge (Side and Top). */
   .tg-frame {
     background-color: var(--tangi-app);
   }
-  /* The page beside the nav: the page colour, rounded, no edge (decided Nov 26, like Tangi Voice). */
+  /* The page beside the nav: the page colour, rounded, with a 1 px app-line edge, so the content sits in a box like the
+     layout tiles and the first run's drawing show (decided Dec 6; it had no edge from Nov 26). */
   .tg-page-panel {
     border-radius: var(--tangi-radius-card);
     background-color: var(--tangi-app);
+    box-shadow: 0 0 0 1px var(--tangi-app-line);
   }
 
   /* ---------- Type ---------- */

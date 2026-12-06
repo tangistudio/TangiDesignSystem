@@ -1,0 +1,11 @@
+{
+  "id": "page-edge",
+  "app": "dada",
+  "name": "Page edge",
+  "what": "In the Side and Top layouts the page beside the menu has a 1 px line around it again (app-line), so the app's content sits in a box, as the layout tiles and the first-run drawing show.",
+  "source": "src/index.css:542",
+  "similar": "AppFrame",
+  "notes": "Sepideh, Dec 6: 'there was a square around the whole content of our app ... what happened to it'. Voice drew it in the full app-line from the Nov 18 bug bash until it moved onto AppFrame on Nov 26; d45fbe8 'Page panel: no edge, like Tangi Voice' removed it the same day, but Voice had the edge then. The layout tiles (LayoutDrawing's divider) and Settings → Look still show it, so the app should too. Voice: .tg-app-frame:is([data-layout=side],[data-layout=top]) .tg-app-frame__page:not([data-bare]) { box-shadow: 0 0 0 1px var(--tangi-app-line) }. Dock and Floatie keep no edge (the page fills the window). The first run's AppSketch gets the same: .tg-sketch__page inset 6 px (right and bottom; also left on Top) with radius-md and the line. Both tangi-exception until the package draws them.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): added to the design system."
+}
