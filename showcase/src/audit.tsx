@@ -16,7 +16,6 @@ export const COMPONENTS: Record<string, Finding> = {
   MenuPanel: { tag: "dupe", note: "A menu drawn in place. Menu does the same from a trigger; Voice still uses it for the pause menu (PauseText.tsx).", see: ["Menu", "#/menus/menus"] },
   MenuRow: { tag: "dupe", note: "Same as MenuItem. Voice still uses it (PauseText.tsx, ProjectSettings.tsx).", see: ["MenuItem", "#/menus/menus"] },
   MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
-  Count: { tag: "dupe", note: "A grey tag, the same size as Chip; no app uses it. Segmented takes a count now.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
   // Leftovers
   Tile: { tag: "stale", note: "Deprecated: Big choices are ThemeTile, LayoutTile, PickTile and StartPill. Only an old Studio page still uses it." },
@@ -135,7 +134,6 @@ export const AT: Record<string, string> = {
   "Picked in a segmented control": ".tg-segmented",
   "Frame line": ".tg-table",
   Chip: ".tg-chip",
-  Count: ".tg-count",
   LevelTag: ".tg-level",
   Card: ".tg-card",
   Table: ".tg-table",

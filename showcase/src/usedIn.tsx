@@ -6,7 +6,6 @@ import {
   Card,
   Chip,
   CodeBlock,
-  Count,
   Dialog,
   FlagLine,
   Gear,
@@ -228,7 +227,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     href: "#/content/chips",
     label: "Chips & pills",
     area: "Content",
-    classes: ["chip", "count", "pause-pill", "feeling-pill", "said-pill"],
+    classes: ["chip", "pause-pill", "feeling-pill", "said-pill"],
     preview: (
       <div className="flex items-center gap-2">
         <Chip variant="accent">Recommended</Chip>
@@ -342,7 +341,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
 ];
 
 /** Deprecated pieces still shipped so old code keeps working. The showcase doesn't show them, so they don't count. */
-export const LEFTOVER = ["board", "skeleton", "waveform", "panel", "row", "list", "tile", "radio", "radios", "select", "bubble", "notice", "rec"];
+export const LEFTOVER = ["board", "skeleton", "waveform", "panel", "row", "list", "tile", "radio", "radios", "select", "bubble", "notice", "rec", "count"];
 
 /** Every tg-* class the stylesheets draw. */
 export const CSS_CLASSES = (() => {
@@ -366,7 +365,7 @@ export function UsedInDialog({ name, classes, open, onClose }: { name: string; c
   return (
     <Dialog open={open} onClose={onClose} title={
         <span className="flex items-center gap-2">
-          Where {name} is used <Count>{pages.length}</Count>
+          Where {name} is used <Chip>{pages.length}</Chip>
         </span>
       } width={960}>
       <div className="grid max-h-[60vh] gap-3 overflow-auto sm:grid-cols-2 lg:grid-cols-3">

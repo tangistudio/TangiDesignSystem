@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, Count, Laptop, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme, type ThemePreference } from "@tangi/design/react";
+import { Button, Chip, Laptop, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme, type ThemePreference } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -436,11 +436,11 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
           </a>
         ))}
         <a href="#/apps" className="ds-tab" aria-current={view === "apps" ? "page" : undefined} title="Where each app drifted from the design system">
-          Apps {DRIFTING > 0 && <Count>{DRIFTING}</Count>}
+          Apps {DRIFTING > 0 && <Chip>{DRIFTING}</Chip>}
         </a>
         {PENDING > 0 && (
           <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined} title="New pieces from the apps, waiting for you">
-            Review <Count>{PENDING}</Count>
+            Review <Chip>{PENDING}</Chip>
           </a>
         )}
       </nav>

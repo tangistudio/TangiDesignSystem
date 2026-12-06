@@ -2353,10 +2353,11 @@
     transform: translateX(14px);
   }
 
-  /* Chip: dates, tags, statuses. Tones: neutral (default), accent, or any palette hue via --tg-tone. */
+  /* Chip: dates, tags, statuses. A plain chip is the palette's grey (stone), the same recipe as every coloured pill
+     (decided Dec 6; was the sunken beige app-dark-box). `variant="accent"` takes the theme colour, `tone` a palette hue. */
   .tg-chip {
-    --tg-chip-bg: var(--tangi-app-dark-box);
-    --tg-chip-ink: var(--tangi-ink-dull);
+    --tg-hue: var(--tangi-stone-500);
+    --tg-hue-dark: var(--tangi-stone-300);
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -2384,20 +2385,21 @@
     --tg-hue: var(--tangi-accent);
     --tg-hue-dark: var(--tangi-accent);
   }
-  .tg-chip:is(.tg-chip--accent, [data-tone]) {
+  .tg-chip {
     --tg-chip-bg: color-mix(in srgb, var(--tg-hue) 16%, var(--tangi-app-box));
     --tg-chip-ink: color-mix(in srgb, var(--tg-hue) 72%, black);
   }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-chip:is(.tg-chip--accent, [data-tone]) {
+  :where(.tangi-dark, [data-theme="dark"]) .tg-chip {
     --tg-chip-bg: color-mix(in srgb, var(--tg-hue-dark) 16%, var(--tangi-app-box));
     --tg-chip-ink: var(--tg-hue-dark);
   }
   .tg-chip--outline {
     --tg-chip-bg: transparent;
+    --tg-chip-ink: var(--tangi-ink-dull);
     box-shadow: inset 0 0 0 1px var(--tangi-app-line);
   }
 
-  /* Count badge: "0/7", "19". */
+  /* Count badge: "0/7", "19". Deprecated (use Chip): drawn as a plain chip, the palette's grey. */
   .tg-count {
     display: inline-grid;
     place-content: center;
@@ -2405,11 +2407,15 @@
     height: 22px;
     padding: 0 8px;
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-app-dark-box);
-    color: var(--tangi-ink-faint);
+    background-color: color-mix(in srgb, var(--tangi-stone-500) 16%, var(--tangi-app-box));
+    color: color-mix(in srgb, var(--tangi-stone-500) 72%, black);
     font-size: var(--tangi-text-xs);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-count {
+    background-color: color-mix(in srgb, var(--tangi-stone-300) 16%, var(--tangi-app-box));
+    color: var(--tangi-stone-300);
   }
 
   /* Coloured dot for projects and categories: style="--tg-dot: var(--tangi-purple)". */

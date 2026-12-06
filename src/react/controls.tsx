@@ -86,6 +86,7 @@ export function Chip({
   );
 }
 
+/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
 export function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
   return <span className={cx("tg-count", className)} {...rest} />;
 }

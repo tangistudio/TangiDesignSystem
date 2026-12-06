@@ -3,7 +3,6 @@ import {
   APPS,
   Button,
   SearchField,
-  Count,
   Dialog,
   Input,
   Keys,
@@ -25,6 +24,7 @@ import {
   type CatalogToast,
   type SharedShortcut,
   type TangiApp,
+  Chip,
   keepNumbersLtr,
 } from "@tangi/design/react";
 import { Example, Page, Section } from "../ui";
@@ -183,7 +183,7 @@ export function ShortcutsPage() {
         title={
           open && (
             <span className="flex items-center gap-2">
-              Where <Keys combo={open.combo} /> is used <Count>{usedBy(open.combo).length}</Count>
+              Where <Keys combo={open.combo} /> is used <Chip>{usedBy(open.combo).length}</Chip>
             </span>
           )
         }

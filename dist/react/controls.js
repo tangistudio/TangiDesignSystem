@@ -23,6 +23,7 @@ export const Switch = forwardRef(function Switch({ className, ...rest }, ref) {
 export function Chip({ icon: I, tone, variant = "neutral", className, style, children, ...rest }) {
     return (_jsxs("span", { className: cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className), "data-tone": tone, style: { ...toneVars(tone), ...style }, ...rest, children: [I && _jsx(I, { size: 12 }), children] }));
 }
+/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
 export function Count({ className, ...rest }) {
     return _jsx("span", { className: cx("tg-count", className), ...rest });
 }

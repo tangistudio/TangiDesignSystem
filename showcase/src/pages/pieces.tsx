@@ -16,7 +16,6 @@ import {
   Plus,
   Chip,
   ColonMenu,
-  Count,
   FEELINGS,
   FeelingPill,
   FileAudio,
@@ -152,7 +151,7 @@ export function PillsPage() {
           </p>
         </BothThemes>
       </Example>
-      <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips and counts sit outside it.">
+      <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips sit outside it.">
         <BothThemes>
           <div className="flex flex-wrap items-center gap-3">
             <PausePill seconds={1} />
@@ -161,7 +160,6 @@ export function PillsPage() {
             <Chip variant="accent">Today</Chip>
             <Chip tone="green">Done</Chip>
             <Chip variant="outline">Tag</Chip>
-            <Count>3/7</Count>
           </div>
         </BothThemes>
       </Example>

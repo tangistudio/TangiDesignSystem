@@ -21,6 +21,7 @@ export declare function Chip({ icon: I, tone, variant, className, style, childre
     tone?: Tone;
     variant?: "neutral" | "accent" | "outline";
 }): import("react").JSX.Element;
+/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
 export declare function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
 /** A language's flag, then words, on one line: a voice's second line (decided Dec 5). In a menu: the flag, how it sounds,
  *  an accent's city ("🇨🇳 Young and natural · Beijing"). In a list of voices: the flag, the voice type and the city
