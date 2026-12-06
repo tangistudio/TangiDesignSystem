@@ -18,7 +18,7 @@ export const tokens = {
       "ink-faint": "#7c6f65",
       "app": "#fbf8f3",
       "app-box": "#ffffff",
-      "app-dark-box": "#f0e4d1",
+      "app-dark-box": "#fbf8f3",
       "sidebar": "#fbf8f3",
       "brown": "#ffffff",
       "scrim": "#3c1e0a47",
@@ -39,7 +39,7 @@ export const tokens = {
       "app-button": "#ffffff",
       "app-focus": "#fdf8ef",
       "app-darker-box": "#e9dac3",
-      "app-overlay-shade": "#f0e4d1",
+      "app-overlay-shade": "#fbf8f3",
       "app-slider": "#e6d5bb",
       "app-selected-item": "#e0702f26",
       "app-frame": "#e5d4ba",
@@ -127,7 +127,7 @@ export const tokens = {
       "ink-faint": "#96908c",
       "app": "#1e1b1a",
       "app-box": "#292625",
-      "app-dark-box": "#252120",
+      "app-dark-box": "#1e1b1a",
       "sidebar": "#1e1b1a",
       "brown": "#292625",
       "scrim": "#00000080",
@@ -148,7 +148,7 @@ export const tokens = {
       "app-button": "#2d2928",
       "app-focus": "#181615",
       "app-darker-box": "#1a1817",
-      "app-overlay-shade": "#252120",
+      "app-overlay-shade": "#1e1b1a",
       "app-slider": "#3c3735",
       "app-selected-item": "#f59a682e",
       "app-frame": "#45403d",
@@ -299,9 +299,10 @@ export const tokens = {
       "use": "Raised surface: cards, panels, inputs, buttons, menus, dialogs, tiles."
     },
     "app-dark-box": {
-      "group": "Surfaces",
-      "kind": "core",
-      "use": "Sunken surface: a well behind something, like the box of lines to copy. Not for chips (a plain chip is the palette's stone) or tracks (a pale accent)."
+      "group": "Aliases (kept for compatibility)",
+      "kind": "alias",
+      "alias": "app",
+      "use": "Retired Dec 6: nothing in the apps used it. Now the page colour. Use app for a well, app-box behind a loading picture, Chip for a grey pill."
     },
     "sidebar": {
       "group": "Aliases (kept for compatibility)",

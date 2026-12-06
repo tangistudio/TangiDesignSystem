@@ -30,7 +30,6 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Page background | `app` |
 | Raised: cards and panels | `app-box`, no line (decided Dec 5, like Tangi Voice: the fill on the page is the edge) |
 | Raised: inputs, buttons, menus, dialogs, tiles | `app-box` with an `app-line` border |
-| Sunken: a well behind something, like the box of lines to copy (chips are the palette's stone, tracks a pale accent) | `app-dark-box` |
 | App frame (like Tangi Voice) | Use **`AppFrame`**: it draws the nav in the layout people pick (side, top, dock, floatie) on the page colour (`app`), not a darker sidebar, and the page as an inset panel in the same colour with no edge (`.tg-page-panel`: `app`, `radius-card`); the space around it is what sets it apart. White cards (`app-box`) sit on it. Don't build your own shell from `.tg-frame` and `.tg-page-panel`. `sidebar` is only for a classic full-height sidebar. |
 | Hover / selected / pressed: one of each, everywhere (buttons, menus, rows, pickers, the current page) | `app-hover` (a light wash of the accent: 7% light, 9% dark) / `app-selected` (accent 15% light, 18% dark) ; pressed is `app-selected` too (a pressed primary button goes a little lighter). `app-active` (accent 28%) is kept but nothing uses it. A whole card on hover uses `app-card-hover` (10% / 12%, `.tg-card-hover`), a step stronger so it shows on a big surface. All are see-through and mixed from `--tangi-accent`, so they work on the page, cards and menus alike and follow the colour theme. A picked row also gets the `Picked` mark: pointing should never look like choosing. **The picked thing's icon is the accent** (the current page, a picked row, the selected tab or segment); pictures keep their own colours. |
 | Controls ("Even"): segmented tracks, the off switch, a picker's bottom action | one shared fill, a little ink into the surface: ink 9% on the page (hover 14%), ink 6% on cards (hover 10%). Automatic. Secondary buttons and picker pills are a line, not a fill (see Button). |
@@ -47,7 +46,7 @@ Always use the semantic token, never a hex value. Tailwind: `bg-app`, `text-ink-
 | Core token | Older names that point to it |
 | --- | --- |
 | `app-box` | `app-light-box`, `app-overlay`, `app-input`, `app-button`, `app-focus`, `sidebar-box`, `sidebar-shade`, `menu`, `bubble` |
-| `app-dark-box` | `app-darker-box`, `app-overlay-shade`, `app-slider` |
+| `app` | `app-dark-box` (retired Dec 6: nothing in the apps used it), `app-overlay-shade` |
 | `app-selected` | `row-selected`, `app-selected-item`, `sidebar-selected`, `menu-selected` |
 | `app-divider` | `app-frame`, `app-explorer-scrollbar` |
 | `ink` | `sidebar-ink`, `menu-ink`, `card-ink` |

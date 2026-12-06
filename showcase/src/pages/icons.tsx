@@ -144,7 +144,7 @@ export default function Icons() {
                 <div className="mt-1.5 flex gap-1">
                   {picked.apps.map((a) => (
                     <Tooltip key={a} label={`In ${a}`}>
-                      <span tabIndex={0} aria-label={`In ${a}`} className="bg-app-dark-box text-ink-dull flex size-7 items-center justify-center rounded-lg">
+                      <span tabIndex={0} aria-label={`In ${a}`} className="bg-app text-ink-dull flex size-7 items-center justify-center rounded-lg">
                         {APP_ICON[a] && <Icon icon={APP_ICON[a]} />}
                       </span>
                     </Tooltip>

@@ -90,7 +90,7 @@ function Accent() {
 
 const INTRO: Record<string, string> = {
   Text: "Each colour has a light and a dark version. The app swaps them with the theme.",
-  Surfaces: "The page, the cards on it and the sunken spots inside them.",
+  Surfaces: "The page, the cards on it and the dim behind a dialog.",
   States: "Hover, selected and pressed. All three follow the theme.",
   Lines: "Borders and dividers.",
   Status: "Saved, careful, problem and info.",

@@ -207,7 +207,7 @@
   --tangi-ink-faint: #7c6f65;
   --tangi-app: #fbf8f3;
   --tangi-app-box: #ffffff;
-  --tangi-app-dark-box: #f0e4d1;
+  --tangi-app-dark-box: var(--tangi-app);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
   --tangi-scrim: #3c1e0a47;
@@ -325,7 +325,7 @@
   --tangi-ink-faint: #96908c;
   --tangi-app: #1e1b1a;
   --tangi-app-box: #292625;
-  --tangi-app-dark-box: #252120;
+  --tangi-app-dark-box: var(--tangi-app);
   --tangi-sidebar: var(--tangi-app);
   --tangi-brown: var(--tangi-app-box);
   --tangi-scrim: #00000080;

@@ -300,6 +300,7 @@ export declare const tokens: {
     "app-dark-box": {
       "group": string;
       "kind": string;
+      "alias": string;
       "use": string;
     };
     "sidebar": {

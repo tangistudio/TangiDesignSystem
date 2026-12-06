@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`app-dark-box` is retired** (decided Dec 6): nothing in the apps used it, so it's now an old name for `app` (the page colour) until a real use comes up. Its colour-theme overrides are gone. **Migration:** a well or section background → `app`; the colour behind a loading photo or video → `app-box`; a small grey pill → `<Chip>` (the palette's stone).
+
 - **A plain chip is grey from the palette** (decided Dec 6): `Chip` with no variant or tone now uses `stone`, the same recipe as every coloured pill, instead of the sunken beige `app-dark-box`. **`Count` is deprecated** (no app used it): use `Chip`. **Migration:** `<Count>3</Count>` becomes `<Chip>3</Chip>`; a hand-made grey pill on `bg-app-dark-box` becomes `<Chip>` (with `icon` for an icon). `app-dark-box` stays for sunken wells, like the box behind lines to copy.
 
 - **`LtrPill` is deprecated** (decided Dec 6): `keepNumbersLtr(text)` does the same job by itself, for typed text and app text alike, so there's one way. No app used it. **Migration:** `<LtrPill>4.5 GB</LtrPill>` inside Farsi text becomes `keepNumbersLtr("… 4.5 GB …")` on the whole string.
