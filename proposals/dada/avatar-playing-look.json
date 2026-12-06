@@ -1,0 +1,12 @@
+{
+  "id": "avatar-playing-look",
+  "app": "dada",
+  "name": "Avatar playing look: Button and ring",
+  "what": "Decided Dec 5 (Sepideh), replacing the four looks sent earlier: hovering a voice's picture shows a small 24 px app-box button with an accent Play icon (Stop while playing), and while it plays a 2 px accent outline sits 2 px outside the picture. Photos, fruits and AI covers look the same: no glow, no wash, no darkening. Picture: first voice playing (ring), second hovered (the staged shot shows Play where the app shows Stop).",
+  "source": "src/app/screens/Voices.tsx:184",
+  "whenToUse": "Any avatar you click to hear: voice lists, voice pickers with a preview.",
+  "whenNotToUse": "Don't glow fruit pictures or wash photos in the theme colour while playing.",
+  "similar": "Avatar",
+  "proposed": "2026-12-06",
+  "decision": "Button and ring (Dec 5): Avatar playing is the ring; AvatarPlay adds the button."
+}

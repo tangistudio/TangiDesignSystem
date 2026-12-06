@@ -55,9 +55,10 @@
     grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
     gap: 12px 8px;
   }
-  /* Layout tiles keep the drawing's 2:1 shape, so the menu sits where it does in the app with no empty band. */
+  /* Layout tiles fill the row, four across, each 68 px tall like a theme tile (decided Dec 5). The drawings fit by height
+     and the page colour fills the sides. */
   .tg-pick-tiles--wide {
-    grid-template-columns: repeat(4, minmax(0, 136px));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   /* PickTile: any picture, centred in the 68 px frame (a few flags, a card style). */
   .tg-pick-tile__picture {
@@ -141,10 +142,8 @@
     width: auto;
   }
 
-  /* Layout tile: the app as a 2:1 drawing. Every layout draws the same page card with the same two lines. */
+  /* Layout tile: the app as a drawing, 68 px tall. Every layout draws the same page card with the same two lines. */
   .tg-layout-tile .tg-pick-tile__preview {
-    height: auto;
-    aspect-ratio: 2 / 1;
     background-color: var(--tangi-app);
   }
   .tg-layout-tile svg {

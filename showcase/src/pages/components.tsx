@@ -176,6 +176,7 @@ export function Buttons() {
               </div>
             </div>
           </Example>
+          <BusyButtonExample />
           <Example title="Button group" note="A few actions on the same thing.">
             <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
               <ButtonGroup>
@@ -382,6 +383,61 @@ function VoicePickerExample() {
   );
 }
 
+function FirstChoicePickerExample() {
+  const [voice, setVoice] = useState("newest");
+  return (
+    <Example
+      title="A first choice set apart"
+      note="Groups with no title get a full-width line between them, like a menu divider."
+      use="A choice that follows along (Newest voice, Same as Speak, System default) over a list of fixed ones."
+    >
+      <Picker
+        label="Voice"
+        value={voice}
+        onChange={setVoice}
+        align="start"
+        variant="outline"
+        options={[]}
+        groups={[
+          { title: null, options: [{ value: "newest", label: "Newest voice" }] },
+          {
+            title: null,
+            options: [
+              { value: "serena", label: "Serena", avatar: <Avatar kind="fruit" src={friend("tangi")} size={28} /> },
+              { value: "ryan", label: "Ryan", avatar: <Avatar kind="cover" src={voiceCover("ryan", 0)} size={28} /> },
+              { value: "aiden", label: "Aiden", avatar: <Avatar kind="cover" src={voiceCover("aiden", 1)} size={28} /> },
+            ],
+          },
+        ]}
+      />
+    </Example>
+  );
+}
+
+function BusyButtonExample() {
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!busy) return;
+    const t = setTimeout(() => setBusy(false), 2500);
+    return () => clearTimeout(t);
+  }, [busy]);
+  return (
+    <Example title="Busy" note="While its action runs, a spinner takes the icon's place and the row says what's happening. Click the bin.">
+      <div className="flex min-h-40 items-center justify-center">
+        <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
+          <div className="flex-1">
+            <div className="text-sm font-medium">Noise clean-up</div>
+            <div className="text-ink-dull text-xs">120 MB{busy ? " · deleting…" : " · in memory"}</div>
+          </div>
+          <Button size="icon" variant="ghost" busy={busy} aria-label={busy ? "Deleting Noise clean-up" : "Delete Noise clean-up"} title={busy ? "Deleting…" : "Delete"} onClick={() => setBusy(true)}>
+            <Trash />
+          </Button>
+        </div>
+      </div>
+    </Example>
+  );
+}
+
 function ManyPickerExample() {
   const [left, setLeft] = useState(["headings", "labels"]);
   return (
@@ -502,6 +558,7 @@ export function Pickers() {
           <PickerExample />
           <ManyPickerExample />
           <VoicePickerExample />
+          <FirstChoicePickerExample />
           <OptionList />
         </div>
       </Section>

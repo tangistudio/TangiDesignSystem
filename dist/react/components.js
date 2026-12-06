@@ -1,16 +1,17 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useEffect, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
-import { KeyCommand, KeyEnter, KeyOption } from "./icons.js";
+import { KeyCommand, KeyEnter, KeyOption, Play, Stop } from "./icons.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
  *  delete. An icon goes before the words, except an arrow or caret that says "next" or "opens", which goes after. Sizes: lg 38 (default), md 34, sm 30,
- *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. */
-export const Button = forwardRef(function Button({ variant = "secondary", size = "lg", className, type = "button", ...rest }, ref) {
-    return _jsx("button", { ref: ref, type: type, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest });
+ *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. `busy` while its action runs. */
+export const Button = forwardRef(function Button({ variant = "secondary", size = "lg", busy, disabled, children, className, type = "button", ...rest }, ref) {
+    const spin = busy && _jsx("span", { "aria-hidden": true, className: "tg-spinner", style: { width: size.endsWith("xs") ? 12 : 16, height: size.endsWith("xs") ? 12 : 16 } });
+    return (_jsx("button", { ref: ref, type: type, disabled: disabled || busy, "aria-busy": busy || undefined, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest, children: busy && size.startsWith("icon") ? spin : (_jsxs(_Fragment, { children: [spin, children] })) }));
 });
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export function ButtonGroup({ className, ...rest }) {
@@ -100,14 +101,20 @@ export function ConfirmButton({ onConfirm, children, sure = "Sure?", className, 
 const TANGI_PICTURE = FRIENDS.find((f) => f.id === "tangi").url;
 /** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
  *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
- *  still works and draws Tangi too. `playing` adds a soft accent glow; `muted` greys it out; `badge` sits on its
- *  top-right edge. */
+ *  still works and draws Tangi too. `playing` rings it in the accent (decided Dec 5: "Button and ring"); `muted` greys
+ *  it out; `badge` sits on its top-right edge. A picture that plays when clicked is an `AvatarPlay`. */
 export function Avatar(props) {
     const { size = 32, playing, muted, badge, alt = "", className } = props;
     const noPicture = props.kind === "orb" && !props.src;
     const kind = noPicture ? "fruit" : props.kind === "orb" ? "photo" : (props.kind ?? "photo");
-    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-playing": playing || undefined, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && className) }));
-    if (badge == null)
+    const pic = (_jsx("img", { src: noPicture ? TANGI_PICTURE : props.src, alt: alt, width: size, height: size, draggable: false, "data-muted": muted || undefined, className: cx("tg-avatar", `tg-avatar--${kind}`, badge == null && playing === undefined && className) }));
+    if (badge == null && playing === undefined)
         return pic;
-    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), children: [pic, _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
+    return (_jsxs("span", { className: cx("tg-avatar-wrap", className), "data-playing": playing || undefined, children: [pic, badge != null && _jsx("span", { className: "tg-avatar__badge", children: badge })] }));
+}
+/** A voice's picture that plays it when clicked ("Button and ring", decided Dec 5): a small white button with the
+ *  accent play glyph shows on hover and focus, and while it plays the picture gets the accent ring and the button shows
+ *  Stop. `busy` (the voice is being made) shows a Spinner in the button. Photos, covers and fruit look the same. */
+export function AvatarPlay({ playing = false, busy, label, onClick, className, ...avatar }) {
+    return (_jsxs("button", { type: "button", onClick: onClick, "aria-label": playing || busy ? `Stop ${label}` : `Play ${label}`, title: playing || busy ? "Stop" : "Play", "data-on": playing || busy || undefined, className: cx("tg-avatar-play", className), children: [_jsx(Avatar, { ...avatar, playing: playing }), _jsx("span", { className: "tg-avatar-play__button", "aria-hidden": true, children: busy ? _jsx("span", { className: "tg-spinner", style: { width: 12, height: 12 } }) : playing ? _jsx(Stop, { variant: "filled", size: 12 }) : _jsx(Play, { variant: "filled", size: 12 }) })] }));
 }

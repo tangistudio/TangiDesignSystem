@@ -97,6 +97,11 @@
   .tg-button:disabled {
     pointer-events: none;
   }
+  /* Busy: working, not unavailable, so it keeps its full colour (decided Dec 5). */
+  .tg-button[aria-busy="true"] {
+    cursor: progress;
+    opacity: 1;
+  }
   .tg-button--sm {
     min-height: 30px;
     padding: 2px 10px;
@@ -1981,6 +1986,13 @@
   .tg-picker__group + .tg-picker__group {
     margin-top: 4px;
   }
+  /* Groups with no title (a "follow along" first choice such as Newest voice or Same as Speak, then the rest) are
+     parted by a full-width soft line, like MenuSeparator (decided Dec 5). Titled groups are parted by their titles. */
+  .tg-picker__group[data-untitled] + .tg-picker__group[data-untitled] {
+    margin: 4px -8px 0;
+    padding: 4px 8px 0;
+    border-top: 1px solid var(--tangi-app-line-soft);
+  }
   .tg-picker__fold {
     display: flex;
     width: 100%;
@@ -2005,9 +2017,12 @@
     flex-direction: column;
     padding: 8px;
   }
+  /* The scroll area reaches the menu's edges (its padding moves inside), so lines between groups can run edge to edge. */
   .tg-picker__scroll {
     min-height: 0;
     flex: 1 1 auto;
+    margin: 0 -8px;
+    padding: 0 8px;
     overflow-x: hidden;
     overflow-y: auto;
   }
@@ -2829,14 +2844,14 @@
   }
 
   /* Avatar: a voice's picture in a circle. AI covers have no outline; uploaded photos keep a thin 10% ring; fruit
-     friends (and Tangi, for a voice with no picture) aren't cropped. Playing: covers and fruit glow softly in the
-     accent, photos get a soft accent ring. */
+     friends (and Tangi, for a voice with no picture) aren't cropped. Playing ("Button and ring", decided Dec 5): a 2 px
+     accent ring with a 2 px gap, like the focus ring, the same for every kind and with no glow. */
   .tg-avatar {
     display: block;
     flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
-    transition: filter var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
+    transition: filter var(--tangi-motion-base) ease;
   }
   .tg-avatar--photo {
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
@@ -2845,22 +2860,62 @@
     border-radius: 0;
     object-fit: contain;
   }
-  .tg-avatar:is(.tg-avatar--cover, .tg-avatar--fruit)[data-playing] {
-    filter: drop-shadow(0 0 6px var(--tangi-accent));
-  }
   /* Muted: a broken voice (a silent recording), grey and faded wherever it shows. */
   .tg-avatar[data-muted] {
     filter: grayscale(1);
     opacity: 0.7;
-  }
-  .tg-avatar[data-muted][data-playing] {
-    filter: grayscale(1) drop-shadow(0 0 6px var(--tangi-accent));
   }
   /* A small mark on the top-right edge, on an app-box ring. */
   .tg-avatar-wrap {
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
+    border-radius: 50%;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color var(--tangi-motion-base) ease;
+  }
+  .tg-avatar-wrap[data-playing] {
+    outline-color: var(--tangi-accent);
+  }
+  /* AvatarPlay: the picture plays it. A small app-box button with the accent glyph shows on hover, on focus and while
+     it plays; the ring comes from the Avatar. Its own focus is that button, so the picture keeps one ring only. */
+  .tg-avatar-play {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--tangi-accent);
+    cursor: pointer;
+  }
+  .tg-avatar-play:focus-visible {
+    outline: none;
+  }
+  .tg-avatar-play__button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--tangi-app-box);
+    box-shadow: 0 0 0 1px var(--tangi-app-line);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity var(--tangi-motion-base) ease;
+  }
+  .tg-avatar-play:is(:hover, :focus-visible, [data-on]) .tg-avatar-play__button {
+    opacity: 1;
+  }
+  .tg-avatar-play:focus-visible .tg-avatar-play__button {
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 2px;
   }
   .tg-avatar__badge {
     position: absolute;
@@ -2870,9 +2925,6 @@
     border-radius: 50%;
     background-color: var(--tangi-app-box);
     box-shadow: 0 0 0 2px var(--tangi-app-box);
-  }
-  .tg-avatar--photo[data-playing] {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tangi-accent) 30%, transparent);
   }
 
   /* Confirm dialog: asks before anything that can't be undone. The window dims warm and blurs; the card springs in. */

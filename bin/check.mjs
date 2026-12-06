@@ -23,6 +23,7 @@ const RULES = {
   wording: "Words people read break the Tangi punctuation rules: no em dashes (use a full stop or a comma) and no comma before \"and\", \"or\" or \"but\".",
   "tg-copy": "A tg-* style defined in this project. Those classes belong to the package: load its CSS (@tangi/design/styles.css) and delete the local copy. To change one, run npx tangi-design propose.",
   "component-copy": "A component with the same name as one in @tangi/design, defined in this project. Import the package one and delete the copy; if it's missing something, run npx tangi-design propose instead of keeping a local version.",
+  "window-size": "The app's first window isn't Tangi's size. Every Tangi desktop app opens at 1080 × 770 (windows[0] in src-tauri/tauri.conf.json) and remembers each person's size with tauri-plugin-window-state.",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
 
@@ -170,6 +171,19 @@ export function scan(cwd, { tokens, exports = [], ignore = [] } = {}) {
         }
       }
     });
+  }
+  // The first window's size (src-tauri is skipped above, so its config is read on its own).
+  const tauriConf = join(cwd, "src-tauri", "tauri.conf.json");
+  if (existsSync(tauriConf)) {
+    try {
+      const conf = JSON.parse(readFileSync(tauriConf, "utf8"));
+      const win = (conf.app?.windows ?? conf.tauri?.windows ?? [])[0];
+      if (win && (win.width !== 1080 || win.height !== 770)) {
+        const text = readFileSync(tauriConf, "utf8").split("\n");
+        const line = text.findIndex((l) => /"(width|height)"\s*:/.test(l)) + 1 || 1;
+        findings.push({ rule: "window-size", file: "src-tauri/tauri.conf.json", line, detail: `${win.width ?? "?"} × ${win.height ?? "?"} → 1080 × 770` });
+      }
+    } catch {}
   }
   return { files: files.length, findings };
 }

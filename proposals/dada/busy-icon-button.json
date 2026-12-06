@@ -1,0 +1,12 @@
+{
+  "id": "busy-icon-button",
+  "app": "dada",
+  "name": "Busy icon button",
+  "what": "While an icon button's action runs, the Spinner takes the icon's place and the button is disabled.",
+  "source": "src/app/screens/VoiceEngine.tsx:360",
+  "whenToUse": "Deleting, saving or anything that takes a moment after a click, with a short word in the row such as \"deleting…\".",
+  "whenNotToUse": "Don't add Stop unless the action can really be stopped.",
+  "similar": "Spinner",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): Button busy."
+}

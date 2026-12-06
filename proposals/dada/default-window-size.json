@@ -1,0 +1,12 @@
+{
+  "id": "default-window-size",
+  "app": "dada",
+  "name": "Default window size",
+  "what": "Every Tangi desktop app opens the first time at 1080 × 770 (802 px tall with the macOS title bar), then remembers each person's own size.",
+  "source": "src-tauri/tauri.conf.json:16",
+  "whenToUse": "The first-open width and height of any Tangi Mac app (tauri.conf.json windows[0].width/height), with a window-state plugin so a resize is kept.",
+  "whenNotToUse": "Taller than about 806 px with the title bar: on 13-inch Macs at 1440 × 900 the bottom would sit behind the Dock.",
+  "notes": "Decided Dec 5 (Sepideh): Middle, 1080 × 770, over Today (1100 × 760) and Yours (1067 × 817). It's the roomiest size that still clears the Dock on older 13-inch Macs (about 806 px free between the menu bar and the Dock), keeps Voices at three columns and leaves a little more room on the recording screen. Please make it the rule for all apps (GUIDELINES) so Tangi Planner and the others match.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): Middle, 1080 x 770, for every Tangi app (GUIDELINES + check rule)."
+}

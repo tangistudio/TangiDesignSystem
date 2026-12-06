@@ -14,14 +14,20 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "ic
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
+    /** Its action is running (deleting, saving): the button is disabled and a Spinner takes the icon's place (an icon
+     *  button) or sits before the words. Say what's happening nearby too (" · deleting…"). Decided Dec 5. */
+    busy?: boolean;
 };
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
  *  delete. An icon goes before the words, except an arrow or caret that says "next" or "opens", which goes after. Sizes: lg 38 (default), md 34, sm 30,
- *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. */
+ *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. `busy` while its action runs. */
 export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
+    /** Its action is running (deleting, saving): the button is disabled and a Spinner takes the icon's place (an icon
+     *  button) or sits before the words. Say what's happening nearby too (" · deleting…"). Decided Dec 5. */
+    busy?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export declare function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
@@ -80,6 +86,8 @@ export declare function ConfirmButton({ onConfirm, children, sure, className, ti
 }): import("react").JSX.Element;
 type AvatarCommon = {
     size?: number;
+    /** Playing: a 2 px accent ring with a 2 px gap around the picture, the same for photos, covers and fruit (no glow).
+     *  Pass it (even `false`) on a picture that can play, so the ring fades in and out. */
     playing?: boolean;
     /** Grey and faded: a voice that's broken (made from a silent recording). */
     muted?: boolean;
@@ -101,7 +109,16 @@ export type AvatarProps = AvatarCommon & ({
 });
 /** A voice's picture in a circle. `kind`: "cover" (generated AI cover art, no outline), "photo" (an upload, thin 10% ring)
  *  or "fruit" (a fruit friend, not cropped). A voice with no picture shows Tangi (decided Dec 5); the old `kind="orb"`
- *  still works and draws Tangi too. `playing` adds a soft accent glow; `muted` greys it out; `badge` sits on its
- *  top-right edge. */
+ *  still works and draws Tangi too. `playing` rings it in the accent (decided Dec 5: "Button and ring"); `muted` greys
+ *  it out; `badge` sits on its top-right edge. A picture that plays when clicked is an `AvatarPlay`. */
 export declare function Avatar(props: AvatarProps): import("react").JSX.Element;
+/** A voice's picture that plays it when clicked ("Button and ring", decided Dec 5): a small white button with the
+ *  accent play glyph shows on hover and focus, and while it plays the picture gets the accent ring and the button shows
+ *  Stop. `busy` (the voice is being made) shows a Spinner in the button. Photos, covers and fruit look the same. */
+export declare function AvatarPlay({ playing, busy, label, onClick, className, ...avatar }: AvatarProps & {
+    playing?: boolean;
+    busy?: boolean;
+    label: string;
+    onClick: () => void;
+}): import("react").JSX.Element;
 export {};

@@ -1,0 +1,11 @@
+{
+  "id": "layout-tiles-fill-row",
+  "app": "dada",
+  "name": "Layout tiles fill the row",
+  "what": "LayoutTiles: four tiles across the whole row, each 68 px tall like a theme tile (189 x 68 at 1080 px). Was capped at 136 px wide (2:1), which left them shorter and narrower than the theme tiles with empty room on the right. Sepideh picked this Dec 5. CSS: .tg-pick-tiles--wide { grid-template-columns: repeat(4, minmax(0, 1fr)) } and .tg-layout-tile .tg-pick-tile__preview { height: 68px } (no aspect-ratio). The drawings already fit by height, so the page colour fills the sides.",
+  "source": "src/app/screens/Settings.tsx:308",
+  "whenToUse": "Settings → Look → Layout and the first-run Pick your menu step.",
+  "similar": "LayoutTiles",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): four across, filling the row, 68 px tall."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "picker-group-line",
+  "app": "dada",
+  "name": "Line between untitled Picker groups",
+  "what": "A Picker whose groups have no title draws a separator line between them, so a 'follow along' first choice (Newest voice, Same as Speak) is set apart from the fixed ones.",
+  "source": "src/app/screens/OtherApps.tsx:217",
+  "whenToUse": "A special first option over a list of ordinary ones: Newest voice, Same as Speak, System default.",
+  "whenNotToUse": "Titled groups (Your voices, AI voices): their titles already part them.",
+  "similar": "Picker",
+  "notes": "Sepideh, Dec 5: 'there should be a line after Same as Speak and Newest voice to separate it from the rest'. Voice already passes two untitled groups (title: null) to both pickers in Settings → Other apps; today they're only 4 px apart. The picture mocks it with .tg-picker__group + .tg-picker__group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--tangi-app-line) } for untitled groups, like MenuSeparator. Settings → Microphone's System default could use it too.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): full-width soft line between untitled groups, edge to edge like every menu line."
+}

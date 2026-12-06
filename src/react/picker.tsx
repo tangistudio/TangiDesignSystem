@@ -238,7 +238,7 @@ export function Picker<T extends string>(props: PickerProps<T>) {
             {title && <div className="tg-menu__title">{title}</div>}
             <div className="tg-picker__scroll">
             {(groups ?? [{ title: null, options }]).map((g, gi) => (
-              <div key={gi} className="tg-picker__group">
+              <div key={gi} className="tg-picker__group" data-untitled={!g.title || undefined}>
                 {g.title &&
                   (g.foldable ? (
                     <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={isOpen(gi, g)} onClick={() => fold(gi, g)}>
