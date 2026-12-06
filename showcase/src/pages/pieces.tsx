@@ -53,6 +53,19 @@ import {
   VoiceSpark,
   Walkthrough,
   RECORD_TIPS,
+  FirstRun,
+  Splash,
+  Welcome,
+  SketchCard,
+  SketchLine,
+  SketchPage,
+  House,
+  MagnifyingGlass,
+  Clock,
+  UploadSimple,
+  Sparkle,
+  type AppPlace,
+  type FirstRunPicks,
   type ColonItem,
   type LayoutKind,
 } from "@tangi/design/react";
@@ -578,12 +591,87 @@ export function RichMenusPage() {
 
 // ---------- Walkthrough ----------
 
+const RUN_PLACES: AppPlace[] = [
+  { id: "home", label: "Home", icon: House },
+  { id: "search", label: "Search", icon: MagnifyingGlass },
+  { id: "projects", label: "Projects", icon: Folder },
+  { id: "recent", label: "Recent", icon: Clock },
+];
+const RUN_SETTINGS: AppPlace = { id: "settings", label: "Settings", icon: Gear };
+
+/** A page drawn with shapes: Projects as a grid of cards, the rest as the default page. */
+const runPage = (p: AppPlace) =>
+  p.id === "projects" ? (
+    <SketchPage title={p.label}>
+      <div className="grid grid-cols-4 gap-2">
+        {[70, 52, 80, 60, 64, 48, 74, 56].map((w, i) => (
+          <SketchCard key={i} className="flex flex-col items-center gap-1.5 !p-2">
+            <span className="size-5 rounded-full" style={{ background: i % 2 ? "var(--tangi-accent-faint)" : "var(--tangi-accent)" }} />
+            <SketchLine width={`${w}%`} />
+          </SketchCard>
+        ))}
+      </div>
+    </SketchPage>
+  ) : (
+    <SketchPage title={p.label} />
+  );
+
+const RUN_WAYS = (
+  <>
+    <StartPill icon={Plus} label="Start new" />
+    <StartPill icon={UploadSimple} label="Open a file" />
+    <StartPill icon={Sparkle} label="Look around" />
+  </>
+);
+
+const pickNames = (p: FirstRunPicks) => [p.theme, p.colour, p.layout].map((w) => w[0].toUpperCase() + w.slice(1)).join(", ");
 
 export function WalkthroughPage() {
   const [hide, setHide] = useState(false);
   const [showing, setShowing] = useState(false);
+  const [splashRun, setSplashRun] = useState(0);
+  const [splashDone, setSplashDone] = useState(false);
+  const [setupRun, setSetupRun] = useState(0);
+  const [saved, setSaved] = useState<FirstRunPicks>();
   return (
     <Page title="Walkthrough">
+      <Example title="Splash" use="The very first launch only. Tap to skip." pad={false}>
+        <div className="relative h-80 overflow-hidden">
+          {splashDone ? (
+            <div className="flex h-full flex-col items-center justify-center gap-6">
+              <Tangi height={93} />
+              <Button onClick={() => (setSplashDone(false), setSplashRun((n) => n + 1))}>Play again</Button>
+            </div>
+          ) : (
+            <Splash key={splashRun} onDone={() => setSplashDone(true)} />
+          )}
+        </div>
+      </Example>
+      <Example title="Setup" use="Right after the splash: theme, colours and menu over a drawing of the app. Nothing is saved until Done." pad={false}>
+        <div className="relative h-[640px] overflow-hidden">
+          <FirstRun
+            key={setupRun}
+            splash={false}
+            places={RUN_PLACES}
+            settings={RUN_SETTINGS}
+            page={runPage}
+            colourPlace="projects"
+            onDone={setSaved}
+            welcome={<Welcome title="Welcome to Tangi." label="Ways to start" actions={RUN_WAYS} />}
+          />
+        </div>
+        <div className="border-app-line flex items-center justify-between gap-3 border-t px-5 py-3">
+          <span className="text-ink-dull text-xs">Saved: {saved ? pickNames(saved) : "nothing yet"}</span>
+          <Button size="sm" onClick={() => (setSaved(undefined), setSetupRun((n) => n + 1))}>
+            Start again
+          </Button>
+        </div>
+      </Example>
+      <Example title="Welcome" use="After setup or when someone starts something new." pad={false}>
+        <div className="h-96">
+          <Welcome title="Welcome to Tangi." label="Ways to start" actions={RUN_WAYS} />
+        </div>
+      </Example>
       <Example
         title="Tips"
         note="Six short tips, each with an ink doodle and one touch in the theme colour, in hand-drawn boxes. Break each tip's lines by hand."

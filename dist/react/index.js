@@ -27,3 +27,4 @@ export { VoiceBars } from "./mascot/VoiceBars.js";
 export { TANGI_SVG, TANGI_COLORS } from "./mascot/tangiArt.js";
 export * from "./folder.js";
 export * from "./drop.js";
+export * from "./firstRun.js";

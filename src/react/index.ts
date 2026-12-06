@@ -27,3 +27,4 @@ export { VoiceBars, type VoiceLink, type VoiceFrame } from "./mascot/VoiceBars.j
 export { TANGI_SVG, TANGI_COLORS } from "./mascot/tangiArt.js";
 export * from "./folder.js";
 export * from "./drop.js";
+export * from "./firstRun.js";

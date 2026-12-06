@@ -1830,3 +1830,506 @@
 @media (prefers-reduced-motion: reduce) {
   .tg-tangi--back, .tg-bars-in > div > div { animation: none; }
 }
+
+/* ---------- First run (FirstRun, Splash, AppSketch, Welcome) ---------- */
+@layer components {
+  /* The splash: the splash colour peels open from the middle (pith ring first, then the page) and Tangi pops in. */
+  .tg-splash {
+    --tg-peel-at: 320ms;
+    --tg-peel: 800ms;
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--tangi-app);
+    cursor: pointer;
+  }
+  .tg-splash__fill,
+  .tg-splash__pith,
+  .tg-splash__page {
+    position: absolute;
+    inset: 0;
+  }
+  .tg-splash__fill {
+    background-color: var(--tangi-splash);
+  }
+  .tg-splash__pith,
+  .tg-splash__page {
+    clip-path: circle(0% at 50% 50%);
+    animation: tg-peel var(--tg-peel) var(--tangi-motion-ease) var(--tg-peel-at) both;
+  }
+  .tg-splash__pith {
+    background-color: var(--tangi-splash-pith);
+  }
+  .tg-splash__page {
+    background-color: var(--tangi-app);
+    animation-delay: calc(var(--tg-peel-at) + 70ms);
+  }
+  .tg-splash__juice {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+  .tg-splash__juice > span {
+    position: absolute;
+    border-radius: var(--tangi-radius-pill);
+    opacity: 0;
+    animation: tg-juice var(--tg-peel) var(--tangi-motion-ease-slide) calc(var(--tg-peel-at) + 120ms + var(--tg-d)) both;
+  }
+  .tg-splash__tangi {
+    position: relative;
+    animation: tg-splash-pop var(--tangi-motion-enter) var(--tangi-motion-ease-pop) calc(var(--tg-peel-at) + 100ms) both;
+  }
+
+  /* The steps: a title and one row of choices, the app drawing, then Back / dots / Next. */
+  .tg-first-run {
+    position: relative;
+    height: 100%;
+  }
+  /* Carries the picked theme class (the colour is on .tg-first-run), so the picks show here only. */
+  .tg-first-run__look {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--tangi-app);
+    color: var(--tangi-ink);
+  }
+  .tg-first-run__steps {
+    display: flex;
+    height: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .tg-first-run__fade {
+    flex-shrink: 0;
+    transition:
+      opacity var(--tangi-motion-slide) var(--tangi-motion-ease-slide),
+      transform var(--tangi-motion-slide) var(--tangi-motion-ease-slide);
+  }
+  .tg-first-run[data-leaving] .tg-first-run__fade {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .tg-first-run__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: tg-first-run-step var(--tangi-motion-exit) var(--tangi-motion-ease) both;
+  }
+  .tg-first-run__choices {
+    margin-top: 32px;
+  }
+  .tg-first-run__tiles {
+    width: min(560px, 90vw);
+  }
+  .tg-first-run__nav {
+    display: flex;
+    width: 100%;
+    max-width: 520px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+  }
+  .tg-first-run__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .tg-first-run__dots > span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-divider);
+    transition:
+      width var(--tangi-motion-slide) var(--tangi-motion-ease-slide),
+      background-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-first-run__dots > span[data-on] {
+    width: 16px;
+    background-color: var(--tangi-accent-bright);
+  }
+  /* Tangi behind the app drawing: its box's top-left is moved by transform (FirstRun animates it). */
+  .tg-first-run__peek {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 60px;
+    height: 60px;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  /* The welcome inside a first run: Tangi glides in, so it doesn't fade in too. */
+  .tg-first-run .tg-welcome__tangi {
+    animation: none;
+  }
+
+  /* The app drawing: a Mac window with the app's menu and a page drawn with shapes. */
+  .tg-sketch {
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    max-height: 325px;
+    flex: 1 1 auto;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .tg-sketch--room {
+    margin-top: 56px;
+  }
+  .tg-sketch__box {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .tg-sketch__window {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: 18px;
+    background-color: var(--tangi-app);
+    color: var(--tangi-ink);
+    transition:
+      opacity var(--tangi-motion-slide) var(--tangi-motion-ease-slide),
+      transform var(--tangi-motion-slide) var(--tangi-motion-ease-slide);
+  }
+  .tg-sketch[data-leaving] .tg-sketch__window {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .tg-sketch__bar {
+    display: flex;
+    height: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding-left: 16px;
+  }
+  /* The Mac's window buttons, drawn small. */
+  .tg-sketch__bar > span {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-red-400);
+  }
+  .tg-sketch__bar > span:nth-child(2) {
+    background-color: var(--tangi-amber-400);
+  }
+  .tg-sketch__bar > span:nth-child(3) {
+    background-color: var(--tangi-green-400);
+  }
+  .tg-sketch__body {
+    position: relative;
+    display: flex;
+    min-height: 0;
+    flex: 1;
+  }
+  .tg-sketch__body[data-layout="top"] {
+    flex-direction: column;
+  }
+  .tg-sketch__logo {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-tangerine);
+  }
+  .tg-sketch__rail {
+    display: flex;
+    width: 48px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0 8px;
+  }
+  .tg-sketch__rail-places {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .tg-sketch__end {
+    margin-top: auto;
+  }
+  .tg-sketch__topbar {
+    display: flex;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 0 12px;
+  }
+  .tg-sketch__top-places {
+    display: flex;
+    gap: 2px;
+    margin: 0 auto;
+  }
+  .tg-sketch__page {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .tg-sketch__fade {
+    height: 100%;
+    animation: tg-sketch-fade var(--tangi-motion-exit) var(--tangi-motion-ease) both;
+  }
+  .tg-sketch__item {
+    display: flex;
+    align-items: center;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    padding: 0;
+    color: var(--tangi-ink-dull);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .tg-sketch__item[aria-current="page"] {
+    color: var(--tangi-accent);
+  }
+  .tg-sketch__item:focus-visible {
+    outline: 2px solid var(--tangi-accent);
+    outline-offset: 1px;
+  }
+  .tg-sketch__label {
+    display: block;
+    height: 4px;
+    flex-shrink: 0;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-line);
+  }
+  .tg-sketch__item[aria-current="page"] .tg-sketch__label {
+    background-color: var(--tangi-app-divider);
+  }
+  .tg-sketch__item--side {
+    flex-direction: column;
+    gap: 4px;
+    padding: 2px 0;
+  }
+  .tg-sketch__well {
+    display: flex;
+    width: 32px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--tangi-radius-pill);
+  }
+  .tg-sketch__item--side[aria-current="page"] .tg-sketch__well,
+  .tg-sketch__item--pill[aria-current="page"],
+  .tg-sketch__item--dock[aria-current="page"],
+  .tg-sketch__item--icon[aria-current="page"] {
+    background-color: var(--tangi-sidebar-selected);
+  }
+  .tg-sketch__item--pill,
+  .tg-sketch__item--dock {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+  .tg-sketch__item--icon {
+    padding: 6px;
+  }
+  .tg-sketch__item--row {
+    width: 100%;
+    gap: 8px;
+    border-radius: 9px;
+    padding: 6px 8px;
+  }
+  .tg-sketch__item--row[aria-current="page"] {
+    background-color: var(--tangi-menu-selected);
+  }
+  .tg-sketch__item--side:hover:not([aria-current]) .tg-sketch__well,
+  .tg-sketch__item:not(.tg-sketch__item--side):hover:not([aria-current]) {
+    background-color: var(--tangi-row-hover);
+  }
+  .tg-sketch__dock {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-box);
+    transform: translateX(-50%);
+  }
+  .tg-sketch__divider {
+    width: 2px;
+    height: 14px;
+    margin: 0 2px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-line);
+  }
+  .tg-sketch__floatie {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .tg-sketch__mark {
+    display: flex;
+    border: 0;
+    border-radius: var(--tangi-radius-pill);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tg-sketch__menu {
+    display: flex;
+    width: 84px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: 13px;
+    background-color: var(--tangi-app-box);
+    animation: tg-first-run-step var(--tangi-motion-base) var(--tangi-motion-ease) both;
+  }
+
+  /* A page in the app drawing (SketchPage, SketchCard, SketchLine). */
+  .tg-sketch-page {
+    display: flex;
+    height: 100%;
+    max-width: 78%;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 auto;
+    padding-top: 9%;
+  }
+  .tg-sketch-page__title {
+    font-size: var(--tangi-text-sm);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .tg-sketch-line {
+    display: block;
+    height: 6px;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-app-line);
+  }
+  .tg-sketch-card {
+    border-radius: 8px;
+    background-color: var(--tangi-app-box);
+    padding: 12px;
+  }
+  .tg-sketch-page__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .tg-sketch-chip {
+    width: 48px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--tangi-app-line);
+    border-radius: var(--tangi-radius-pill);
+  }
+  .tg-sketch-button {
+    width: 48px;
+    height: 16px;
+    margin-left: auto;
+    border-radius: var(--tangi-radius-pill);
+    background-color: var(--tangi-accent);
+  }
+
+  /* The welcome: Tangi, one big title, one row of ways to start. */
+  .tg-welcome {
+    display: flex;
+    min-height: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .tg-welcome__tangi {
+    width: 93px;
+    height: 93px;
+    animation: tg-welcome-in var(--tangi-motion-enter) var(--tangi-motion-ease-slide) both;
+  }
+  .tg-welcome__title {
+    margin-top: 24px;
+    animation: tg-welcome-in var(--tangi-motion-enter) var(--tangi-motion-ease-slide) 150ms both;
+  }
+  .tg-welcome__actions {
+    margin-top: 32px;
+    animation: tg-welcome-in var(--tangi-motion-enter) var(--tangi-motion-ease-slide) 300ms both;
+  }
+}
+
+@keyframes tg-peel {
+  to { clip-path: circle(80% at 50% 50%); }
+}
+@keyframes tg-juice {
+  0% { opacity: 0; transform: translate(0, 0) scale(0); }
+  45% { opacity: 1; transform: translate(calc(var(--tg-x) * 0.75), calc(var(--tg-y) * 0.75)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tg-x), var(--tg-y)) scale(0.5); }
+}
+@keyframes tg-splash-pop {
+  from { opacity: 0; transform: scale(0.15) rotate(-12deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tg-first-run-step {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tg-sketch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tg-welcome-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-splash__fill,
+  .tg-splash__pith,
+  .tg-splash__juice {
+    display: none;
+  }
+  .tg-splash__page,
+  .tg-splash__tangi,
+  .tg-first-run__head,
+  .tg-sketch__fade,
+  .tg-sketch__menu,
+  .tg-welcome__tangi,
+  .tg-welcome__title,
+  .tg-welcome__actions {
+    animation: none;
+  }
+  .tg-splash__page {
+    clip-path: none;
+  }
+  .tg-first-run__fade,
+  .tg-sketch__window,
+  .tg-first-run__dots > span {
+    transition: opacity var(--tangi-motion-base) linear;
+  }
+  .tg-first-run[data-leaving] .tg-first-run__fade,
+  .tg-sketch[data-leaving] .tg-sketch__window {
+    transform: none;
+  }
+}

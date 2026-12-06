@@ -1,0 +1,13 @@
+{
+  "id": "welcome-first-run",
+  "app": "dada",
+  "name": "Welcome / first run",
+  "what": "The first time an app opens: a short splash, three pick-your-look steps over a live drawing of the app, then a welcome with Tangi, one title and a row of ways to start.",
+  "source": "src/app/opening/Setup.tsx:33",
+  "whenToUse": "Once, on an app's very first launch, before tips (Walkthrough) or the first task.",
+  "whenNotToUse": "Later launches (use the short reopen hello) or anything people must read to use the app.",
+  "similar": "Walkthrough",
+  "notes": "Generic (any Tangi app): the splash (Tangi on the accent, tap to skip); the step frame (a page title, one row of choices, Back / dots / Next then Done, nothing saved until Done); the three steps Pick your theme (StartPills: System, Light, Dark), Pick your colours (StartPills with swatches), Pick your menu (LayoutTiles); the live app drawing under the choices (AppSketch in Setup.tsx:252: a Mac window with the chosen menu, its icons and the chosen colours, drawn with shapes); Tangi peeking from behind the drawing (Peek, Setup.tsx:196) and gliding up on Done to sit over the welcome title; the welcome itself (Opening.tsx:45: Tangi, one big title, one row of StartPills). Voice-only: the title Let's clone your voice.; the three ways to start (Record, System audio, Upload) and what they open (the recording script, the get-ready screen, the drop zone, the voice being made); the pages drawn inside the app sketch (Speak's script box); the setup model download. For the package: AppSketch could take the app's own nav items and page shapes, and the welcome could take title + actions as props.",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 6): all generic pieces in the package; Voice's title and ways to start stay in Voice."
+}
