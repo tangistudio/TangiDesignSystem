@@ -39,6 +39,8 @@ import {
   StatusItem,
   Switch,
   Table,
+  EmptyState,
+  BlankFlagArt,
   Tabs,
   Toolbar,
   ToolbarSeparator,
@@ -346,59 +348,12 @@ export function TreePage() {
   );
 }
 
+/** Tables of things people own (recordings, flags): the row actions show on the row you point at; an empty table
+ *  keeps its headers. Tools' dense tables live on the Workbench page. */
 export function TablesPage() {
-  const [q, setQ] = useState("users");
-  const [lvl, setLvl] = useState("all");
-  const [sel, setSel] = useState("a");
-  const shown = LOG.filter((e) => lvl === "all" || e.level === lvl);
   return (
-    <Page title="Tables, logs & filters">
-      <Example
-        title="Log with a filter bar"
-        pad={false}
-      >
-        <div className="border-app-line border-b p-3">
-          <FilterBar>
-            <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
-            <Picker
-              label="Level"
-              variant="outline"
-              value={lvl}
-              onChange={setLvl}
-              options={[
-                { value: "all", label: "All levels" },
-                { value: "info", label: "Info" },
-                { value: "warn", label: "Warn" },
-                { value: "error", label: "Error" },
-              ]}
-            />
-            <span className="flex-1" />
-            <Button size="sm" variant="ghost" onClick={() => setQ("")}>
-              Clear
-            </Button>
-          </FilterBar>
-        </div>
-        <LogList entries={shown} query={q} />
-      </Example>
-      <div className="mt-4">
-        <Example title="Table">
-          <Table
-            label="Requests"
-            rows={REQUESTS}
-            rowKey={(r) => r.id}
-            selected={sel}
-            onRowClick={(r) => setSel(r.id)}
-            columns={[
-              { key: "method", label: "Method", width: 80 },
-              { key: "status", label: "Status", width: 80, render: (r) => <span className={r.status >= 400 ? "text-red-ink" : ""}>{r.status}</span> },
-              { key: "url", label: "URL", mono: true },
-              { key: "type", label: "Type", width: 80 },
-              { key: "time", label: "Time", width: 80, align: "right" },
-            ]}
-          />
-        </Example>
-      </div>
-      <Example title="Row actions on hover" use="Every row has the same few actions: they show on the row you point at, so the table stays calm.">
+    <Page title="Tables">
+      <Example title="Table" note="Every row has the same few actions: they show on the row you point at, so the table stays calm." use="A list of things with a few columns to compare (recordings, flags).">
         <Table
           label="Recordings"
           rows={[
@@ -426,6 +381,57 @@ export function TablesPage() {
             </>
           )}
         />
+      </Example>
+      <Example title="Empty table" note="Inside the table's frame, under its headers. One primary action.">
+        <Table
+          label="Flags"
+          rows={[] as { code: string }[]}
+          rowKey={(r) => r.code}
+          columns={[
+            { key: "name", label: "Country / territory" },
+            { key: "size", label: "Size", align: "right", width: 100 },
+            { key: "s16", label: "16 px", align: "center", width: 80 },
+            { key: "s48", label: "48 px", align: "center", width: 80 },
+          ]}
+          empty={<EmptyState inline art={<BlankFlagArt />} title="No flag called “xyz”." action={<Button variant="primary">Ask us to add it</Button>} />}
+        />
+      </Example>
+    </Page>
+  );
+}
+
+export function LogsPage() {
+  const [q, setQ] = useState("users");
+  const [lvl, setLvl] = useState("all");
+  const shown = LOG.filter((e) => lvl === "all" || e.level === lvl);
+  return (
+    <Page title="Logs & filters">
+      <Example
+        title="Log with a filter bar"
+        pad={false}
+      >
+        <div className="border-app-line border-b p-3">
+          <FilterBar>
+            <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <Picker
+              label="Level"
+              variant="outline"
+              value={lvl}
+              onChange={setLvl}
+              options={[
+                { value: "all", label: "All levels" },
+                { value: "info", label: "Info" },
+                { value: "warn", label: "Warn" },
+                { value: "error", label: "Error" },
+              ]}
+            />
+            <span className="flex-1" />
+            <Button size="sm" variant="ghost" onClick={() => setQ("")}>
+              Clear
+            </Button>
+          </FilterBar>
+        </div>
+        <LogList entries={shown} query={q} />
       </Example>
       <Example title="Level tags" use="How serious a log line is.">
         <div className="flex flex-wrap gap-2">

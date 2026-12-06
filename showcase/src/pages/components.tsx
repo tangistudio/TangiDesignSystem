@@ -18,7 +18,6 @@ import {
   Dot,
   EmptyState,
   ClipJarArt,
-  BlankFlagArt,
   Field,
   Input,
   Keys,
@@ -234,20 +233,6 @@ export function Cards() {
         note="On its own it fills the page's height. Inside a section of a page, use inline. A doodle in art replaces the tangerines; each keeps its own height."
       >
         <EmptyState inline art={<ClipJarArt />} title="No clips" />
-      </Example>
-      <Example title="Empty table" note="Inside the table's frame, under its headers. One primary action.">
-        <Table
-          label="Flags"
-          rows={[] as { code: string }[]}
-          rowKey={(r) => r.code}
-          columns={[
-            { key: "name", label: "Country / territory" },
-            { key: "size", label: "Size", align: "right", width: 100 },
-            { key: "s16", label: "16 px", align: "center", width: 80 },
-            { key: "s48", label: "48 px", align: "center", width: 80 },
-          ]}
-          empty={<EmptyState inline art={<BlankFlagArt />} title="No flag called “xyz”." action={<Button variant="primary">Ask us to add it</Button>} />}
-        />
       </Example>
     </Page>
   );

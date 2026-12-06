@@ -42,7 +42,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DensityPage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, LogsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -102,7 +102,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables",
 };
 
 const AREAS: Area[] = [
@@ -225,6 +225,7 @@ const AREAS: Area[] = [
     pages: [
       { id: "cards", label: "Cards", page: both(Cards, more(TangiCardExample)) },
       { id: "lists", label: "Lists", page: both(Lists, more(SettingsRowsExample)) },
+      { id: "tables", label: "Tables", page: TablesPage },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
       { id: "board", label: "Board", page: BoardPage },
     ],
@@ -251,7 +252,7 @@ const AREAS: Area[] = [
       { id: "toolbars", label: "Toolbar & status bar", page: ToolbarsPage },
       { id: "tree", label: "Tree", page: TreePage },
       { id: "splits", label: "Split panes", page: SplitsPage },
-      { id: "tables", label: "Tables, logs & filters", page: TablesPage },
+      { id: "logs", label: "Logs & filters", page: LogsPage },
       { id: "code", label: "Code", page: CodePage },
       { id: "dense", label: "Dense", page: DensityPage },
     ],

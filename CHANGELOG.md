@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Showcase: Tables have their own page** (Content → Tables): the table with row actions on hover and the empty table (moved from Cards). Tools' page is now "Logs & filters" (old `#/tools/tables` links open Tables). No code change for apps.
+
 - **Skeleton off the Loading page** (decided Dec 5): no Tangi app uses it, so `Skeleton` is deprecated and no longer shown until an app needs one. `Spinner` stays (Voice engine, busy buttons, `AvatarPlay`); its example is now a `busy` button. No code change for apps.
 
 - **Progress words always sit under the bar** (decided Dec 5): `Progress`'s `text` (or the percent) is one `ink-faint` line about 12 px under the bar, never beside it; `status` is the same as `text` now (deprecated). No app showed words beside a bar, so nothing changes in the apps; `.tg-progress-row` is gone.

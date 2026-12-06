@@ -252,10 +252,23 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     ),
   },
   {
-    href: "#/tools/tables",
+    href: "#/content/tables",
     label: "Tables",
+    kind: "Content",
+    classes: ["table"],
+    preview: (
+      <div className="border-app-line bg-app-box text-ink-dull flex w-56 flex-col overflow-hidden rounded-xl border text-tiny">
+        <div className="border-app-line flex justify-between border-b px-3 py-1.5 font-semibold"><span>Name</span><span>Length</span></div>
+        <div className="flex justify-between px-3 py-1.5"><span>Welcome message</span><span>0:12</span></div>
+        <div className="flex justify-between px-3 py-1.5"><span>Podcast intro</span><span>1:04</span></div>
+      </div>
+    ),
+  },
+  {
+    href: "#/tools/logs",
+    label: "Logs & filters",
     kind: "Tools",
-    classes: ["table", "log", "messages"],
+    classes: ["log", "messages"],
     preview: (
       <div className="bg-app-box text-ink-dull flex w-56 flex-col gap-1.5 rounded-xl p-3 font-mono text-tiny">
         <div className="flex items-center gap-2">
