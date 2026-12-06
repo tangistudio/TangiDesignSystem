@@ -68,8 +68,10 @@ import {
   Play,
   WarningCircle,
   FitInput,
+  Menu,
+  MenuItem,
 } from "@tangi/design/react";
-import { Icon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
+import { Icon, MoreHorizontalIcon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 import { PlayedVoices } from "./mascot";
@@ -943,6 +945,16 @@ export function Tooltips() {
             Sweet, zesty, juicy, bright: that's how my voice should sound.
           </span>
         </div>
+      </Example>
+      <Example title="Never over an open menu" note="Point at the button, then open its menu: the tip goes away while the menu is open." use="Any button that opens a menu, picker or popover.">
+        <Menu label="More" trigger={<Button size="icon" variant="ghost" aria-label="More" title="More"><Icon icon={MoreHorizontalIcon} /></Button>}>
+          <MenuItem icon={PencilSimple} onSelect={() => {}}>
+            Rename
+          </MenuItem>
+          <MenuItem icon={Trash} danger onSelect={() => {}}>
+            Delete
+          </MenuItem>
+        </Menu>
       </Example>
     </Page>
   );

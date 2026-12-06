@@ -5,7 +5,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 ## Unreleased
 
 - **One gap for every menu: 4 px** (decided Dec 5). Menus, pickers and popovers already opened 4 px from what opened them; `MenuSub`'s second menu now sits 4 px beside its menu too (it overlapped it by about 10 px), like `QualityMenu`'s. `beside` is always on and deprecated. **Migration:** drop `beside` from `MenuSub`; remove any offset of your own on a menu or second level.
-- **No tooltip on top of an open menu**: `TitleTips` and `Tooltip` don't show a button's tip while its menu is open (`aria-expanded="true"`). No code change for apps that use the package's menus.
+- **No tooltip on top of an open menu** (decided Dec 5): `TitleTips` and `Tooltip` don't show a button's tip while its menu, picker or popover is open (`aria-expanded="true"`). No code change for apps that use the package's menus; a trigger you built yourself needs `aria-expanded`. Shown on the Tooltips page.
 
 - **Segmented controls hug their options** (decided Dec 5): `.tg-segmented` is `width: fit-content` (max 100%), so it never stretches across a row, card or popover with a gap after the last option. `tangi-design check` flags a stretched one (`segmented-stretch`). **Migration:** Voice: drop `full` from `Choice` in `src/app/kit.tsx` (nothing passes it). Studio: delete `.design-options .tg-segmented { width: 100%; }` and `.design-options .tg-segmented__option { flex: 1; }` from `src/style.css`. Flags: nothing to change.
 
