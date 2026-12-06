@@ -504,6 +504,27 @@
 .ds-audit-dot.ds-audit--off {
   background-color: var(--tangi-amber);
 }
+/* An audit finding's name scrolls to where it's shown; the example gets a moment's accent ring. */
+.ds-audit-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--tangi-app-line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ds-audit-name:hover {
+  text-decoration-color: currentColor;
+}
+.ds-flash {
+  outline: 2px solid var(--tangi-accent);
+  outline-offset: 4px;
+  transition: outline-color 1.2s ease 0.4s;
+}
 .ds-audit-strip {
   display: grid;
   gap: 6px;

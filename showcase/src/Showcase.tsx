@@ -45,7 +45,7 @@ import { Toasts } from "./pages/toasts";
 import { CodePage, DensityPage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, LogsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
-import { AuditBadge, TAG_LABEL, pageFindings, pageTags, useAudit, type Tag } from "./audit";
+import { AT, AuditBadge, TAG_LABEL, goTo, pageFindings, pageTags, useAudit, type Tag } from "./audit";
 import { Illustrations } from "./pages/illustrations";
 import { VoiceCheck } from "./pages/voiceCheck";
 import { applyShowcaseTheme } from "./ui";
@@ -545,10 +545,23 @@ function AuditStrip({ id }: { id: string }) {
       {list.map(([name, f]) => (
         <div key={name} className="flex items-baseline gap-2">
           <AuditBadge tag={f.tag} />
-          <span className="font-medium">{name}</span>
+          {AT[name] ? (
+            <button type="button" className="ds-audit-name" title="Show it" onClick={() => goTo(AT[name])}>
+              {name}
+            </button>
+          ) : (
+            <span className="font-medium">{name}</span>
+          )}
           <span className="text-ink-dull">{f.note}</span>
           {f.see && (
-            <a href={f.see[1]} className="text-accent whitespace-nowrap">
+            <a
+              href={f.see[1]}
+              className="text-accent whitespace-nowrap"
+              onClick={(e) => {
+                e.preventDefault();
+                goTo(AT[f.see![0]], f.see![1]);
+              }}
+            >
               See {f.see[0]} →
             </a>
           )}

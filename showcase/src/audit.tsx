@@ -77,6 +77,60 @@ export const PAGES: Record<string, Finding> = {
   dense: { tag: "unused", note: "For Tangi Tweak, not used yet." },
 };
 
+/** Where each piece is shown on its page: an example's title, or a class only that piece draws. Clicking a finding's
+ *  name (or its "See …" link) scrolls to that example and outlines it for a moment. */
+export const AT: Record<string, string> = {
+  Menu: "Menu",
+  MenuItem: "Menu",
+  MenuLabel: "Menu",
+  MenuPanel: "Something at the end of a row",
+  MenuRow: "Something at the end of a row",
+  MenuTitle: "Something at the end of a row",
+  "Menu corners": ".tg-menu",
+  Chip: ".tg-chip",
+  Count: ".tg-count",
+  LevelTag: ".tg-level",
+  Card: ".tg-card",
+  Table: ".tg-table",
+  PickTile: "Picture tiles",
+  CopyField: ".tg-copy-field",
+  GrowTextarea: ".tg-grow",
+  ScriptBox: ".tg-script-box",
+  Board: ".tg-board",
+  Toolbar: ".tg-toolbar",
+  Tree: ".tg-tree",
+  "Row corners": ".tg-tree",
+  Split: ".tg-split",
+  StatusBar: ".tg-statusbar",
+  LogList: ".tg-log",
+  FilterBar: ".tg-filter-bar",
+  CodeBlock: ".tg-code",
+  LtrPill: ".tg-ltr",
+};
+
+const findExample = (at: string) => {
+  const examples = [...document.querySelectorAll<HTMLElement>("main .ds-example")];
+  if (/^[.[#]/.test(at)) return examples.find((e) => e.querySelector(at));
+  return examples.find((e) => e.querySelector(".border-b .font-semibold")?.textContent?.trim() === at);
+};
+
+/** Opens `href` if it's another page, then scrolls to the example that shows `at` and outlines it. */
+export function goTo(at: string | undefined, href?: string) {
+  if (href && location.hash !== href) location.hash = href;
+  if (!at) return;
+  const started = performance.now();
+  const look = () => {
+    const el = findExample(at);
+    if (!el) return void (performance.now() - started < 2500 && requestAnimationFrame(look));
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("ds-flash");
+    void el.offsetWidth;
+    el.classList.add("ds-flash");
+    setTimeout(() => el.classList.remove("ds-flash"), 1600);
+  };
+  requestAnimationFrame(look);
+}
+
 export const pageFindings = (id: string): [string, Finding][] => [
   ...(PAGES[id] ? [["This page", PAGES[id]] as [string, Finding]] : []),
   ...(PAGE_ITEMS[id] ?? []).filter((n) => COMPONENTS[n]).map((n) => [n, COMPONENTS[n]] as [string, Finding]),
