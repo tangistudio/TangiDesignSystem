@@ -186,10 +186,10 @@ export function DropZoneExample() {
     return () => clearTimeout(t);
   }, [peek]);
   return (
-    <Example title="Drop zone over the window" use="Dropping a file anywhere: a document on Projects, a photo for a voice's picture. Drag a picture onto this page.">
+    <Example title="Drop zone over the window" use="Dropping a file, like a document or a photo. Files that don't fit get no cover. Try dragging a photo onto this page.">
       <div className="flex flex-wrap items-center gap-4">
         <Button onClick={() => setPeek(true)}>Show it</Button>
-        <span className="text-ink-dull text-sm">{got ? `Dropped ${got}` : "Files that don't fit get the not-allowed cursor and no cover."}</span>
+        {got && <span className="text-ink-dull text-sm">Dropped {got}</span>}
       </div>
       <DropOverlay show={dragging || peek} title="Drop a photo for your voice" what="PNG, JPG or HEIC" />
     </Example>

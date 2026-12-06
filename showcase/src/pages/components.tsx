@@ -12,9 +12,7 @@ import {
   Checkbox,
   OptionCheck,
   Chip,
-  ConfirmButton,
   Count,
-  Dialog,
   Dot,
   EmptyState,
   ClipJarArt,
@@ -834,54 +832,9 @@ function Confirms() {
 }
 
 export function Dialogs() {
-  const [open, setOpen] = useState(false);
-  const [project, setProject] = useState("excel");
   return (
     <Page title="Dialogs">
       <Confirms />
-      <Example
-        title="Edit" use="A focused edit of one thing."
-      >
-        <Button variant="primary" onClick={() => setOpen(true)}>
-          Open the task dialog
-        </Button>
-        <Dialog
-          open={open}
-          onClose={() => setOpen(false)}
-          eyebrow="Make a little space"
-          title="A little detail."
-          footer={
-            <>
-              <ConfirmButton className="tg-dialog__start" onConfirm={() => setOpen(false)}>
-                <Trash /> Delete
-              </ConfirmButton>
-              <Button variant="ghost" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <Button variant="primary" onClick={() => setOpen(false)}>
-                <Check /> Save task
-              </Button>
-            </>
-          }
-        >
-          <div className="grid gap-4">
-            <Field label="Task">
-              <Input defaultValue="Polish the end-to-end flow" />
-            </Field>
-            <div className="grid grid-cols-2 gap-4">
-              <Field label="Project">
-                <Picker variant="field" label="Project" value={project} onChange={setProject} options={[{ value: "excel", label: "Excel Canvas" }, { value: "voice", label: "Tangi Voice" }]} />
-              </Field>
-              <Field label="When">
-                <Picker variant="field" label="When" value="mon" onChange={() => {}} options={[{ value: "mon", label: "Monday, Oct 19" }]} />
-              </Field>
-            </div>
-            <Field label="A note" optional>
-              <Textarea defaultValue="Walk through Excel Canvas and smooth out anything that feels unclear." />
-            </Field>
-          </div>
-        </Dialog>
-      </Example>
     </Page>
   );
 }
