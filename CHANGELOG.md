@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: the home title is Manrope Semibold (decided Dec 5); the weight switch in the header is gone. No change for apps.
+
 - Showcase (decided Dec 5): the docs' own words are always Manrope (titles) and Poppins (everything else); the "This site" font switch is gone. Components (buttons, cards, menus, every example) use the apps' font, and the Fonts popover's "Components on" switch (Mac, Windows, Ubuntu, GNOME) changes only them. No change for apps.
 
 - **One focus ring** (decided Dec 5): a 2 px `accent` outline with a 2 px gap on everything focusable (buttons, pills, tiles, switches, option checks, radios, sliders, field pickers, the rail and the app frame's tabs, menu row buttons). The 2 px ring with no gap, the inner ring, the soft glow on `Select` and the faint ring on sliders are gone. Rows inside a list (menu, table, tree) show keyboard focus with the row tint. No code change for apps: drop any focus styles of your own.

@@ -118,10 +118,10 @@
   max-width: 860px;
   margin: 0 auto;
   margin-bottom: 0;
-  /* Like the Tangi Studio and Voice landing headlines: Manrope, 80 px, Medium, tight. */
+  /* Like the Tangi Studio and Voice landing headlines: Manrope, 80 px, tight; Semibold (decided Dec 5). */
   font-family: var(--tangi-font-display);
   font-size: clamp(var(--tangi-text-4xl), 6.5vw, var(--tangi-text-7xl));
-  font-weight: var(--ds-title-weight, 500);
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.045em;
 }
