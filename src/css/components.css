@@ -2044,7 +2044,7 @@
   .tg-picker__group + .tg-picker__group {
     margin-top: 4px;
   }
-  /* Groups with no title (a "follow along" first choice such as Newest voice or Same as Speak, then the rest) are
+  /* Groups with no title (a first choice that changes by itself, such as Newest voice or Same as Speak, then the rest) are
      parted by a full-width soft line, like MenuSeparator (decided Dec 5). Titled groups are parted by their titles. */
   .tg-picker__group[data-untitled] + .tg-picker__group[data-untitled] {
     margin: 4px -8px 0;

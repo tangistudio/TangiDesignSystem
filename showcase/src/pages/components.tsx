@@ -372,9 +372,9 @@ function FirstChoicePickerExample() {
   const [voice, setVoice] = useState("newest");
   return (
     <Example
-      title="A first choice set apart"
-      note="Groups with no title get a full-width line between them, like a menu divider."
-      use="A choice that follows along (Newest voice, Same as Speak, System default) over a list of fixed ones."
+      title="A choice that changes by itself"
+      note="A line sets it apart from the rest."
+      use="One option picks for you and can change later: Newest voice is always your latest voice. Same as Speak and System default work the same way."
     >
       <Picker
         label="Voice"
