@@ -1,7 +1,7 @@
 import { tokens } from "@tangi/design/tokens";
 import { useState, type ReactNode } from "react";
 import { Check, Chip, Copy, GRADIENTS, voiceCover, LayoutTile, StartPill, StartPills, Switch, ThemeTile, Tooltip, type Tone } from "@tangi/design/react";
-import { BothThemes, Page, Section, Swatch, colorNames, meta } from "../ui";
+import { BothThemes, Example, Page, Section, Swatch, colorNames, meta } from "../ui";
 
 const hues = Object.keys(tokens.palette.hues) as Tone[];
 const group = (g: string) => colorNames.filter((n) => meta(n)?.group === g);
@@ -286,18 +286,23 @@ export function Palette() {
       </div>
 
       <IllustrationColours />
-
-      <Section title="Tags" intro="Each colour as a tag, for labels like Done or Today.">
-        <BothThemes>
-          <div className="flex flex-wrap gap-2">
-            {hues.map((h) => (
-              <Chip key={h} tone={h}>
-                {h}
-              </Chip>
-            ))}
-          </div>
-        </BothThemes>
-      </Section>
     </Page>
+  );
+}
+
+/** Each palette colour as a tag: lives on Chips & pills. */
+export function ColourTags() {
+  return (
+    <Example title="Coloured tags" use="Each colour as a tag, for labels like Done or Today.">
+      <BothThemes>
+        <div className="flex flex-wrap gap-2">
+          {hues.map((h) => (
+            <Chip key={h} tone={h}>
+              {h}
+            </Chip>
+          ))}
+        </div>
+      </BothThemes>
+    </Example>
   );
 }

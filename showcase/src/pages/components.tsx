@@ -66,6 +66,7 @@ import { Icon, MoreHorizontalIcon, CalendarCheckIn01Icon, DashboardSquare01Icon,
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Section, Tokens } from "../ui";
 import { PlayedVoices } from "./mascot";
+import { ColourTags } from "./colour";
 import { FLAGS } from "./pieces";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
@@ -600,6 +601,7 @@ export function Chips() {
           ))}
         </div>
       </Example>
+      <ColourTags />
     </Page>
   );
 }
