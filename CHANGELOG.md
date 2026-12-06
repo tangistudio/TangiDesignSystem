@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Theme tiles fill the row like layout tiles** (decided Dec 5): the showcase capped them at 672 px; the guidelines now say both kinds fill their row and never get a width of their own. No code change for apps (Voice's Settings already fills it).
+
 - **A fruit friend's playing ring follows its shape** (decided Dec 5): `Avatar kind="fruit"` with `playing` draws a 2 px `accent` outline that traces the fruit (an SVG filter), with the same 2 px see-through gap, instead of a circle. Photos and covers keep the circle. No code change for apps.
 - **`List` and `ListRow` off the Lists page** (decided Dec 5): no Tangi app uses them, so they're deprecated until one does. No code change for apps.
 

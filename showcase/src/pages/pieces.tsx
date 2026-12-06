@@ -183,7 +183,7 @@ export function PickTilesPage() {
   return (
     <Page title="Big choices">
       <Example title="Theme tiles" use="Picking a colour theme.">
-        <ThemeTiles className="max-w-2xl">
+        <ThemeTiles>
           {THEMES.map(([name, strong]) => (
             <ThemeTile key={name} name={name} colors={{ strong }} selected={theme === name} onClick={() => setTheme(name)} />
           ))}
