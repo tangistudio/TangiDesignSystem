@@ -52,13 +52,14 @@
   }
   .tg-pick-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    /* Tiles fill their container (decided Dec 5): as many columns as there are tiles, each as wide as it can be. */
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
     gap: 12px 8px;
   }
-  /* Layout tiles fill the row, four across, each 68 px tall like a theme tile (decided Dec 5). The drawings fit by height
-     and the page colour fills the sides. */
+  /* Wider tiles (layouts, pictures): the same, at least 120 px each. The drawings fit by height and the page colour
+     fills the sides. */
   .tg-pick-tiles--wide {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
   /* PickTile: any picture, centred in the 68 px frame (a few flags, a card style). */
   .tg-pick-tile__picture {
