@@ -32,6 +32,7 @@ export function ButtonGroup({ className, ...rest }) {
 export const Tile = forwardRef(function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
     return (_jsxs("button", { ref: ref, type: type, "data-active": active || undefined, className: cx("tg-tile", className), ...rest, children: [_jsx("span", { className: "tg-tile__icon", children: _jsx(I, { size: 20 }) }), _jsxs("span", { className: "tg-tile__text", children: [_jsx("span", { children: label }), description && _jsx("span", { className: "tg-tile__description", children: description })] })] }));
 });
+/** @deprecated The same white box as `Card` (decided Dec 6: one name, Card). Still works. */
 export function Panel({ className, ...rest }) {
     return _jsx("section", { className: cx("tg-panel", className), ...rest });
 }

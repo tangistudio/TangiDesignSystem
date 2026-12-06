@@ -17,7 +17,6 @@ export const COMPONENTS: Record<string, Finding> = {
   MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
   Count: { tag: "dupe", note: "A grey tag, the same size as Chip; no app uses it. Segmented takes a count now.", see: ["Chip", "#/content/chips"] },
   LevelTag: { tag: "dupe", note: "A tag in a fixed colour for logs. Could be a Chip with a tone.", see: ["Chip", "#/content/chips"] },
-  Card: { tag: "dupe", note: "The package has two names for this same white box: Card and Panel. They look exactly alike. Voice uses Panel (Speak's Tune box); no app uses Card. Keep one name." },
   // Leftovers
   Tile: { tag: "stale", note: "Deprecated: Big choices are ThemeTile, LayoutTile, PickTile and StartPill. Only an old Studio page still uses it." },
   Tabs: { tag: "stale", note: "Pill tabs are deprecated (Segmented has a count). Line tabs aren't shown and no app uses them." },
@@ -52,7 +51,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   tiles: ["PickTile"],
   inputs: ["GrowTextarea", "ScriptBox", "CopyField"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle"],
-  cards: ["Card"],
   chips: ["Chip", "Count"],
   tables: ["Table"],
   logs: ["LogList", "FilterBar", "LevelTag"],

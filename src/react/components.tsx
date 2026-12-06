@@ -105,6 +105,7 @@ export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButto
   },
 );
 
+/** @deprecated The same white box as `Card` (decided Dec 6: one name, Card). Still works. */
 export function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>) {
   return <section className={cx("tg-panel", className)} {...rest} />;
 }

@@ -59,6 +59,7 @@ export declare const Tile: import("react").ForwardRefExoticComponent<ButtonHTMLA
     description?: ReactNode;
     active?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
+/** @deprecated The same white box as `Card` (decided Dec 6: one name, Card). Still works. */
 export declare function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>): import("react").JSX.Element;
 /** The big rounded brown feature card. */
 export declare function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
