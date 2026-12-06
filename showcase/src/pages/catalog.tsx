@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   APPS,
   Button,
+  SearchField,
   Count,
   Dialog,
   Input,
@@ -49,11 +50,15 @@ const fire = (t: CatalogToast) => toast(t.words, { kind: t.kind, action: actionO
 
 export function ToastsAcrossApps() {
   const [app, setApp] = useState<Pick>("all");
-  const rows = TOASTS.filter((t) => shown(t.app) && (app === "all" || t.app === app));
+  const [q, setQ] = useState("");
+  const words = q.trim().toLowerCase();
+  const rows = TOASTS.filter((t) => shown(t.app) && (app === "all" || t.app === app) && (!words || `${t.words} ${t.where} ${t.id}`.toLowerCase().includes(words)));
   const empty = LISTED.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
     <Page title="Toasts across apps">
-      <div>
+      {/* Like the Illustrations library: search on the left, what to show on the right, on one line. */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <SearchField className="w-64" placeholder="Search toasts" aria-label="Search toasts" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
       <Segmented
         label="App"
         value={app}
@@ -65,6 +70,7 @@ export function ToastsAcrossApps() {
       />
       </div>
       {empty.length > 0 && <p className="text-ink-dull text-sm">No toasts listed for {empty[0]} yet.</p>}
+      {!empty.length && !rows.length && words && <p className="text-ink-dull text-sm">No toast says “{q.trim()}”.</p>}
       {groupBy(rows, (t) => (app === "all" ? `${t.app} · ${t.group}` : t.group)).map(([group, list]) => (
         <Section key={group} title={group}>
           <div className="bg-app border-app-line divide-app-line divide-y rounded-3xl border">
