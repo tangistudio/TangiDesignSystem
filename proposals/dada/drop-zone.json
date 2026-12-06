@@ -6,5 +6,6 @@
   "source": "src/app/fileDrop.tsx:62",
   "whenToUse": "Dropping a script on Projects ('Drop a script here'), a photo on a new voice ('Drop a photo for your voice', 'PNG, JPG or HEIC'), a recording on New voice ('Drop a recording here', 'MP3, WAV, M4A or a video').",
   "notes": "Dec 5 (Sepideh): the title says what to drop instead of 'Drop it here', and the line under it lists the file kinds, upper case. The cover sits above everything (Home, toasts, floating buttons). On a Mac, a file dragged from Finder shows no details until it's dropped, so a file with none counts as fitting and the drop checks it.",
-  "proposed": "2026-12-06"
+  "proposed": "2026-12-06",
+  "decision": "Added (Dec 5): DropOverlay title = what to drop, what = the file kinds. Voice already uses the package's."
 }

@@ -223,7 +223,7 @@ export function DropZoneExample() {
         <Button onClick={() => setPeek(true)}>Show it</Button>
         <span className="text-ink-dull text-sm">{got ? `Dropped ${got}` : "Files that don't fit get the not-allowed cursor and no cover."}</span>
       </div>
-      <DropOverlay show={dragging || peek} what="A photo for the voice's picture." />
+      <DropOverlay show={dragging || peek} title="Drop a photo for your voice" what="PNG, JPG or HEIC" />
     </Example>
   );
 }

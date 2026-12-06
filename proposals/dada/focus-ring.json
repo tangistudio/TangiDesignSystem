@@ -1,0 +1,12 @@
+{
+  "id": "focus-ring",
+  "app": "dada",
+  "name": "Focus ring",
+  "what": "One keyboard focus ring on everything focusable: a 2 px accent outline, 2 px outside the control.",
+  "source": "src/index.css:551",
+  "whenToUse": "Buttons, switches, tiles, start pills, rail, menu rows, pickers, sliders, segmented.",
+  "whenNotToUse": "Boxes you type in: they show focus with their own 28% line.",
+  "notes": "Decided Dec 5 (Sepideh): 2 px ring, 2 px gap (over 2 px ring, no gap). Replaces the package's mixed rings (box-shadow 2 px, inset, the faint one). Voice draws it in index.css, marked tangi-exception, until the package does; text fields are left out (a ring showed every time you clicked in to type).",
+  "proposed": "2026-12-05",
+  "decision": "Done (Dec 5): the only focus ring, 2 px accent with a 2 px gap, in the package."
+}

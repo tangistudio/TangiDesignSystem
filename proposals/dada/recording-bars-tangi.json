@@ -1,0 +1,11 @@
+{
+  "id": "recording-bars-tangi",
+  "app": "dada",
+  "name": "Recording bars in Tangi's orange",
+  "what": "VoiceBars' bars in Tangi's body colour (TANGI_COLORS.body), the same as the round pill under them, instead of their own fixed tangerine.",
+  "source": "src/index.css:567",
+  "similar": "VoiceBars",
+  "notes": "Decided Dec 5 (Sepideh): Tangi's orange. VoiceBars' BAR constant (#FFA043) could become TANGI_COLORS.body; Voice repaints the inline colour in index.css until then. The recording tokens (recording, recording-hover, on-recording) can go.",
+  "proposed": "2026-12-05",
+  "decision": "Done (Dec 5): RecordingBars and VoiceBars use tangerine (#FA8007), Tangi's own orange, now the one tangerine colour."
+}
