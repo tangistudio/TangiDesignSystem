@@ -5,12 +5,13 @@ import { tokens } from "@tangi/design/tokens";
 import { Check, Copy, Tooltip } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
 
-export function Page({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
+/** No `title`: a part of a merged page that needs no heading of its own (its search says what it is). */
+export function Page({ title, intro, children }: { title?: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <article className="mx-auto max-w-5xl px-10 py-10">
-      <h1 className="tg-page-title">{title}</h1>
+      {title && <h1 className="tg-page-title">{title}</h1>}
       {intro && <p className="tg-page-subtitle mt-2 max-w-3xl">{intro}</p>}
-      <div className="ds-page-body mt-10">{children}</div>
+      <div className={`ds-page-body ${title || intro ? "mt-10" : ""}`}>{children}</div>
     </article>
   );
 }

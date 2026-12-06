@@ -55,10 +55,10 @@ export function ToastsAcrossApps() {
   const rows = TOASTS.filter((t) => shown(t.app) && (app === "all" || t.app === app) && (!words || `${t.words} ${t.where} ${t.id}`.toLowerCase().includes(words)));
   const empty = LISTED.filter((a) => app === a && !TOASTS.some((t) => t.app === a));
   return (
-    <Page title="Toasts across apps">
+    <Page>
       {/* Like the Illustrations library: search on the left, what to show on the right, on one line. */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <SearchField className="w-64" placeholder="Search toasts" aria-label="Search toasts" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
+      <SearchField className="w-64" placeholder="Search toasts across apps" aria-label="Search toasts across apps" value={q} onChange={(ev) => setQ(ev.target.value)} onClear={() => setQ("")} />
       <Segmented
         label="App"
         value={app}
