@@ -12,7 +12,6 @@ import {
   Checkbox,
   OptionCheck,
   Chip,
-  Count,
   Dot,
   EmptyState,
   ClipJarArt,
@@ -50,7 +49,6 @@ import {
   SaveAudio,
   ArrowLeft,
   ArrowRight,
-  Check,
   Laptop,
   Microphone,
   Plus,
@@ -587,12 +585,12 @@ export function Pickers() {
 export function Chips() {
   return (
     <Page title="Chips & pills">
-      <Example title="Which one" note="Three kinds, each with one job. Tags and pills share 6 px corners.">
+      <Example title="Which one" use="Three kinds, each with one job. A badge is a pill in the theme colour.">
         <div className="grid gap-4 sm:grid-cols-3">
           {(
             [
-              ["Label", "Names a group. Text only, no box.", <span className="tg-label">Tangi Voice</span>],
-              ["Tag", "Marks an item: a date, status or count.", <span className="flex gap-2"><Chip tone="green">Done</Chip><Count>0/7</Count></span>],
+              ["Label", "Names a group. Text only, no box.", <span className="tg-label">Your voices</span>],
+              ["Badge", "Marks one thing as special in a list, like the model Tangi recommends.", <Chip variant="accent">Recommended</Chip>],
               ["Pill in text", "Sits inside what people wrote.", <span className="text-sm">Hello <FeelingPill emoji="😂" word="laugh" /> there</span>],
             ] as const
           ).map(([name, job, show]) => (
@@ -602,24 +600,6 @@ export function Chips() {
               <div className="text-ink-dull text-xs">{job}</div>
             </div>
           ))}
-        </div>
-      </Example>
-      <Example>
-        <div className="flex flex-wrap items-center gap-3">
-          <Chip icon={Cal} variant="accent">
-            Today
-          </Chip>
-          <Chip icon={Cal}>Wed</Chip>
-          <Chip variant="outline">When there's room</Chip>
-          <Chip tone="purple">Design</Chip>
-          <Chip tone="green" icon={Check}>
-            Done
-          </Chip>
-          <Count>0/7</Count>
-          <Count>19</Count>
-          <span className="inline-flex items-center gap-2 text-sm">
-            <Dot tone="blue" /> Visual refresh
-          </span>
         </div>
       </Example>
     </Page>

@@ -25,7 +25,6 @@ export const COMPONENTS: Record<string, Finding> = {
   SpeechBubble: { tag: "stale", note: "Deprecated: only a Voice Design option trial (MemoryRow) uses it. It lives in Figma." },
   Notice: { tag: "stale", note: "Deprecated: a heads-up is a toast." },
   // Not in Tangi Voice
-  Chip: { tag: "unused", note: "Not in Tangi Voice. Tangi Studio uses it." },
   Table: { tag: "unused", note: "Not in Tangi Voice. Tangi Flags uses it." },
   PickTile: { tag: "unused", note: "From Tangi Flags, which still builds its own tiles (design/app.jsx)." },
   CopyField: { tag: "unused", note: "Not used by any app yet." },
@@ -51,7 +50,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   tiles: ["PickTile"],
   inputs: ["GrowTextarea", "ScriptBox", "CopyField"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle"],
-  chips: ["Chip", "Count"],
   tables: ["Table"],
   logs: ["LogList", "FilterBar", "LevelTag"],
   board: ["Board"],
