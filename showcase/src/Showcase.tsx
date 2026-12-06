@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, Count, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme } from "@tangi/design/react";
+import { Button, Chip, Count, Laptop, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme, type ThemePreference } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -298,12 +298,36 @@ function AreaMark({ area, size = 40 }: { area: Area; size?: number }) {
   );
 }
 
+/** Light, dark or the computer's own setting (the default: it follows the browser and changes with it). */
 function ThemeButton() {
-  const { theme, toggle } = useTheme();
+  const { theme, preference, setPreference } = useTheme("system");
+  const I = preference === "system" ? Laptop : theme === "dark" ? Moon : Sun;
   return (
-    <Button size="icon" variant="ghost" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={theme === "dark" ? "Light" : "Dark"}>
-      {theme === "dark" ? <Sun /> : <Moon />}
-    </Button>
+    <Popover
+      label="Theme"
+      align="end"
+      width={260}
+      trigger={
+        <Button size="icon" variant="ghost" aria-label={`Theme: ${preference === "system" ? "the computer's" : preference}`} title="Light or dark">
+          <I />
+        </Button>
+      }
+    >
+      <div className="flex flex-col gap-2 text-sm">
+        <div className="font-semibold">Look</div>
+        <Segmented<ThemePreference>
+          label="Look"
+          value={preference}
+          onChange={setPreference}
+          options={[
+            { value: "system", label: "System" },
+            { value: "light", label: "Light" },
+            { value: "dark", label: "Dark" },
+          ]}
+        />
+        <p className="text-ink-dull m-0 text-xs">{preference === "system" ? `Follows your computer: ${theme} right now.` : "Stays this way."}</p>
+      </div>
+    </Popover>
   );
 }
 

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- Showcase: light or dark follows your computer by default and changes with it; the theme button opens System / Light / Dark. (Apps can do the same: `useTheme("system")`.) No change for apps.
+
 - Showcase: the home title is Manrope Semibold (decided Dec 5); the weight switch in the header is gone. No change for apps.
 
 - Showcase (decided Dec 5): the docs' own words are always Manrope (titles) and Poppins (everything else); the "This site" font switch is gone. Components (buttons, cards, menus, every example) use the apps' font, and the Fonts popover's "Components on" switch (Mac, Windows, Ubuntu, GNOME) changes only them. No change for apps.
