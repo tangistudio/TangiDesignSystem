@@ -1,0 +1,11 @@
+{
+  "id": "accent-chip-theme-ink",
+  "app": "dada",
+  "name": "Accent chip words follow the theme",
+  "what": "Bug: .tg-chip--accent fills with the theme's accent but its words are always --tangi-orange-ink, so in Blue, Green, Purple and the rest it's orange words on a blue, green or purple pill (Sepideh: why do our badges look like this?). Fix: --tg-chip-ink: color-mix(in srgb, var(--tangi-accent) 72%, black) in light and var(--tangi-accent) in dark, the same as .tg-accent-ink (the guidelines' small accent text). Picture: Tangi, Blue, Green, Purple, light and dark, with the fix. Same fixed orange in .tg-day[aria-current=date] (DayPicker's today).",
+  "source": "src/app/screens/VoiceEngine.tsx:356",
+  "whenToUse": "Any accent Chip, e.g. a Recommended badge.",
+  "similar": "Chip",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): accent chip and today use the small accent ink."
+}

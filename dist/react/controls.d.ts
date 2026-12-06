@@ -80,14 +80,15 @@ export declare const SearchField: import("react").ForwardRefExoticComponent<Omit
     onClear?: () => void;
 } & import("react").RefAttributes<HTMLInputElement>>;
 /** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
- *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. `status` adds a line under the bar. */
 /** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */
-export declare function Progress({ value, max, tone, label, text, size, glide, className }: {
+export declare function Progress({ value, max, tone, label, text, status, size, glide, className }: {
     value: number;
     max?: number;
     tone?: Tone;
     label?: string;
-    text?: ReactNode;
+    text?: ReactNode; /** One line of status under the bar, about 12 px below it ("Sentence 1 of 2 · About 10 seconds left"). */
+    status?: ReactNode;
     size?: "lg";
     glide?: boolean;
     className?: string;

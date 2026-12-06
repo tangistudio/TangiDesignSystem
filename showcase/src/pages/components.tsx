@@ -660,6 +660,14 @@ export function ProgressPage() {
           <Progress value={3} max={6} tone="green" label="Home" text="3 of 6" />
         </div>
       </Example>
+      <Example title="Progress bar with a line under it" use="Something being made beside its Play button. The bar and its line sit centred on the button together.">
+        <div className="bg-app-box flex max-w-lg items-center gap-4 rounded-3xl p-4">
+          <Button size="icon-lg" variant="primary" disabled aria-label="Play">
+            <Play />
+          </Button>
+          <Progress value={0.45} text={null} label="Making the clip" status="Sentence 1 of 2 · About 10 seconds left" className="min-w-0 flex-1" />
+        </div>
+      </Example>
       <LeafExample />
     </Page>
   );

@@ -2295,9 +2295,14 @@
   button.tg-chip {
     cursor: pointer;
   }
+  /* Accent chip: the theme's accent in its fill and its words (the small accent ink, like .tg-accent-ink), so it's blue
+     words on a blue pill in the Blue theme (decided Dec 5; was always orange words). */
   .tg-chip--accent {
     --tg-chip-bg: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
-    --tg-chip-ink: var(--tangi-orange-ink);
+    --tg-chip-ink: color-mix(in srgb, var(--tangi-accent) 72%, black);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) .tg-chip--accent {
+    --tg-chip-ink: var(--tangi-accent);
   }
   .tg-chip--outline {
     --tg-chip-bg: transparent;
@@ -2575,6 +2580,21 @@
   .tg-progress-row > .tg-progress {
     flex: 1;
   }
+  /* A status line under the bar ("Sentence 1 of 2 · About 10 seconds left"): about 12 px from the bar to the letters
+     (decided Dec 5). Centre the bar and its line together on what sits beside them (a Play button). */
+  .tg-progress-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tg-progress-stack__text {
+    overflow: hidden;
+    margin: 0;
+    color: var(--tangi-ink-faint);
+    font-size: var(--tangi-text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .tg-progress-row__text {
     flex-shrink: 0;
     color: var(--tangi-ink-dull);
@@ -2706,11 +2726,13 @@
     font-size: var(--tangi-text-xs);
     color: var(--tangi-ink-faint);
   }
-  .tg-day[aria-current="date"] {
-    color: var(--tangi-orange-ink);
-  }
+  /* Today follows the theme too: the small accent ink. */
+  .tg-day[aria-current="date"],
   .tg-day[aria-current="date"] :is(.tg-day__date, .tg-day__caption) {
-    color: var(--tangi-orange-ink);
+    color: color-mix(in srgb, var(--tangi-accent) 72%, black);
+  }
+  :where(.tangi-dark, [data-theme="dark"]) :is(.tg-day[aria-current="date"], .tg-day[aria-current="date"] :is(.tg-day__date, .tg-day__caption)) {
+    color: var(--tangi-accent);
   }
   .tg-day[aria-pressed="true"] {
     background-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));

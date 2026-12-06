@@ -226,22 +226,30 @@ export const SearchField = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes
 });
 
 /** A bar that fills up, always with words beside it: the percent by default, or `text` ("2 min left", "3 of 6").
- *  `text={null}` drops the words, only where they're shown somewhere else nearby. */
+ *  `text={null}` drops the words, only where they're shown somewhere else nearby. `status` adds a line under the bar. */
 /** `size="lg"` is an 8 px bar (6 px by default). `glide={false}` drops the fill's easing, for a value that already moves every frame. */
-export function Progress({ value, max = 1, tone, label, text, size, glide = true, className }: { value: number; max?: number; tone?: Tone; label?: string; text?: ReactNode; size?: "lg"; glide?: boolean; className?: string }) {
+export function Progress({ value, max = 1, tone, label, text, status, size, glide = true, className }: { value: number; max?: number; tone?: Tone; label?: string; text?: ReactNode; /** One line of status under the bar, about 12 px below it ("Sentence 1 of 2 · About 10 seconds left"). */ status?: ReactNode; size?: "lg"; glide?: boolean; className?: string }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
   const words = text === undefined ? `${Math.round(pct)}%` : text;
   const bar = (
-    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={typeof words === "string" ? words : undefined} data-size={size} data-glide={glide ? undefined : "off"} className={cx("tg-progress", words === null && className)}>
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={typeof words === "string" ? words : undefined} data-size={size} data-glide={glide ? undefined : "off"} className={cx("tg-progress", words === null && status == null && className)}>
       <span style={{ width: `${pct}%`, ...(tone && ({ "--tg-progress": `var(--tangi-${tone})` } as CSSProperties)) }} />
     </div>
   );
-  return words === null ? (
-    bar
-  ) : (
-    <div className={cx("tg-progress-row", className)}>
-      {bar}
-      <span className="tg-progress-row__text">{words}</span>
+  const row =
+    words === null ? (
+      bar
+    ) : (
+      <div className={cx("tg-progress-row", status == null && className)}>
+        {bar}
+        <span className="tg-progress-row__text">{words}</span>
+      </div>
+    );
+  if (status == null) return row;
+  return (
+    <div className={cx("tg-progress-stack", className)}>
+      {row}
+      <p className="tg-progress-stack__text">{status}</p>
     </div>
   );
 }

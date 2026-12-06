@@ -1,0 +1,11 @@
+{
+  "id": "progress-line-gap",
+  "app": "dada",
+  "name": "Progress bar and its line: 12 px",
+  "what": "Decided Dec 5 (Sepideh, picked from Today, +2, +4, +6, +8): while something is being made, the line under a thin progress bar (\"Sentence 1 of 2 · About 10 seconds left\") sits about 12 px from the bar to the letters, and the bar and line are centred together on the Play button beside them. When the result comes in, the line glides down to its place (300 ms). Today this is Speak's player; the package's Progress with text could use the same gap.",
+  "source": "src/app/screens/Speak.tsx:539",
+  "whenToUse": "A thin Progress bar with one line of status under it.",
+  "similar": "Progress",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): Progress status, about 12 px from the bar to the letters."
+}
