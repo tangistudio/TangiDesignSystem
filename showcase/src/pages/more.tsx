@@ -31,7 +31,6 @@ import {
   Segmented,
   SettingsGroup,
   SettingsRow,
-  Skeleton,
   Slider,
   Spinner,
   WaveDots,
@@ -222,11 +221,9 @@ export function Loading() {
   return (
     <Page title="Loading">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Spinner" use="Short waits, with words.">
+        <Example title="Spinner" use="Short waits, with words. A button whose action is running is busy.">
           <div className="flex flex-wrap items-center gap-4">
-            <Button disabled>
-              <Spinner size={16} /> Saving…
-            </Button>
+            <Button busy>Saving…</Button>
             <span className="text-ink-dull inline-flex items-center gap-2 text-sm">
               <Spinner size={14} /> Starting the voice engine…
             </span>
@@ -249,19 +246,6 @@ export function Loading() {
             <span className="inline-flex items-center gap-2">
               <Dot tone="green" busy /> Speaking
             </span>
-          </div>
-        </Example>
-        <Example title="Skeleton" use="Content that is about to appear." note="Match the real layout's sizes.">
-          <div className="flex flex-col gap-4">
-            {[0, 1].map((i) => (
-              <div key={i} className="flex items-center gap-3">
-                <Skeleton width={40} height={40} round />
-                <div className="flex flex-1 flex-col gap-2">
-                  <Skeleton width="55%" />
-                  <Skeleton width="80%" height={12} />
-                </div>
-              </div>
-            ))}
           </div>
         </Example>
       </div>

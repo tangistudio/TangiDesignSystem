@@ -35,8 +35,6 @@ export const COMPONENTS: Record<string, Finding> = {
   ListRow: { tag: "unused", note: "Not used by any app yet." },
   Board: { tag: "unused", note: "Not used by any app yet." },
   GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
-  Spinner: { tag: "unused", note: "Not used by any app yet." },
-  Skeleton: { tag: "unused", note: "Not used by any app yet." },
   ScriptBox: { tag: "unused", note: "Speak's script box is Voice's main box, but Voice draws it itself (PauseEditor.tsx, which also holds the pause pills), not with this one. Voice should switch to it." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
@@ -61,7 +59,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
   chips: ["Chip", "Count"],
   tables: ["Table", "LogList", "FilterBar", "LevelTag"],
   board: ["Board"],
-  loading: ["Spinner", "Skeleton"],
   workbench: ["Toolbar", "Tree", "Split", "StatusBar", "Table", "LogList", "FilterBar", "CodeBlock"],
   toolbars: ["Toolbar", "StatusBar"],
   tree: ["Tree"],
@@ -74,7 +71,6 @@ export const PAGE_ITEMS: Record<string, string[]> = {
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
   menus: [["Menu corners", { tag: "off", note: "The menu box has its own 20 px corners; every other surface uses a radius token (lg 16, xl 22)." }]],
   tree: [["Row corners", { tag: "off", note: "Tree rows have 10 px corners; list and menu rows use other sizes. Rows should share one." }]],
-  loading: [["Skeleton corners", { tag: "off", note: "8 px, not a token." }]],
 };
 
 /** Whole pages that are leftovers or explorations. */

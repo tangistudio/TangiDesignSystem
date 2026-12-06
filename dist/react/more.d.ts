@@ -65,7 +65,8 @@ export declare function Spinner({ size, label, className }: {
     label?: string;
     className?: string;
 }): import("react").JSX.Element;
-/** A placeholder shape while something loads: a soft block that gently breathes. Match the real layout's sizes. */
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+ *  A placeholder shape while something loads: a soft block that gently breathes. Match the real layout's sizes. */
 export declare function Skeleton({ width, height, round, className, style }: {
     width?: number | string;
     height?: number | string;

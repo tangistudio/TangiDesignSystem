@@ -65,7 +65,8 @@ export const GrowTextarea = forwardRef(function GrowTextarea({ minRows = 2, maxR
 export function Spinner({ size = 18, label, className }) {
     return _jsx("span", { role: label ? "status" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, className: cx("tg-spinner", className), style: { width: size, height: size } });
 }
-/** A placeholder shape while something loads: a soft block that gently breathes. Match the real layout's sizes. */
+/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+ *  A placeholder shape while something loads: a soft block that gently breathes. Match the real layout's sizes. */
 export function Skeleton({ width = "100%", height = 14, round, className, style }) {
     return _jsx("span", { "aria-hidden": "true", className: cx("tg-skeleton", className), style: { width, height, borderRadius: round ? "50%" : undefined, ...style } });
 }
