@@ -879,27 +879,6 @@ export function Tooltips() {
   );
 }
 
-export function Navigation() {
-  return (
-    <Page title="Sidebar & rail">
-      <Example>
-        <nav className="bg-sidebar border-sidebar-line w-60 rounded-3xl border p-3">
-          <p className="tg-label px-3 pb-2">Tangi Voice</p>
-          <a className="tg-nav-item" aria-current="page">
-            <Microphone /> Speak
-          </a>
-          <a className="tg-nav-item">
-            <Sparkle /> Voices
-          </a>
-          <a className="tg-nav-item">
-            <Laptop /> History
-          </a>
-        </nav>
-      </Example>
-    </Page>
-  );
-}
-
 export function CopyFieldExample() {
   return (
     <Example title="Copy field" note="Shows a value with a copy button." use="A path, a link or a key people paste somewhere else.">

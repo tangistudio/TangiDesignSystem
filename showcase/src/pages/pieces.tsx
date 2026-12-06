@@ -12,6 +12,8 @@ import {
   Copy,
   ArrowRight,
   Button,
+  PageHeader,
+  Plus,
   Chip,
   ColonMenu,
   Count,
@@ -40,8 +42,6 @@ import {
   Sun,
   PausePill,
   Picker,
-  Rail,
-  RailButton,
   ScriptBox,
   SpeakWave,
   StartPill,
@@ -55,7 +55,6 @@ import {
   RECORD_TIPS,
   type ColonItem,
   type LayoutKind,
-  type RailLook,
 } from "@tangi/design/react";
 import { Icon, FavouriteIcon, TextFontIcon, TranslateIcon, SmileIcon, HourglassIcon, FileEditIcon, BubbleChatIcon, VolumeLowIcon, Door01Icon, Route01Icon, Timer02Icon } from "@tangi/design/icons";
 import { BothThemes, Example, Page, Section } from "../ui";
@@ -231,81 +230,6 @@ const PLACES = [
   { id: "projects", label: "Projects", icon: Folder },
   { id: "clips", label: "Your clips", icon: FileAudio },
 ];
-const LOOKS: [RailLook, string][] = [
-  ["peach", "Peach pill"],
-  ["ink", "Ink pill"],
-  ["grey", "Soft grey"],
-  ["outline", "Outline"],
-  ["line", "Line"],
-  ["dot", "Dot"],
-  ["bold", "Bold only"],
-];
-
-function DemoRail({ look, place, setPlace, tall = true }: { look: RailLook; place: string; setPlace: (p: string) => void; tall?: boolean }) {
-  return (
-    <Rail
-      items={PLACES}
-      value={place}
-      onChange={setPlace}
-      look={look}
-      logo={<img src="/illustrations/flat/tangerine.svg" alt="" width={40} height={40} />}
-      footer={
-        <RailButton label="Settings" current={place === "settings"} onClick={() => setPlace("settings")}>
-          <Gear size={22} />
-        </RailButton>
-      }
-      style={{ minHeight: tall ? 440 : undefined }}
-    />
-  );
-}
-
-export function RailPage() {
-  const [place, setPlace] = useState("speak");
-  const [look, setLook] = useState<RailLook>("peach");
-  return (
-    <Page title="Icon rail">
-      <Example
-        title="Rail next to the sidebar"
-        note="The rail fits four or five places. The sidebar fits more, with longer names."
-        use="An app with four or five main places."
-      >
-        <div className="flex flex-wrap items-start gap-10">
-          <div className="bg-app rounded-2xl">
-            <DemoRail look={look} place={place} setPlace={setPlace} />
-          </div>
-          <nav aria-label="Sidebar" className="flex w-56 flex-col gap-1">
-            {[...PLACES, { id: "settings", label: "Settings", icon: Gear }].map(({ id, label, icon: I }) => (
-              <a key={id} className="tg-nav-item" aria-current={place === id ? "page" : undefined} onClick={() => setPlace(id)}>
-                <I />
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex flex-col gap-2">
-            <div className="tg-label">Look</div>
-            {LOOKS.map(([id, name]) => (
-              <label key={id} className="flex cursor-pointer items-center gap-2 text-sm">
-                <input type="radio" name="rail-look" checked={look === id} onChange={() => setLook(id)} />
-                {name}
-              </label>
-            ))}
-          </div>
-        </div>
-      </Example>
-      <Section title="Every look">
-        <div className="flex flex-wrap gap-4">
-          {LOOKS.map(([id, name]) => (
-            <div key={id} className="border-app-line flex flex-col items-center rounded-2xl border pb-3">
-              <DemoRail look={id} place={place} setPlace={setPlace} tall={false} />
-              <span className="text-ink-dull text-xs">{name}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-    </Page>
-  );
-}
-
 // ---------- App frame ----------
 
 const FRAME_LAYOUTS: { value: LayoutKind; label: string }[] = [
@@ -317,15 +241,19 @@ const FRAME_LAYOUTS: { value: LayoutKind; label: string }[] = [
 const FRAME_PLACES = PLACES.map((p, i) => ({ ...p, keys: `mod+${i + 1}`, badge: p.id === "clips" ? 12 : undefined }));
 const FRAME_SETTINGS = { id: "settings", label: "Settings", icon: Gear, keys: "mod+," };
 
+/** Navigation (decided Dec 6): the page header, then the app frame in its four layouts. Nothing else. */
 export function AppFramePage() {
   const [layout, setLayout] = useState<LayoutKind>("side");
   const [place, setPlace] = useState("speak");
   const name = [...FRAME_PLACES, FRAME_SETTINGS].find((p) => p.id === place)?.label;
   return (
-    <Page title="App frame">
+    <Page title="Navigation">
+      <Example title="Page header" use="The top of a page: its title, one line under it and its main action.">
+        <PageHeader title="Voices" description="Your voices and a few to start with." actions={<Button variant="primary"><Plus /> New voice</Button>} />
+      </Example>
       <Example
-        title="AppFrame"
-        note="The layouts people pick in Settings → Look. The pill slides to the place you pick; the dock tucks to a small tab while you read."
+        title="Side, top, dock and floatie"
+        note="People pick one in Settings → Look. The pill slides to the place you pick; the dock tucks to a small tab while you read."
         use="Every Tangi app's main window."
       >
         <div className="mb-4">

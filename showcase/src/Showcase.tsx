@@ -34,7 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Navigation, PageHeaderExample, Pickers, ProgressPage, Tooltips } from "./pages/components";
+import { BoardPage, Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { Mascot } from "./pages/mascot";
@@ -61,7 +61,7 @@ import { shown } from "./hidden";
 const APP_NAMES = ((n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0] ?? ""))(
   APPS.filter((a) => shown(a.name)).map((a) => a.name.replace(/^Tangi /, "").replace(/ \(.*\)$/, "")),
 );
-import { AppFramePage, PickTilesPage, PillsPage, RailPage, RichMenusPage, ScriptBoxExample, TangiCardExample, WalkthroughPage } from "./pages/pieces";
+import { AppFramePage, PickTilesPage, PillsPage, RichMenusPage, ScriptBoxExample, TangiCardExample, WalkthroughPage } from "./pages/pieces";
 import { ShortcutsPage, ToastsAcrossApps } from "./pages/catalog";
 import dsIcon from "../../assets/app-icons/tangi-design-system.png";
 
@@ -212,9 +212,9 @@ const AREAS: Area[] = [
     id: "navigation",
     section: "Components",
     label: "Navigation",
-    blurb: "The sidebar, the icon rail, the app frame and the page header.",
+    blurb: "The page header and the app frame: side, top, dock and floatie.",
     icon: Compass01Icon,
-    pages: [{ id: "navigation", label: "Sidebar & rail", page: both(Navigation, RailPage, AppFramePage, more(PageHeaderExample)) }],
+    pages: [{ id: "navigation", label: "Navigation", page: AppFramePage }],
   },
   {
     id: "content",
