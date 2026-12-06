@@ -475,7 +475,7 @@ const MODELS = {
 const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
 
 /** The flags Tangi Voice uses (Tangi Flags, the country with the most speakers), at the menu's 18 px with the pale outline. */
-const COUNTRY: Record<string, string> = { en: "US", zh: "CN", ja: "JP", es: "MX", fr: "FR", de: "DE", fa: "IR", ru: "RU" };
+const COUNTRY: Record<string, string> = { en: "US", zh: "CN", ja: "JP", es: "MX", fr: "FR", de: "DE", fa: "IR", ru: "RU", hi: "IN", ar: "EG", it: "IT" };
 export const FLAGS: Record<string, ReactNode> = Object.fromEntries(Object.entries(COUNTRY).map(([id, c]) => [id, <Flag key={id} code={c} width={18} corner={(4 * 48) / 18} outline="pale" />]));
 const ALL_LANGUAGES = [
   ...LANGUAGES,

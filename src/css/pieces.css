@@ -1500,8 +1500,14 @@
     height: 18px;
     font-size: 14px;
   }
+  /* A flag sits on its name's line, centred with it, whether the row has a second line or not (decided Dec 5). */
   .tg-menu__item--flag.tg-menu__item--lines .tg-menu__media {
+    align-self: center;
     margin-top: 0;
+  }
+  /* Every language name has one weight: a name with no second line (English) is as bold as the others. */
+  .tg-menu__item--flag .tg-menu__label {
+    font-weight: 500;
   }
   .tg-menu__native {
     display: block;

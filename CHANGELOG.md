@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Language menu rows** (decided Dec 5): the flag sits centred on the name's line in every row (it sat 3 px high on rows with a second line), and a name with no second line ("English") has the same weight as the others. No code change for apps. **Check (Voice):** your language menu follows; keep showing the person's own country's flag when the language is spoken there.
+
 - **Recommended model and folded Other models** (decided Dec 5): a `ModelGroup` in `QualityPicker` / `QualityMenu` can be `foldable` (with `open` / `onOpenChange` to keep its state), drawn like the Picker's AI voices: a title row with a count that opens in place, open when it holds the picked model. Put the recommended model in a "Recommended" group first, the rest in a foldable "Other models". Showcase: Menus → Two lines, three lines and a second level. **Migration (Voice):** add `foldable: true` to your "Other models" group.
 
 - Showcase: light or dark follows your computer by default and changes with it; the theme button opens System / Light / Dark. (Apps can do the same: `useTheme("system")`.) No change for apps.
