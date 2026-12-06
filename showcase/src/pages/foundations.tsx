@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { tokens } from "@tangi/design/tokens";
-import { Button, Panel, Table } from "@tangi/design/react";
-import { Example, Page, Section, usedBy } from "../ui";
+import { Button, Table } from "@tangi/design/react";
+import { Example, Page, Section, TokenCard, useWhereUsed } from "../ui";
 import { RightToLeft } from "./catalog";
 
 
@@ -46,31 +46,42 @@ const LANGUAGES: { name: string; sample: string; font: string; how: string; lang
   { name: "Everything else", sample: "你好 · こんにちは · Привет", font: "sans", how: "The system font covers it. Add a font here when one reads badly.", lang: "und" },
 ];
 
+/** One size in the scale. Like every token, it opens where it's used. */
+function ScaleRow({ r }: { r: (typeof SCALE)[number] }) {
+  const w = useWhereUsed(`text-${r.n}`);
+  return (
+    <>
+      <div className={`grid grid-cols-[150px_1fr_220px] items-baseline gap-4 px-4 py-3${w.places ? " ds-card--open" : ""}`} {...w.openProps}>
+        <code className="text-ink-faint whitespace-nowrap text-xs">
+          text-{r.n} · {Math.round(parseFloat(tokens.text[r.n as keyof typeof tokens.text]) * 16)} / {r.weight}
+        </code>
+        <div
+          className="min-w-0 truncate"
+          style={{
+            fontSize: `var(--tangi-text-${r.n})`,
+            fontWeight: r.weight,
+            letterSpacing: r.caps ? "0.08em" : r.weight === 700 && parseFloat(tokens.text[r.n as keyof typeof tokens.text]) >= 1.5 ? "-0.02em" : undefined,
+            textTransform: r.caps ? "uppercase" : undefined,
+            color: r.caps ? "var(--tangi-ink-faint)" : r.n === "lg" || r.n === "xs" ? "var(--tangi-ink-dull)" : undefined,
+          }}
+        >
+          {r.sample}
+        </div>
+        <div className="text-ink-dull text-xs">{r.where}</div>
+      </div>
+      {w.dialog}
+    </>
+  );
+}
+
 export function Type() {
   const fonts = tokens.font as Record<string, string>;
   return (
     <Page title="Type">
       <Section title="Scale" intro="Every size, at the weight it's used.">
-        <div className="border-app-line divide-app-line divide-y rounded-2xl border">
+        <div className="border-app-line divide-app-line divide-y overflow-hidden rounded-2xl border">
           {SCALE.map((r) => (
-            <div key={r.n + r.weight} className="grid grid-cols-[150px_1fr_220px] items-baseline gap-4 px-4 py-3">
-              <code className="text-ink-faint whitespace-nowrap text-xs">
-                text-{r.n} · {Math.round(parseFloat(tokens.text[r.n as keyof typeof tokens.text]) * 16)} / {r.weight}
-              </code>
-              <div
-                className="min-w-0 truncate"
-                style={{
-                  fontSize: `var(--tangi-text-${r.n})`,
-                  fontWeight: r.weight,
-                  letterSpacing: r.caps ? "0.08em" : r.weight === 700 && parseFloat(tokens.text[r.n as keyof typeof tokens.text]) >= 1.5 ? "-0.02em" : undefined,
-                  textTransform: r.caps ? "uppercase" : undefined,
-                  color: r.caps ? "var(--tangi-ink-faint)" : r.n === "lg" || r.n === "xs" ? "var(--tangi-ink-dull)" : undefined,
-                }}
-              >
-                {r.sample}
-              </div>
-              <div className="text-ink-dull text-xs">{r.where}</div>
-            </div>
+            <ScaleRow key={r.n + r.weight} r={r} />
           ))}
         </div>
       </Section>
@@ -115,46 +126,43 @@ export function Type() {
   );
 }
 
+const ELEVATION: { name: string; token?: string; use: string }[] = [
+  { name: "Flat", use: "Cards: just their fill. Tooltips and controls keep their line. No shadow." },
+  { name: "Pops up", token: "shadow-float", use: "Opens and closes: menus, pickers, popovers, dialogs, toasts." },
+  { name: "Stays put", token: "shadow-bar", use: "Stays on top while the page scrolls: the dock, the clip bar. A little more lift." },
+];
+
 export function Shape() {
   const radiusUse = tokens.radiusMeta as Record<string, string>;
   return (
     <Page title="Shape">
-      <Section title="Radii" intro="Each radius has a job. The components that use it are listed under it.">
+      <Section title="Radii" intro="Each radius has a job. Click one to see where it's used.">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Object.entries(tokens.radius).filter(([n]) => n !== "2xl").map(([n, v]) => (
-            <div key={n} className="ds-card">
-              <div className="ds-card__stage p-4">
-                <div className="bg-accent/15 border-accent/40 h-16 w-full border" style={{ borderRadius: v }} />
-              </div>
-              <div className="ds-card__body text-sm font-medium">
-                {n} <span className="text-ink-faint font-mono text-xs">· {v}</span>
-              </div>
-              {radiusUse[n] && <p className="text-ink-dull text-xs">{radiusUse[n]}</p>}
-              <p className="text-ink-faint mt-1 text-tiny">{usedBy[`radius-${n}`]?.join(", ") || "Not used by components yet"}</p>
-            </div>
+            <TokenCard
+              key={n}
+              token={`radius-${n}`}
+              name={n}
+              value={v}
+              use={radiusUse[n]}
+              stage={<div className="bg-accent/15 border-accent/40 h-16 w-full border" style={{ borderRadius: v }} />}
+            />
           ))}
         </div>
       </Section>
       <Section title="Elevation" intro="Three levels. Nothing else gets a shadow.">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="bg-app-box rounded-card p-5 text-sm">
-            Flat
-            <br />
-            <span className="text-ink-faint text-xs">Cards: just their fill. Tooltips and controls keep their line. No shadow.</span>
-            <code className="text-ink-faint mt-2 block text-tiny">no shadow</code>
-          </div>
-          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-float)" }}>
-            Pops up
-            <br />
-            <span className="text-ink-faint text-xs">Opens and closes: menus, pickers, popovers, dialogs, toasts, a card being dragged.</span>
-            <code className="text-ink-faint mt-2 block text-tiny">shadow-float</code>
-          </div>
-          <div className="bg-app-box rounded-card p-5 text-sm" style={{ boxShadow: "var(--tangi-shadow-bar)" }}>
-            Stays put
-            <br />
-            <span className="text-ink-faint text-xs">Stays on top while the page scrolls: the dock, the clip bar. A little more lift.</span>
-            <code className="text-ink-faint mt-2 block text-tiny">shadow-bar</code>
-          </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {ELEVATION.map((e) => (
+            <TokenCard
+              key={e.name}
+              token={e.token}
+              name={e.name}
+              value={e.token ?? "no shadow"}
+              use={e.use}
+              stageClass="p-6"
+              stage={<div className="bg-app-box rounded-card h-14 w-full" style={{ boxShadow: e.token ? `var(--tangi-${e.token})` : undefined }} />}
+            />
+          ))}
         </div>
       </Section>
     </Page>
@@ -170,11 +178,7 @@ export function Motion() {
       <Section title="Tokens">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(tokens.motion).filter(([n]) => n !== "ease-out").map(([n, v]) => (
-            <div key={n} className="ds-card text-sm">
-              <div className="font-medium">motion-{n}</div>
-              <code className="text-ink-dull text-tiny">{v}</code>
-              {notes[n] && <p className="text-ink-dull mt-1 text-xs">{notes[n]}</p>}
-            </div>
+            <TokenCard key={n} token={`motion-${n}`} value={v} use={notes[n]} />
           ))}
         </div>
       </Section>

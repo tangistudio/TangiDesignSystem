@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **"Where it's used" is right again, and the same on every page** (decided Dec 6). Every token card (colours, radii, shadows, motion and the type scale's rows) opens the same "Where … is used" window; the Shape page no longer lists raw `tg-` class names. The pages behind it were checked by visiting every showcase page, every live class has one home page, and the previews are drawn with today's components (no Skeleton, List or Dense rows; a working Big choices tile; a real Table). The audit lists any live class no page shows, so this can't drift quietly again. Descriptions that didn't match the CSS were fixed: `app-dark-box` is grey chips and counts (slider and progress tracks are a pale accent), `app-divider` is the edge of an empty checkbox or option tick, a pressed button is `app-selected`, and `accent-faint`, `accent-deep`, `app-active`, `motion-loop` and `motion-tuck` say nothing uses them yet. No code change for apps; if a project uses `app-dark-box` as a hover, use `app-hover`.
+
 - **Every text size is a token** (decided Dec 6): the folder's "+2" (`text-tiny`, 11 px), menu emoji (`text-base`, 16 px) and flag rows (`text-md`, 14 px) were already those sizes; the small pause pill on a clip's wave is `text-tiny` (11 px, was 12) and "Said your way" is `text-xs` (13 px, was 12, like badges). No code change for apps.
 
 - **Every time is a motion token** (decided Dec 6): the drop cover fades in on `motion-base` (150 ms, was 200) and out on `motion-exit` (200 ms, same as before), with the theme's ease. No code change for apps.

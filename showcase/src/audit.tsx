@@ -1,6 +1,7 @@
 /** The audit badges: what Tangi Voice doesn't use, what's duplicated and what's left over.
  *  Showcase only. Turned on and off from the header. Update this list as decisions are made. */
 import { useEffect, useState } from "react";
+import { UNSHOWN } from "./usedIn";
 
 export type Tag = "unused" | "dupe" | "stale" | "off";
 /** `see`: where the other one is ("#/area/page"), shown as a link. */
@@ -42,7 +43,11 @@ export const COMPONENTS: Record<string, Finding> = {
 };
 
 /** Colour tokens, by name. */
-export const TOKENS: Record<string, Finding> = {};
+export const TOKENS: Record<string, Finding> = {
+  "accent-faint": { tag: "unused", note: "Nothing uses it: not the package, not any app (checked Dec 6)." },
+  "accent-deep": { tag: "unused", note: "Nothing uses it: not the package, not any app (checked Dec 6)." },
+  "app-active": { tag: "unused", note: "Nothing uses it: a pressed button uses app-selected (checked Dec 6)." },
+};
 
 /** Which pieces each showcase page shows, by page id. */
 export const PAGE_ITEMS: Record<string, string[]> = {
@@ -61,6 +66,8 @@ export const PAGE_ITEMS: Record<string, string[]> = {
 
 /** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
+  // Worked out from the stylesheets, so it stays true: a live class no page shows can't be found from "Where it's used".
+  ...(UNSHOWN.length ? { interface: [["Pieces no page shows", { tag: "off", note: `No example shows them, so "Where it's used" can't point to them: ${UNSHOWN.map((c) => `tg-${c}`).join(", ")}.` }] as [string, Finding]] } : {}),
   menus: [
     ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
     ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside; pickers have 8 px. So a menu's words start 46 px from its edge, a picker's 48 px. (Corners now match: 24 px.)" }],

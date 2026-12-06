@@ -1,39 +1,55 @@
 import type { ReactNode } from "react";
 import {
+  Avatar,
+  BusyRing,
   Button,
   Card,
   Chip,
   CodeBlock,
   Count,
   Dialog,
-  LevelTag,
-  List,
-  ListRow,
+  FlagLine,
+  Gear,
+  House,
+  Keys,
   Laptop,
+  LevelTag,
   Microphone,
+  PausePill,
   Progress,
+  Rail,
+  SearchField,
   Segmented,
-  Skeleton,
   Sparkle,
+  Spinner,
+  Split,
   StatusBar,
   StatusItem,
   Switch,
+  Table,
+  Tangi,
   ThemeTile,
   ThemeTiles,
+  TipDoodle,
   Toast,
   Tree,
+  UsersThree,
+  WaveDots,
+  voiceCover,
 } from "@tangi/design/react";
-import pear from "../../assets/avatars/pear.svg?url";
+import componentsCss from "../../src/css/components.css?raw";
+import piecesCss from "../../src/css/pieces.css?raw";
 
 const noop = () => {};
 
-/** Showcase pages, the tg-* classes they show (in sidebar order) and a tiny preview of each. */
-export const USED_IN: { href: string; label: string; kind: string; classes: string[]; preview: ReactNode }[] = [
+/** Showcase pages, the tg-* classes each one shows (its own pieces only, checked by visiting every page) and a tiny
+ *  preview drawn with the same components. A class lives on one page: the one that explains it. */
+export const USED_IN: { href: string; label: string; area: string; classes: string[]; preview: ReactNode }[] = [
   {
     href: "#/foundations/type",
     label: "Type",
-    kind: "Foundations",
-    classes: ["page-title", "page-subtitle", "section-title", "display"],
+    area: "Type, shape & motion",
+    classes: ["page-title", "page-subtitle", "section-title", "ltr"],
     preview: (
       <div>
         <div className="tg-page-title">Voices</div>
@@ -41,37 +57,56 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
       </div>
     ),
   },
+  { href: "#/foundations/shortcuts", label: "Shortcuts", area: "Type, shape & motion", classes: ["keys"], preview: <Keys combo="mod+shift+k" /> },
+  {
+    href: "#/icons/icons",
+    label: "Icons",
+    area: "Icons",
+    classes: ["icon-auto", "icon-fill", "icon-knock"],
+    preview: (
+      <div className="text-ink flex items-center gap-4">
+        <Microphone size={22} />
+        <Sparkle size={22} />
+        <Gear size={22} />
+      </div>
+    ),
+  },
   {
     href: "#/buttons/buttons",
     label: "Buttons",
-    kind: "Buttons",
-    classes: ["button"],
+    area: "Buttons",
+    classes: ["button", "button-group"],
     preview: (
       <div className="flex gap-2">
-        <Button variant="primary">Make clip</Button>
         <Button>Go back</Button>
+        <Button variant="primary">Make clip</Button>
       </div>
     ),
   },
   {
     href: "#/buttons/tiles",
     label: "Big choices",
-    kind: "Buttons",
-    classes: ["tile"],
-    preview: <ThemeTiles className="w-40"><ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected /></ThemeTiles>,
+    area: "Buttons",
+    classes: ["theme-tile", "pick-tile", "pick-tiles", "layout-tile", "start-pill", "start-pills"],
+    preview: (
+      <ThemeTiles className="w-64">
+        <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected />
+        <ThemeTile name="Ocean" colors={{ strong: "#5b8def" }} />
+      </ThemeTiles>
+    ),
   },
   {
     href: "#/inputs/inputs",
     label: "Text fields",
-    kind: "Inputs",
-    classes: ["input", "field", "search", "copy-field", "slider"],
-    preview: <input className="tg-input w-52" defaultValue="Morning notes" readOnly />,
+    area: "Inputs",
+    classes: ["input", "field", "fit", "grow", "copy-field", "script-box", "search", "on-box"],
+    preview: <input className="tg-input w-56" defaultValue="Morning notes" readOnly />,
   },
   {
     href: "#/inputs/pickers",
     label: "Choices",
-    kind: "Inputs",
-    classes: ["checkbox", "radio", "switch", "segmented", "select", "picker", "picked", "option", "option-check", "tabs"],
+    area: "Inputs",
+    classes: ["checkbox", "switch", "segmented", "picker", "picked", "option", "option-check", "tabs", "slider", "labelled"],
     preview: (
       <div className="flex items-center gap-3">
         <Segmented label="Mode" value="light" onChange={noop} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
@@ -80,25 +115,10 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
     ),
   },
   {
-    href: "#/content/lists",
-    label: "Settings rows",
-    kind: "Content",
-    classes: ["settings"],
-    preview: (
-      <div className="bg-app-box flex w-56 items-center gap-3 rounded-2xl px-4 py-3">
-        <div className="flex-1">
-          <div className="text-sm font-medium">Ready sound</div>
-          <div className="text-ink-dull text-xs">A little chime.</div>
-        </div>
-        <Switch defaultChecked readOnly />
-      </div>
-    ),
-  },
-  {
     href: "#/menus/menus",
-    label: "Menus",
-    kind: "Menus",
-    classes: ["menu", "popover"],
+    label: "Menus & popovers",
+    area: "Menus",
+    classes: ["menu", "popover", "popover-footer", "language", "quality", "personal-use"],
     preview: (
       <div className="tg-popover tg-menu w-44">
         <div className="tg-menu__item">
@@ -112,12 +132,12 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
       </div>
     ),
   },
-  { href: "#/messages/toasts", label: "Toasts", kind: "Messages", classes: ["toast", "toast-gallery"], preview: <Toast kind="success">Saved</Toast> },
+  { href: "#/messages/toasts", label: "Toasts", area: "Messages", classes: ["toast", "toaster", "messages", "toast-gallery"], preview: <Toast kind="success">Saved</Toast> },
   {
     href: "#/messages/dialogs",
     label: "Dialogs",
-    kind: "Messages",
-    classes: ["dialog", "confirm"],
+    area: "Messages",
+    classes: ["dialog", "confirm", "backdrop", "drop"],
     preview: (
       <div className="tg-dialog w-56" style={{ padding: 16, boxShadow: "none" }}>
         <div className="font-semibold">Delete this clip?</div>
@@ -125,28 +145,42 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
       </div>
     ),
   },
-  { href: "#/messages/tooltip", label: "Tooltips", kind: "Messages", classes: ["tip", "keys"], preview: <span className="tg-tip">Copy</span> },
+  { href: "#/messages/tooltip", label: "Tooltips", area: "Messages", classes: ["tip"], preview: <span className="tg-tip">Copy</span> },
+  {
+    href: "#/messages/walkthrough",
+    label: "Walkthrough",
+    area: "Messages",
+    classes: ["tips", "first-run", "splash", "welcome", "sketch", "sketch-button", "sketch-card", "sketch-chip", "sketch-line", "sketch-page"],
+    preview: (
+      <div className="flex items-center gap-3">
+        <TipDoodle name="friend" size={56} />
+        <div className="text-sm font-semibold">Before you start</div>
+      </div>
+    ),
+  },
   {
     href: "#/navigation/navigation",
-    label: "Sidebar",
-    kind: "Navigation",
-    classes: ["nav-item", "frame", "page-panel"],
+    label: "Navigation",
+    area: "Navigation",
+    classes: ["app-frame", "page-panel", "rail", "slide-pill"],
     preview: (
-      <nav className="w-44">
-        <a className="tg-nav-item" aria-current="page">
-          <Microphone /> Speak
-        </a>
-        <a className="tg-nav-item">
-          <Sparkle /> Voices
-        </a>
-      </nav>
+      <Rail
+        value="speak"
+        onChange={noop}
+        items={[
+          { id: "speak", label: "Speak", icon: Microphone },
+          { id: "voices", label: "Voices", icon: UsersThree },
+          { id: "home", label: "Home", icon: House },
+        ]}
+        style={{ flexDirection: "row", width: "auto" }}
+      />
     ),
   },
   {
     href: "#/content/cards",
     label: "Cards",
-    kind: "Content",
-    classes: ["card", "panel", "on-box", "on-page"],
+    area: "Content",
+    classes: ["card", "folder", "folder-hover", "project-folder", "story", "empty"],
     preview: (
       <Card className="w-52" style={{ padding: 16 }}>
         <div className="font-medium">Morning notes</div>
@@ -157,33 +191,57 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
   {
     href: "#/content/lists",
     label: "Lists",
-    kind: "Content",
-    classes: ["row"],
+    area: "Content",
+    classes: ["settings", "avatar", "avatar-wrap", "avatar-play", "avatar-play-wrap", "flag-line", "script-line", "script-lines"],
     preview: (
-      <List className="w-56">
-        <ListRow meta="2 min ago">Morning notes</ListRow>
-        <ListRow meta="Yesterday">Intro</ListRow>
-      </List>
+      <div className="bg-app-box flex w-60 items-center gap-3 rounded-3xl p-3">
+        <Avatar src={voiceCover("serena", 4)} kind="cover" size={40} />
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-base font-semibold">Serena</div>
+          <div className="text-ink-dull flex min-w-0 items-center gap-1.5 text-sm">
+            <span className="shrink-0">Warm ·</span>
+            <FlagLine>Female</FlagLine>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    href: "#/content/tables",
+    label: "Tables",
+    area: "Content",
+    classes: ["table", "table-wrap"],
+    preview: (
+      <Table
+        className="w-60"
+        label="Clips"
+        rowKey={(r) => r.name}
+        columns={[
+          { key: "name", label: "Name", render: (r: { name: string; length: string }) => r.name },
+          { key: "length", label: "Length", render: (r: { name: string; length: string }) => r.length },
+        ]}
+        rows={[{ name: "Welcome", length: "0:12" }]}
+      />
     ),
   },
   {
     href: "#/content/chips",
-    label: "Chips",
-    kind: "Content",
-    classes: ["chip", "count", "dot", "level"],
+    label: "Chips & pills",
+    area: "Content",
+    classes: ["chip", "count", "pause-pill", "feeling-pill", "said-pill"],
     preview: (
-      <div className="flex gap-2">
-        <Chip variant="accent">Today</Chip>
-        <Chip tone="green">Done</Chip>
+      <div className="flex items-center gap-2">
+        <Chip variant="accent">Recommended</Chip>
         <Chip>Tue</Chip>
+        <PausePill seconds={1} still />
       </div>
     ),
   },
   {
     href: "#/progress/progress",
     label: "Progress",
-    kind: "Progress",
-    classes: ["progress", "progress-row", "waveform"],
+    area: "Progress",
+    classes: ["progress", "progress-stack", "leaf-progress"],
     preview: (
       <div className="w-56">
         <Progress value={0.6} label="Downloading" />
@@ -193,32 +251,34 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
   {
     href: "#/progress/loading",
     label: "Loading",
-    kind: "Progress",
-    classes: ["skeleton"],
+    area: "Progress",
+    classes: ["spinner", "wave-dots", "busy-ring", "dot"],
     preview: (
-      <div className="flex w-48 flex-col gap-2">
-        <Skeleton width="70%" />
-        <Skeleton />
-        <Skeleton width="50%" />
+      <div className="text-ink-dull flex items-center gap-5">
+        <Spinner />
+        <BusyRing />
+        <WaveDots />
       </div>
     ),
   },
   {
     href: "#/tools/toolbars",
-    label: "Toolbars",
-    kind: "Tools",
+    label: "Toolbar & status bar",
+    area: "Tools",
     classes: ["toolbar", "statusbar"],
     preview: (
-      <StatusBar className="w-56">
-        <StatusItem tone="success">Ready</StatusItem>
-        <StatusItem icon={Laptop}>Mac</StatusItem>
-      </StatusBar>
+      <div className="bg-app-box flex h-20 w-56 flex-col justify-end overflow-hidden rounded-xl">
+        <StatusBar>
+          <StatusItem tone="success">Ready</StatusItem>
+          <StatusItem icon={Laptop}>Mac</StatusItem>
+        </StatusBar>
+      </div>
     ),
   },
   {
     href: "#/tools/tree",
     label: "Tree",
-    kind: "Tools",
+    area: "Tools",
     classes: ["tree"],
     preview: (
       <div className="w-48">
@@ -229,33 +289,22 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
   {
     href: "#/tools/splits",
     label: "Split panes",
-    kind: "Tools",
-    classes: ["split"],
+    area: "Tools",
+    classes: ["split", "resizing"],
     preview: (
-      <div className="border-app-line bg-app-box flex h-20 w-56 overflow-hidden rounded-xl border">
-        <div className="border-app-line w-1/3 border-r" />
-        <div className="flex-1" />
-      </div>
-    ),
-  },
-  {
-    href: "#/content/tables",
-    label: "Tables",
-    kind: "Content",
-    classes: ["table"],
-    preview: (
-      <div className="border-app-line bg-app-box text-ink-dull flex w-56 flex-col overflow-hidden rounded-xl border text-tiny">
-        <div className="border-app-line flex justify-between border-b px-3 py-1.5 font-semibold"><span>Name</span><span>Length</span></div>
-        <div className="flex justify-between px-3 py-1.5"><span>Welcome message</span><span>0:12</span></div>
-        <div className="flex justify-between px-3 py-1.5"><span>Podcast intro</span><span>1:04</span></div>
+      <div className="bg-app-box flex h-20 w-56 overflow-hidden rounded-xl">
+        <Split defaultSize={80} min={60} max={150} style={{ flex: 1 }}>
+          <div className="h-full" />
+          <div className="h-full" />
+        </Split>
       </div>
     ),
   },
   {
     href: "#/tools/logs",
     label: "Logs & filters",
-    kind: "Tools",
-    classes: ["log", "messages"],
+    area: "Tools",
+    classes: ["log", "level", "filter-bar", "mark", "label"],
     preview: (
       <div className="bg-app-box text-ink-dull flex w-56 flex-col gap-1.5 rounded-xl p-3 font-mono text-tiny">
         <div className="flex items-center gap-2">
@@ -267,21 +316,43 @@ export const USED_IN: { href: string; label: string; kind: string; classes: stri
       </div>
     ),
   },
-  { href: "#/tools/code", label: "Code", kind: "Tools", classes: ["code"], preview: <CodeBlock className="w-56" code={`const tangi = "hello";`} /> },
+  {
+    href: "#/tools/code",
+    label: "Code",
+    area: "Tools",
+    classes: ["code", "tk-comment", "tk-function", "tk-keyword", "tk-number", "tk-property", "tk-punct", "tk-string"],
+    preview: <CodeBlock className="w-56" code={`const tangi = "hello";`} />,
+  },
   {
     href: "#/tools/dense",
     label: "Dense",
-    kind: "Tools",
+    area: "Tools",
     classes: ["dense"],
     preview: (
-      <List className="tg-dense w-56">
-        <ListRow meta="12 KB">notes.txt</ListRow>
-        <ListRow meta="4 KB">intro.md</ListRow>
-      </List>
+      <div className="tg-dense flex items-center gap-2">
+        <Button variant="primary">Save</Button>
+        <Button size="icon" aria-label="Settings">
+          <Gear />
+        </Button>
+        <SearchField placeholder="Find…" className="w-28" />
+      </div>
     ),
   },
-  { href: "#/illustrations/illustrations", label: "Fruit friends", kind: "Visuals", classes: ["avatar"], preview: <img src={pear} width={48} height={48} className="tg-avatar tg-avatar--fruit" alt="" /> },
+  { href: "#/friends/mascot", label: "Tangi", area: "Visuals", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
 ];
+
+/** Deprecated pieces still shipped so old code keeps working. The showcase doesn't show them, so they don't count. */
+export const LEFTOVER = ["board", "skeleton", "waveform", "panel", "row", "list", "tile", "radio", "radios", "select", "bubble", "notice", "rec"];
+
+/** Every tg-* class the stylesheets draw. */
+export const CSS_CLASSES = (() => {
+  const all = new Set<string>();
+  for (const m of (componentsCss + "\n" + piecesCss).matchAll(/([^{}]+)\{[^{}]*\}/g)) for (const x of m[1].matchAll(/\.tg-([a-z0-9-]+?)(?:__|--|[^a-z0-9-]|$)/g)) all.add(x[1]);
+  return [...all].sort();
+})();
+
+/** Live classes no page shows, so "Where it's used" can't point anywhere for them. The audit lists them. */
+export const UNSHOWN = CSS_CLASSES.filter((c) => !LEFTOVER.includes(c) && !USED_IN.some((p) => p.classes.includes(c)));
 
 /** The pages whose components use any of these tg-* classes. */
 export function usedIn(classes: string[]) {
@@ -306,7 +377,7 @@ export function UsedInDialog({ name, classes, open, onClose }: { name: string; c
             </div>
             <div className="ds-tile__name">
               <span className="text-ink font-semibold">{p.label}</span>
-              <span className="text-ink-faint text-md">{p.kind}</span>
+              {p.area !== p.label && <span className="text-ink-faint text-md">{p.area}</span>}
               <span className="text-ink-faint ml-auto">→</span>
             </div>
           </a>

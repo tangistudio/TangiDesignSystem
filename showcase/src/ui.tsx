@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AuditBadge, TOKENS, useAudit } from "./audit";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
@@ -104,6 +104,48 @@ export const usedBy: Record<string, string[]> = (() => {
   return Object.fromEntries(Object.entries(map).map(([k, s]) => [k, [...s].sort()]));
 })();
 
+/** The classes that read a token, its old names' too. */
+export const usersOf = (name: string) =>
+  [...new Set([...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])])];
+
+/** Every token card works the same way: when a shown component uses the token, clicking it opens "Where … is used". */
+export function useWhereUsed(name?: string) {
+  const users = name ? usersOf(name) : [];
+  const places = usedIn(users).length;
+  const [open, setOpen] = useState(false);
+  const openProps = places
+    ? {
+        role: "button" as const,
+        tabIndex: 0,
+        "aria-label": `Where ${name} is used`,
+        onClick: () => setOpen(true),
+        onKeyDown: (e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), setOpen(true)),
+      }
+    : {};
+  const dialog = open && name ? <UsedInDialog name={name} classes={users} open onClose={() => setOpen(false)} /> : null;
+  return { places, openProps, dialog };
+}
+
+/** A token as a card: what it looks like on top, its name and value, then its job. Opens where it's used. */
+export function TokenCard({ token, name, value, use, stage, stageClass = "p-4" }: { token?: string; name?: ReactNode; value?: string; use?: ReactNode; stage?: ReactNode; stageClass?: string }) {
+  const w = useWhereUsed(token);
+  return (
+    <>
+      <div className={`ds-card${w.places ? " ds-card--open" : ""}`} {...w.openProps}>
+        {stage && <div className={`ds-card__stage ${stageClass}`}>{stage}</div>}
+        <div className="ds-card__body text-sm">
+          <div className="flex flex-wrap items-baseline gap-x-2 font-medium">
+            <span className="whitespace-nowrap">{name ?? token}</span>
+            {value && <span className="text-ink-faint whitespace-nowrap font-mono text-xs">{value}</span>}
+          </div>
+          {use && <div className="text-ink-dull mt-1 text-xs">{use}</div>}
+        </div>
+      </div>
+      {w.dialog}
+    </>
+  );
+}
+
 function useCopied() {
   const [copied, setCopied] = useState<string>();
   // `key` says which button copied, so two buttons with the same value don't both show the tick.
@@ -118,21 +160,21 @@ function useCopied() {
 /** One real place each colour is used, shown as a tiny example and named under it. */
 const EXAMPLE: Record<string, { show: string; where: string }> = {
   accent: { show: "", where: "Ticks, toggles, progress, icons and the ring on a pick." },
-  "accent-faint": { show: "", where: "An accent control on hover." },
-  "accent-deep": { show: "", where: "An accent control while pressed." },
+  "accent-faint": { show: "", where: "Not used yet: kept for an accent button's hover." },
+  "accent-deep": { show: "", where: "Not used yet: kept for an accent button while pressed." },
   ink: { show: "Settings", where: "Titles, labels and anything people read first." },
   "ink-dull": { show: "A short hint", where: "The line under a title, hints, descriptions." },
   "ink-faint": { show: "2 min ago", where: "Times, counts and small labels." },
   app: { show: "", where: "The page behind everything and the menu beside it." },
   "app-box": { show: "", where: "Cards, settings groups, menus and dialogs." },
-  "app-dark-box": { show: "", where: "Slider tracks, the progress bar's track." },
+  "app-dark-box": { show: "", where: "Grey chips and counts." },
   scrim: { show: "", where: "Dims the window behind a confirm dialog." },
   "app-hover": { show: "Rename", where: "Hover on anything you can click." },
   "app-selected": { show: "Speak", where: "The current page, the picked row or option." },
-  "app-active": { show: "Make clip", where: "While a button or row is pressed." },
+  "app-active": { show: "Make clip", where: "Not used yet: a pressed button uses app-selected." },
   "app-line": { show: "", where: "The edge of cards and inputs, lines between rows." },
   "app-line-soft": { show: "", where: "Dividers between rows, the edge of unpicked tiles." },
-  "app-divider": { show: "", where: "Stronger lines: scrollbars, slider handles." },
+  "app-divider": { show: "", where: "The edge of an empty checkbox or option tick." },
   "status-success": { show: "Saved", where: "Done: the tick in a success toast." },
   "status-warning": { show: "Getting ready", where: "Careful: a heads-up toast or notice." },
   "status-error": { show: "Couldn't save", where: "A problem and Delete buttons." },
@@ -171,10 +213,8 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   const m = meta(name);
   const light = hex(name, "light");
   const dark = hex(name, "dark");
-  const users = [...new Set([...(usedBy[name] ?? []), ...colorNames.filter((a) => meta(a)?.alias === name).flatMap((a) => usedBy[a] ?? [])])];
-  const places = usedIn(users).length;
+  const w = useWhereUsed(name);
   const [copied, copy] = useCopied();
-  const [open, setOpen] = useState(false);
   const page = kind === "Surfaces" || kind === "Text" ? "bg-app" : "bg-app-box";
   // A tint follows the theme, so it's named by its recipe ("accent 15%") rather than one hex.
   const shown = (theme: "light" | "dark", v: string) => (m?.tint ? `${m.tint.of} ${m.tint[theme]}%` : v.toUpperCase());
@@ -184,14 +224,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
   ] as const;
   return (
     <>
-      <div
-        className={`ds-card${places ? " ds-card--open" : ""}`}
-        role={places ? "button" : undefined}
-        tabIndex={places ? 0 : undefined}
-        aria-label={places ? `Where ${name} is used` : undefined}
-        onClick={() => places && setOpen(true)}
-        onKeyDown={(e) => places && (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), setOpen(true))}
-      >
+      <div className={`ds-card${w.places ? " ds-card--open" : ""}`} {...w.openProps}>
         <div className="ds-card__stage grid-cols-2">
           {halves.map(([t, label, v]) => {
             const value = v;
@@ -226,7 +259,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
           {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
         </div>
       </div>
-      {open && <UsedInDialog name={name} classes={users} open onClose={() => setOpen(false)} />}
+      {w.dialog}
     </>
   );
 }
