@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Recommended model and folded Other models** (decided Dec 5): a `ModelGroup` in `QualityPicker` / `QualityMenu` can be `foldable` (with `open` / `onOpenChange` to keep its state), drawn like the Picker's AI voices: a title row with a count that opens in place, open when it holds the picked model. Put the recommended model in a "Recommended" group first, the rest in a foldable "Other models". Showcase: Menus → Two lines, three lines and a second level. **Migration (Voice):** add `foldable: true` to your "Other models" group.
+
 - Showcase: light or dark follows your computer by default and changes with it; the theme button opens System / Light / Dark. (Apps can do the same: `useTheme("system")`.) No change for apps.
 
 - Showcase: the home title is Manrope Semibold (decided Dec 5); the weight switch in the header is gone. No change for apps.

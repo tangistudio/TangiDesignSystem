@@ -469,6 +469,7 @@ const MODELS = {
     { id: "turbo", name: "Chatterbox Turbo", by: "Resemble AI", size: "3.0 GB", about: "Laughs, sighs and more. English only." },
     { id: "omni", name: "OmniVoice", by: "k2-fsa", size: "1.6 GB", about: "Laughs and sighs. 646 languages.", personal: true },
     { id: "fish", name: "Fish Audio S2 Pro", by: "Fish Audio", size: "6.7 GB", about: "Laughs and whispers. 80+ languages.", personal: true },
+    { id: "voxcpm", name: "VoxCPM2", by: "OpenBMB", size: "5.0 GB", about: "Laughs and sighs. 30 languages." },
   ],
 };
 const feeling = (id: string) => FEELINGS.find((f) => f.id === id)!;
@@ -492,10 +493,12 @@ const PICKER_QUALITIES = [
     title: "Quick",
     hint: "Smaller models. For Macs under 16 GB.",
     models: MODELS.quick,
-    modelGroups: [{ options: MODELS.quick }, { title: "Coming soon", disabled: true, options: [{ id: "spark", name: "Spark-TTS 0.5B", by: "SparkAudio", size: "2.9 GB", about: "English and Chinese." }] }],
   },
   { id: "natural", title: "Natural", hint: "Bigger models. For 16 GB Macs and up.", cost: "3.4 GB download the first time", models: MODELS.natural },
-  { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet.", models: MODELS.feelings, modelsTitle: "Models that support feelings" },
+  { id: "feelings", title: "Feelings", hint: "For expressing emotions.", disabled: true, disabledReason: "Kokoro voices can't laugh yet.", modelGroups: [
+      { title: "Recommended", options: MODELS.feelings.slice(0, 1) },
+      { title: "Other models", foldable: true, options: MODELS.feelings.slice(1) },
+    ] },
 ];
 
 const PAUSES = [0.25, 0.5, 1, 1.5, 2];
@@ -608,10 +611,10 @@ export function RichMenusPage() {
       </Example>
       <Example
         title="Two lines, three lines and a second level"
-        use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
+        use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it: the recommended model on top, the others folded until you open them."
         note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
       >
-        <div className="min-h-[440px]">
+        <div className="min-h-[600px]">
           <QualityMenu
             options={OPEN_QUALITIES}
             value={quality}

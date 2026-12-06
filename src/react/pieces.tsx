@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button, type IconLike } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
+import { CaretDown, CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
 import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
@@ -846,15 +846,17 @@ export type QualityOption = {
   modelsTitle?: ReactNode;
 };
 export type ModelOption = { id: string; name: string; by?: string; size?: string; about?: ReactNode; personal?: boolean; disabled?: boolean };
-/** A titled part of a second level; a `disabled` group's rows are greyed and can't be picked ("Coming soon"). */
-export type ModelGroup = { title?: ReactNode; options: ModelOption[]; disabled?: boolean };
+/** A titled part of a second level ("Recommended", "Other models"); a `disabled` group's rows are greyed and can't be
+ *  picked. `foldable` starts it folded behind its title with a count, like the Picker's AI voices, unless it holds the
+ *  pick (decided Dec 5: Other models folds). Keep its state yourself with `open` + `onOpenChange`. */
+export type ModelGroup = { title?: ReactNode; options: ModelOption[]; disabled?: boolean; foldable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void };
 
 /** The same 8 px as a menu from its trigger, so the second level reads as attached to its row. */
 const FLYOUT_GAP = GAP;
 
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width: given, children }: { row: { current: HTMLElement | null }; label: string; width?: number; children: ReactNode }) {
+function Flyout({ row, label, width: given, again, children }: { row: { current: HTMLElement | null }; label: string; width?: number; again?: unknown; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<CSSProperties>({ visibility: "hidden" });
   const [side, setSide] = useState<"left" | "right">("right");
@@ -884,7 +886,7 @@ function Flyout({ row, label, width: given, children }: { row: { current: HTMLEl
     const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
     setSide(right ? "right" : "left");
     setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
-  }, [row, given]);
+  }, [row, given, again]);
   return (
     <div ref={ref} role="listbox" aria-label={label} data-side={side} className="tg-popover tg-menu tg-quality__flyout" style={{ width: given, ...pos }}>
       {children}
@@ -919,6 +921,13 @@ function QualityRow({
 }) {
   const row = useRef<HTMLButtonElement>(null);
   const picked = o.id === value && !o.disabled;
+  const [unfolded, setUnfolded] = useState<Set<number>>(new Set());
+  const groupOpen = (i: number, g: ModelGroup) => !g.foldable || (g.open ?? unfolded.has(i)) || (picked && g.options.some((m) => m.id === model));
+  const fold = (i: number, g: ModelGroup) => {
+    const next = !groupOpen(i, g);
+    g.onOpenChange?.(next);
+    setUnfolded((u) => new Set(next ? [...u, i] : [...u].filter((x) => x !== i)));
+  };
   return (
     <div className="tg-quality__row" onPointerEnter={onEnter}>
       <MenuRow
@@ -941,12 +950,22 @@ function QualityRow({
         {o.title}
       </MenuRow>
       {isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (
-        <Flyout row={row} label={typeof title === "string" ? title : `${o.title} models`} width={flyoutWidth}>
+        <Flyout row={row} label={typeof title === "string" ? title : `${o.title} models`} width={flyoutWidth} again={[...unfolded].join()}>
           {title && <MenuTitle>{title}</MenuTitle>}
           {groups.map((g, gi) => (
             <div key={gi} className="tg-quality__group">
-              {g.title && <MenuTitle>{g.title}</MenuTitle>}
-              {g.options.map((m) => (
+              {g.title &&
+                (g.foldable ? (
+                  <button type="button" className="tg-menu__title tg-picker__fold" aria-expanded={groupOpen(gi, g)} onClick={() => fold(gi, g)}>
+                    <span>
+                      {g.title} {!groupOpen(gi, g) && <span className="tg-picker__count">· {g.options.length}</span>}
+                    </span>
+                    <CaretDown className="tg-picker__caret" data-open={groupOpen(gi, g) || undefined} />
+                  </button>
+                ) : (
+                  <MenuTitle>{g.title}</MenuTitle>
+                ))}
+              {groupOpen(gi, g) && g.options.map((m) => (
                 <MenuRow
                   key={m.id}
                   role="option"

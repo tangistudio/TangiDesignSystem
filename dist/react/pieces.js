@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
+import { CaretDown, CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
@@ -353,7 +353,7 @@ export function PersonalUse({ note = "Free for personal use only." }) {
 const FLYOUT_GAP = GAP;
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width: given, children }) {
+function Flyout({ row, label, width: given, again, children }) {
     const ref = useRef(null);
     const [pos, setPos] = useState({ visibility: "hidden" });
     const [side, setSide] = useState("right");
@@ -386,13 +386,21 @@ function Flyout({ row, label, width: given, children }) {
         const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
         setSide(right ? "right" : "left");
         setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
-    }, [row, given]);
+    }, [row, given, again]);
     return (_jsx("div", { ref: ref, role: "listbox", "aria-label": label, "data-side": side, className: "tg-popover tg-menu tg-quality__flyout", style: { width: given, ...pos }, children: children }));
 }
 function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWidth, onEnter, onClick, onPickModel, }) {
     const row = useRef(null);
     const picked = o.id === value && !o.disabled;
-    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title && _jsx(MenuTitle, { children: g.title }), g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
+    const [unfolded, setUnfolded] = useState(new Set());
+    const groupOpen = (i, g) => !g.foldable || (g.open ?? unfolded.has(i)) || (picked && g.options.some((m) => m.id === model));
+    const fold = (i, g) => {
+        const next = !groupOpen(i, g);
+        g.onOpenChange?.(next);
+        setUnfolded((u) => new Set(next ? [...u, i] : [...u].filter((x) => x !== i)));
+    };
+    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, again: [...unfolded].join(), children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title &&
+                                (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": groupOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !groupOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": groupOpen(gi, g) || undefined })] })) : (_jsx(MenuTitle, { children: g.title }))), groupOpen(gi, g) && g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
 }
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows

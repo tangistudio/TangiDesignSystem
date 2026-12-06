@@ -306,11 +306,16 @@ export type ModelOption = {
     personal?: boolean;
     disabled?: boolean;
 };
-/** A titled part of a second level; a `disabled` group's rows are greyed and can't be picked ("Coming soon"). */
+/** A titled part of a second level ("Recommended", "Other models"); a `disabled` group's rows are greyed and can't be
+ *  picked. `foldable` starts it folded behind its title with a count, like the Picker's AI voices, unless it holds the
+ *  pick (decided Dec 5: Other models folds). Keep its state yourself with `open` + `onOpenChange`. */
 export type ModelGroup = {
     title?: ReactNode;
     options: ModelOption[];
     disabled?: boolean;
+    foldable?: boolean;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
 };
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
