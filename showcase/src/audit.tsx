@@ -38,7 +38,7 @@ export const COMPONENTS: Record<string, Finding> = {
   LogList: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   FilterBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   CodeBlock: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  LtrPill: { tag: "unused", note: "Keeps a size like 4.5 GB in order inside Farsi text. No app needs it yet." },
+  LtrPill: { tag: "unused", note: "Voice does keep sizes like 4.5 GB in order inside Farsi text, but with keepNumbersLtr, which finds them and draws the same tg-ltr span by itself. LtrPill is the hand-placed version; no app needs that yet." },
 };
 
 /** Colour tokens, by name. */
@@ -74,7 +74,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
     ["Picked in a segmented control", { tag: "off", note: "The picked option is white (app-box); everywhere else the picked thing is app-selected (rows, nav, start pills)." }],
   ],
   tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
-  type: [["Sizes off the scale", { tag: "off", note: "A few pieces set their own text size: the folder's \"+2\" at 11 px (not on the scale), small pause and said pills at 12 px, menu emoji at 16 px and flag rows at 14 px. They should use text tokens." }]],
   tree: [
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
     ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],

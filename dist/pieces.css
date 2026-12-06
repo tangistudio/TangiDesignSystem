@@ -1050,7 +1050,7 @@
     border-radius: var(--tangi-radius-pill);
     background-color: var(--tangi-app-hover);
     color: var(--tangi-ink-dull);
-    font-size: 11px;
+    font-size: var(--tangi-text-tiny);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -1289,7 +1289,7 @@
   /* On a clip's wave: smaller and compact. */
   .tg-pause-pill--small {
     padding: 0 5px;
-    font-size: 12px;
+    font-size: var(--tangi-text-tiny);
     line-height: 1.6;
   }
   /* A pause pill opened to type its length (PauseLengthField): same height and colours, a ring while you type. */
@@ -1337,7 +1337,7 @@
     border-radius: var(--tangi-radius-pill);
     background-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
     color: color-mix(in srgb, var(--tangi-accent) 72%, black);
-    font-size: 12px;
+    font-size: var(--tangi-text-xs);
     font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
@@ -1498,7 +1498,7 @@
   .tg-menu__item--flag .tg-menu__media {
     width: 18px;
     height: 18px;
-    font-size: 14px;
+    font-size: var(--tangi-text-md);
   }
   /* A flag sits on its name's line, centred with it, whether the row has a second line or not (decided Dec 5). */
   .tg-menu__item--flag.tg-menu__item--lines .tg-menu__media {

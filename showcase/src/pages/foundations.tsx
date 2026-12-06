@@ -23,7 +23,7 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
 /** The fonts the package ships: one card each, the font shown in itself. */
 const SHIPPED: { token: string; font: string; where: string; sample: string; size: string }[] = [
   { token: "display", font: "Manrope", where: "Landing headlines", sample: "Sound like you.", size: "text-3xl" },
-  { token: "landing", font: "Poppins", where: "Landing text under them", sample: "Make clips in your own voice.", size: "text-lg" },
+  { token: "landing", font: "Poppins", where: "Landing text under them", sample: "In your own voice.", size: "text-lg" },
   { token: "note", font: "Pangolin", where: "Handwriting, apps and landing", sample: "See you soon!", size: "text-2xl" },
 ];
 

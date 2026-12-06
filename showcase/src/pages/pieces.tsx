@@ -143,7 +143,7 @@ export function PillsPage() {
       </Example>
       <Example
         title="Said your way"
-        note="A small label in the pause pill's colours, at 12 px, beside a sentence you changed."
+        note="A small label in the pause pill's colours, at 13 px like badges, beside a sentence you changed."
         use="Marking a sentence that's read your way."
       >
         <BothThemes>
