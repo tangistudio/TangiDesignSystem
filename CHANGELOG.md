@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Long code boxes in the showcase fold** (decided Dec 6): past 21 lines (as tall as Get started's) a code box stops, with "Show all" and a chevron under it. People copy these, they don't read them; Copy still takes all of it. Showcase only, nothing changes in apps.
+
 - **`app-dark-box` is retired** (decided Dec 6): nothing in the apps used it, so it's now an old name for `app` (the page colour) until a real use comes up. Its colour-theme overrides are gone. **Migration:** a well or section background → `app`; the colour behind a loading photo or video → `app-box`; a small grey pill → `<Chip>` (the palette's stone).
 
 - **A plain chip is grey from the palette** (decided Dec 6): `Chip` with no variant or tone now uses `stone`, the same recipe as every coloured pill, instead of the sunken beige `app-dark-box`. **`Count` is deprecated** (no app used it): use `Chip`. **Migration:** `<Count>3</Count>` becomes `<Chip>3</Chip>`; a hand-made grey pill on `bg-app-dark-box` becomes `<Chip>` (with `icon` for an icon). `app-dark-box` stays for sunken wells, like the box behind lines to copy.
