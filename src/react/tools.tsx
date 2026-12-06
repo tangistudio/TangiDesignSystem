@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Button, cx, type IconLike } from "./components.js";
 import { CaretDown, CaretRight, Check, Copy, X } from "./icons.js";
+import { Chip, type Tone } from "./controls.js";
 
 // ---------- Toolbar ----------
 
@@ -337,11 +338,13 @@ export function Table<R>({
 
 export type Level = "debug" | "info" | "warn" | "error";
 /** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */
+/** A log line's level: a Chip in a palette colour, the same pill as every other tag (decided Dec 6). */
+const LEVEL_TONE: Record<Level, Tone> = { debug: "stone", info: "blue", warn: "amber", error: "red" };
 export function LevelTag({ level }: { level: Level }) {
   return (
-    <span className="tg-level" data-level={level}>
+    <Chip tone={LEVEL_TONE[level]} className="tg-level" data-level={level}>
       {level === "warn" ? "Warn" : level[0].toUpperCase() + level.slice(1)}
-    </span>
+    </Chip>
   );
 }
 

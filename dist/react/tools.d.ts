@@ -86,7 +86,6 @@ export declare function Table<R>({ columns, rows, rowKey, selected, onRowClick, 
     className?: string;
 }): import("react").JSX.Element;
 export type Level = "debug" | "info" | "warn" | "error";
-/** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */
 export declare function LevelTag({ level }: {
     level: Level;
 }): import("react").JSX.Element;

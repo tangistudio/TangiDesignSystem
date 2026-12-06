@@ -420,7 +420,7 @@ export function LogsPage() {
         </div>
         <LogList entries={shown} query={q} />
       </Example>
-      <Example title="Level tags" use="How serious a log line is.">
+      <Example title="Level tags" use="How serious a log line is. They are chips in a palette colour: debug stone, info blue, warn amber, error red.">
         <div className="flex flex-wrap gap-2">
           {(["debug", "info", "warn", "error"] as Level[]).map((l) => (
             <LevelTag key={l} level={l} />
@@ -556,25 +556,3 @@ export function WorkbenchPage() {
   );
 }
 
-export function DensityPage() {
-  return (
-    <Page title="Dense">
-      <div className="grid gap-4 md:grid-cols-2">
-        {[false, true].map((dense) => (
-          <Example key={String(dense)} title={dense ? "Dense (tools)" : "Regular (apps)"}>
-            <div className={dense ? "tg-dense flex flex-col gap-3" : "flex flex-col gap-3"}>
-              <div className="flex flex-wrap gap-2">
-                <Button variant="primary">Save</Button>
-                <Button>Cancel</Button>
-                <Button size="icon" aria-label="Settings" title="Settings">
-                  <Gear />
-                </Button>
-              </div>
-              <SearchField placeholder="Find…" />
-            </div>
-          </Example>
-        ))}
-      </div>
-    </Page>
-  );
-}

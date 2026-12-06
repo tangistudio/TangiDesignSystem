@@ -1742,32 +1742,11 @@
   }
 
   /* Log level tags and search highlights. */
+  /* A log level is a Chip with a palette tone (LevelTag). In a log it's a little wider, so the lines' words line up. */
   .tg-level {
-    display: inline-block;
     flex-shrink: 0;
     min-width: 40px;
-    padding: 0 8px;
-    border-radius: var(--tangi-radius-pill);
-    font-size: var(--tangi-text-xs);
-    font-weight: 500;
-    line-height: 22px;
-    text-align: center;
-  }
-  .tg-level[data-level="debug"] {
-    background-color: var(--tangi-stone-faint);
-    color: var(--tangi-stone-ink);
-  }
-  .tg-level[data-level="info"] {
-    background-color: var(--tangi-blue-faint);
-    color: var(--tangi-blue-ink);
-  }
-  .tg-level[data-level="warn"] {
-    background-color: var(--tangi-amber-faint);
-    color: var(--tangi-amber-ink);
-  }
-  .tg-level[data-level="error"] {
-    background-color: var(--tangi-red-faint);
-    color: var(--tangi-red-ink);
+    justify-content: center;
   }
   .tg-mark {
     padding: 0 1px;

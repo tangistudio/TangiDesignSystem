@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, cx } from "./components.js";
 import { CaretDown, CaretRight, Check, Copy, X } from "./icons.js";
+import { Chip } from "./controls.js";
 // ---------- Toolbar ----------
 /** A row of compact controls at the top of a panel: small icon buttons (each with a tooltip), a status and the main
  *  action on the right. Arrow keys move between buttons. Put `ToolbarSpacer` before what goes right. */
@@ -138,8 +139,10 @@ export function Table({ columns, rows, rowKey, selected, onRowClick, rowActions,
                         })] })] }) }));
 }
 /** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */
+/** A log line's level: a Chip in a palette colour, the same pill as every other tag (decided Dec 6). */
+const LEVEL_TONE = { debug: "stone", info: "blue", warn: "amber", error: "red" };
 export function LevelTag({ level }) {
-    return (_jsx("span", { className: "tg-level", "data-level": level, children: level === "warn" ? "Warn" : level[0].toUpperCase() + level.slice(1) }));
+    return (_jsx(Chip, { tone: LEVEL_TONE[level], className: "tg-level", "data-level": level, children: level === "warn" ? "Warn" : level[0].toUpperCase() + level.slice(1) }));
 }
 /** Marks every match of `query` in `text` (case-insensitive), for search and filter results. */
 export function Highlight({ text, query }) {

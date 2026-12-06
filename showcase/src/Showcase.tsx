@@ -34,6 +34,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
+import { DenseButtons, DenseChoices, DenseFields, DenseMenu, DenseTable } from "./pages/dense";
 import { Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
@@ -42,7 +43,7 @@ import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DensityPage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, LogsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, LogsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
 import { AT, AuditBadge, TAG_LABEL, goTo, pageFindings, pageTags, useAudit, type Tag } from "./audit";
@@ -102,7 +103,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "content/board": "content/cards", board: "content/cards",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
 };
 
 const AREAS: Area[] = [
@@ -172,7 +173,7 @@ const AREAS: Area[] = [
     blurb: "Buttons and big choices.",
     icon: CursorPointer01Icon,
     pages: [
-      { id: "buttons", label: "Buttons", page: Buttons },
+      { id: "buttons", label: "Buttons", page: both(Buttons, more(DenseButtons)) },
       { id: "tiles", label: "Big choices", page: PickTilesPage },
     ],
   },
@@ -183,8 +184,8 @@ const AREAS: Area[] = [
     blurb: "Text fields, choices and settings.",
     icon: InputTextIcon,
     pages: [
-      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample)) },
-      { id: "pickers", label: "Choices", page: Pickers },
+      { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample, DenseFields)) },
+      { id: "pickers", label: "Choices", page: both(Pickers, more(DenseChoices)) },
     ],
   },
   {
@@ -193,7 +194,7 @@ const AREAS: Area[] = [
     label: "Menus",
     blurb: "Menus, menus with pictures and popovers.",
     icon: Menu01Icon,
-    pages: [{ id: "menus", label: "Menus & popovers", page: both(Menus, RichMenusPage) }],
+    pages: [{ id: "menus", label: "Menus & popovers", page: both(Menus, RichMenusPage, more(DenseMenu)) }],
   },
   {
     id: "messages",
@@ -225,7 +226,7 @@ const AREAS: Area[] = [
     pages: [
       { id: "cards", label: "Cards", page: both(Cards, more(TangiCardExample)) },
       { id: "lists", label: "Lists", page: both(Lists, more(SettingsRowsExample)) },
-      { id: "tables", label: "Tables", page: TablesPage },
+      { id: "tables", label: "Tables", page: both(TablesPage, more(DenseTable)) },
       { id: "chips", label: "Chips & pills", page: both(Chips, PillsPage) },
     ],
   },
@@ -253,7 +254,6 @@ const AREAS: Area[] = [
       { id: "splits", label: "Split panes", page: SplitsPage },
       { id: "logs", label: "Logs & filters", page: LogsPage },
       { id: "code", label: "Code", page: CodePage },
-      { id: "dense", label: "Dense", page: DensityPage },
     ],
   },
 
@@ -337,7 +337,6 @@ const KEYWORDS: Record<string, string> = {
   splits: "split pane resize",
   toolbars: "toolbar status bar",
   code: "code monaco syntax",
-  dense: "dense compact",
   interface: "tokens surfaces ink",
   palette: "palette ramp hue",
   icons: "icon hugeicons filled",

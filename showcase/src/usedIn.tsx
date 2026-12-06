@@ -74,7 +74,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     href: "#/buttons/buttons",
     label: "Buttons",
     area: "Buttons",
-    classes: ["button", "button-group"],
+    classes: ["button", "button-group", "dense"],
     preview: (
       <div className="flex gap-2">
         <Button>Go back</Button>
@@ -322,21 +322,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     classes: ["code", "tk-comment", "tk-function", "tk-keyword", "tk-number", "tk-property", "tk-punct", "tk-string"],
     preview: <CodeBlock className="w-56" code={`const tangi = "hello";`} />,
   },
-  {
-    href: "#/tools/dense",
-    label: "Dense",
-    area: "Tools",
-    classes: ["dense"],
-    preview: (
-      <div className="tg-dense flex items-center gap-2">
-        <Button variant="primary">Save</Button>
-        <Button size="icon" aria-label="Settings">
-          <Gear />
-        </Button>
-        <SearchField placeholder="Find…" className="w-28" />
-      </div>
-    ),
-  },
+
   { href: "#/friends/mascot", label: "Tangi", area: "Visuals", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
 ];
 
