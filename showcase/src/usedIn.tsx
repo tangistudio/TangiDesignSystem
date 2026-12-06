@@ -88,9 +88,9 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     area: "Buttons",
     classes: ["theme-tile", "pick-tile", "pick-tiles", "layout-tile", "start-pill", "start-pills"],
     preview: (
-      <ThemeTiles className="w-64">
+      <ThemeTiles className="w-60" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
         <ThemeTile name="Tangi" colors={{ strong: "var(--tangi-accent-bright)" }} selected />
-        <ThemeTile name="Ocean" colors={{ strong: "#5b8def" }} />
+        <ThemeTile name="Blue" colors={{ strong: "var(--tangi-blue)" }} />
       </ThemeTiles>
     ),
   },
