@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **A busy button you can stop** (decided Dec 5, from Tangi Voice): `Button busy onStop={…}` stays clickable and shows a small stop square inside the ring on hover and focus; clicking calls `onStop`. `progress` (0 to 1) fills the ring instead of spinning. Every busy button now draws `BusyRing`, the thin 18 px ring from Voice's sentence card (was the thicker `Spinner`). **Migration (Voice):** VoiceEngine's download button: `<Button size="icon-sm" variant="ghost" busy={m.downloading} onStop={…} progress={pct / 100} title={m.downloading ? "Stop" : "Download"}>`; SentenceWave's RedoRing button: `busy onStop={() => stopPart(take, open)} progress={done}` (or `BusyRing` in your own button) instead of RedoRing and the hand-made square.
+
 - **Theme tiles fill the row like layout tiles** (decided Dec 5): the showcase capped them at 672 px; the guidelines now say both kinds fill their row and never get a width of their own. No code change for apps (Voice's Settings already fills it).
 
 - **A fruit friend's playing ring follows its shape** (decided Dec 5): `Avatar kind="fruit"` with `playing` draws a 2 px `accent` outline that traces the fruit (an SVG filter), with the same 2 px see-through gap, instead of a circle. Photos and covers keep the circle. No code change for apps.

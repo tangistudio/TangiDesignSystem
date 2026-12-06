@@ -401,14 +401,21 @@ function FirstChoicePickerExample() {
 
 function BusyButtonExample() {
   const [busy, setBusy] = useState(false);
+  const [pct, setPct] = useState<number>();
   useEffect(() => {
     if (!busy) return;
     const t = setTimeout(() => setBusy(false), 2500);
     return () => clearTimeout(t);
   }, [busy]);
+  useEffect(() => {
+    if (pct == null) return;
+    if (pct >= 1) return void setPct(undefined);
+    const t = setTimeout(() => setPct((p) => (p == null ? p : Math.min(1, p + 0.02))), 120);
+    return () => clearTimeout(t);
+  }, [pct]);
   return (
-    <Example title="Busy" note="While its action runs, a spinner takes the icon's place and the row says what's happening. Click the bin.">
-      <div className="flex min-h-40 items-center justify-center">
+    <Example title="Busy" note="While its action runs, a thin ring takes the icon's place and the row says what's happening. One that can be stopped shows a stop square on hover. Click the bin, then the download.">
+      <div className="flex min-h-40 flex-col justify-center gap-2">
         <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
           <div className="flex-1">
             <div className="text-sm font-medium">Noise clean-up</div>
@@ -416,6 +423,15 @@ function BusyButtonExample() {
           </div>
           <Button size="icon" variant="ghost" busy={busy} aria-label={busy ? "Deleting Noise clean-up" : "Delete Noise clean-up"} title={busy ? "Deleting…" : "Delete"} onClick={() => setBusy(true)}>
             <Trash />
+          </Button>
+        </div>
+        <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
+          <div className="flex-1">
+            <div className="text-sm font-medium">Natural voices</div>
+            <div className="text-ink-dull text-xs">2.1 GB{pct != null ? ` · downloading ${Math.round(pct * 100)}%` : ""}</div>
+          </div>
+          <Button size="icon" variant="ghost" busy={pct != null} progress={pct} onStop={() => setPct(undefined)} aria-label={pct != null ? "Stop downloading Natural voices" : "Download Natural voices"} title={pct != null ? "Stop" : "Download"} onClick={() => setPct(0.05)}>
+            <DownloadSimple />
           </Button>
         </div>
       </div>

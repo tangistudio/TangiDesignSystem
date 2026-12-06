@@ -25,19 +25,34 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "ic
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Its action is running (deleting, saving): the button is disabled and a Spinner takes the icon's place (an icon
+  /** Its action is running (deleting, saving): the button is disabled and a thin ring takes the icon's place (an icon
    *  button) or sits before the words. Say what's happening nearby too (" · deleting…"). Decided Dec 5. */
   busy?: boolean;
+  /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
+   *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
+  onStop?: () => void;
+  /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+  progress?: number;
 };
 
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
  *  delete. An icon goes before the words, except an arrow or caret that says "next" or "opens", which goes after. Sizes: lg 38 (default), md 34, sm 30,
  *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. `busy` while its action runs. */
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "lg", busy, disabled, children, className, type = "button", ...rest }, ref) {
-  const spin = busy && <span aria-hidden className="tg-spinner" style={{ width: size.endsWith("xs") ? 12 : 16, height: size.endsWith("xs") ? 12 : 16 }} />;
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "lg", busy, onStop, progress, disabled, onClick, children, className, type = "button", ...rest }, ref) {
+  const stoppable = busy && !!onStop;
+  const spin = busy && <BusyRing size={size.endsWith("xs") ? 14 : 18} progress={progress} stop={stoppable} />;
   return (
-    <button ref={ref} type={type} disabled={disabled || busy} aria-busy={busy || undefined} className={cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className)} {...rest}>
+    <button
+      ref={ref}
+      type={type}
+      disabled={disabled || (busy && !stoppable)}
+      aria-busy={busy || undefined}
+      data-stop={stoppable || undefined}
+      onClick={stoppable ? () => onStop!() : onClick}
+      className={cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className)}
+      {...rest}
+    >
       {busy && size.startsWith("icon") ? spin : (
         <>
           {spin}
@@ -47,6 +62,24 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
+
+/** The busy ring (decided Dec 5, from Tangi Voice's sentence card): a thin ring the size of the icon it stands in
+ *  for, spinning, or filling up with `progress` (0 to 1). With `stop`, a small filled square shows inside it while its
+ *  button is pointed at or focused, saying a click stops it. `Button busy` draws it; use it alone in your own button. */
+export function BusyRing({ size = 18, progress, stop }: { size?: number; progress?: number; stop?: boolean }) {
+  const r = 7.25;
+  const c = 2 * Math.PI * r;
+  const done = progress == null ? 0.28 : Math.max(0, Math.min(1, progress));
+  return (
+    <span aria-hidden className="tg-busy-ring" data-spin={progress == null || undefined} style={{ width: size, height: size }}>
+      <svg viewBox="0 0 18 18">
+        <circle cx="9" cy="9" r={r} className="tg-busy-ring__track" />
+        <circle cx="9" cy="9" r={r} className="tg-busy-ring__arc" strokeDasharray={c} strokeDashoffset={c * (1 - done)} />
+      </svg>
+      {stop && <span className="tg-busy-ring__stop" />}
+    </span>
+  );
+}
 
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
@@ -286,7 +319,7 @@ export function AvatarPlay({ playing = false, busy, label, onClick, className, .
     <button type="button" onClick={onClick} aria-label={playing || busy ? `Stop ${label}` : `Play ${label}`} title={playing || busy ? "Stop" : "Play"} data-on={playing || busy || undefined} className={cx("tg-avatar-play", className)}>
       <Avatar {...(avatar as AvatarProps)} playing={playing} />
       <span className="tg-avatar-play__button" aria-hidden>
-        {busy ? <span className="tg-spinner" style={{ width: 12, height: 12 }} /> : playing ? <Stop variant="filled" size={12} /> : <Play variant="filled" size={12} />}
+        {busy ? <BusyRing size={14} /> : playing ? <Stop variant="filled" size={12} /> : <Play variant="filled" size={12} />}
       </span>
     </button>
   );

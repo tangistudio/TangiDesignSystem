@@ -14,9 +14,14 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "ic
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
-    /** Its action is running (deleting, saving): the button is disabled and a Spinner takes the icon's place (an icon
+    /** Its action is running (deleting, saving): the button is disabled and a thin ring takes the icon's place (an icon
      *  button) or sits before the words. Say what's happening nearby too (" · deleting…"). Decided Dec 5. */
     busy?: boolean;
+    /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
+     *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
+    onStop?: () => void;
+    /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+    progress?: number;
 };
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
@@ -25,10 +30,23 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
     size?: ButtonSize;
-    /** Its action is running (deleting, saving): the button is disabled and a Spinner takes the icon's place (an icon
+    /** Its action is running (deleting, saving): the button is disabled and a thin ring takes the icon's place (an icon
      *  button) or sits before the words. Say what's happening nearby too (" · deleting…"). Decided Dec 5. */
     busy?: boolean;
+    /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
+     *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
+    onStop?: () => void;
+    /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+    progress?: number;
 } & import("react").RefAttributes<HTMLButtonElement>>;
+/** The busy ring (decided Dec 5, from Tangi Voice's sentence card): a thin ring the size of the icon it stands in
+ *  for, spinning, or filling up with `progress` (0 to 1). With `stop`, a small filled square shows inside it while its
+ *  button is pointed at or focused, saying a click stops it. `Button busy` draws it; use it alone in your own button. */
+export declare function BusyRing({ size, progress, stop }: {
+    size?: number;
+    progress?: number;
+    stop?: boolean;
+}): import("react").JSX.Element;
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export declare function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
 /** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */

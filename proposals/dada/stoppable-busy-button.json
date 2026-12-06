@@ -1,0 +1,12 @@
+{
+  "id": "stoppable-busy-button",
+  "app": "dada",
+  "name": "Busy icon button you can stop",
+  "what": "A busy icon button whose action can be stopped (a download): it shows the Spinner, and on hover or keyboard focus the Spinner turns into a filled Stop icon; clicking stops it. Not disabled while busy, unlike Button busy. Sepideh asked for it Dec 5: a download started and there was no way to stop it. Picture: downloading, then hovered.",
+  "source": "src/app/screens/VoiceEngine.tsx:384",
+  "whenToUse": "Downloads and other long actions that can really be stopped.",
+  "whenNotToUse": "Deleting or anything that can't be stopped part-way: use Button busy.",
+  "similar": "Button",
+  "proposed": "2026-12-06",
+  "decision": "Yes (Dec 5): Button busy onStop, a stop square inside the busy ring on hover, like Voice's sentence card."
+}
