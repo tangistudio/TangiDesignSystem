@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Switch } from "@tangi/design/react";
+import { Button, Card, Picker, SettingsGroup, SettingsRow, Slider, Switch } from "@tangi/design/react";
 import { Page, Section } from "../ui";
 
 // Exploration: the fruit friends (the package's, as redrawn Nov 30) as a cast with legs, feet, arms and different
@@ -423,32 +423,6 @@ const FEET: [Feet, string][] = [
   ["ballet", "Ballet flats"],
 ];
 
-function Chips<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
-  return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup">
-      {options.map(([v, l]) => (
-        <button
-          key={v}
-          type="button"
-          role="radio"
-          aria-checked={value === v}
-          onClick={() => onChange(v)}
-          className={`tg-button tg-button--sm ${value === v ? "tg-button--primary" : "tg-button--secondary"}`}
-        >
-          {l}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex flex-col gap-2">
-    <div className="text-ink-dull text-xs font-semibold uppercase">{label}</div>
-    {children}
-  </div>
-);
-
 function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => void }) {
   const set = (p: Partial<Recipe>) => setR((x) => ({ ...x, ...p }));
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
@@ -459,55 +433,42 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
     a.download = `tangi-${r.name}.svg`;
     a.click();
   };
-  const thumbs = useMemo(() => Object.fromEntries(NAMES.map((n) => [n, url(SVG[n] ?? "")])), []);
+  const who = useMemo(() => NAMES.map((n) => ({ value: n, label: NAME[n], avatar: url(SVG[n] ?? "") })), []);
+  const opts = <T extends string>(list: [T, string][]) => list.map(([value, label]) => ({ value, label }));
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_420px]">
-      <div className="bg-app-box rounded-card flex min-h-[460px] flex-col items-center justify-center p-6">
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Card className="flex min-h-[460px] flex-col items-center justify-center">
         <Figure r={r} unit={2.4} svgRef={setSvg} />
-      </div>
-      <div className="bg-app-box rounded-card flex flex-col gap-5 p-5">
-        <Row label="Who">
-          <div className="grid grid-cols-6 gap-1.5">
-            {NAMES.map((n) => (
-              <button
-                key={n}
-                type="button"
-                title={NAME[n]}
-                aria-label={NAME[n]}
-                aria-pressed={r.name === n}
-                onClick={() => setR(() => PRESETS[n])}
-                className={`rounded-xl p-1 transition-colors ${r.name === n ? "bg-app-selected" : "hover:bg-app-hover"}`}
-              >
-                <img src={thumbs[n]} alt="" width={44} height={44} className="mx-auto" />
-              </button>
-            ))}
-          </div>
-        </Row>
-        <Row label="Legs">
-          <Chips value={r.legs} options={LEGS} onChange={(legs) => set({ legs })} />
+      </Card>
+      <div className="flex flex-col gap-4">
+        <SettingsGroup>
+          <SettingsRow label="Who">
+            <Picker label="Who" value={r.name} options={who} onChange={(n) => setR(() => PRESETS[n])} align="end" />
+          </SettingsRow>
+          <SettingsRow label="Legs">
+            <Picker label="Legs" value={r.legs} options={opts(LEGS)} onChange={(legs) => set({ legs })} align="end" />
+          </SettingsRow>
           {r.legs !== "none" && (
-            <input type="range" min={4} max={60} value={r.legLength} onChange={(e) => set({ legLength: +e.target.value })} aria-label="Leg length" className="accent-[var(--tangi-accent)]" />
+            <SettingsRow label="Leg length">
+              <Slider min={4} max={60} value={r.legLength} onChange={(e) => set({ legLength: +e.target.value })} aria-label="Leg length" style={{ width: 128 }} />
+            </SettingsRow>
           )}
-        </Row>
-        <Row label="Shoes">
-          <Chips value={r.feet} options={FEET} onChange={(feet) => set({ feet })} />
-        </Row>
-        <Row label="Arms">
-          <Chips value={r.arms} options={ARMS} onChange={(arms) => set({ arms })} />
-        </Row>
-        <Row label="Tilt">
-          <input type="range" min={-8} max={8} value={r.tilt} onChange={(e) => set({ tilt: +e.target.value })} aria-label="Tilt" className="accent-[var(--tangi-accent)]" />
-        </Row>
+          <SettingsRow label="Shoes">
+            <Picker label="Shoes" value={r.feet} options={opts(FEET)} onChange={(feet) => set({ feet })} align="end" />
+          </SettingsRow>
+          <SettingsRow label="Arms">
+            <Picker label="Arms" value={r.arms} options={opts(ARMS)} onChange={(arms) => set({ arms })} align="end" />
+          </SettingsRow>
+          <SettingsRow label="Tilt">
+            <Slider min={-8} max={8} value={r.tilt} onChange={(e) => set({ tilt: +e.target.value })} aria-label="Tilt" style={{ width: 128 }} />
+          </SettingsRow>
+        </SettingsGroup>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="tg-button tg-button--secondary tg-button--md" onClick={() => setR(() => PRESETS[r.name])}>
-            Reset
-          </button>
-          <button type="button" className="tg-button tg-button--secondary tg-button--md" onClick={download}>
-            Download SVG
-          </button>
-          <button type="button" className="tg-button tg-button--ghost tg-button--md" onClick={() => navigator.clipboard?.writeText(JSON.stringify(r))}>
+          <Button onClick={() => setR(() => PRESETS[r.name])}>Reset</Button>
+          <Button onClick={download}>Download SVG</Button>
+          <Button variant="ghost" onClick={() => navigator.clipboard?.writeText(JSON.stringify(r))}>
             Copy recipe
-          </button>
+          </Button>
         </div>
       </div>
     </div>
