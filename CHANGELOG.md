@@ -4,6 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Toasts sit above the dock** (decided Dec 7): in the dock layout, `AppFrame` keeps toasts 12 px above the dock instead of on top of it, and just above the small tab while it's tucked. `useToastsAbove` can now be used by several things at once (the dock and a step's buttons); toasts sit above the highest. Nothing to change in apps.
 - **Search fields look like text fields** (decided Dec 6): `SearchField` now has the same height (42 px, was 34), white fill, words and lines as `Input`: no line on the page, the soft line on cards, dialogs, popovers and menus, a faint theme line on hover and a stronger one while typing (was a grey hover and a full theme line). The magnifier sits 16 px in and the words start after it. The language menu's search box drops its full `app-line`. **Check:** a toolbar that needs the old compact search puts it in `tg-dense`.
 - Showcase: the Buttons and Choices pages list their examples straight, like every other page, without section titles.
 - Guideline: every icon button is a circle. Next to text buttons, use `variant="secondary"` (a round line) at the same size as them, not a ghost icon that only shows its circle on hover.

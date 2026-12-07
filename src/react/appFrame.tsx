@@ -16,6 +16,7 @@ import { motionMs, near, reducedMotion } from "./slide.js";
 import { Rail, RailButton, SlideMark, SlidePill, type LayoutKind, type RailLook } from "./pieces.js";
 import { pushEscape } from "./escape.js";
 import { FRIENDS } from "./friends.js";
+import { useToastsAbove } from "./toast.js";
 
 /** Every Tangi app's logo is Tangi, the mascot's still drawing (decided Dec 5), unless an app passes its own. */
 const TANGI_LOGO = FRIENDS.find((f) => f.id === "tangi")!.url;
@@ -258,6 +259,8 @@ export function AppFrame<T extends string>({
   const page = useRef<HTMLElement>(null);
   const dock = useRef<HTMLElement>(null);
   const { tucked, reveal } = useDockTucked(dock, page, current, layout === "dock", dockTuck);
+  // Toasts sit above the dock, never on it (decided Dec 7). Off in the other layouts: there is no dock to measure.
+  useToastsAbove(dock);
   const [wasTucked, setWasTucked] = useState(false);
   useEffect(() => void (tucked && setWasTucked(true)), [tucked]);
   useFlip(dock, `${current}|${tucked}|${layout}`, tucked ? "tuck" : "slide");
