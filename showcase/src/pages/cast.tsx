@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip } from "@tangi/design/react";
+import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip, toast } from "@tangi/design/react";
 import { Download04Icon, Icon } from "@tangi/design/icons";
 import { TangiMoves } from "./mascot";
 import castJson from "./cast.json";
@@ -424,13 +424,12 @@ function Builder({ r, setR, saved, onSaved }: { r: Recipe; setR: (f: (r: Recipe)
   const set = (p: Partial<Recipe>) => setR((x) => ({ ...x, ...p }));
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
   const [copied, setCopied] = useState(false);
-  const [error, setError] = useState("");
   const changed = JSON.stringify(r) !== JSON.stringify(saved[r.name]);
   const save = async () => {
-    setError("");
     const res = await fetch("/__cast-save", { method: "POST", body: JSON.stringify({ name: r.name, r }) }).catch(() => null);
-    if (res?.ok) onSaved(r);
-    else setError("Couldn't save. Saving works while the showcase runs with pnpm dev.");
+    if (!res?.ok) return toast("Couldn't save. Saving works while the showcase runs with pnpm dev.", { kind: "error" });
+    onSaved(r);
+    toast(`Saved. ${NAME[r.name]}'s card and the group photo show it now.`, { kind: "success" });
   };
   const download = () => {
     if (!svg) return;
@@ -485,7 +484,6 @@ function Builder({ r, setR, saved, onSaved }: { r: Recipe; setR: (f: (r: Recipe)
           </SettingsRow>
         </SettingsGroup>
         <div className="mt-auto flex items-center justify-end gap-2">
-          {error && <span className="text-ink-dull mr-auto text-sm">{error}</span>}
           <Tooltip label={copied ? "Copied" : "Copy recipe"}>
             <Button size="icon-lg" aria-label="Copy recipe" onClick={copy}>
               {copied ? <Check /> : <Copy />}
