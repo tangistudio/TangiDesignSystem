@@ -226,14 +226,14 @@ function LegsArt({ r, lx, rx, hip, G, c, shoe }: { r: Recipe; lx: number; rx: nu
       const [kx, ky] = [rx + 17, hip + 11];
       // Short legs get a shorter shin, so the lifted shoe still clears the ground.
       const shin = Math.max(4, Math.min(L * 0.3 + 5, ankle - ky - 6));
-      const [ex, ey] = [kx - 1, ky + shin];
-      const [cx, cy] = [kx + 2, ky + shin * 0.45];
+      // The shin is straight and slants in a little; the shoe carries on along it exactly, so a boot's shaft is the leg's line.
+      const [ex, ey] = [kx - shin * 0.25, ky + shin];
       return (
         <g>
           {line(`M${lx} ${hip}V${ankle}`)}
-          {line(`M${rx} ${hip}Q${rx + 7} ${ky + 1} ${kx} ${ky}Q${cx} ${cy} ${ex} ${ey}`)}
+          {line(`M${rx} ${hip}Q${rx + 7} ${ky + 1} ${kx} ${ky}L${ex} ${ey}`)}
           <Foot x={lx} y={end} side={-1} {...shoe} />
-          <Foot x={ex} y={ey} side={1} angle={deg(cx - ex, ey - cy) + 18} free {...shoe} />
+          <Foot x={ex} y={ey} side={1} angle={deg(kx - ex, ey - ky)} free {...shoe} />
         </g>
       );
     }
