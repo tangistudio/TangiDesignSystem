@@ -48,10 +48,10 @@ function download(e: Entry, filled: boolean) {
 
 /** Where each icon size is used, shown at that size. */
 const SIZES: [number, string, IconData][] = [
-  [12, "Tiny glyphs", All.Tick02Icon],
-  [18, "Everywhere", All.Mic02Icon],
-  [20, "Navigation", All.Home01Icon],
-  [24, "Rails, docks and tile pictures", All.AudioWave01Icon],
+  [12, "Ticks and tiny marks", All.Tick02Icon],
+  [18, "Buttons, menus, lists", All.Mic02Icon],
+  [20, "Top tabs, the floatie's menu", All.Home01Icon],
+  [24, "Side rail, dock, tiles", All.AudioWave01Icon],
 ];
 
 export default function Icons() {
