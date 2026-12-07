@@ -4,7 +4,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
-- **The type scale is a real Table** (decided Dec 6), so it has the same 24 px edges and right-hand column as every table; clicking a size still opens where it's used. Its `text-tiny` row shows the real pieces at 11 px (key caps and the +2 on a folder's faces) instead of "⌘ K" typed as text. Showcase only.
+- **The type scale is a real Table** (decided Dec 6), so it has the same 24 px edges and right-hand column as every table; clicking a size still opens where it's used. Its `text-tiny` row shows the real pieces at 11 px (key caps, the length field that opens on a clip's wave and the +2 on a folder's faces) instead of "⌘ K" typed as text. Showcase only.
 
 - **Five corners** (decided Dec 6): `sm` 6, `md` 12, `lg` 16, `card` 24 and `pill`. Pause and feeling pills are fully round (were `radius-tag` 10 px, about 1 px short of round), and a picker's two-line bottom button uses `card` (was `radius-xl` 22 px). `radius-tag` is now an old name for `pill` and `radius-xl` for 24 px, so `rounded-tag` and `rounded-xl` keep working. **Migration:** use `rounded-pill` instead of `rounded-tag` and `rounded-card` instead of `rounded-xl` in new code.
 
