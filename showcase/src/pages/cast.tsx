@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip } from "@tangi/design/react";
+import { Download04Icon, Icon } from "@tangi/design/icons";
 import { TangiMoves } from "./mascot";
+import castJson from "./cast.json";
 import { Page, Section } from "../ui";
 
 // Exploration: the fruit friends (the package's, as redrawn Nov 30) as a cast with legs, feet, arms and different
@@ -62,30 +64,28 @@ export type Recipe = { name: string; legs: Legs; legLength: number; arms: Arms; 
 
 const NAMES = ["tangerine", "lemon", "blueberry", "broccoli", "carrot", "avocado", "peach", "pomegranate", "strawberry", "pumpkin", "tomato", "watermelon"];
 
-/** Who each friend is, and the pose and shoes that go with it. Bodies are never stretched: height comes from the legs. */
-const CAST: { name: string; who: string; r: Recipe }[] = [
-  { name: "tangerine", who: "The host. Says hello first.", r: { name: "tangerine", legs: "sticks", legLength: 30, arms: "wave", feet: "boots", tilt: -3 } },
-  { name: "tomato", who: "Cooks for everyone, talks with his hands.", r: { name: "tomato", legs: "noodle", legLength: 14, arms: "hips", feet: "loafers", tilt: -4 } },
-  { name: "pomegranate", who: "Full of ideas, points at the next one.", r: { name: "pomegranate", legs: "knees", legLength: 26, arms: "point", feet: "hikers", tilt: 2 } },
-  { name: "watermelon", who: "Calm and steady, never in a hurry.", r: { name: "watermelon", legs: "sticks", legLength: 10, arms: "relaxed", feet: "wellies", tilt: 2 } },
-  { name: "strawberry", who: "Bouncy. Can't keep still.", r: { name: "strawberry", legs: "hop", legLength: 18, arms: "wave", feet: "maryjanes", tilt: 5 } },
-  { name: "blueberry", who: "Small and curious, asks good questions.", r: { name: "blueberry", legs: "noodle", legLength: 34, arms: "wave", feet: "hightops", tilt: 0 } },
-  { name: "lemon", who: "A little shy, warms up slowly.", r: { name: "lemon", legs: "tiptoe", legLength: 24, arms: "relaxed", feet: "ballet", tilt: -2 } },
-  { name: "pumpkin", who: "Big and gentle, gives the best hugs.", r: { name: "pumpkin", legs: "stubs", legLength: 8, arms: "cheer", feet: "wellies", tilt: 0 } },
-  { name: "peach", who: "Soft-spoken and kind.", r: { name: "peach", legs: "stubs", legLength: 12, arms: "relaxed", feet: "ballet", tilt: 0 } },
-  { name: "broccoli", who: "The loudest cheer in the room.", r: { name: "broccoli", legs: "knees", legLength: 50, arms: "cheer", feet: "sneakers", tilt: -2 } },
-  { name: "avocado", who: "Reads out loud beautifully.", r: { name: "avocado", legs: "sticks", legLength: 42, arms: "relaxed", feet: "loafers", tilt: 0 } },
-  { name: "carrot", who: "Quick and sure of herself.", r: { name: "carrot", legs: "tiptoe", legLength: 48, arms: "hips", feet: "hightops", tilt: 3 } },
-];
+/** Who each friend is, and the pose and shoes that go with it. Bodies are never stretched: height comes from the legs.
+ *  Kept in cast.json, which the builder's Save writes (dev server only). */
+const CAST = castJson as { name: string; who: string; r: Recipe }[];
+// Saving rewrites cast.json; the page already holds the saved look, so don't reload it.
+if (import.meta.hot) import.meta.hot.accept("./cast.json", () => {});
 const PRESETS: Record<string, Recipe> = Object.fromEntries(CAST.map((c) => [c.name, c.r]));
 
 const CREAMY = "#FFF9F5";
 
-/** One shoe, drawn with its toe pointing out (`side`) and its sole on the ground at (x, y). `f` is the shoe's colour (a
- *  deep shade of the friend), `light` a pale one for cuffs and straps, `d` the darkest for soles and rims. */
-function Foot({ x, y, side, kind, f, light, d }: { x: number; y: number; side: -1 | 1; kind: Feet; f: string; light: string; d: string }) {
+type Shoe = { kind: Feet; f: string; light: string; d: string; sx?: number; sy?: number };
+
+/** One shoe on the end of a leg at (x, y), its toe pointing out (`side`). It turns `angle` degrees to follow the leg, then
+ *  lifts just enough that its sole still rests on the ground; a `free` shoe (a lifted foot) just turns. `f` is the shoe's
+ *  colour (a deep shade of the friend), `light` a pale one for cuffs and straps, `d` the darkest for soles and rims;
+ *  `sx` and `sy` widen or lower it (stubby legs). */
+function Foot({ x, y, side, angle = 0, free, kind, f, light, d, sx = 1, sy = 1 }: Shoe & { x: number; y: number; side: -1 | 1; angle?: number; free?: boolean }) {
   if (kind === "none") return null;
-  const at = `translate(${x} ${y}) scale(${side} 1)`;
+  const a = (angle * Math.PI) / 180;
+  // The sole's heel and toe, from the leg's end, after turning: the lower one goes back on the ground.
+  const low = Math.max(...[-5, 12].map((px) => side * sx * px * Math.sin(a) + (2 + 2.4 * sy) * Math.cos(a)));
+  const lift = free ? 0 : low - (2 + 2.4 * sy);
+  const at = `translate(${x} ${y - lift}) rotate(${angle}) translate(0 2) scale(${side * sx} ${sy})`;
   const shine = (path: string, w = 0.9) => <path d={path} fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth={w} strokeLinecap="round" />;
   switch (kind) {
     case "sneakers":
@@ -174,68 +174,70 @@ function Foot({ x, y, side, kind, f, light, d }: { x: number; y: number; side: -
   }
 }
 
-function LegsArt({ r, lx, rx, hip, G, c, f, light, d }: { r: Recipe; lx: number; rx: number; hip: number; G: number; c: string; f: string; light: string; d: string }) {
+/** How wide each kind of leg is drawn; arms match thin legs. */
+const LEG_WIDTH: Record<Legs, number> = { none: 0, sticks: 8, noodle: 7, knees: 7, tiptoe: 4, stubs: 12, hop: 7 };
+const deg = (dx: number, dy: number) => (Math.atan2(dx, dy) * 180) / Math.PI;
+/** Shoes on curved legs lean most of the way with the leg, not all of it, so they still look planted. */
+const LEAN = 0.7;
+
+/** Legs from the hips to the shoes. Each shoe follows the end of its leg, so a curved leg's shoe leans with it. */
+function LegsArt({ r, lx, rx, hip, G, c, shoe }: { r: Recipe; lx: number; rx: number; hip: number; G: number; c: string; shoe: Shoe }) {
   const L = r.legLength;
   const end = G - 3;
-  const line = (d: string, w: number, key?: string) => <path key={key} d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
-  const feet = (
+  // Legs stop a little above the sole, inside the shoe, so their round ends never show under it (a leaning shoe lifts a little).
+  const ankle = end - 3;
+  const w = LEG_WIDTH[r.legs];
+  const line = (d: string) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+  // How far each shoe leans, in degrees (clockwise), from the direction the leg comes into it.
+  const feet = (left: number, right: number, s: Partial<Shoe> = {}) => (
     <>
-      <Foot x={lx} y={G - 1} side={-1} kind={r.feet} f={f} light={light} d={d} />
-      <Foot x={rx} y={G - 1} side={1} kind={r.feet} f={f} light={light} d={d} />
+      <Foot x={lx} y={end} side={-1} angle={left} {...shoe} {...s} />
+      <Foot x={rx} y={end} side={1} angle={right} {...shoe} {...s} />
     </>
   );
   switch (r.legs) {
     case "none":
       return null;
-    case "tiptoe":
+    case "noodle": {
+      const lean = LEAN * deg(8, ankle - hip - L * 0.65);
       return (
         <g>
-          {line(`M${lx} ${hip}V${end}`, 4)}
-          {line(`M${rx} ${hip}V${end}`, 4)}
-          {feet}
+          {line(`M${lx} ${hip}C${lx - 8} ${hip + L * 0.35} ${lx + 8} ${hip + L * 0.65} ${lx} ${ankle}`)}
+          {line(`M${rx} ${hip}C${rx - 8} ${hip + L * 0.35} ${rx + 8} ${hip + L * 0.65} ${rx} ${ankle}`)}
+          {feet(lean, lean)}
         </g>
       );
-    case "noodle":
+    }
+    case "knees": {
+      const lean = LEAN * deg(9, ankle - hip - L * 0.5);
       return (
         <g>
-          {line(`M${lx} ${hip}C${lx - 8} ${hip + L * 0.35} ${lx + 8} ${hip + L * 0.65} ${lx} ${end}`, 7)}
-          {line(`M${rx} ${hip}C${rx - 8} ${hip + L * 0.35} ${rx + 8} ${hip + L * 0.65} ${rx} ${end}`, 7)}
-          {feet}
+          {line(`M${lx} ${hip}Q${lx - 9} ${hip + L * 0.5} ${lx} ${ankle}`)}
+          {line(`M${rx} ${hip}Q${rx + 9} ${hip + L * 0.5} ${rx} ${ankle}`)}
+          {feet(-lean, lean)}
         </g>
       );
-    case "knees":
+    }
+    case "hop": {
+      // One foot kicked up behind: the shin comes back up from the knee and the shoe hangs off its end, toe down.
+      const [kx, ky] = [rx + 5, hip + L * 0.75 + 5];
+      const [ex, ey] = [rx + 16, hip + L * 0.5 + 2];
       return (
         <g>
-          {line(`M${lx} ${hip}Q${lx - 9} ${hip + L * 0.5} ${lx} ${end}`, 7)}
-          {line(`M${rx} ${hip}Q${rx + 9} ${hip + L * 0.5} ${rx} ${end}`, 7)}
-          {feet}
+          {line(`M${lx} ${hip}V${ankle}`)}
+          {line(`M${rx} ${hip}Q${kx} ${ky} ${ex} ${ey}`)}
+          <Foot x={lx} y={end} side={-1} {...shoe} />
+          <Foot x={ex} y={ey} side={-1} angle={deg(kx - ex, -(ky - ey))} free {...shoe} />
         </g>
       );
-    case "stubs":
-      return (
-        <g>
-          {line(`M${lx} ${hip}V${end}`, 12)}
-          {line(`M${rx} ${hip}V${end}`, 12)}
-          {feet}
-        </g>
-      );
-    case "hop":
-      return (
-        <g>
-          {line(`M${lx} ${hip}V${end}`, 7)}
-          {line(`M${rx} ${hip}Q${rx + 6} ${hip + L * 0.7 + 4} ${rx + 15} ${hip + L * 0.4}`, 7)}
-          <Foot x={lx} y={G - 1} side={-1} kind={r.feet} f={f} light={light} d={d} />
-          <g transform={`rotate(-28 ${rx + 15} ${hip + L * 0.4})`}>
-            <Foot x={rx + 15} y={hip + L * 0.4 + 2} side={1} kind={r.feet} f={f} light={light} d={d} />
-          </g>
-        </g>
-      );
+    }
     default:
       return (
         <g>
-          {line(`M${lx} ${hip}V${end}`, 8)}
-          {line(`M${rx} ${hip}V${end}`, 8)}
-          {feet}
+          {line(`M${lx} ${hip}V${ankle}`)}
+          {line(`M${rx} ${hip}V${ankle}`)}
+          {/* Stubby legs get wider, lower shoes, so the leg still shows above and around them. */}
+          {r.legs === "stubs" ? feet(0, 0, { sx: 1.35, sy: 0.72 }) : feet(0, 0)}
         </g>
       );
   }
@@ -279,7 +281,7 @@ function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
  *  an outline. An open hand shows its palm (a touch lighter, with a palm line); the others show the back of the hand
  *  (the arm's colour, with knuckle lines), so front and back read clearly. Drawn with the wrist at (0, 0) and the fingers along +y, the thumb on +x; turned to follow the arm, with
  *  the thumb towards the body (or up, when the arm is level). */
-function Hand({ a, c, palm, crease, mid }: { a: ArmPath; c: string; palm: string; crease: string; mid: number }) {
+function Hand({ a, c, palm, crease, mid, size }: { a: ArmPath; c: string; palm: string; crease: string; mid: number; size: number }) {
   const [hx, hy] = a.hand;
   const phi = (Math.atan2(hy - a.from[1], hx - a.from[0]) * 180) / Math.PI - 90;
   const [tx, ty] = [Math.cos((phi * Math.PI) / 180), Math.sin((phi * Math.PI) / 180)];
@@ -342,16 +344,16 @@ function Hand({ a, c, palm, crease, mid }: { a: ArmPath; c: string; palm: string
       </>
     ),
   };
-  return <g transform={`translate(${hx} ${hy}) rotate(${phi}) scale(${flip ? -0.95 : 0.95} 0.95)`}>{shapes[a.grip]}</g>;
+  return <g transform={`translate(${hx} ${hy}) rotate(${phi}) scale(${flip ? -size : size} ${size})`}>{shapes[a.grip]}</g>;
 }
 
-function ArmsArt({ kind, y, c, palm, crease, left, right }: { kind: Arms; y: number; c: string; palm: string; crease: string; left: number; right: number }) {
+function ArmsArt({ kind, y, c, palm, crease, left, right, w }: { kind: Arms; y: number; c: string; palm: string; crease: string; left: number; right: number; w: number }) {
   return (
     <g>
       {arms(kind, y, left, right).map((a, i) => (
           <g key={i}>
-            <path d={a.d} fill="none" stroke={c} strokeWidth="5.5" strokeLinecap="round" />
-            <Hand a={a} c={c} palm={palm} crease={crease} mid={(left + right) / 2} />
+            <path d={a.d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />
+            <Hand a={a} c={c} palm={palm} crease={crease} mid={(left + right) / 2} size={(0.95 * (w + 1)) / 6.5} />
           </g>
         ))}
     </g>
@@ -378,9 +380,9 @@ function Figure({ r, unit = 1, svgRef }: { r: Recipe; unit?: number; svgRef?: Re
   return (
     <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`-20 0 104 ${H}`} width={w} height={(w * H) / 104} style={{ overflow: "visible", display: "block" }} aria-label={NAME[r.name]}>
       <ellipse cx="32" cy={G + 1} rx="22" ry="3.2" fill="#3C2414" opacity="0.10" />
-      <LegsArt r={{ ...r, legLength: L }} lx={lx} rx={rx} hip={hip} G={G} c={limb} f={foot} light={light} d={dark} />
+      <LegsArt r={{ ...r, legLength: L }} lx={lx} rx={rx} hip={hip} G={G} c={limb} shoe={{ kind: r.feet, f: foot, light, d: dark }} />
       <g transform={`rotate(${r.tilt} 32 ${hip})`}>
-        <ArmsArt kind={r.arms} y={shoulder} c={limb} palm={mix(limb, CREAM, 0.22)} crease={crease} left={left} right={right} />
+        <ArmsArt kind={r.arms} y={shoulder} c={limb} palm={mix(limb, CREAM, 0.22)} crease={crease} left={left} right={right} w={r.legs === "tiptoe" ? LEG_WIDTH.tiptoe : 5.5} />
         <image href={img} x="0" y={top} width="64" height="64" />
       </g>
     </svg>
@@ -416,10 +418,20 @@ const FEET: [Feet, string][] = [
   ["ballet", "Ballet flats"],
 ];
 
-function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => void }) {
+/** Change a friend, then Save writes the new look into cast.json, so the cards and the group photo use it too. Refresh
+ *  the page to drop changes you haven't saved. */
+function Builder({ r, setR, saved, onSaved }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => void; saved: Record<string, Recipe>; onSaved: (r: Recipe) => void }) {
   const set = (p: Partial<Recipe>) => setR((x) => ({ ...x, ...p }));
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
   const [copied, setCopied] = useState(false);
+  const [error, setError] = useState("");
+  const changed = JSON.stringify(r) !== JSON.stringify(saved[r.name]);
+  const save = async () => {
+    setError("");
+    const res = await fetch("/__cast-save", { method: "POST", body: JSON.stringify({ name: r.name, r }) }).catch(() => null);
+    if (res?.ok) onSaved(r);
+    else setError("Couldn't save. Saving works while the showcase runs with pnpm dev.");
+  };
   const download = () => {
     if (!svg) return;
     const a = document.createElement("a");
@@ -445,7 +457,7 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
                     type="button"
                     aria-label={NAME[n]}
                     aria-pressed={r.name === n}
-                    onClick={() => setR(() => PRESETS[n])}
+                    onClick={() => setR(() => saved[n])}
                     className={`grid w-full place-items-center rounded-xl p-1 transition-colors ${r.name === n ? "bg-app-selected" : "hover:bg-app-hover"}`}
                   >
                     <img src={heads[n]} alt="" width={40} height={40} />
@@ -473,14 +485,19 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
           </SettingsRow>
         </SettingsGroup>
         <div className="mt-auto flex items-center justify-end gap-2">
+          {error && <span className="text-ink-dull mr-auto text-sm">{error}</span>}
           <Tooltip label={copied ? "Copied" : "Copy recipe"}>
-            <Button size="icon" variant="ghost" aria-label="Copy recipe" onClick={copy}>
+            <Button size="icon-lg" aria-label="Copy recipe" onClick={copy}>
               {copied ? <Check /> : <Copy />}
             </Button>
           </Tooltip>
-          <Button onClick={() => setR(() => PRESETS[r.name])}>Reset</Button>
-          <Button variant="primary" onClick={download}>
-            Download SVG
+          <Tooltip label="Download SVG">
+            <Button size="icon-lg" aria-label="Download SVG" onClick={download}>
+              <Icon icon={Download04Icon} />
+            </Button>
+          </Tooltip>
+          <Button variant="primary" onClick={save} disabled={!changed}>
+            {changed ? "Save" : "Saved"}
           </Button>
         </div>
       </div>
@@ -490,19 +507,19 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
 
 /** The tallest friend's height at `unit`. The drawing keeps room above the body for raised arms, so the stage takes a
  *  little off it: the tallest friend (Brock, Carrie) gets the same room above as below (decided Dec 6). */
-const tallest = (unit: number) => Math.max(...CAST.map((c) => (100 + c.r.legLength) * unit));
+const tallest = (saved: Record<string, Recipe>, unit: number) => Math.max(...CAST.map((c) => (100 + saved[c.name].legLength) * unit));
 
 /** Each friend as who they are: their pose and shoes. Click one to change it in the builder. */
-function Characters({ onPick }: { onPick: (r: Recipe) => void }) {
+function Characters({ saved, onPick }: { saved: Record<string, Recipe>; onPick: (r: Recipe) => void }) {
   const unit = 1.1;
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {CAST.map((c) => (
-        <button key={c.name} type="button" onClick={() => onPick(c.r)} className="ds-card ds-card--open text-left">
-          <div className="ds-card__stage flex items-end justify-center py-3" style={{ height: tallest(unit) - 5 }}>
+        <button key={c.name} type="button" onClick={() => onPick(saved[c.name])} className="ds-card ds-card--open text-left">
+          <div className="ds-card__stage flex items-end justify-center py-3" style={{ height: tallest(saved, unit) - 5 }}>
             {/* The drawing's empty room for raised arms, trimmed so it doesn't push the friend down. */}
             <div style={{ marginTop: -29 }}>
-              <Figure r={c.r} unit={unit} />
+              <Figure r={saved[c.name]} unit={unit} />
             </div>
           </div>
           <div className="ds-card__body text-sm font-medium">{NAME[c.name]}</div>
@@ -516,24 +533,24 @@ function Characters({ onPick }: { onPick: (r: Recipe) => void }) {
 const BACK = ["carrot", "avocado", "tangerine", "broccoli", "blueberry", "pomegranate"];
 const FRONT = ["strawberry", "lemon", "pumpkin", "peach", "watermelon", "tomato"];
 
-function Lineup() {
+function Lineup({ saved }: { saved: Record<string, Recipe> }) {
   const unit = 1.25;
   const step = 104 * unit - 34;
-  const back = Math.max(...BACK.map((n) => (100 + PRESETS[n].legLength) * unit));
-  const front = Math.max(...FRONT.map((n) => (100 + PRESETS[n].legLength) * unit));
+  const back = Math.max(...BACK.map((n) => (100 + saved[n].legLength) * unit));
+  const front = Math.max(...FRONT.map((n) => (100 + saved[n].legLength) * unit));
   return (
     <div className="flex flex-col items-center">
       <div className="flex items-end" style={{ height: back }}>
         {BACK.map((n, i) => (
           <div key={n} style={{ marginLeft: i ? -34 : 0 }}>
-            <Figure r={PRESETS[n]} unit={unit} />
+            <Figure r={saved[n]} unit={unit} />
           </div>
         ))}
       </div>
       <div className="flex items-end" style={{ height: front, marginTop: 44 - front, marginLeft: step }}>
         {FRONT.map((n, i) => (
           <div key={n} style={{ marginLeft: i ? -34 : 0 }}>
-            <Figure r={PRESETS[n]} unit={unit} />
+            <Figure r={saved[n]} unit={unit} />
           </div>
         ))}
       </div>
@@ -542,26 +559,27 @@ function Lineup() {
 }
 
 export function Cast() {
+  const [saved, setSaved] = useState(PRESETS);
   const [r, setR] = useState<Recipe>(PRESETS.tangerine);
   const builder = useRef<HTMLDivElement>(null);
   const pick = (x: Recipe) => (setR(() => x), builder.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   return (
     <Page title="Tangi & Friends">
       <Section title="Characters" intro="Click one to change it below.">
-        <Characters onPick={pick} />
+        <Characters saved={saved} onPick={pick} />
       </Section>
 
       <TangiMoves />
 
       <div ref={builder}>
         <Section title="Builder">
-          <Builder r={r} setR={(f) => setR(f)} />
+          <Builder r={r} setR={(f) => setR(f)} saved={saved} onSaved={(x) => setSaved((m) => ({ ...m, [x.name]: x }))} />
         </Section>
       </div>
 
       <Section title="Together">
         <div className="bg-app-box rounded-card overflow-hidden px-6 pt-6 pb-8">
-          <Lineup />
+          <Lineup saved={saved} />
         </div>
       </Section>
     </Page>

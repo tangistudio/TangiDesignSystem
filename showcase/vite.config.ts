@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import type { Plugin } from "vite";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -21,6 +22,35 @@ const appsCheck = (): Plugin => ({
   },
 });
 
+// Save in the Tangi & Friends builder: writes one friend's look into showcase/src/pages/cast.json (dev server only).
+const castSave = (): Plugin => ({
+  name: "tangi-cast-save",
+  configureServer(server) {
+    server.middlewares.use("/__cast-save", (req, res) => {
+      let body = "";
+      req.on("data", (c) => (body += c));
+      req.on("end", () => {
+        try {
+          if (req.method !== "POST") throw new Error("POST only");
+          const { name, r: next } = JSON.parse(body);
+          const file = r("src/pages/cast.json");
+          const cast = JSON.parse(readFileSync(file, "utf8")) as { name: string; r: Record<string, unknown> }[];
+          const friend = cast.find((c) => c.name === name);
+          const keys = ["name", "legs", "legLength", "arms", "feet", "tilt"];
+          if (!friend || next?.name !== name || keys.some((k) => !(k in next))) throw new Error("Unknown friend or look");
+          friend.r = Object.fromEntries(keys.map((k) => [k, next[k]]));
+          writeFileSync(file, `[\n  ${cast.map((c) => JSON.stringify(c).replace(/":/g, '": ').replace(/,"/g, ', "')).join(",\n  ")}\n]\n`);
+          res.statusCode = 200;
+          res.end("{}");
+        } catch (e) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ error: String((e as Error).message) }));
+        }
+      });
+    });
+  },
+});
+
 // The showcase reads the components from source (instant HMR) and the CSS/tokens from dist (run `pnpm build` after editing tokens).
 export default defineConfig({
   root: r("."),
@@ -29,6 +59,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     appsCheck(),
+    castSave(),
   ],
   resolve: {
     dedupe: ["react", "react-dom"],

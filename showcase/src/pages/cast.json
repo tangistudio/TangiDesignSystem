@@ -1,0 +1,14 @@
+[
+  {"name": "tangerine", "who": "The host. Says hello first.", "r": {"name": "tangerine", "legs": "sticks", "legLength": 30, "arms": "wave", "feet": "boots", "tilt": -3}},
+  {"name": "tomato", "who": "Cooks for everyone, talks with his hands.", "r": {"name": "tomato", "legs": "noodle", "legLength": 14, "arms": "hips", "feet": "loafers", "tilt": -4}},
+  {"name": "pomegranate", "who": "Full of ideas, points at the next one.", "r": {"name": "pomegranate", "legs": "knees", "legLength": 26, "arms": "point", "feet": "hikers", "tilt": 2}},
+  {"name": "watermelon", "who": "Calm and steady, never in a hurry.", "r": {"name": "watermelon", "legs": "sticks", "legLength": 10, "arms": "relaxed", "feet": "wellies", "tilt": 2}},
+  {"name": "strawberry", "who": "Bouncy. Can't keep still.", "r": {"name": "strawberry", "legs": "hop", "legLength": 18, "arms": "wave", "feet": "maryjanes", "tilt": 5}},
+  {"name": "blueberry", "who": "Small and curious, asks good questions.", "r": {"name": "blueberry", "legs": "noodle", "legLength": 34, "arms": "wave", "feet": "hightops", "tilt": 0}},
+  {"name": "lemon", "who": "A little shy, warms up slowly.", "r": {"name": "lemon", "legs": "tiptoe", "legLength": 24, "arms": "relaxed", "feet": "ballet", "tilt": -2}},
+  {"name": "pumpkin", "who": "Big and gentle, gives the best hugs.", "r": {"name": "pumpkin", "legs": "stubs", "legLength": 8, "arms": "cheer", "feet": "wellies", "tilt": 0}},
+  {"name": "peach", "who": "Soft-spoken and kind.", "r": {"name": "peach", "legs": "stubs", "legLength": 12, "arms": "relaxed", "feet": "ballet", "tilt": 0}},
+  {"name": "broccoli", "who": "The loudest cheer in the room.", "r": {"name": "broccoli", "legs": "knees", "legLength": 50, "arms": "cheer", "feet": "sneakers", "tilt": -2}},
+  {"name": "avocado", "who": "Reads out loud beautifully.", "r": {"name": "avocado", "legs": "sticks", "legLength": 42, "arms": "relaxed", "feet": "loafers", "tilt": 0}},
+  {"name": "carrot", "who": "Quick and sure of herself.", "r": {"name": "carrot", "legs": "tiptoe", "legLength": 48, "arms": "hips", "feet": "hightops", "tilt": 3}}
+]
