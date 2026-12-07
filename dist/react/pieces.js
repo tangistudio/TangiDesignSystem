@@ -332,9 +332,7 @@ export function PersonalUse({ note = "Free for personal use only." }) {
 }
 /** The same 4 px as a menu from its trigger (one gap for every menu, decided Dec 5). */
 const FLYOUT_GAP = GAP;
-/** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
- *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width: given, again, children }) {
+function Flyout({ row, label, width: given, again, align = "row", children }) {
     const ref = useRef(null);
     const [pos, setPos] = useState({ visibility: "hidden" });
     const [side, setSide] = useState("right");
@@ -351,7 +349,7 @@ function Flyout({ row, label, width: given, again, children }) {
         const first = el.querySelector('[role="option"]');
         const firstAt = first ? first.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
         const h = el.offsetHeight;
-        let top = r.getBoundingClientRect().top - p.top - firstAt;
+        let top = r.getBoundingClientRect().top - p.top - (align === "top" ? 0 : firstAt);
         // Kept in the window when the menu floats (a menu drawn in a page scrolls with it, so it just lines up).
         if (getComputedStyle(panel).position === "fixed") {
             const over = p.top + top + h - (innerHeight - EDGE);
@@ -367,10 +365,10 @@ function Flyout({ row, label, width: given, again, children }) {
         const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
         setSide(right ? "right" : "left");
         setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
-    }, [row, given, again]);
+    }, [row, given, again, align]);
     return (_jsx("div", { ref: ref, role: "listbox", "aria-label": label, "data-side": side, className: "tg-popover tg-menu tg-quality__flyout", style: { width: given, ...pos }, children: children }));
 }
-function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWidth, onEnter, onClick, onPickModel, }) {
+function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWidth, flyoutAlign, onEnter, onClick, onPickModel, }) {
     const row = useRef(null);
     const picked = o.id === value && !o.disabled;
     const [unfolded, setUnfolded] = useState(new Set());
@@ -380,7 +378,7 @@ function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWi
         g.onOpenChange?.(next);
         setUnfolded((u) => new Set(next ? [...u, i] : [...u].filter((x) => x !== i)));
     };
-    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, again: [...unfolded].join(), children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title &&
+    return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, align: flyoutAlign, again: [...unfolded].join(), children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title &&
                                 (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": groupOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !groupOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": groupOpen(gi, g) || undefined })] })) : (_jsx(MenuTitle, { children: g.title }))), groupOpen(gi, g) && g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
 }
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
@@ -388,7 +386,7 @@ function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWi
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
  *  open row yourself with `open` + `onOpen` and pass `models` for it. Models free for personal use only carry
  *  `PersonalUse`. The picked row shows the tick and the ›, like every row with a second level. */
-export const QualityMenu = forwardRef(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, className, style }, ref) {
+export const QualityMenu = forwardRef(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, flyoutAlign, className, style }, ref) {
     const [peek, setPeek] = useState();
     const shown = open ?? peek;
     const later = useRef(undefined);
@@ -407,14 +405,14 @@ export const QualityMenu = forwardRef(function QualityMenu({ options, value, ope
         clearTimeout(later.current);
         later.current = window.setTimeout(() => show(id), wait);
     };
-    return (_jsx(MenuPanel, { ref: ref, role: "listbox", "aria-label": "Quality", width: width, className: cx("tg-quality", className), style: style, onPointerLeave: () => twoLevels && soon(undefined, 300), children: options.map((o) => (_jsx(QualityRow, { o: o, value: value, model: model, isOpen: shown === o.id, hasLevel: hasLevel(o), groups: groupsOf(o), title: o.modelsTitle ?? modelsTitle, flyoutWidth: flyoutWidth, onEnter: () => (hasLevel(o) ? soon(o.id, shown === undefined || shown === o.id ? 0 : 150) : twoLevels && soon(undefined, 150)), onClick: () => (hasLevel(o) ? show(o.id) : !o.disabled && onPick?.(o.id)), onPickModel: onPickModel }, o.id))) }));
+    return (_jsx(MenuPanel, { ref: ref, role: "listbox", "aria-label": "Quality", width: width, className: cx("tg-quality", className), style: style, onPointerLeave: () => twoLevels && soon(undefined, 300), children: options.map((o) => (_jsx(QualityRow, { o: o, value: value, model: model, isOpen: shown === o.id, hasLevel: hasLevel(o), groups: groupsOf(o), title: o.modelsTitle ?? modelsTitle, flyoutWidth: flyoutWidth, flyoutAlign: flyoutAlign, onEnter: () => (hasLevel(o) ? soon(o.id, shown === undefined || shown === o.id ? 0 : 150) : twoLevels && soon(undefined, 150)), onClick: () => (hasLevel(o) ? show(o.id) : !o.disabled && onPick?.(o.id)), onPickModel: onPickModel }, o.id))) }));
 });
 /**
  * Quality as a pill that opens a `QualityMenu`: `variant="outline"` in an editor, `variant="field"` for a full-width
  * row in a form (its menu as wide as it), or `size="sm"` with a `prefix` ("Quality") as a small chip. Picking a model in
  * the second level picks its row too. Placed like `Picker`.
  */
-export function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label = "Quality", placeholder = "…", variant = "outline", size = "lg", prefix, tooltip, disabled, disabledReason, width, flyoutWidth, align = "start", className, }) {
+export function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label = "Quality", placeholder = "…", variant = "outline", size = "lg", prefix, tooltip, disabled, disabledReason, width, flyoutWidth, flyoutAlign, align = "start", className, }) {
     const [open, setOpen] = useState(false);
     const trigger = useRef(null);
     const menu = useRef(null);
@@ -436,7 +434,7 @@ export function QualityPicker({ options, value, model, onPick, models, modelGrou
         onOpen: () => (menu.current?.querySelector('[aria-selected="true"]') ?? menu.current?.querySelector('[role="option"]'))?.focus(),
     });
     return (_jsxs(_Fragment, { children: [withTip(_jsx(PickerTrigger, { ref: trigger, variant: variant, size: size, prefix: prefix, open: open, disabled: disabled, className: className, "aria-label": `${label}: ${current?.title ?? ""}`, "aria-haspopup": "listbox", "aria-expanded": open, onClick: () => setOpen((o) => !o), value: current?.title ?? placeholder }), disabled && disabledReason != null ? disabledReason : tooltip, field), open &&
-                createPortal(_jsx(QualityMenu, { ref: menu, options: options, value: value, model: model, models: models, modelGroups: modelGroups, modelsTitle: modelsTitle, levels: levels, flyoutWidth: flyoutWidth, width: field ? undefined : width, className: "tg-quality--floating", style: style, onPick: (id) => (close(), onPick(id)), onPickModel: (m, id) => (close(), onPick(id, m)) }), document.body)] }));
+                createPortal(_jsx(QualityMenu, { ref: menu, options: options, value: value, model: model, models: models, modelGroups: modelGroups, modelsTitle: modelsTitle, levels: levels, flyoutWidth: flyoutWidth, flyoutAlign: flyoutAlign, width: field ? undefined : width, className: "tg-quality--floating", style: style, onPick: (id) => (close(), onPick(id)), onPickModel: (m, id) => (close(), onPick(id, m)) }), document.body)] }));
 }
 const MAX_RESULTS = 80;
 /** A long list people search: a search field on top, each language with its own name under it, the current one picked.

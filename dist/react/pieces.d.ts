@@ -306,6 +306,11 @@ export type ModelGroup = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 };
+/** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
+ *  room. Its ::before bridges the gap so moving across it doesn't close it. */
+/** How a second level lines up with its row: `row` puts its first row level with it (a title sits above), `top` puts
+ *  its top edge level with the row's top (an option to try, Dec 7). */
+export type FlyoutAlign = "row" | "top";
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows
  *  without a second level pick on click. Give each option its own `models` / `modelGroups` / `modelsTitle`, or keep the
@@ -329,6 +334,8 @@ export declare const QualityMenu: import("react").ForwardRefExoticComponent<{
     levels?: boolean;
     width?: number;
     flyoutWidth?: number;
+    /** How a second level lines up with its row (`row` by default). */
+    flyoutAlign?: FlyoutAlign;
     className?: string;
     style?: CSSProperties;
 } & import("react").RefAttributes<HTMLDivElement>>;
@@ -337,7 +344,7 @@ export declare const QualityMenu: import("react").ForwardRefExoticComponent<{
  * row in a form (its menu as wide as it), or `size="sm"` with a `prefix` ("Quality") as a small chip. Picking a model in
  * the second level picks its row too. Placed like `Picker`.
  */
-export declare function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label, placeholder, variant, size, prefix, tooltip, disabled, disabledReason, width, flyoutWidth, align, className, }: {
+export declare function QualityPicker({ options, value, model, onPick, models, modelGroups, modelsTitle, levels, label, placeholder, variant, size, prefix, tooltip, disabled, disabledReason, width, flyoutWidth, flyoutAlign, align, className, }: {
     options: QualityOption[];
     value?: string;
     model?: string;
@@ -358,6 +365,7 @@ export declare function QualityPicker({ options, value, model, onPick, models, m
     disabledReason?: ReactNode;
     width?: number;
     flyoutWidth?: number;
+    flyoutAlign?: FlyoutAlign;
     align?: "start" | "center" | "end";
     className?: string;
 }): import("react").JSX.Element;

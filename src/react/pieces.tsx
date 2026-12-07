@@ -803,7 +803,11 @@ const FLYOUT_GAP = GAP;
 
 /** The second level beside a row: lined up with the row, moved up just enough to stay in the window, on the side with
  *  room. Its ::before bridges the gap so moving across it doesn't close it. */
-function Flyout({ row, label, width: given, again, children }: { row: { current: HTMLElement | null }; label: string; width?: number; again?: unknown; children: ReactNode }) {
+/** How a second level lines up with its row: `row` puts its first row level with it (a title sits above), `top` puts
+ *  its top edge level with the row's top (an option to try, Dec 7). */
+export type FlyoutAlign = "row" | "top";
+
+function Flyout({ row, label, width: given, again, align = "row", children }: { row: { current: HTMLElement | null }; label: string; width?: number; again?: unknown; align?: FlyoutAlign; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<CSSProperties>({ visibility: "hidden" });
   const [side, setSide] = useState<"left" | "right">("right");
@@ -819,7 +823,7 @@ function Flyout({ row, label, width: given, again, children }: { row: { current:
     const first = el.querySelector<HTMLElement>('[role="option"]');
     const firstAt = first ? first.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
     const h = el.offsetHeight;
-    let top = r.getBoundingClientRect().top - p.top - firstAt;
+    let top = r.getBoundingClientRect().top - p.top - (align === "top" ? 0 : firstAt);
     // Kept in the window when the menu floats (a menu drawn in a page scrolls with it, so it just lines up).
     if (getComputedStyle(panel).position === "fixed") {
       const over = p.top + top + h - (innerHeight - EDGE);
@@ -833,7 +837,7 @@ function Flyout({ row, label, width: given, again, children }: { row: { current:
     const x = right ? p.right + FLYOUT_GAP : p.left - FLYOUT_GAP - width;
     setSide(right ? "right" : "left");
     setPos({ top, left: Math.min(Math.max(x, EDGE), innerWidth - EDGE - width) - p.left, width });
-  }, [row, given, again]);
+  }, [row, given, again, align]);
   return (
     <div ref={ref} role="listbox" aria-label={label} data-side={side} className="tg-popover tg-menu tg-quality__flyout" style={{ width: given, ...pos }}>
       {children}
@@ -850,6 +854,7 @@ function QualityRow({
   groups,
   title,
   flyoutWidth,
+  flyoutAlign,
   onEnter,
   onClick,
   onPickModel,
@@ -862,6 +867,7 @@ function QualityRow({
   groups?: ModelGroup[];
   title?: ReactNode;
   flyoutWidth?: number;
+  flyoutAlign?: FlyoutAlign;
   onEnter: () => void;
   onClick: () => void;
   onPickModel?: (model: string, option: string) => void;
@@ -897,7 +903,7 @@ function QualityRow({
         {o.title}
       </MenuRow>
       {isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (
-        <Flyout row={row} label={typeof title === "string" ? title : `${o.title} models`} width={flyoutWidth} again={[...unfolded].join()}>
+        <Flyout row={row} label={typeof title === "string" ? title : `${o.title} models`} width={flyoutWidth} align={flyoutAlign} again={[...unfolded].join()}>
           {title && <MenuTitle>{title}</MenuTitle>}
           {groups.map((g, gi) => (
             <div key={gi} className="tg-quality__group">
@@ -959,10 +965,12 @@ export const QualityMenu = forwardRef<
     levels?: boolean;
     width?: number;
     flyoutWidth?: number;
+    /** How a second level lines up with its row (`row` by default). */
+    flyoutAlign?: FlyoutAlign;
     className?: string;
     style?: CSSProperties;
   }
->(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, className, style }, ref) {
+>(function QualityMenu({ options, value, open, onOpen, onPick, models, modelGroups, model, onPickModel, modelsTitle, levels, width = 340, flyoutWidth, flyoutAlign, className, style }, ref) {
   const [peek, setPeek] = useState<string>();
   const shown = open ?? peek;
   const later = useRef<number | undefined>(undefined);
@@ -1002,6 +1010,7 @@ export const QualityMenu = forwardRef<
           groups={groupsOf(o)}
           title={o.modelsTitle ?? modelsTitle}
           flyoutWidth={flyoutWidth}
+          flyoutAlign={flyoutAlign}
           onEnter={() => (hasLevel(o) ? soon(o.id, shown === undefined || shown === o.id ? 0 : 150) : twoLevels && soon(undefined, 150))}
           onClick={() => (hasLevel(o) ? show(o.id) : !o.disabled && onPick?.(o.id))}
           onPickModel={onPickModel}
@@ -1035,6 +1044,7 @@ export function QualityPicker({
   disabledReason,
   width,
   flyoutWidth,
+  flyoutAlign,
   align = "start",
   className,
 }: {
@@ -1058,6 +1068,7 @@ export function QualityPicker({
   disabledReason?: ReactNode;
   width?: number;
   flyoutWidth?: number;
+  flyoutAlign?: FlyoutAlign;
   align?: "start" | "center" | "end";
   className?: string;
 }) {
@@ -1112,6 +1123,7 @@ export function QualityPicker({
             modelsTitle={modelsTitle}
             levels={levels}
             flyoutWidth={flyoutWidth}
+            flyoutAlign={flyoutAlign}
             width={field ? undefined : width}
             className="tg-quality--floating"
             style={style}

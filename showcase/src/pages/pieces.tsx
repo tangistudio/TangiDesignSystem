@@ -32,6 +32,7 @@ import {
   LanguageMenu,
   PopoverFooter,
   QualityMenu,
+  type FlyoutAlign,
   feelingPillHtml,
   pausePillHtml,
   LayoutTile,
@@ -539,6 +540,7 @@ export function RichMenusPage() {
   const [model, setModel] = useState("turbo");
   const [lang, setLang] = useState("fa");
   const [openRow, setOpenRow] = useState("feelings");
+  const [flyoutAlign, setFlyoutAlign] = useState<FlyoutAlign>("row");
   return (
     <Page title="Inside a menu">
       <PicturesInRows />
@@ -551,6 +553,19 @@ export function RichMenusPage() {
         title="Two lines, three lines and a second level"
         use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
         note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
+        actions={
+          // Trying out where the second level lines up (Dec 7): its first row with the open row, or its top with the row's top.
+          <Segmented
+            label="Line up"
+            showLabel
+            value={flyoutAlign}
+            onChange={setFlyoutAlign}
+            options={[
+              { value: "row", label: "First rows" },
+              { value: "top", label: "Tops" },
+            ]}
+          />
+        }
       >
         <FitsMenus>
           <QualityMenu
@@ -558,6 +573,7 @@ export function RichMenusPage() {
             value={quality}
             open={openRow}
             onOpen={setOpenRow}
+            flyoutAlign={flyoutAlign}
             model={model}
             onPickModel={(m, q) => (setQuality(q), setModel(m))}
           />
