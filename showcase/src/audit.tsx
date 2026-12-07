@@ -99,7 +99,6 @@ export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
 
 /** Whole pages that are leftovers or explorations. */
 export const PAGES: Record<string, Finding> = {
-  cast: { tag: "stale", note: "An exploration, not part of the system." },
 };
 
 /** Where each piece is shown on its page: an example's title, or a class only that piece draws. Clicking a finding's

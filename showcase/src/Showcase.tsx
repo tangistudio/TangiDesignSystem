@@ -37,7 +37,6 @@ import { DenseChoices, DenseFields, DenseMenu, DenseTable } from "./pages/dense"
 import { Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
-import { Mascot } from "./pages/mascot";
 import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
@@ -71,7 +70,6 @@ type Leaf = { id: string; label: string; page: ComponentType };
 type Area = { id: string; label: string; blurb: string; icon?: IconData; art?: string; section: Section; pages: Leaf[] };
 type Section = "Docs" | "Components" | "Visuals";
 
-const TANGI = "/tangi-small.svg";
 /** Several pages shown one after another, as one page. */
 const both = (...parts: ComponentType[]): ComponentType => () => (
   <div className="ds-merged">
@@ -101,7 +99,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "tools/toolbars": "navigation/toolbars", "tools/tree": "navigation/tree", "tools/splits": "navigation/splits", "tools/logs": "messages/logs", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "friends/mascot": "illustrations/cast", mascot: "illustrations/cast", friends: "illustrations/cast", "tools/toolbars": "navigation/toolbars", "tools/tree": "navigation/tree", "tools/splits": "navigation/splits", "tools/logs": "messages/logs", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
 };
 
 const AREAS: Area[] = [
@@ -139,16 +137,15 @@ const AREAS: Area[] = [
   },
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
   { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
-  { id: "friends", section: "Visuals", label: "Tangi", blurb: "Tangi and its moves.", art: TANGI, pages: [{ id: "mascot", label: "Tangi", page: Mascot }] },
   {
     id: "illustrations",
     section: "Visuals",
     label: "Illustrations",
-    blurb: "Flat friends, clay scenes and drawings.",
+    blurb: "Tangi, its friends, clay scenes and drawings.",
     icon: Image01Icon,
     pages: [
       { id: "illustrations", label: "Library", page: Illustrations },
-      { id: "cast", label: "Cast (exploring)", page: Cast },
+      { id: "cast", label: "Tangi & Friends", page: Cast },
     ],
   },
   {
@@ -338,7 +335,7 @@ const KEYWORDS: Record<string, string> = {
   interface: "tokens surfaces ink",
   palette: "palette ramp hue",
   icons: "icon hugeicons filled",
-  mascot: "tangerine mascot pair",
+  cast: "tangi mascot friends characters tangerine pair",
 };
 
 function Search({ onClose }: { onClose: () => void }) {

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Button, Card, Picker, SettingsGroup, SettingsRow, Slider, Switch } from "@tangi/design/react";
+import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip } from "@tangi/design/react";
+import { TangiMoves } from "./mascot";
 import { Page, Section } from "../ui";
 
 // Exploration: the fruit friends (the package's, as redrawn Nov 30) as a cast with legs, feet, arms and different
@@ -55,7 +56,7 @@ function analyse(name: string) {
 }
 
 export type Legs = "none" | "sticks" | "noodle" | "knees" | "tiptoe" | "stubs" | "hop";
-export type Arms = "none" | "relaxed" | "wave" | "cheer" | "hips" | "hold" | "point";
+export type Arms = "none" | "relaxed" | "wave" | "cheer" | "hips" | "point";
 export type Feet = "none" | "sneakers" | "hightops" | "boots" | "hikers" | "wellies" | "maryjanes" | "loafers" | "ballet";
 export type Recipe = { name: string; legs: Legs; legLength: number; arms: Arms; feet: Feet; tilt: number };
 
@@ -68,16 +69,15 @@ const CAST: { name: string; who: string; r: Recipe }[] = [
   { name: "pomegranate", who: "Full of ideas, points at the next one.", r: { name: "pomegranate", legs: "knees", legLength: 26, arms: "point", feet: "hikers", tilt: 2 } },
   { name: "watermelon", who: "Calm and steady, never in a hurry.", r: { name: "watermelon", legs: "sticks", legLength: 10, arms: "relaxed", feet: "wellies", tilt: 2 } },
   { name: "strawberry", who: "Bouncy. Can't keep still.", r: { name: "strawberry", legs: "hop", legLength: 18, arms: "wave", feet: "maryjanes", tilt: 5 } },
-  { name: "blueberry", who: "Small and curious, asks good questions.", r: { name: "blueberry", legs: "noodle", legLength: 34, arms: "hold", feet: "hightops", tilt: 0 } },
-  { name: "lemon", who: "A little shy, warms up slowly.", r: { name: "lemon", legs: "tiptoe", legLength: 24, arms: "hold", feet: "ballet", tilt: -2 } },
+  { name: "blueberry", who: "Small and curious, asks good questions.", r: { name: "blueberry", legs: "noodle", legLength: 34, arms: "wave", feet: "hightops", tilt: 0 } },
+  { name: "lemon", who: "A little shy, warms up slowly.", r: { name: "lemon", legs: "tiptoe", legLength: 24, arms: "relaxed", feet: "ballet", tilt: -2 } },
   { name: "pumpkin", who: "Big and gentle, gives the best hugs.", r: { name: "pumpkin", legs: "stubs", legLength: 8, arms: "cheer", feet: "wellies", tilt: 0 } },
   { name: "peach", who: "Soft-spoken and kind.", r: { name: "peach", legs: "stubs", legLength: 12, arms: "relaxed", feet: "ballet", tilt: 0 } },
   { name: "broccoli", who: "The loudest cheer in the room.", r: { name: "broccoli", legs: "knees", legLength: 50, arms: "cheer", feet: "sneakers", tilt: -2 } },
-  { name: "avocado", who: "Reads out loud beautifully.", r: { name: "avocado", legs: "sticks", legLength: 42, arms: "hold", feet: "loafers", tilt: 0 } },
+  { name: "avocado", who: "Reads out loud beautifully.", r: { name: "avocado", legs: "sticks", legLength: 42, arms: "relaxed", feet: "loafers", tilt: 0 } },
   { name: "carrot", who: "Quick and sure of herself.", r: { name: "carrot", legs: "tiptoe", legLength: 48, arms: "hips", feet: "hightops", tilt: 3 } },
 ];
 const PRESETS: Record<string, Recipe> = Object.fromEntries(CAST.map((c) => [c.name, c.r]));
-const SAME: Omit<Recipe, "name" | "legLength"> = { legs: "sticks", arms: "relaxed", feet: "sneakers", tilt: 0 };
 
 const CREAMY = "#FFF9F5";
 
@@ -242,11 +242,11 @@ function LegsArt({ r, lx, rx, hip, G, c, f, light, d }: { r: Recipe; lx: number;
 }
 
 type Grip = "open" | "mitt" | "fist" | "point";
-type ArmPath = { d: string; hand: [number, number]; from: [number, number]; grip: Grip; front?: boolean };
+type ArmPath = { d: string; hand: [number, number]; from: [number, number]; grip: Grip };
 
 // Arms are smooth tubes that start behind the body (so the join never shows), one even thickness, round ends.
-// Each path ends at the wrist; `from` is the last control point, so the hand follows the arm. `front` ones (holding
-// something) are drawn over the body.
+// Each path ends at the wrist; `from` is the last control point, so the hand follows the arm. Arms are always behind
+// the body (decided Dec 6), so nothing hangs in the air in front of it.
 function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
   // Shoulders sit just inside the body's own edges, so arms fit narrow (carrot) and wide (pumpkin) friends alike.
   const L = left + 5;
@@ -268,12 +268,6 @@ function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
         { d: `M${L} ${y - 4}C${L - 13} ${y - 6} ${L - 19} ${y + 6} ${L - 9} ${y + 11}S${L - 3} ${y + 13} ${L - 1} ${y + 12}`, hand: [L - 1, y + 12], from: [L - 3, y + 13], grip: "fist" },
         { d: `M${R} ${y - 4}C${R + 13} ${y - 6} ${R + 19} ${y + 6} ${R + 9} ${y + 11}S${R + 3} ${y + 13} ${R + 1} ${y + 12}`, hand: [R + 1, y + 12], from: [R + 3, y + 13], grip: "fist" },
       ];
-    case "hold":
-      // Comes round from the sides and meets in front, like holding something to the tummy (the Voice icon's mic).
-      return [
-        { d: `M${L - 6} ${y + 2}C${L - 10} ${y + 12} ${L - 3} ${y + 19} ${L + 9} ${y + 18}`, hand: [L + 9, y + 18], from: [L - 3, y + 19], grip: "fist", front: true },
-        { d: `M${R + 6} ${y + 2}C${R + 10} ${y + 12} ${R + 3} ${y + 19} ${R - 9} ${y + 18}`, hand: [R - 9, y + 18], from: [R + 3, y + 19], grip: "fist", front: true },
-      ];
     case "point":
       return [relaxedL, { d: `M${R} ${y}C${R + 8} ${y} ${R + 13} ${y - 2} ${R + 19} ${y - 5}`, hand: [R + 19, y - 5], from: [R + 13, y - 2], grip: "point" }];
     default:
@@ -282,25 +276,28 @@ function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
 }
 
 /** A hand in the Voice icon's style: soft fingers you can count, a thumb, and thin creases in a deeper shade instead of
- *  an outline. Drawn with the wrist at (0, 0) and the fingers along +y, the thumb on +x; turned to follow the arm, with
+ *  an outline. An open hand shows its palm (a touch lighter, with a palm line); the others show the back of the hand
+ *  (the arm's colour, with knuckle lines), so front and back read clearly. Drawn with the wrist at (0, 0) and the fingers along +y, the thumb on +x; turned to follow the arm, with
  *  the thumb towards the body (or up, when the arm is level). */
-function Hand({ a, c, crease, mid }: { a: ArmPath; c: string; crease: string; mid: number }) {
+function Hand({ a, c, palm, crease, mid }: { a: ArmPath; c: string; palm: string; crease: string; mid: number }) {
   const [hx, hy] = a.hand;
   const phi = (Math.atan2(hy - a.from[1], hx - a.from[0]) * 180) / Math.PI - 90;
   const [tx, ty] = [Math.cos((phi * Math.PI) / 180), Math.sin((phi * Math.PI) / 180)];
   const flip = Math.abs(tx) < 0.35 ? ty > 0 : tx * (mid - hx) < 0;
-  const f = (x1: number, y1: number, x2: number, y2: number, w = 1.8) => <line key={`${x1}${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} strokeLinecap="round" />;
+  const tone = a.grip === "open" ? palm : c;
+  const f = (x1: number, y1: number, x2: number, y2: number, w = 1.8) => <line key={`${x1}${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={tone} strokeWidth={w} strokeLinecap="round" />;
   const line = (d: string) => <path key={d} d={d} fill="none" stroke={crease} strokeWidth="0.5" strokeLinecap="round" />;
   const shapes: Record<Grip, ReactNode> = {
     open: (
       <>
-        <ellipse cx="0" cy="3.2" rx="3.2" ry="3.1" fill={c} />
+        <ellipse cx="0" cy="3.2" rx="3.2" ry="3.1" fill={tone} />
         {f(-2.1, 4.8, -3.5, 8.1, 1.7)}
         {f(-0.75, 5.2, -1.1, 9, 1.75)}
         {f(0.8, 5.2, 1.05, 8.9, 1.75)}
         {f(2.1, 4.8, 3.1, 7.9, 1.65)}
         {f(2.6, 2.6, 5.2, 2.9, 1.85)}
         {line("M-1.7 5 Q0 5.7 1.8 5")}
+        {line("M1.9 1.6 Q0.4 2.8 0.6 4.4")}
       </>
     ),
     mitt: (
@@ -348,15 +345,13 @@ function Hand({ a, c, crease, mid }: { a: ArmPath; c: string; crease: string; mi
   return <g transform={`translate(${hx} ${hy}) rotate(${phi}) scale(${flip ? -0.95 : 0.95} 0.95)`}>{shapes[a.grip]}</g>;
 }
 
-function ArmsArt({ kind, y, c, crease, front, left, right }: { kind: Arms; y: number; c: string; crease: string; front: boolean; left: number; right: number }) {
+function ArmsArt({ kind, y, c, palm, crease, left, right }: { kind: Arms; y: number; c: string; palm: string; crease: string; left: number; right: number }) {
   return (
     <g>
-      {arms(kind, y, left, right)
-        .filter((a) => !!a.front === front)
-        .map((a, i) => (
+      {arms(kind, y, left, right).map((a, i) => (
           <g key={i}>
             <path d={a.d} fill="none" stroke={c} strokeWidth="5.5" strokeLinecap="round" />
-            <Hand a={a} c={c} crease={crease} mid={(left + right) / 2} />
+            <Hand a={a} c={c} palm={palm} crease={crease} mid={(left + right) / 2} />
           </g>
         ))}
     </g>
@@ -385,9 +380,8 @@ function Figure({ r, unit = 1, svgRef }: { r: Recipe; unit?: number; svgRef?: Re
       <ellipse cx="32" cy={G + 1} rx="22" ry="3.2" fill="#3C2414" opacity="0.10" />
       <LegsArt r={{ ...r, legLength: L }} lx={lx} rx={rx} hip={hip} G={G} c={limb} f={foot} light={light} d={dark} />
       <g transform={`rotate(${r.tilt} 32 ${hip})`}>
-        <ArmsArt kind={r.arms} y={shoulder} c={limb} crease={crease} front={false} left={left} right={right} />
+        <ArmsArt kind={r.arms} y={shoulder} c={limb} palm={mix(limb, CREAM, 0.22)} crease={crease} left={left} right={right} />
         <image href={img} x="0" y={top} width="64" height="64" />
-        <ArmsArt kind={r.arms} y={shoulder} c={limb} crease={crease} front left={left} right={right} />
       </g>
     </svg>
   );
@@ -408,7 +402,6 @@ const ARMS: [Arms, string][] = [
   ["wave", "Wave"],
   ["cheer", "Cheer"],
   ["hips", "Hands on hips"],
-  ["hold", "Holding"],
   ["point", "Point"],
 ];
 const FEET: [Feet, string][] = [
@@ -426,6 +419,7 @@ const FEET: [Feet, string][] = [
 function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => void }) {
   const set = (p: Partial<Recipe>) => setR((x) => ({ ...x, ...p }));
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const [copied, setCopied] = useState(false);
   const download = () => {
     if (!svg) return;
     const a = document.createElement("a");
@@ -433,7 +427,8 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
     a.download = `tangi-${r.name}.svg`;
     a.click();
   };
-  const who = useMemo(() => NAMES.map((n) => ({ value: n, label: NAME[n], avatar: url(SVG[n] ?? "") })), []);
+  const copy = () => void navigator.clipboard?.writeText(JSON.stringify(r)).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1200)));
+  const heads = useMemo(() => Object.fromEntries(NAMES.map((n) => [n, url(SVG[n] ?? "")])), []);
   const opts = <T extends string>(list: [T, string][]) => list.map(([value, label]) => ({ value, label }));
   return (
     <div className="grid gap-4 lg:grid-cols-2">
@@ -442,8 +437,22 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
       </Card>
       <div className="flex flex-col gap-4">
         <SettingsGroup>
-          <SettingsRow label="Who">
-            <Picker label="Who" value={r.name} options={who} onChange={(n) => setR(() => PRESETS[n])} align="end" />
+          <SettingsRow label="Who" stacked>
+            <div className="grid grid-cols-6 gap-1">
+              {NAMES.map((n) => (
+                <Tooltip key={n} label={NAME[n]}>
+                  <button
+                    type="button"
+                    aria-label={NAME[n]}
+                    aria-pressed={r.name === n}
+                    onClick={() => setR(() => PRESETS[n])}
+                    className={`grid w-full place-items-center rounded-xl p-1 transition-colors ${r.name === n ? "bg-app-selected" : "hover:bg-app-hover"}`}
+                  >
+                    <img src={heads[n]} alt="" width={40} height={40} />
+                  </button>
+                </Tooltip>
+              ))}
+            </div>
           </SettingsRow>
           <SettingsRow label="Legs">
             <Picker label="Legs" value={r.legs} options={opts(LEGS)} onChange={(legs) => set({ legs })} align="end" />
@@ -463,11 +472,15 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
             <Slider min={-8} max={8} value={r.tilt} onChange={(e) => set({ tilt: +e.target.value })} aria-label="Tilt" style={{ width: 128 }} />
           </SettingsRow>
         </SettingsGroup>
-        <div className="flex flex-wrap gap-2">
+        <div className="mt-auto flex items-center justify-end gap-2">
+          <Tooltip label={copied ? "Copied" : "Copy recipe"}>
+            <Button size="icon" variant="ghost" aria-label="Copy recipe" onClick={copy}>
+              {copied ? <Check /> : <Copy />}
+            </Button>
+          </Tooltip>
           <Button onClick={() => setR(() => PRESETS[r.name])}>Reset</Button>
-          <Button onClick={download}>Download SVG</Button>
-          <Button variant="ghost" onClick={() => navigator.clipboard?.writeText(JSON.stringify(r))}>
-            Copy recipe
+          <Button variant="primary" onClick={download}>
+            Download SVG
           </Button>
         </div>
       </div>
@@ -475,44 +488,48 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
   );
 }
 
-/** Each friend as who they are: their pose and shoes, a line about them. Click one to change it in the builder. */
+/** The tallest friend's height at `unit`, so every card's stage is just that plus the same room above and below. */
+const tallest = (unit: number) => Math.max(...CAST.map((c) => (100 + c.r.legLength) * unit));
+
+/** Each friend as who they are: their pose and shoes. Click one to change it in the builder. */
 function Characters({ onPick }: { onPick: (r: Recipe) => void }) {
+  const unit = 1.1;
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {CAST.map((c) => (
         <button key={c.name} type="button" onClick={() => onPick(c.r)} className="ds-card ds-card--open text-left">
-          <div className="ds-card__stage flex h-56 items-end justify-center pb-3">
-            <Figure r={c.r} unit={1.25} />
+          <div className="ds-card__stage flex items-end justify-center py-3" style={{ height: tallest(unit) + 24 }}>
+            <Figure r={c.r} unit={unit} />
           </div>
-          <div className="ds-card__body text-sm">
-            <div className="font-medium">{NAME[c.name]}</div>
-            <div className="text-ink-dull mt-1 text-xs">{c.who}</div>
-          </div>
+          <div className="ds-card__body text-sm font-medium">{NAME[c.name]}</div>
         </button>
       ))}
     </div>
   );
 }
 
-// Back row taller, front row small and stubby, overlapping like a group photo.
-const BACK = ["broccoli", "carrot", "blueberry", "avocado", "tangerine", "pomegranate", "lemon"];
-const FRONT = ["strawberry", "pumpkin", "peach", "watermelon", "tomato"];
+// A group photo: the taller six stand at the back, the shorter six in front of them, each in a gap between two.
+const BACK = ["carrot", "avocado", "tangerine", "broccoli", "blueberry", "pomegranate"];
+const FRONT = ["strawberry", "lemon", "pumpkin", "peach", "watermelon", "tomato"];
 
-function Lineup({ same }: { same: boolean }) {
-  const recipe = (n: string): Recipe => (same ? { ...SAME, name: n, legLength: 24 } : PRESETS[n]);
+function Lineup() {
+  const unit = 1.25;
+  const step = 104 * unit - 34;
+  const back = Math.max(...BACK.map((n) => (100 + PRESETS[n].legLength) * unit));
+  const front = Math.max(...FRONT.map((n) => (100 + PRESETS[n].legLength) * unit));
   return (
-    <div className="flex flex-col items-center" style={{ paddingTop: 12 }}>
-      <div className="flex items-end">
+    <div className="flex flex-col items-center">
+      <div className="flex items-end" style={{ height: back }}>
         {BACK.map((n, i) => (
-          <div key={n} style={{ marginLeft: i ? -52 : 0, zIndex: i % 2 ? 2 : 1 }}>
-            <Figure r={recipe(n)} unit={1.5} />
+          <div key={n} style={{ marginLeft: i ? -34 : 0 }}>
+            <Figure r={PRESETS[n]} unit={unit} />
           </div>
         ))}
       </div>
-      <div className="flex items-end" style={{ marginTop: -70, zIndex: 3, gap: 0 }}>
-        {FRONT.map((n) => (
-          <div key={n} style={{ marginLeft: -16 }}>
-            <Figure r={recipe(n)} unit={1.4} />
+      <div className="flex items-end" style={{ height: front, marginTop: 44 - front, marginLeft: step }}>
+        {FRONT.map((n, i) => (
+          <div key={n} style={{ marginLeft: i ? -34 : 0 }}>
+            <Figure r={PRESETS[n]} unit={unit} />
           </div>
         ))}
       </div>
@@ -522,14 +539,15 @@ function Lineup({ same }: { same: boolean }) {
 
 export function Cast() {
   const [r, setR] = useState<Recipe>(PRESETS.tangerine);
-  const [same, setSame] = useState(false);
   const builder = useRef<HTMLDivElement>(null);
   const pick = (x: Recipe) => (setR(() => x), builder.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   return (
-    <Page title="Cast">
+    <Page title="Tangi & Friends">
       <Section title="Characters" intro="Click one to change it below.">
         <Characters onPick={pick} />
       </Section>
+
+      <TangiMoves />
 
       <div ref={builder}>
         <Section title="Builder">
@@ -538,11 +556,8 @@ export function Cast() {
       </div>
 
       <Section title="Together">
-        <label className="text-ink-dull mb-3 flex items-center gap-2 text-sm">
-          <Switch checked={same} onChange={(e) => setSame(e.target.checked)} /> Everyone the same
-        </label>
-        <div className="bg-app-box rounded-card overflow-hidden px-6 pt-4 pb-8">
-          <Lineup same={same} />
+        <div className="bg-app-box rounded-card overflow-hidden px-6 pt-6 pb-8">
+          <Lineup />
         </div>
       </Section>
     </Page>

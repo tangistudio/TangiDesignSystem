@@ -44,7 +44,7 @@ export function Brand() {
       <BrandColour />
       <Section title="Where Tangi lives">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Place title="Tangi" note="Greetings and playful moments." href="#/friends/mascot">
+          <Place title="Tangi" note="Greetings and playful moments." href="#/illustrations/cast">
             <Tangi followPointer={false} />
           </Place>
           <Place title="Logo and app icons" note="Soft flat tangerine, no face." href="#/icons/app-icons">

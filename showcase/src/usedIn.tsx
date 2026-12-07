@@ -323,7 +323,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     preview: <CodeBlock className="w-56" code={`const tangi = "hello";`} />,
   },
 
-  { href: "#/friends/mascot", label: "Tangi", area: "Visuals", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
+  { href: "#/illustrations/cast", label: "Tangi & Friends", area: "Illustrations", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
 ];
 
 /** Deprecated pieces still shipped so old code keeps working. The showcase doesn't show them, so they don't count. */

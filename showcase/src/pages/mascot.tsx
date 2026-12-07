@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AvatarPlay, FRIENDS, voiceCover, Tangi, TangiHop, VoiceBars, type VoiceLink } from "@tangi/design/react";
 import { Icon, Camera01Icon } from "@tangi/design/icons";
-import { Example, Page, Section } from "../ui";
+import { Example, Section } from "../ui";
 
 
 /** Recording, on a loop: Tangi hops into the voice bars, which move with a pretend voice, then comes back. */
@@ -46,10 +46,10 @@ function Record() {
 /** The size Tangi is shown at on this page. Tangi has no set size; each place picks its own. */
 const SIZE = 84;
 
-export function Mascot() {
+/** Tangi's two moves, shown on Tangi & Friends. */
+export function TangiMoves() {
   return (
-    <Page title="Tangi">
-      <Section title="Moves">
+    <Section title="Tangi's moves">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="ds-card text-center">
             <div className="ds-card__stage flex h-56 items-center justify-center">
@@ -60,8 +60,7 @@ export function Mascot() {
           </div>
           <Record />
         </div>
-      </Section>
-    </Page>
+    </Section>
   );
 }
 
