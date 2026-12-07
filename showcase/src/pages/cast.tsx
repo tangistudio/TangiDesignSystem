@@ -589,7 +589,7 @@ function Characters({ saved, onPick }: { saved: Record<string, Recipe>; onPick: 
 }
 
 // A group photo: the taller six stand at the back, the shorter six in front of them, each in a gap between two.
-const BACK = ["carrot", "avocado", "tangerine", "broccoli", "blueberry", "pomegranate"];
+const BACK = ["pomegranate", "avocado", "tangerine", "broccoli", "blueberry", "carrot"];
 const FRONT = ["strawberry", "lemon", "pumpkin", "peach", "watermelon", "tomato"];
 
 function Lineup({ saved }: { saved: Record<string, Recipe> }) {
