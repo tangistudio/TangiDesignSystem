@@ -236,7 +236,7 @@ function IllustrationColours() {
     </div>
   );
   return (
-    <Section title="Illustration colours" intro="For drawings only, never UI. Only colours of their own are here; the voice setup confetti and the folder drawing use palette steps (decided Dec 6).">
+    <Section title="Illustration colours" intro="For drawings only, never UI.">
       <div className="space-y-1.5">
         {ART_USES.map(([title, names]) =>
           row(
