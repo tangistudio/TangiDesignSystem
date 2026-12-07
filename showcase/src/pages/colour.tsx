@@ -55,10 +55,17 @@ function Two({ left, right }: { left: ReactNode; right: ReactNode }) {
   );
 }
 
-/** The brand tangerine, shown on Visuals > Brand. */
+const ICON = tokens.art.colors.light as Record<string, string>;
+const ICON_FILES = Object.fromEntries(
+  Object.entries(import.meta.glob("../../../assets/app-icons/*.png", { query: "?url", import: "default", eager: true }) as Record<string, string>).map(
+    ([path, url]) => [path.split("/").pop()!.replace(".png", ""), url],
+  ),
+);
+
+/** The brand tangerine, and lavender, its companion in every app icon. Shown on Visuals > Brand. */
 export function BrandColour() {
   return (
-    <Section title="Colour" intro="Tangerine, for decoration: illustrations, the little drawings in tiles, splash screens.">
+    <Section title="Colour" intro="Tangerine, for decoration: illustrations, the little drawings in tiles, splash screens. Lavender goes with it.">
       <Two
         left={<ColourCard label="Brand" name="Tangerine" use="Never for words or controls." value={tokens.color.light["accent-bright"]} ink={tokens.color.light["on-accent-bright"]} />}
         right={
@@ -72,6 +79,18 @@ export function BrandColour() {
           </InUse>
         }
       />
+      <div className="mt-3">
+        <Two
+          left={<ColourCard label="Companion" name="Lavender" use="Beside tangerine in app icons: the holder, tray or board." value={ICON["art-app-icons-lavender"]} ink={ICON["art-app-icons-violet"]} />}
+          right={
+            <InUse>
+              {["tangi-voice-dock", "tangi-tweak", "tangi-design-system"].filter((f) => ICON_FILES[f]).map((f) => (
+                <img key={f} src={ICON_FILES[f]} alt="" width={72} height={72} />
+              ))}
+            </InUse>
+          }
+        />
+      </div>
     </Section>
   );
 }
@@ -222,6 +241,23 @@ function CopyGradient({ name, src }: { name: string; src: string }) {
   );
 }
 
+/** The five clay colours every app icon shares, on the palette's grid. */
+function AppIconColours() {
+  const art = tokens.art.colors.light as Record<string, string>;
+  const names = ["tangerine", "leaf", "lavender", "violet", "tile"];
+  return (
+    <Section title="App icons" intro="The five clay colours every Tangi app icon shares. Lavender goes with tangerine.">
+      <div className={`grid ${PALETTE_GRID} items-center gap-1.5`}>
+        <span />
+        {names.map((n) => {
+          const k = `art-app-icons-${n}`;
+          return <CopySwatch key={n} name={k} hex={art[k]} label={n} dark={lum(art[k]) < 0.42} edge={lum(art[k]) > 0.85} />;
+        })}
+      </div>
+    </Section>
+  );
+}
+
 function IllustrationColours() {
   const art = tokens.art.colors.light as Record<string, string>;
   // The same grid as the palette above: the name, then nine equal boxes.
@@ -278,6 +314,7 @@ export function Palette() {
         ))}
       </div>
 
+      <AppIconColours />
       <IllustrationColours />
     </Page>
   );

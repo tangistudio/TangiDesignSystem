@@ -1037,6 +1037,11 @@ export declare const tokens: {
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
         "art-tangerine-bubbles": string;
+        "art-app-icons-tangerine": string;
+        "art-app-icons-leaf": string;
+        "art-app-icons-lavender": string;
+        "art-app-icons-violet": string;
+        "art-app-icons-tile": string;
         "art-pastels-coral": string;
         "art-pastels-peach": string;
         "art-pastels-apricot": string;
@@ -1076,6 +1081,11 @@ export declare const tokens: {
         "art-tangerine-sparkle": string;
         "art-tangerine-juice": string;
         "art-tangerine-bubbles": string;
+        "art-app-icons-tangerine": string;
+        "art-app-icons-leaf": string;
+        "art-app-icons-lavender": string;
+        "art-app-icons-violet": string;
+        "art-app-icons-tile": string;
         "art-pastels-coral": string;
         "art-pastels-peach": string;
         "art-pastels-apricot": string;
@@ -1127,6 +1137,26 @@ export declare const tokens: {
         "group": string;
         "use": string;
         "ref": string;
+      };
+      "art-app-icons-tangerine": {
+        "group": string;
+        "use": string;
+      };
+      "art-app-icons-leaf": {
+        "group": string;
+        "use": string;
+      };
+      "art-app-icons-lavender": {
+        "group": string;
+        "use": string;
+      };
+      "art-app-icons-violet": {
+        "group": string;
+        "use": string;
+      };
+      "art-app-icons-tile": {
+        "group": string;
+        "use": string;
       };
       "art-pastels-coral": {
         "group": string;
@@ -1273,6 +1303,7 @@ export declare const tokens: {
     };
     "groups": {
       "tangerine": string;
+      "app-icons": string;
       "pastels": string;
       "ripe": string;
       "washes": string;
@@ -1467,6 +1498,13 @@ export declare const ART: {
       readonly "sparkle": "#67b36a";
       readonly "juice": "#ff9043";
       readonly "bubbles": "#fec396";
+    };
+    readonly "app-icons": {
+      readonly "tangerine": "#ff8812";
+      readonly "leaf": "#a4b47a";
+      readonly "lavender": "#bbb0ec";
+      readonly "violet": "#594a93";
+      readonly "tile": "#f3eee4";
     };
     readonly "pastels": {
       readonly "coral": "#ff9e8a";

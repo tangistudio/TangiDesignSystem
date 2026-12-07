@@ -221,6 +221,11 @@
   --color-art-tangerine-sparkle: var(--tangi-art-tangerine-sparkle);
   --color-art-tangerine-juice: var(--tangi-art-tangerine-juice);
   --color-art-tangerine-bubbles: var(--tangi-art-tangerine-bubbles);
+  --color-art-app-icons-tangerine: var(--tangi-art-app-icons-tangerine);
+  --color-art-app-icons-leaf: var(--tangi-art-app-icons-leaf);
+  --color-art-app-icons-lavender: var(--tangi-art-app-icons-lavender);
+  --color-art-app-icons-violet: var(--tangi-art-app-icons-violet);
+  --color-art-app-icons-tile: var(--tangi-art-app-icons-tile);
   --color-art-pastels-coral: var(--tangi-art-pastels-coral);
   --color-art-pastels-peach: var(--tangi-art-pastels-peach);
   --color-art-pastels-apricot: var(--tangi-art-pastels-apricot);

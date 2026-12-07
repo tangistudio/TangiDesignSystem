@@ -1048,6 +1048,11 @@ export const tokens = {
         "art-tangerine-sparkle": "#67b36a",
         "art-tangerine-juice": "#ff9043",
         "art-tangerine-bubbles": "#fec396",
+        "art-app-icons-tangerine": "#ff8812",
+        "art-app-icons-leaf": "#a4b47a",
+        "art-app-icons-lavender": "#bbb0ec",
+        "art-app-icons-violet": "#594a93",
+        "art-app-icons-tile": "#f3eee4",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1087,6 +1092,11 @@ export const tokens = {
         "art-tangerine-sparkle": "#67b36a",
         "art-tangerine-juice": "#ff9043",
         "art-tangerine-bubbles": "#fec396",
+        "art-app-icons-tangerine": "#ff8812",
+        "art-app-icons-leaf": "#a4b47a",
+        "art-app-icons-lavender": "#bbb0ec",
+        "art-app-icons-violet": "#594a93",
+        "art-app-icons-tile": "#f3eee4",
         "art-pastels-coral": "#ff9e8a",
         "art-pastels-peach": "#ffb48c",
         "art-pastels-apricot": "#ffc285",
@@ -1138,6 +1148,26 @@ export const tokens = {
         "group": "tangerine",
         "use": "The bubbles in Voice's training bar. The palette's orange-300 (decided Dec 6; was ripe cream).",
         "ref": "palette.orange-300"
+      },
+      "art-app-icons-tangerine": {
+        "group": "app-icons",
+        "use": "The happy fruit's peel."
+      },
+      "art-app-icons-leaf": {
+        "group": "app-icons",
+        "use": "The matte single leaf (leaf sage)."
+      },
+      "art-app-icons-lavender": {
+        "group": "app-icons",
+        "use": "Tangerine's companion: the holder, tray or board the fruit sits on."
+      },
+      "art-app-icons-violet": {
+        "group": "app-icons",
+        "use": "A window's header and the shade under things (deep violet)."
+      },
+      "art-app-icons-tile": {
+        "group": "app-icons",
+        "use": "The 824 px base tile (cream)."
       },
       "art-pastels-coral": {
         "group": "pastels",
@@ -1284,6 +1314,7 @@ export const tokens = {
     },
     "groups": {
       "tangerine": "Illustration only. Tangerine drawings beyond the mascot's own colours (brand): shading, the Figma small tangerine, sparkles and props.",
+      "app-icons": "Illustration only. The five soft clay colours every Tangi app icon shares, measured from Tangi Voice's icon (Figma: Tangi App Icons, 02A Shared Palette). Lavender is tangerine's companion.",
       "pastels": "Illustration only. Warm pastels, light but juicy (never grey): Orchard and Sunset folders, Glow · Ripe and Glow · Light covers.",
       "ripe": "Illustration only. Ripe: between Peel and the pastels, riper and warmer, never dark. Ripe folders and covers.",
       "washes": "Illustration only. The colours the page turns in Go green (Tangi Voice's training finish): each wash has a pith, the pale ring that runs ahead, and an ink for the heading on it. Also the Washes folders and covers.",
@@ -2053,6 +2084,13 @@ export const ART = {
       "sparkle": "#67b36a",
       "juice": "#ff9043",
       "bubbles": "#fec396"
+    },
+    "app-icons": {
+      "tangerine": "#ff8812",
+      "leaf": "#a4b47a",
+      "lavender": "#bbb0ec",
+      "violet": "#594a93",
+      "tile": "#f3eee4"
     },
     "pastels": {
       "coral": "#ff9e8a",
