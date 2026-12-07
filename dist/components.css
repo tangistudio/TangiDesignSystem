@@ -944,6 +944,13 @@
   .tg-option:is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [data-selected]) {
     background-color: var(--tangi-app-selected);
   }
+  /* In a picker's menu the pick is its tick alone, like every menu (decided Dec 7); lists on a page keep the tint. */
+  .tg-picker__option:is([aria-selected="true"], [aria-checked="true"]):not(:hover, :focus-visible, [data-highlighted]) {
+    background-color: transparent;
+  }
+  .tg-picker__option:is([aria-selected="true"], [aria-checked="true"]):is(:hover, :focus-visible, [data-highlighted]) {
+    background-color: var(--tangi-app-hover);
+  }
   .tg-option__label {
     flex: 1;
     min-width: 0;
@@ -990,10 +997,16 @@
     cursor: pointer;
     outline: none;
   }
+  /* In a menu the tint shows where you are, never what's picked (decided Dec 7): the light tint where you point or
+     move with the keys, the strong one on the row whose second menu is open, so the eye follows it across to that
+     menu (which lines up with it). The picked row has the Picked mark and no tint, until you point at it. */
   .tg-menu__item:hover,
-  .tg-menu__item:focus-visible,
-  .tg-menu__item[data-open] {
+  .tg-menu__item:focus-visible {
     background-color: var(--tangi-app-hover);
+  }
+  .tg-menu__item:is([data-open], [aria-expanded="true"]),
+  .tg-menu__item:is([data-open], [aria-expanded="true"]):hover {
+    background-color: var(--tangi-app-selected);
   }
   .tg-menu__item[aria-disabled="true"] {
     opacity: 0.45;

@@ -1315,13 +1315,8 @@
   }
 
   /* ---------- Menus with a title and leading media (feelings, colon, quality, language) ---------- */
-  /* The pick in a menu is the picker's: the row tint plus the Picked mark. */
-  .tg-menu__item:is([aria-checked="true"], [aria-selected="true"]) {
-    background-color: var(--tangi-app-selected);
-  }
-  .tg-menu__item:is([aria-checked="true"], [aria-selected="true"]):hover {
-    background-color: var(--tangi-app-selected);
-  }
+  /* The pick in a menu is its Picked mark alone; the tint shows where you are (decided Dec 7): see .tg-menu__item in
+     components.css. */
   .tg-menu__item[data-active] {
     background-color: var(--tangi-app-hover);
   }

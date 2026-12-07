@@ -2,7 +2,7 @@ import { type ButtonHTMLAttributes, type ReactNode } from "react";
 /** `icon` leads the row in an 18 px box; `avatar` leads it as a 28 px picture: an image URL (cropped to a circle) or your
  *  own drawing (a ReactNode, shown as it is, not clipped). `description` adds a second, quieter line ("Dynamic, with real
  *  rhythm · English"); with it the picture grows to 32 px. A `disabled` row can't be picked; `disabledReason` says why on
- *  hover, and `trailing` replaces the Picked mark (e.g. a red alert). Labels in Farsi read right to left by themselves. */
+ *  hover, and `trailing` goes at the row's end (e.g. a red alert), before the Picked mark when it's the pick. Labels in Farsi read right to left by themselves. */
 export type PickerOption<T extends string> = {
     value: T;
     label: string;
@@ -55,7 +55,7 @@ type PickMany<T extends string> = {
 };
 /**
  * Choosing one of many: a gray pill with the current choice and a ⌄ that opens a menu of rows (hover `app-hover`, the
- * pick `app-selected` plus <Picked />). Use it instead of the browser's own select. Picking closes it; Esc or a click
+ * pick its <Picked /> mark; decided Dec 7, the tint is only where you point). Use it instead of the browser's own select. Picking closes it; Esc or a click
  * outside closes it too; arrow keys, Home and End move between rows. With `multiple` it picks several: the same menu and
  * rows, but every row leads with a check circle (empty until ticked) and there's no tick on the right; clicking toggles
  * a row and the menu stays open.
