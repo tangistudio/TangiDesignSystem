@@ -24,7 +24,6 @@ export const COMPONENTS: Record<string, Finding> = {
   CopyField: { tag: "unused", note: "Not used by any app yet." },
   DayPicker: { tag: "unused", note: "Not used by any app yet." },
   GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
-  ScriptBox: { tag: "unused", note: "Speak's script box is Voice's main box, but Voice draws it itself (PauseEditor.tsx, which also holds the pause pills), not with this one. Voice should switch to it." },
   Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Split: { tag: "unused", note: "For Tangi Tweak, not used yet." },
@@ -43,7 +42,7 @@ export const TOKENS: Record<string, Finding> = {
 /** Which pieces each showcase page shows, by page id. */
 export const PAGE_ITEMS: Record<string, string[]> = {
   tiles: ["PickTile"],
-  inputs: ["GrowTextarea", "ScriptBox", "CopyField"],
+  inputs: ["GrowTextarea", "CopyField"],
   menus: ["MenuPanel", "MenuRow", "MenuTitle"],
   tables: ["Table"],
   logs: ["LogList", "FilterBar"],
@@ -115,7 +114,6 @@ export const AT: Record<string, string> = {
   PickTile: "Picture tiles",
   CopyField: ".tg-copy-field",
   GrowTextarea: ".tg-grow",
-  ScriptBox: ".tg-script-box",
   Toolbar: ".tg-toolbar",
   Tree: ".tg-tree",
   Split: ".tg-split",
