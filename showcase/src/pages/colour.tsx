@@ -213,14 +213,6 @@ const lum = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/** Illustration colours by where they're used, each with the short name shown inside its box. Colours that only
- *  build the gradients aren't shown flat: the gradients show them (tokens keep them for voiceCover). */
-const ART_USES: [string, [string, string][]][] = [
-];
-/** What each row is, on hover of its name. */
-const ART_ABOUT: Record<string, string> = {
-  "AI voices": "AI voice pictures",
-};
 
 /** A gradient tile, the same shape as a colour swatch. Hover shows its name and the copy icon; click copies the name. */
 function CopyGradient({ name, src }: { name: string; src: string }) {
@@ -242,48 +234,30 @@ function CopyGradient({ name, src }: { name: string; src: string }) {
 }
 
 /** The five clay colours every app icon shares, on the palette's grid. */
-function AppIconColours() {
+/** Below the palette, after a line like the one under tangi: the app icons' five clay colours, then the AI voice
+ *  gradients. Drawings only, never UI. */
+function ArtRows() {
   const art = tokens.art.colors.light as Record<string, string>;
-  const names = ["tangerine", "leaf", "lavender", "violet", "tile"];
-  return (
-    <Section title="App icons" intro="The five clay colours every Tangi app icon shares. Lavender goes with tangerine.">
-      <div className={`grid ${PALETTE_GRID} items-center gap-1.5`}>
-        <span />
-        {names.map((n) => {
-          const k = `art-app-icons-${n}`;
-          return <CopySwatch key={n} name={k} hex={art[k]} label={n} dark={lum(art[k]) < 0.42} edge={lum(art[k]) > 0.85} />;
-        })}
-      </div>
-    </Section>
-  );
-}
-
-function IllustrationColours() {
-  const art = tokens.art.colors.light as Record<string, string>;
-  // The same grid as the palette above: the name, then nine equal boxes.
   const row = (title: string, children: ReactNode) => (
     <div key={title} className={`grid ${PALETTE_GRID} items-center gap-1.5`}>
-      <span className="text-sm font-medium" title={ART_ABOUT[title]}>
-        {title}
-      </span>
+      <span className="text-sm font-medium">{title}</span>
       {children}
     </div>
   );
   return (
-    <Section title="Illustration colours" intro="For drawings only, never UI.">
-      <div className="space-y-1.5">
-        {ART_USES.map(([title, names]) =>
-          row(
-            title,
-            names.map(([n, short]) => <CopySwatch key={n} name={n} hex={art[n]} label={short} dark={lum(art[n]) < 0.42} edge={lum(art[n]) > 0.85 || lum(art[n]) < 0.03} />),
-          ),
-        )}
-        {row(
-          "AI voices",
-          GRADIENTS.map((g, i) => <CopyGradient key={g.name} name={g.name} src={voiceCover(g.name, i)} />),
-        )}
-      </div>
-    </Section>
+    <div className="border-app-line mt-3 space-y-1.5 border-t pt-3">
+      {row(
+        "app icons",
+        ["tangerine", "leaf", "lavender", "violet", "tile"].map((n) => {
+          const k = `art-app-icons-${n}`;
+          return <CopySwatch key={n} name={k} hex={art[k]} label={n} dark={lum(art[k]) < 0.42} edge={lum(art[k]) > 0.85} />;
+        }),
+      )}
+      {row(
+        "AI voices",
+        GRADIENTS.map((g, i) => <CopyGradient key={g.name} name={g.name} src={voiceCover(g.name, i)} />),
+      )}
+    </div>
   );
 }
 
@@ -312,10 +286,8 @@ export function Palette() {
             ))}
           </div>
         ))}
+        <ArtRows />
       </div>
-
-      <AppIconColours />
-      <IllustrationColours />
     </Page>
   );
 }
