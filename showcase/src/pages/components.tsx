@@ -63,7 +63,7 @@ import {
 } from "@tangi/design/react";
 import { Icon, MoreHorizontalIcon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
-import { Example, Page, Section, Tokens } from "../ui";
+import { Example, Page, Tokens } from "../ui";
 import { PlayedVoices } from "./mascot";
 import { ColourTags } from "./colour";
 import { FLAGS } from "./pieces";
@@ -88,114 +88,100 @@ const SIZES: { size: "lg" | "md" | "sm" | "xs"; icon: "icon-lg" | "icon" | "icon
 export function Buttons() {
   return (
     <Page title="Buttons">
-      <Section title="Kinds">
-        <div className="grid gap-4">
-          {KINDS.map((k) => (
-            <Example key={k.v} title={k.name} use={k.use}>
-              <div className="flex flex-wrap items-center gap-3">
-                <Button variant={k.v}>{k.label}</Button>
-                {k.icon && (
-                  <Button variant={k.v}>
-                    {k.icon} {k.label}
-                  </Button>
-                )}
-                <Button variant={k.v} disabled>
-                  {k.label}
-                </Button>
-              </div>
-            </Example>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Sizes">
-        <Example title="Sizes" use="Large is the default. Smaller ones go in toolbars and rows.">
-          <div className="flex flex-wrap items-center gap-6">
-            {SIZES.map((r) => (
-              <div key={r.size} className="flex items-center gap-2">
-                <Button size={r.size}>{r.label}</Button>
-                <Button size={r.icon} aria-label="Play">
-                  <Play />
-                </Button>
-              </div>
-            ))}
+      {KINDS.map((k) => (
+        <Example key={k.v} title={k.name} use={k.use}>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant={k.v}>{k.label}</Button>
+            {k.icon && (
+              <Button variant={k.v}>
+                {k.icon} {k.label}
+              </Button>
+            )}
+            <Button variant={k.v} disabled>
+              {k.label}
+            </Button>
           </div>
         </Example>
-      </Section>
-
-      <Section title="In context">
-        <div className="grid gap-4 md:grid-cols-2">
-          <Example title="Two buttons together" note="The other one first, the main one last.">
-            <div className="flex min-h-40 items-center justify-center">
-              <div className="bg-app-box w-80 rounded-3xl p-5">
-                <div className="font-semibold">A new Tangi Voice is ready</div>
-                <div className="text-ink-dull mt-1 text-sm">It takes a minute and keeps your voices.</div>
-                <div className="mt-4 flex justify-end gap-2">
-                  <Button>Later</Button>
-                  <Button variant="primary">Update now</Button>
-                </div>
-              </div>
-            </div>
-          </Example>
-          <Example title="Icon before or after" note="Before the words. After only for an arrow that means next.">
-            <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
-              <Button variant="primary">
-                <Microphone /> Start recording
-              </Button>
-              <Button variant="primary">
-                Make it <ArrowRight />
+      ))}
+      <Example title="Sizes" use="Large is the default. Smaller ones go in toolbars and rows.">
+        <div className="flex flex-wrap items-center gap-6">
+          {SIZES.map((r) => (
+            <div key={r.size} className="flex items-center gap-2">
+              <Button size={r.size}>{r.label}</Button>
+              <Button size={r.icon} aria-label="Play">
+                <Play />
               </Button>
             </div>
-          </Example>
-          <Example title="Ghost in a toolbar" note="Many small actions side by side.">
-            <div className="flex min-h-40 items-center justify-center">
-              <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
-                <Button size="icon" aria-label="Play">
-                  <Play />
-                </Button>
-                <div className="flex-1">
-                  <div className="text-sm font-medium">Welcome message</div>
-                  <div className="text-ink-dull text-xs">Serena · 0:12</div>
-                </div>
-                <Button size="icon" variant="ghost" aria-label="Rename" title="Rename">
-                  <PencilSimple />
-                </Button>
-                <Button size="icon" variant="ghost" aria-label="Copy" title="Copy">
-                  <Copy />
-                </Button>
-                <Button size="icon" variant="ghost" aria-label="Delete" title="Delete">
-                  <Trash />
-                </Button>
-              </div>
+          ))}
+        </div>
+      </Example>
+      <Example title="Two buttons together" note="The other one first, the main one last.">
+        <div className="flex min-h-40 items-center justify-center">
+          <div className="bg-app-box w-80 rounded-3xl p-5">
+            <div className="font-semibold">A new Tangi Voice is ready</div>
+            <div className="text-ink-dull mt-1 text-sm">It takes a minute and keeps your voices.</div>
+            <div className="mt-4 flex justify-end gap-2">
+              <Button>Later</Button>
+              <Button variant="primary">Update now</Button>
             </div>
-          </Example>
-          <BusyButtonExample />
-          <Example title="Button group" note="A few actions on the same thing.">
-            <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
-              <ButtonGroup>
-                <Button variant="outline">
-                  <DownloadSimple /> Export
-                </Button>
-                <Button variant="outline">
-                  <Copy /> Duplicate
-                </Button>
-                <Button variant="outline">
-                  <Trash /> Delete
-                </Button>
-              </ButtonGroup>
-            </div>
-          </Example>
-          <div className="md:col-span-2">
-          <Example title="Link in a sentence" note="An action that reads as part of the text.">
-            <div className="flex min-h-24 items-center justify-center">
-              <p className="text-ink-dull m-0 text-sm">
-                Your Mac is almost full. <Button variant="link">Open settings</Button>
-              </p>
-            </div>
-          </Example>
           </div>
         </div>
-      </Section>
+      </Example>
+      <Example title="Icon before or after" note="Before the words. After only for an arrow that means next.">
+        <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
+          <Button variant="primary">
+            <Microphone /> Start recording
+          </Button>
+          <Button variant="primary">
+            Make it <ArrowRight />
+          </Button>
+        </div>
+      </Example>
+      <Example title="Ghost in a toolbar" note="Many small actions side by side.">
+        <div className="flex min-h-40 items-center justify-center">
+          <div className="bg-app-box flex w-full items-center gap-3 rounded-3xl p-4">
+            <Button size="icon" aria-label="Play">
+              <Play />
+            </Button>
+            <div className="flex-1">
+              <div className="text-sm font-medium">Welcome message</div>
+              <div className="text-ink-dull text-xs">Serena · 0:12</div>
+            </div>
+            <Button size="icon" variant="ghost" aria-label="Rename" title="Rename">
+              <PencilSimple />
+            </Button>
+            <Button size="icon" variant="ghost" aria-label="Copy" title="Copy">
+              <Copy />
+            </Button>
+            <Button size="icon" variant="ghost" aria-label="Delete" title="Delete">
+              <Trash />
+            </Button>
+          </div>
+        </div>
+      </Example>
+      <BusyButtonExample />
+      <Example title="Button group" note="A few actions on the same thing.">
+        <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
+          <ButtonGroup>
+            <Button variant="outline">
+              <DownloadSimple /> Export
+            </Button>
+            <Button variant="outline">
+              <Copy /> Duplicate
+            </Button>
+            <Button variant="outline">
+              <Trash /> Delete
+            </Button>
+          </ButtonGroup>
+        </div>
+      </Example>
+      <Example title="Link in a sentence" note="An action that reads as part of the text.">
+        <div className="flex min-h-24 items-center justify-center">
+          <p className="text-ink-dull m-0 text-sm">
+            Your Mac is almost full. <Button variant="link">Open settings</Button>
+          </p>
+        </div>
+      </Example>
     </Page>
   );
 }
@@ -541,41 +527,29 @@ export function Pickers() {
   const [who, setWho] = useState<"all" | "mine">("all");
   return (
     <Page title="Choices">
-      <Section title="Pickers">
-        <div className="grid gap-4">
-          <PickerExample />
-          <ManyPickerExample />
-          <VoicePickerExample />
-          <FirstChoicePickerExample />
-          <OptionList />
+      <PickerExample />
+      <ManyPickerExample />
+      <VoicePickerExample />
+      <FirstChoicePickerExample />
+      <OptionList />
+      <Example title="Segmented control" use="Two to four short choices. Icons, a label beside it and a count are optional.">
+        <div className="flex flex-col items-start gap-5">
+          <Segmented
+            label="View"
+            value={view}
+            onChange={setView}
+            options={[
+              { value: "project", label: "By project", icon: (p) => <Icon icon={DashboardSquare01Icon} {...p} /> },
+              { value: "day", label: "By day", icon: (p) => <Icon icon={LeftToRightListBulletIcon} {...p} /> },
+              { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
+            ]}
+          />
+          <Segmented showLabel label="Show" value={who} onChange={setWho} options={[{ value: "all", label: "All voices" }, { value: "mine", label: "Mine", count: 4 }]} />
         </div>
-      </Section>
-      <Section title="Segmented control">
-        <Example title="Segmented control" use="Two to four short choices. Icons, a label beside it and a count are optional.">
-          <div className="flex flex-col items-start gap-5">
-            <Segmented
-              label="View"
-              value={view}
-              onChange={setView}
-              options={[
-                { value: "project", label: "By project", icon: (p) => <Icon icon={DashboardSquare01Icon} {...p} /> },
-                { value: "day", label: "By day", icon: (p) => <Icon icon={LeftToRightListBulletIcon} {...p} /> },
-                { value: "board", label: "Board", icon: (p) => <Icon icon={KanbanIcon} {...p} /> },
-              ]}
-            />
-            <Segmented showLabel label="Show" value={who} onChange={setWho} options={[{ value: "all", label: "All voices" }, { value: "mine", label: "Mine", count: 4 }]} />
-          </div>
-        </Example>
-      </Section>
-      <Section title="Checks">
-        <div className="grid gap-4">
-          <CheckboxSwitchExample />
-          <OptionCheckExample />
-        </div>
-      </Section>
-      <Section title="Slider">
-        <SliderExample />
-      </Section>
+      </Example>
+      <CheckboxSwitchExample />
+      <OptionCheckExample />
+      <SliderExample />
     </Page>
   );
 }

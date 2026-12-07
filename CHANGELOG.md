@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Search fields look like text fields** (decided Dec 6): `SearchField` now has the same height (42 px, was 34), white fill, words and lines as `Input`: no line on the page, the soft line on cards, dialogs, popovers and menus, a faint theme line on hover and a stronger one while typing (was a grey hover and a full theme line). The magnifier sits 16 px in and the words start after it. The language menu's search box drops its full `app-line`. **Check:** a toolbar that needs the old compact search puts it in `tg-dense`.
+- Showcase: the Buttons and Choices pages list their examples straight, like every other page, without section titles.
 - Guideline: every icon button is a circle. Next to text buttons, use `variant="secondary"` (a round line) at the same size as them, not a ghost icon that only shows its circle on hover.
 - **Unused pieces removed** (decided Dec 6: if no app uses it, it goes): `Count`, `Board`, `BoardColumn`, `BoardCard`, `Select`, `LtrPill`, `Notice`, `Skeleton`, `Tabs`, `RadioGroup`, `StoryCard`, `Tile` and `RecordingBars`, with their CSS. `List` and `ListRow` stay (Tangi Downloader and Tangi Planner use them). Segmented's count is now `tg-segmented__count` (was `tg-tabs__count`). **Migration:** `Count` → `Chip`; `StoryCard` → `TangiCard`; `LtrPill` → `keepNumbersLtr(text)`; `Select` → `Picker`; `Tabs` and `RadioGroup` → `Segmented`; `Tile` → `PickTile` or `StartPill`; `Notice` → a toast; the rest have no replacement (no app used them).
 

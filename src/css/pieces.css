@@ -1435,10 +1435,6 @@
     width: 100%;
     margin-bottom: 6px;
   }
-  .tg-menu__search > input {
-    background-color: var(--tangi-app-box);
-    border-color: var(--tangi-app-line);
-  }
   /* A column, not a grid: in a menu capped to the room it has, grid rows would shrink and overlap. */
   .tg-menu__scroll {
     display: flex;

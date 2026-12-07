@@ -388,7 +388,8 @@
      faint theme line on hover and a stronger one while typing. On a white surface (a card, a dialog, a popover) the
      fill can't show the edge, so there it keeps the soft line. Corners: 24 px, like cards. Words start 16 px in, in
      every box (decided Dec 5); a box of several lines has 12 px above and below them. */
-  .tg-input {
+  .tg-input,
+  .tg-search > input {
     width: 100%;
     box-sizing: border-box;
     padding: 8px 16px;
@@ -400,16 +401,19 @@
     outline: none;
     transition: border-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
   }
-  .tg-input::placeholder {
+  .tg-input::placeholder,
+  .tg-search > input::placeholder {
     color: var(--tangi-ink-faint);
   }
-  .tg-input:hover {
+  .tg-input:hover,
+  .tg-search > input:hover {
     border-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
   }
-  .tg-input:focus {
+  .tg-input:focus,
+  .tg-search > input:focus {
     border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
   }
-  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-confirm__card, .tg-messages, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box) {
+  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-menu, .tg-confirm__card, .tg-messages, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box, .tg-search > input) {
     border-color: var(--tangi-app-line-soft);
   }
 
@@ -1689,8 +1693,11 @@
     font-size: var(--tangi-text-xs);
   }
   .tg-dense .tg-search > input {
-    height: 28px;
+    padding: 4px 10px 4px 34px;
     font-size: var(--tangi-text-xs);
+  }
+  .tg-dense .tg-search > svg {
+    left: 10px;
   }
   .tg-dense .tg-option,
   .tg-dense .tg-menu__item {
@@ -2336,7 +2343,8 @@
     border-color: var(--tangi-status-error);
   }
 
-  /* Search: borderless until focused, icon on the left. */
+  /* Search: a text field (same height, fill and lines, decided Dec 6) with the magnifier where the words would start;
+     the words start after it. */
   .tg-search {
     position: relative;
     display: inline-flex;
@@ -2345,31 +2353,21 @@
   }
   .tg-search > svg {
     position: absolute;
-    left: 10px;
+    left: 16px;
     pointer-events: none;
   }
   .tg-search > input {
-    width: 100%;
-    height: 34px;
-    padding: 0 12px 0 32px;
-    border: 1px solid transparent;
-    border-radius: var(--tangi-radius-pill);
-    background: transparent;
-    color: var(--tangi-ink);
-    font: inherit;
-    font-size: var(--tangi-text-sm);
-    outline: none;
-    transition: background-color var(--tangi-motion-base) ease, border-color var(--tangi-motion-base) ease;
+    padding-left: 42px;
   }
   .tg-search > input::-webkit-search-cancel-button {
     appearance: none;
   }
   .tg-search--filled > input {
-    padding-right: 34px;
+    padding-right: 40px;
   }
   .tg-search__clear {
     position: absolute;
-    right: 6px;
+    right: 10px;
     display: inline-flex;
     width: 22px;
     height: 22px;
@@ -2385,16 +2383,6 @@
   .tg-search__clear:hover {
     background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
     color: var(--tangi-ink);
-  }
-  .tg-search > input::placeholder {
-    color: var(--tangi-ink-faint);
-  }
-  .tg-search > input:hover {
-    background-color: var(--tangi-app-hover);
-  }
-  .tg-search > input:focus {
-    background-color: var(--tangi-app-box);
-    border-color: var(--tangi-accent);
   }
 
   /* Progress: thin pill track. */
