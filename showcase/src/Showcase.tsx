@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { Button, Chip, Laptop, MagnifyingGlass, Moon, Popover, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme, type ThemePreference } from "@tangi/design/react";
+import { Button, Chip, Laptop, MagnifyingGlass, Moon, Segmented, Sparkle, Sun, Switch, TitleTips, Toast, Toaster, useTheme, type ThemePreference } from "@tangi/design/react";
 import {
   Icon,
   ArrowDown01Icon,
@@ -447,53 +447,16 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <span>Search docs…</span>
         <kbd>⌘K</kbd>
       </button>
-      <FontsButton />
       <AuditButton />
       <ThemeButton />
     </header>
   );
 }
 
-/** How the components look with each computer's system font (trial-fonts/). The showcase's own words are always
- *  Manrope and Poppins. */
-type AppFont = "mac" | "windows" | "ubuntu" | "gnome";
-function useStored<T extends string>(key: string, fallback: T, apply: (v: T) => void) {
-  const [v, setV] = useState<T>(() => (localStorage.getItem(key) as T | null) ?? fallback);
-  useEffect(() => (apply(v), localStorage.setItem(key, v)), [v]);
-  return [v, setV] as const;
-}
-function FontsButton() {
-  const root = document.documentElement;
-  const [app, setApp] = useStored<AppFont>("ds-app-font", "mac", (v) => (v === "mac" ? delete root.dataset.appFont : (root.dataset.appFont = v)));
-  const on = app !== "mac";
-  return (
-    <Popover
-      label="Fonts"
-      align="end"
-      width={400}
-      trigger={
-        <button type="button" className="ds-audit-toggle" aria-pressed={on} title="Try fonts">
-          <span className="ds-audit-toggle__dot" />
-          Fonts
-        </button>
-      }
-    >
-      <div className="flex flex-col gap-4 text-sm">
-        <div className="flex flex-col gap-2">
-          <div className="font-semibold">Components on</div>
-          <p className="text-ink-dull m-0 text-xs">Buttons, cards, menus and every other component use the computer's own font. The docs' words stay Manrope and Poppins.</p>
-          <Segmented<AppFont> label="Components on" value={app} onChange={setApp} options={[{ value: "mac", label: "Mac" }, { value: "windows", label: "Windows" }, { value: "ubuntu", label: "Ubuntu" }, { value: "gnome", label: "GNOME" }]} />
-          <p className="text-ink-dull m-0 text-xs">
-            {app === "mac" && "SF Pro, the font on this Mac."}
-            {app === "windows" && "Segoe UI. Shown with Selawik, its open stand-in."}
-            {app === "ubuntu" && "Ubuntu Sans, Ubuntu's own font."}
-            {app === "gnome" && "Adwaita Sans (Fedora and other GNOME desktops). Shown with Inter, which it's built on."}
-          </p>
-        </div>
-      </div>
-    </Popover>
-  );
-}
+// Components use the font of the computer the showcase is open on (system-ui), like the apps (decided Dec 6). The old
+// "Fonts" trial is gone; clear its saved choice so nobody is left on a stand-in font.
+localStorage.removeItem("ds-app-font");
+delete document.documentElement.dataset.appFont;
 
 /** Trial: the home title's weight, stepping Medium 500 (the landing pages') → Semibold 600 → Bold 700. */
 function AuditButton() {
