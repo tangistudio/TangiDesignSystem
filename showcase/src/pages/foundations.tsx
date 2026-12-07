@@ -158,7 +158,7 @@ export function Shape() {
   return (
     <Page title="Shape">
       <Section title="Radii" intro="Each radius has a job. Click one to see where it's used.">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(tokens.radius).filter(([n]) => !radiusUse[n]?.startsWith("Old name")).map(([n, v]) => (
             <TokenCard
               key={n}

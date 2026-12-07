@@ -77,7 +77,7 @@ export default function Icons() {
   return (
     <Page title="Icons" intro="Hugeicons Stroke Rounded, with our own filled versions.">
       <Section title="Sizes">
-        <div className="grid gap-3 sm:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SIZES.map(([px, where, data]) => (
             <div key={where} className="ds-card text-center">
               <div className="ds-card__stage flex h-24 items-center justify-center">
