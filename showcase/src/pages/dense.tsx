@@ -2,18 +2,14 @@ import { useState, type ReactNode } from "react";
 import { Input, SearchField, Segmented, Table } from "@tangi/design/react";
 import { Example } from "../ui";
 
-/** The same pieces as they look in apps and, tighter, inside a tool (class="tg-dense" on the tool's screen). Each
- *  page that has a dense look shows it here at its end, so there's no separate Dense page (decided Dec 6). */
+/** Sizes, like the Buttons page: the regular one and, right next to it, the smaller one a tool gets (class="tg-dense"
+ *  on the tool's screen). The small one is the same piece, so there's no separate Dense page (decided Dec 6). */
 function DenseExample({ use, children }: { use: string; children: ReactNode }) {
   return (
-    <Example title="Dense, in tools" use={use}>
-      <div className="grid gap-6 md:grid-cols-2">
-        {[false, true].map((dense) => (
-          <div key={String(dense)}>
-            <div className="text-ink-faint mb-3 text-xs">{dense ? "Tools (tg-dense)" : "Apps"}</div>
-            <div className={dense ? "tg-dense" : undefined}>{children}</div>
-          </div>
-        ))}
+    <Example title="Sizes" use={use}>
+      <div className="flex flex-wrap items-start gap-6">
+        <div>{children}</div>
+        <div className="tg-dense">{children}</div>
       </div>
     </Example>
   );
@@ -21,8 +17,8 @@ function DenseExample({ use, children }: { use: string; children: ReactNode }) {
 
 export function DenseFields() {
   return (
-    <DenseExample use="Inside a tool, text fields and search get shorter.">
-      <div className="flex max-w-72 flex-col gap-3">
+    <DenseExample use="Text fields and search: regular in apps, smaller inside tools like Tangi Tweak.">
+      <div className="flex w-64 flex-col gap-3">
         <Input defaultValue="api/users" aria-label="Path" />
         <SearchField placeholder="Find…" />
       </div>
@@ -33,7 +29,7 @@ export function DenseFields() {
 export function DenseChoices() {
   const [v, setV] = useState("all");
   return (
-    <DenseExample use="Inside a tool, a segmented control gets shorter.">
+    <DenseExample use="A segmented control: regular in apps, smaller inside tools like Tangi Tweak.">
       <Segmented label="Show" value={v} onChange={setV} options={[{ value: "all", label: "All" }, { value: "errors", label: "Errors" }, { value: "warnings", label: "Warnings" }]} />
     </DenseExample>
   );
@@ -41,7 +37,7 @@ export function DenseChoices() {
 
 export function DenseMenu() {
   return (
-    <DenseExample use="Inside a tool, menu rows get shorter.">
+    <DenseExample use="Menu rows: regular in apps, smaller inside tools like Tangi Tweak.">
       <div className="tg-popover tg-menu w-48" style={{ boxShadow: "none" }}>
         {["Rename", "Duplicate", "Delete"].map((l, i) => (
           <div key={l} className="tg-menu__item" data-highlighted={i === 1 ? "" : undefined}>
@@ -56,7 +52,8 @@ export function DenseMenu() {
 
 export function DenseTable() {
   return (
-    <DenseExample use="Inside a tool pane the table loses its frame, its header sticks and rows get shorter.">
+    <DenseExample use="Regular in apps. Inside a tool pane it's smaller, with no frame and a sticky header.">
+      <div className="w-72">
       <Table
         label="Requests"
         rowKey={(r) => r.path}
@@ -69,6 +66,7 @@ export function DenseTable() {
           { path: "/posts", ms: "118 ms" },
         ]}
       />
+      </div>
     </DenseExample>
   );
 }

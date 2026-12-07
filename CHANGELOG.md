@@ -33,7 +33,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 - **Voice check page removed** (decided Dec 6): of its 6 open items, 4 are fixed in Voice (the toast, the voice picker's title, the can't-record message and the walkthrough now come from the package). The 2 still true moved to Review: the free-space bar that reads as a download, and a joke line on the landing page. Showcase only.
 
 - **Log tags are chips** (decided Dec 6): `LevelTag` is now a `Chip` with a palette tone (debug stone, info blue, warn amber, error red), so it looks exactly like every other tag. Same props; no code change for apps.
-- **No separate Dense page** (decided Dec 6): each page that has a tighter look for tools (Buttons, Text fields, Choices, Menus, Tables) ends with a "Dense, in tools" example, apps beside tools. `tg-dense` itself is unchanged.
+- **No separate Dense page** (decided Dec 6): Text fields, Choices, Menus and Tables end with a "Sizes" example: the regular one with the smaller tool size right next to it (Buttons already show their sizes). `tg-dense` itself is unchanged.
 
 - **One code box** (decided Dec 6): `CodeBlock` now does code to copy and code in a tool. New props: `copy` (a copy button in the corner, copies all of it), `maxLines` (a long block folds with "Show more"), `wrap` and `plain` (no syntax colours, for text that isn't code). Line numbers stay for code read in a tool. It's now wrapped in `.tg-code-box`, which holds the fill and corners. **Migration:** a hand-made code box with its own copy button becomes `<CodeBlock code={…} copy />`.
 
