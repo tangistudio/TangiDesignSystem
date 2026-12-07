@@ -51,14 +51,6 @@ export declare function BusyRing({ size, progress, stop }: {
 }): import("react").JSX.Element;
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export declare function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
-/** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
-/** @deprecated An old exploration (a big choice between ways to start). Use `StartPills` with `selected` (choice pills). */
-export declare const Tile: import("react").ForwardRefExoticComponent<ButtonHTMLAttributes<HTMLButtonElement> & {
-    icon: IconLike;
-    label: ReactNode;
-    description?: ReactNode;
-    active?: boolean;
-} & import("react").RefAttributes<HTMLButtonElement>>;
 /** @deprecated The same white box as `Card` (decided Dec 6: one name, Card). Still works. */
 export declare function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>): import("react").JSX.Element;
 /** The big rounded brown feature card. */

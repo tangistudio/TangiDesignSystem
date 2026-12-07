@@ -37,7 +37,6 @@ import {
   Table,
   EmptyState,
   BlankFlagArt,
-  Tabs,
   Toolbar,
   ToolbarSeparator,
   ToolbarSpacer,
@@ -493,24 +492,22 @@ export function Workbench({ height = 560 }: { height?: number }) {
             <CodeBlock code={CODE} lineNumbers className="flex-1 rounded-none" />
           </div>
           <div className="flex h-full flex-col">
-            <div className="px-3">
-              <Tabs
+            <div className="flex items-center gap-3 px-3 py-2">
+              <Segmented
                 label="Panel"
                 value={tab}
                 onChange={setTab}
-                tabs={[
+                options={[
                   { value: "log", label: "Log", count: LOG.length },
                   { value: "network", label: "Network" },
                 ]}
-                actions={
-                  <FilterBar>
-                    <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
-                    <Button size="xs" variant="ghost" aria-label="Clear" title="Clear" onClick={() => setQ("")}>
-                      <X />
-                    </Button>
-                  </FilterBar>
-                }
               />
+              <FilterBar className="ml-auto">
+                <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
+                <Button size="xs" variant="ghost" aria-label="Clear" title="Clear" onClick={() => setQ("")}>
+                  <X />
+                </Button>
+              </FilterBar>
             </div>
             <div className="min-h-0 flex-1 overflow-auto">
               {tab === "log" ? (

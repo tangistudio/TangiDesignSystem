@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Unused pieces removed** (decided Dec 6: if no app uses it, it goes): `Count`, `Board`, `BoardColumn`, `BoardCard`, `Select`, `LtrPill`, `Notice`, `Skeleton`, `Tabs`, `RadioGroup`, `StoryCard`, `Tile` and `RecordingBars`, with their CSS. `List` and `ListRow` stay (Tangi Downloader and Tangi Planner use them). Segmented's count is now `tg-segmented__count` (was `tg-tabs__count`). **Migration:** `Count` → `Chip`; `StoryCard` → `TangiCard`; `LtrPill` → `keepNumbersLtr(text)`; `Select` → `Picker`; `Tabs` and `RadioGroup` → `Segmented`; `Tile` → `PickTile` or `StartPill`; `Notice` → a toast; the rest have no replacement (no app used them).
+
 - **Nine motion tokens** (decided Dec 6, tried side by side): four durations, `base` 150 ms (hovers, colour changes), `exit` 200 ms, `slide` 300 ms (moving, coming in) and `enter` 500 ms (popping in, tucking away); four curves, `ease`, `ease-pop`, `ease-in`, `ease-slide`; one loop, `loop-fast`. `fast`, `slow`, `tuck`, `loop` and `ease-out` are now old names for `base`, `slide`, `enter`, `loop-fast` and `ease`, so nothing breaks. **Migration:** use the new names in new code.
 
 - **App icon colours** (decided Dec 6): the five clay colours every app icon shares are tokens now, `art-app-icons-tangerine` `#FF8812`, `-leaf` `#A4B47A`, `-lavender` `#BBB0EC`, `-violet` `#594A93` and `-tile` `#F3EEE4`, from the Tangi App Icons Figma. The Palette page lists them under App icons, and the Brand page shows lavender as tangerine's companion. Illustration only, nothing to change in apps.

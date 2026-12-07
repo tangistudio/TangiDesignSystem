@@ -1110,53 +1110,6 @@
     right: 12px;
   }
 
-  /* ---------- Recording bars (tangerine bars, then Cancel and Stop recording) ---------- */
-  .tg-rec {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-  }
-  .tg-rec__bars {
-    display: flex;
-    height: 80px;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-  }
-  .tg-rec__bar {
-    width: 20px;
-    height: var(--tg-bar-h, 30px);
-    border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-tangerine);
-    transition: height var(--tangi-motion-base) linear;
-  }
-  .tg-rec__bars[data-idle] .tg-rec__bar {
-    animation: tg-rec-idle var(--tangi-motion-loop-fast) ease-in-out infinite;
-  }
-  .tg-rec__actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  @keyframes tg-rec-idle {
-    0%,
-    100% {
-      height: var(--tg-bar-lo, 14px);
-    }
-    50% {
-      height: var(--tg-bar-hi, 40px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tg-rec__bars[data-idle] .tg-rec__bar {
-      animation: none;
-    }
-    .tg-rec__bar {
-      transition: none;
-    }
-  }
-
   /* ---------- Script box (Speak's big text box) ---------- */
   .tg-script-box {
     position: relative;
@@ -1353,7 +1306,7 @@
     background-color: color-mix(in srgb, var(--tangi-accent) 20%, transparent);
     color: var(--tangi-accent);
   }
-  /* A piece inside right-to-left text that still reads left to right ("1 s", "4.5 GB"): LtrPill and keepNumbersLtr. */
+  /* A piece inside right-to-left text that still reads left to right ("1 s", "4.5 GB"): keepNumbersLtr. */
   .tg-ltr {
     display: inline-block;
     direction: ltr;

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button } from "./components.js";
 import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretDown, CaretRight, Check, Info, Stop, Trash, icon } from "./icons.js";
+import { CaretDown, CaretRight, Check, Info, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
@@ -116,27 +116,6 @@ export function StartPills({ label, className, ...rest }) {
  *  script's language). `dim` fades it while the mic wakes up. */
 export function TangiCard({ art, action, dim, className, children, ...rest }) {
     return (_jsxs("div", { className: cx("tg-story", className), ...rest, children: [art && _jsx("div", { className: "tg-story__art", children: art }), _jsxs("div", { className: "tg-story__card", children: [action && _jsx("div", { className: "tg-story__action", children: action }), _jsx("div", { className: "tg-story__text", "data-dim": dim || undefined, children: children })] })] }));
-}
-/** @deprecated Old name of `TangiCard`. */
-export const StoryCard = TangiCard;
-// ---------- Recording bars ----------
-const BAR_SHAPE = [0.55, 0.72, 0.86, 1, 0.86, 0.72, 0.55];
-const BAR_MIN = 20;
-const barMax = (i) => (i === 3 ? 76 : 46);
-/** @deprecated An old exploration (Dec 5): Tangi Voice records with the mascot's `VoiceBars`. Not shown in the showcase.
- *  Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
- *  them. Give `level` (0 to 1, the mic's loudness) to move them with the voice; without it they breathe gently.
- *  Still when the system asks for reduced motion. */
-export function RecordingBars({ level, onStop, onCancel, stopLabel = "Stop recording", cancelLabel = "Cancel", className, }) {
-    const idle = level === undefined;
-    const l = Math.min(1, Math.max(0, level ?? 0));
-    return (_jsxs("div", { role: "group", "aria-label": "Recording", className: cx("tg-rec", className), children: [_jsx("div", { className: "tg-rec__bars", "data-idle": idle || undefined, "aria-hidden": true, children: BAR_SHAPE.map((s, i) => {
-                    const span = barMax(i) - BAR_MIN;
-                    const vars = idle
-                        ? { "--tg-bar-lo": `${BAR_MIN + span * s * 0.3}px`, "--tg-bar-hi": `${BAR_MIN + span * s * 0.85}px`, "--tg-bar-h": `${BAR_MIN + span * s * 0.55}px`, animationDelay: `${i * 130}ms` }
-                        : { "--tg-bar-h": `${BAR_MIN + span * s * l}px` };
-                    return _jsx("span", { className: "tg-rec__bar", style: vars }, i);
-                }) }), _jsxs("div", { className: "tg-rec__actions", children: [onCancel && (_jsx(Button, { variant: "secondary", onClick: onCancel, children: cancelLabel })), _jsxs(Button, { variant: "primary", onClick: onStop, children: [_jsx(Stop, {}), " ", stopLabel] })] })] }));
 }
 // ---------- Script box ----------
 /** The one big place people type what to say: a white card with 18 px text and a footer for its controls (`footer`

@@ -87,24 +87,6 @@ export function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElemen
   return <div role="group" className={cx("tg-button-group", className)} {...rest} />;
 }
 
-/** Big option tile with a tinted icon well, e.g. Record / System audio / Upload on the opening screen. */
-/** @deprecated An old exploration (a big choice between ways to start). Use `StartPills` with `selected` (choice pills). */
-export const Tile = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { icon: IconLike; label: ReactNode; description?: ReactNode; active?: boolean }>(
-  function Tile({ icon: I, label, description, active, className, type = "button", ...rest }, ref) {
-    return (
-      <button ref={ref} type={type} data-active={active || undefined} className={cx("tg-tile", className)} {...rest}>
-        <span className="tg-tile__icon">
-          <I size={20} />
-        </span>
-        <span className="tg-tile__text">
-          <span>{label}</span>
-          {description && <span className="tg-tile__description">{description}</span>}
-        </span>
-      </button>
-    );
-  },
-);
-
 /** @deprecated The same white box as `Card` (decided Dec 6: one name, Card). Still works. */
 export function Panel({ className, ...rest }: HTMLAttributes<HTMLElement>) {
   return <section className={cx("tg-panel", className)} {...rest} />;

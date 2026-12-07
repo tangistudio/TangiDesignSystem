@@ -4,7 +4,6 @@ import {
   CopyField,
   Slider,
   ButtonGroup,
-  Board,
   Button,
   Card,
   Checkbox,

@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import {
   Chip,
-  Count,
   FeelingPill,
   Keys,
   LevelTag,
@@ -76,9 +75,8 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
     <Labelled
       items={[
         ["2 px ring, 2 px gap", <span style={ring({ outline: "2px solid var(--tangi-accent)", outlineOffset: 2 })}>Button</span>, "Most things: buttons, links, switches, checkboxes. The proposed one for everything."],
-        ["2 px ring, no gap", <span style={ring({ boxShadow: "0 0 0 2px var(--tangi-accent)" })}>Tile</span>, "Theme and layout tiles, start pills, the rail, radio buttons."],
+        ["2 px ring, no gap", <span style={ring({ boxShadow: "0 0 0 2px var(--tangi-accent)" })}>Tile</span>, "Theme and layout tiles, start pills, the rail."],
         ["2 px ring inside", <span style={ring({ boxShadow: "inset 0 0 0 2px var(--tangi-accent)" })}>Row</span>, "Tree rows and table rows (developer tools)."],
-        ["3 px soft glow", <span style={ring({ boxShadow: `0 0 0 3px ${accent(20)}`, border: "1px solid var(--tangi-accent)" })}>Select</span>, "The plain select box."],
         ["2 px faint ring, 4 px gap", <span style={ring({ outline: `2px solid ${accent(40)}`, outlineOffset: 4 })}>Slider</span>, "Sliders."],
         ["Edge only", <span style={ring({ border: `1px solid color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box))` })}>Text field</span>, "Text fields: the edge turns light orange, no ring."],
       ]}
@@ -132,7 +130,6 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
     <Labelled
       items={[
         ["Tag", <Chip tone="green">Done</Chip>, "22 px, 13 px text, 6 px corners."],
-        ["Count", <Count>0/7</Count>, "Now the same as a tag (was 20 px)."],
         ["Log tag", <LevelTag level="error" />, "Now the same as a tag (was 18 px, 11 px bold)."],
         ["Personal use", <PersonalUse />, "An info icon; the words are in its tooltip."],
         [

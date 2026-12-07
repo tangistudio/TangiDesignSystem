@@ -1,5 +1,5 @@
-import { forwardRef, useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from "react";
-import { cx, type IconLike } from "./components.js";
+import { forwardRef, useLayoutEffect, useRef, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { cx } from "./components.js";
 
 // ---------- Settings ----------
 
@@ -34,125 +34,6 @@ export function SettingsRow({ label, hint, children, htmlFor, stacked = false, c
         {hint && <div className="tg-settings__hint">{hint}</div>}
       </div>
       {children && <div className="tg-settings__control">{children}</div>}
-    </div>
-  );
-}
-
-// ---------- Tabs ----------
-
-export type Tab<T extends string> = { value: T; label: ReactNode; icon?: IconLike; count?: number };
-
-const rovingKeys = <T,>(e: ReactKeyboardEvent, items: T[], current: T, pick: (v: T) => void, vertical = false) => {
-  const i = items.indexOf(current);
-  const next = vertical ? "ArrowDown" : "ArrowRight";
-  const prev = vertical ? "ArrowUp" : "ArrowLeft";
-  const to = e.key === next ? i + 1 : e.key === prev ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : null;
-  if (to === null) return;
-  e.preventDefault();
-  const v = items[(to + items.length) % items.length];
-  pick(v);
-  requestAnimationFrame(() => (e.currentTarget.querySelector('[aria-selected="true"], [aria-checked="true"]') as HTMLElement | null)?.focus());
-};
-
-/**
- * Tabs with panels: switch between views of one place (Log | Network). `line` is an underline (dense panels);
- * `pill` sits on the control fill. For switching how the same content is shown, use Segmented.
- */
-export function Tabs<T extends string>({
-  tabs,
-  value,
-  onChange,
-  label,
-  variant = "line",
-  actions,
-  children,
-  className,
-}: {
-  tabs: Tab<T>[];
-  value: T;
-  onChange: (v: T) => void;
-  label: string;
-  /** `pill` is deprecated: use `Segmented` (it takes a `count` too). */
-  variant?: "line" | "pill";
-  /** Things on the right of the tab row (a filter, a Clear button). */
-  actions?: ReactNode;
-  /** The panel for the current tab. */
-  children?: ReactNode;
-  className?: string;
-}) {
-  const id = useId();
-  return (
-    <div className={cx("tg-tabs", className)} data-variant={variant}>
-      <div className="tg-tabs__bar">
-        <div role="tablist" aria-label={label} className="tg-tabs__list" onKeyDown={(e) => rovingKeys(e, tabs.map((t) => t.value), value, onChange)}>
-          {tabs.map(({ value: v, label: l, icon: I, count }) => (
-            <button
-              key={v}
-              type="button"
-              role="tab"
-              id={`${id}-${v}`}
-              aria-selected={v === value}
-              aria-controls={`${id}-panel`}
-              tabIndex={v === value ? 0 : -1}
-              className="tg-tabs__tab"
-              onClick={() => onChange(v)}
-            >
-              {I && <I />}
-              {l}
-              {count !== undefined && <span className="tg-tabs__count">{count}</span>}
-            </button>
-          ))}
-        </div>
-        {actions && <div className="tg-tabs__actions">{actions}</div>}
-      </div>
-      {children !== undefined && (
-        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${value}`} className="tg-tabs__panel">
-          {children}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ---------- Radio group ----------
-
-export type RadioOption<T extends string> = { value: T; label: ReactNode; hint?: ReactNode; disabled?: boolean };
-
-/** One of a few, all visible at once (2 to 5 choices, often with a hint each). For longer lists use Picker. */
-export function RadioGroup<T extends string>({
-  options,
-  value,
-  onChange,
-  label,
-  className,
-}: {
-  options: RadioOption<T>[];
-  value: T;
-  onChange: (v: T) => void;
-  label: string;
-  className?: string;
-}) {
-  const enabled = options.filter((o) => !o.disabled).map((o) => o.value);
-  return (
-    <div role="radiogroup" aria-label={label} className={cx("tg-radios", className)} onKeyDown={(e) => rovingKeys(e, enabled, value, onChange, true)}>
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={o.value === value}
-          disabled={o.disabled}
-          tabIndex={o.value === value ? 0 : -1}
-          className="tg-radio"
-          onClick={() => onChange(o.value)}
-        >
-          <span className="tg-radio__dot" aria-hidden="true" />
-          <span className="tg-radio__text">
-            <span className="tg-radio__label">{o.label}</span>
-            {o.hint && <span className="tg-radio__hint">{o.hint}</span>}
-          </span>
-        </button>
-      ))}
     </div>
   );
 }
@@ -197,10 +78,4 @@ export const GrowTextarea = forwardRef<HTMLTextAreaElement, Omit<TextareaHTMLAtt
 /** A small turning ring for "working on it" inside buttons and rows. Pair it with words ("Saving…"). */
 export function Spinner({ size = 18, label, className }: { size?: number; label?: string; className?: string }) {
   return <span role={label ? "status" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cx("tg-spinner", className)} style={{ width: size, height: size }} />;
-}
-
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
- *  A placeholder shape while something loads: a soft block that gently breathes. Match the real layout's sizes. */
-export function Skeleton({ width = "100%", height = 14, round, className, style }: { width?: number | string; height?: number | string; round?: boolean; className?: string; style?: CSSProperties }) {
-  return <span aria-hidden="true" className={cx("tg-skeleton", className)} style={{ width, height, borderRadius: round ? "50%" : undefined, ...style }} />;
 }

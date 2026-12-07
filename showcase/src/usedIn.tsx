@@ -327,7 +327,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
 ];
 
 /** Deprecated pieces still shipped so old code keeps working. The showcase doesn't show them, so they don't count. */
-export const LEFTOVER = ["board", "skeleton", "waveform", "panel", "row", "list", "tile", "radio", "radios", "select", "bubble", "notice", "rec", "count"];
+export const LEFTOVER = ["waveform", "panel", "row", "list", "bubble"];
 
 /** Every tg-* class the stylesheets draw. */
 export const CSS_CLASSES = (() => {

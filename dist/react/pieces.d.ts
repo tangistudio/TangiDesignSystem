@@ -113,20 +113,6 @@ export declare function TangiCard({ art, action, dim, className, children, ...re
     action?: ReactNode;
     dim?: boolean;
 }): import("react").JSX.Element;
-/** @deprecated Old name of `TangiCard`. */
-export declare const StoryCard: typeof TangiCard;
-/** @deprecated An old exploration (Dec 5): Tangi Voice records with the mascot's `VoiceBars`. Not shown in the showcase.
- *  Seven tangerine bars that move while the mic listens, with Cancel and Stop recording (the primary button) under
- *  them. Give `level` (0 to 1, the mic's loudness) to move them with the voice; without it they breathe gently.
- *  Still when the system asks for reduced motion. */
-export declare function RecordingBars({ level, onStop, onCancel, stopLabel, cancelLabel, className, }: {
-    level?: number;
-    onStop: () => void;
-    onCancel?: () => void;
-    stopLabel?: ReactNode;
-    cancelLabel?: ReactNode;
-    className?: string;
-}): import("react").JSX.Element;
 /** The one big place people type what to say: a white card with 18 px text and a footer for its controls (`footer`
  *  on the left: voice, quality, language; `actions` on the right: feeling, pause, Make clip). Pass `children` to use
  *  your own editor (give it `tg-script-box__text`) instead of the plain textarea. `boxRef` reaches the box itself (to

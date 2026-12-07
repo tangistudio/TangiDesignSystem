@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { type IconLike } from "./components.js";
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
@@ -21,8 +21,6 @@ export declare function Chip({ icon: I, tone, variant, className, style, childre
     tone?: Tone;
     variant?: "neutral" | "accent" | "outline";
 }): import("react").JSX.Element;
-/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
-export declare function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>): import("react").JSX.Element;
 /** A language's flag, then words, on one line: a voice's second line (decided Dec 5). In a menu: the flag, how it sounds,
  *  an accent's city ("🇨🇳 Young and natural · Beijing"). In a list of voices: the flag, the voice type and the city
  *  ("🇨🇳 Male · Beijing"). Pass the 18 px Tangi Flag with its pale outline as `flag`; with no flag, write the language's
@@ -60,13 +58,6 @@ export declare function Segmented<T extends string>({ options, value, onChange, 
     showLabel?: boolean;
     className?: string;
 }): import("react").JSX.Element;
-/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
- *  inside forms where the system menu helps (countries, time zones). */
-/** The browser's own dropdown, which opens the computer's menu over the field. For a choice in a form use
- *  `Picker variant="field"` inside `Field`; keep `Select inline` only where it already is. */
-export declare const Select: import("react").ForwardRefExoticComponent<SelectHTMLAttributes<HTMLSelectElement> & {
-    inline?: boolean;
-} & import("react").RefAttributes<HTMLSelectElement>>;
 export declare const Input: import("react").ForwardRefExoticComponent<InputHTMLAttributes<HTMLInputElement> & import("react").RefAttributes<HTMLInputElement>>;
 export declare const Textarea: import("react").ForwardRefExoticComponent<TextareaHTMLAttributes<HTMLTextAreaElement> & import("react").RefAttributes<HTMLTextAreaElement>>;
 /** Label + control + hint or error. The control gets the label's id automatically when it's the only child. */
@@ -122,25 +113,14 @@ export declare function DayPicker({ days, value, onChange, today, locale, classN
     locale?: string;
     className?: string;
 }): import("react").JSX.Element;
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays. */
 export declare function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays.
  *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export declare function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
     leading?: ReactNode;
     meta?: ReactNode;
     done?: boolean;
-}): import("react").JSX.Element;
-export declare function Board({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
-export declare function BoardColumn({ title, count, children, empty, className }: {
-    title: ReactNode;
-    count?: ReactNode;
-    children?: ReactNode;
-    empty?: ReactNode;
-    className?: string;
-}): import("react").JSX.Element;
-export declare function BoardCard({ dragging, className, ...rest }: HTMLAttributes<HTMLDivElement> & {
-    dragging?: boolean;
 }): import("react").JSX.Element;
 /** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
 export declare function Dialog({ open, onClose, eyebrow, title, children, footer, width, }: {

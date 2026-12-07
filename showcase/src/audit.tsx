@@ -17,12 +17,7 @@ export const COMPONENTS: Record<string, Finding> = {
   MenuRow: { tag: "dupe", note: "Same as MenuItem. Voice still uses it (PauseText.tsx, ProjectSettings.tsx).", see: ["MenuItem", "#/menus/menus"] },
   MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
   // Leftovers
-  Tile: { tag: "stale", note: "Deprecated: Big choices are ThemeTile, LayoutTile, PickTile and StartPill. Only an old Studio page still uses it." },
-  Tabs: { tag: "stale", note: "Pill tabs are deprecated (Segmented has a count). Line tabs aren't shown and no app uses them." },
-  RadioGroup: { tag: "stale", note: "Not shown and no app uses it: choose one is a Segmented or a Picker." },
-  Select: { tag: "stale", note: "Never in forms (it opens the browser's menu). Use Picker." },
   SpeechBubble: { tag: "stale", note: "Deprecated: only a Voice Design option trial (MemoryRow) uses it. It lives in Figma." },
-  Notice: { tag: "stale", note: "Deprecated: a heads-up is a toast." },
   // Not in Tangi Voice
   Table: { tag: "unused", note: "Not in Tangi Voice. Tangi Flags uses it." },
   PickTile: { tag: "unused", note: "From Tangi Flags, which still builds its own tiles (design/app.jsx)." },

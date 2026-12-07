@@ -85,11 +85,11 @@ No Tailwind? Import the plain CSS instead: `import "@tangi/design/styles.css";` 
 ### 3. Use components, icons and the mascot
 
 ```tsx
-import { Button, Tile, PageHeader, EmptyState, TangiPair, Microphone, UploadSimple, useTheme } from "@tangi/design/react";
+import { Button, StartPill, PageHeader, EmptyState, TangiPair, Microphone, UploadSimple, useTheme } from "@tangi/design/react";
 
 <TangiPair height={93} />
 <h1 className="tg-page-title">Let's clone your voice.</h1>
-<Tile icon={Microphone} label="Record" />
+<StartPill icon={Microphone} label="Record" />
 <Button variant="primary">Make it</Button>
 ```
 

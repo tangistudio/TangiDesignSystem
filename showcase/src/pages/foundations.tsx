@@ -15,7 +15,7 @@ const SCALE: { n: string; weight: number; sample: ReactNode; where: string; caps
   { n: "lg", weight: 400, sample: "Pick a voice and type your script.", where: "Page subtitles, scripts." },
   { n: "base", weight: 400, sample: "Dialog text and picker options.", where: "Dialogs, picker options." },
   { n: "sm", weight: 500, sample: "Ready sound", where: "Labels, menu items, toasts, buttons." },
-  { n: "md", weight: 500, sample: "Tabs and table rows", where: "Compact controls." },
+  { n: "md", weight: 500, sample: "Segments and table rows", where: "Compact controls." },
   { n: "xs", weight: 400, sample: "A little chime when your clip is ready.", where: "Hints, captions, tags." },
   { n: "xs", weight: 600, sample: "Microphone", where: "Section labels, in capitals.", caps: true },
   {

@@ -8,7 +8,6 @@ import {
   LevelTag,
   OptionCheck,
   Picker,
-  RadioGroup,
   Slider,
   Spinner,
   Switch,
@@ -56,18 +55,6 @@ const menu = (
     </span>
   </div>
 );
-const tabs = (
-  <div className="tg-tabs" data-variant="line" style={{ width: 200 }}>
-    <div className="tg-tabs__bar">
-      <div className="tg-tabs__list">
-        <span className="tg-tabs__tab" style={{ color: "var(--tangi-ink)", boxShadow: "inset 0 -2px 0 var(--tangi-accent)" }}>
-          Log
-        </span>
-        <span className="tg-tabs__tab">Network</span>
-      </div>
-    </div>
-  </div>
-);
 const settingsRow = (
   <div className="bg-app-box flex w-56 items-center gap-3 rounded-2xl px-4 py-3">
     <div className="flex-1 text-sm font-medium">Ready sound</div>
@@ -112,24 +99,8 @@ const P: Record<string, Peek> = {
   },
   SettingsGroup: { to: "#/content/lists", preview: settingsRow },
   SettingsRow: { to: "#/content/lists", preview: settingsRow },
-  Tabs: { to: "#/inputs/pickers", preview: tabs },
-  RadioGroup: {
-    to: "#/inputs/pickers",
-    preview: (
-      <RadioGroup
-        label="Quality"
-        value="best"
-        onChange={() => {}}
-        options={[
-          { value: "faster", label: "Faster" },
-          { value: "best", label: "Best" },
-        ]}
-      />
-    ),
-  },
   GrowTextarea: { to: "#/inputs/pickers", preview: <div className="tg-input" style={{ width: 200, height: 56 }}>Hi! It's me.</div> },
   Spinner: { to: "#/progress/loading", preview: <span className="flex items-center gap-2 text-sm"><Spinner /> Saving…</span> },
-  Skeleton: { to: "#/progress/loading", preview: <span className="flex w-44 flex-col gap-2"><span className="tg-skeleton" style={{ height: 12 }} /><span className="tg-skeleton" style={{ height: 12, width: "70%" }} /></span> },
   ToastGallery: { to: "#/messages/toasts", preview: <Toast kind="success">Saved</Toast> },
   Toast: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
   Toaster: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
@@ -210,8 +181,8 @@ function Inline({ text }: { text: string }) {
 
 /** Components each version added: shown as big live tiles at the top of the version. */
 const ADDED: Record<string, string[]> = {
-  Unreleased: ["Menu", "Tabs", "SettingsRow", "RadioGroup", "Spinner", "Skeleton", "Popover", "Tree", "Toolbar", "LogList", "CodeBlock", "primary"],
-  "0.18.0": ["Notice", "CopyField", "Slider", "WaveDots", "heads-up", "danger"],
+  Unreleased: ["Menu", "SettingsRow", "Spinner", "Popover", "Tree", "Toolbar", "LogList", "CodeBlock", "primary"],
+  "0.18.0": ["CopyField", "Slider", "WaveDots", "heads-up", "danger"],
   "0.15.0": ["ButtonGroup", "outline", "link"],
   "0.14.0": ["Toast"],
   "0.12.0": ["OptionCheck"],
@@ -219,7 +190,6 @@ const ADDED: Record<string, string[]> = {
 };
 const LABEL: Record<string, string> = {
   SettingsRow: "Settings row",
-  RadioGroup: "Radio group",
   CopyField: "Copy field",
   WaveDots: "Waiting dots",
   LogList: "Log",

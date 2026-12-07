@@ -227,9 +227,9 @@
   }
 
   /* Controls ("Even"): secondary buttons, pickers, segmented tracks and the off switch share one fill, a little ink
-     into whatever they sit on. On the page: ink 9% (hover 14%). On app-box surfaces (Panel, Dialog, popovers, board
-     cards, Tailwind's bg-app-box, or class="tg-on-box"): ink 6% (hover 10%). Secondary is fill only; outline is line only. */
-  :where(.tg-panel, .tg-dialog, .tg-popover, .tg-messages, .tg-board__card, .tg-field-box, .bg-app-box, .tg-on-box) {
+     into whatever they sit on. On the page: ink 9% (hover 14%). On app-box surfaces (Panel, Dialog, popovers,
+     Tailwind's bg-app-box, or class="tg-on-box"): ink 6% (hover 10%). Secondary is fill only; outline is line only. */
+  :where(.tg-panel, .tg-dialog, .tg-popover, .tg-messages, .tg-field-box, .bg-app-box, .tg-on-box) {
     --tg-control: color-mix(in srgb, var(--tangi-ink) 6%, var(--tangi-app-box));
     --tg-control-hover: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
   }
@@ -335,58 +335,12 @@
     background-color: color-mix(in srgb, var(--tangi-status-error) 78%, black);
   }
 
-  /* ---------- Option tile (the opening's Record / System audio / Upload) ---------- */
-  .tg-tile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 56px;
-    padding: 8px 20px 8px 8px;
-    border: 0;
-    border-radius: var(--tangi-radius-card);
-    background-color: var(--tangi-app-button);
-    color: var(--tangi-ink);
-    font: inherit;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color var(--tangi-motion-base) ease;
-  }
   /* A whole card lights up with app-card-hover laid over its own surface, so it keeps its colour underneath. */
-  .tg-tile:hover,
-  .tg-tile:focus-visible,
-  .tg-tile[aria-pressed="true"],
-  .tg-tile[data-active="true"],
   .tg-card-hover:hover,
   .tg-card-hover:focus-within,
   .tg-card-hover[data-open] {
     background-image: linear-gradient(var(--tangi-app-card-hover), var(--tangi-app-card-hover));
   }
-  .tg-tile[aria-disabled="true"] {
-    cursor: default;
-  }
-  .tg-tile__icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--tangi-radius-pill);
-    background-color: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
-    color: var(--tangi-accent);
-  }
-  .tg-tile__text {
-    display: flex;
-    flex-direction: column;
-    white-space: nowrap;
-  }
-  .tg-tile__description {
-    font-size: var(--tangi-text-sm);
-    font-weight: 400;
-    color: var(--tangi-ink-dull);
-  }
-
   /* ---------- Surfaces ---------- */
   /* Cards and panels are flat like Tangi Voice's (decided Dec 5): the app-box fill on the page, no line. The border stays
      transparent so a selected or outlined state can colour it without moving anything. */
@@ -455,7 +409,7 @@
   .tg-input:focus {
     border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
   }
-  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-confirm__card, .tg-messages, .tg-board__card, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box) {
+  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-confirm__card, .tg-messages, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box) {
     border-color: var(--tangi-app-line-soft);
   }
 
@@ -482,8 +436,8 @@
   }
 
   /* The picked thing's icon turns the theme colour, everywhere you pick something: the current page, a picked row or
-     option, the selected tab or segment. Pictures (avatars) keep their own colours. */
-  :is(.tg-nav-item[aria-current="page"], .tg-nav-item[aria-current="true"], .tg-option[aria-selected="true"], .tg-option[data-selected], .tg-menu__item[aria-checked="true"], .tg-tabs__tab[aria-selected="true"], .tg-segmented__option[aria-checked="true"], .tg-segmented__option[aria-pressed="true"]) > :is(svg, .tg-menu__media:not(.tg-menu__media--avatar), .tg-option__icon) {
+     option, the selected segment. Pictures (avatars) keep their own colours. */
+  :is(.tg-nav-item[aria-current="page"], .tg-nav-item[aria-current="true"], .tg-option[aria-selected="true"], .tg-option[data-selected], .tg-menu__item[aria-checked="true"], .tg-segmented__option[aria-checked="true"], .tg-segmented__option[aria-pressed="true"]) > :is(svg, .tg-menu__media:not(.tg-menu__media--avatar), .tg-option__icon) {
     color: var(--tangi-accent);
   }
 
@@ -738,30 +692,6 @@
       transition: opacity var(--tangi-motion-exit) ease;
       animation: tg-fade-in var(--tangi-motion-exit) ease;
     }
-  }
-
-  /* Notice: a soft pill that hugs its words, with a warning icon. Amber for a heads-up, red for a problem. */
-  .tg-notice {
-    display: inline-flex;
-    width: fit-content;
-    max-width: 100%;
-    box-sizing: border-box;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    padding: 6px 14px 6px 10px;
-    border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-amber-faint);
-    color: var(--tangi-amber-ink);
-    font-size: var(--tangi-text-md);
-    line-height: 1.4;
-  }
-  .tg-notice[data-tone="red"] {
-    background-color: var(--tangi-red-faint);
-    color: var(--tangi-red-ink);
-  }
-  .tg-notice > svg {
-    flex-shrink: 0;
   }
 
   /* Copy field: a read-only value with a Copy button. */
@@ -1233,164 +1163,13 @@
     gap: 8px;
   }
 
-  /* Tabs: line (an underline, for dense panels) or pill (on the control fill). */
-  .tg-tabs__bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .tg-tabs[data-variant="line"] .tg-tabs__bar {
-    border-bottom: 1px solid var(--tangi-app-line);
-  }
-  .tg-tabs__list {
-    display: flex;
-    flex: 1;
-    gap: 4px;
-    min-width: 0;
-  }
-  .tg-tabs__actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .tg-tabs__tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 10px;
-    border: 0;
-    background: transparent;
-    color: var(--tangi-ink-dull);
-    font: inherit;
-    font-size: var(--tangi-text-md);
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-    outline: none;
-    transition: color var(--tangi-motion-base) ease, background-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
-  }
-  .tg-tabs__tab:hover {
-    color: var(--tangi-ink);
-  }
-  .tg-tabs[data-variant="line"] .tg-tabs__tab {
-    margin-bottom: -1px;
-    box-shadow: inset 0 -2px 0 transparent;
-  }
-  .tg-tabs[data-variant="line"] .tg-tabs__tab[aria-selected="true"] {
-    color: var(--tangi-ink);
-    box-shadow: inset 0 -2px 0 var(--tangi-accent);
-  }
-  .tg-tabs[data-variant="pill"] .tg-tabs__list {
-    flex: 0 0 auto;
-    padding: 3px;
-    border-radius: var(--tangi-radius-pill);
-    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
-  }
-  .tg-tabs[data-variant="pill"] .tg-tabs__tab {
-    height: 30px;
-    padding: 0 14px;
-    border-radius: var(--tangi-radius-pill);
-  }
-  .tg-tabs[data-variant="pill"] .tg-tabs__tab[aria-selected="true"] {
-    background-color: var(--tangi-app-box);
-    color: var(--tangi-ink);
-  }
-  .tg-tabs__tab:focus-visible {
-    outline: 2px solid var(--tangi-accent);
-    outline-offset: 2px;
-    border-radius: var(--tangi-radius-pill);
-  }
-  .tg-tabs__count {
-    min-width: 18px;
-    padding: 0 5px;
-    border-radius: var(--tangi-radius-pill);
-    background-color: color-mix(in srgb, var(--tangi-ink) 12%, transparent);
-    color: var(--tangi-ink-dull);
-    font-size: var(--tangi-text-xs);
-    line-height: 18px;
-    text-align: center;
-  }
-  .tg-tabs__panel {
-    padding-top: 16px;
-  }
-
-  /* Radio group: a few choices, all visible, each with an optional hint. */
-  .tg-radios {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .tg-radio {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 8px 10px;
-    border: 0;
-    border-radius: var(--tangi-radius-lg);
-    background: transparent;
-    color: var(--tangi-ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    outline: none;
-  }
-  .tg-radio:hover:not(:disabled) {
-    background-color: var(--tangi-app-hover);
-  }
-  .tg-radio:focus-visible {
-    outline: 2px solid var(--tangi-accent);
-    outline-offset: 2px;
-  }
-  .tg-radio:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-  .tg-radio__dot {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    margin-top: 1px;
-    box-sizing: border-box;
-    border: 2px solid var(--tangi-app-divider);
-    border-radius: 50%;
-    transition: border-color var(--tangi-motion-base) ease;
-  }
-  .tg-radio__dot::after {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--tangi-accent);
-    transform: scale(0);
-    transition: transform var(--tangi-motion-base) var(--tangi-motion-ease);
-  }
-  .tg-radio[aria-checked="true"] .tg-radio__dot {
-    border-color: var(--tangi-accent);
-  }
-  .tg-radio[aria-checked="true"] .tg-radio__dot::after {
-    transform: scale(1);
-  }
-  .tg-radio__label {
-    display: block;
-    font-weight: 500;
-  }
-  .tg-radio__hint {
-    display: block;
-    margin-top: 2px;
-    color: var(--tangi-ink-dull);
-    font-size: var(--tangi-text-xs);
-  }
-
   /* Growing text box. */
   .tg-grow {
     resize: none;
     overflow-y: hidden;
   }
 
-  /* Spinner and skeleton. */
+  /* Spinner. */
   .tg-spinner {
     display: inline-block;
     flex-shrink: 0;
@@ -1400,18 +1179,9 @@
     border-radius: 50%;
     animation: tg-spin var(--tangi-motion-loop-fast) linear infinite;
   }
-  .tg-skeleton {
-    display: block;
-    border-radius: var(--tangi-radius-md);
-    background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
-    animation: tg-breathe var(--tangi-motion-loop-fast) ease-in-out infinite;
-  }
   @media (prefers-reduced-motion: reduce) {
     .tg-spinner {
       animation-duration: 2s;
-    }
-    .tg-skeleton {
-      animation: none;
     }
   }
 
@@ -1928,10 +1698,6 @@
     padding: 3px 8px;
     font-size: var(--tangi-text-xs);
   }
-  .tg-dense .tg-tabs__tab {
-    height: 30px;
-    font-size: var(--tangi-text-xs);
-  }
   .tg-dense .tg-segmented__option {
     height: 24px;
     font-size: var(--tangi-text-xs);
@@ -2409,25 +2175,6 @@
     box-shadow: inset 0 0 0 1px var(--tangi-app-line);
   }
 
-  /* Count badge: "0/7", "19". Deprecated (use Chip): drawn as a plain chip, the palette's grey. */
-  .tg-count {
-    display: inline-grid;
-    place-content: center;
-    min-width: 20px;
-    height: 22px;
-    padding: 0 8px;
-    border-radius: var(--tangi-radius-pill);
-    background-color: color-mix(in srgb, var(--tangi-stone-500) 16%, var(--tangi-app-box));
-    color: color-mix(in srgb, var(--tangi-stone-500) 72%, black);
-    font-size: var(--tangi-text-xs);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-  :where(.tangi-dark, [data-theme="dark"]) .tg-count {
-    background-color: color-mix(in srgb, var(--tangi-stone-300) 16%, var(--tangi-app-box));
-    color: var(--tangi-stone-300);
-  }
-
   /* Coloured dot for projects and categories: style="--tg-dot: var(--tangi-purple)". */
   .tg-dot {
     display: inline-block;
@@ -2539,36 +2286,18 @@
     background-color: var(--tangi-app-box);
     color: var(--tangi-ink);
   }
-
-  /* Select: native <select> with the Tangi chevron. */
-  .tg-select {
-    appearance: none;
-    width: 100%;
-    box-sizing: border-box;
-    height: 40px;
-    padding: 0 36px 0 12px;
-    border: 1px solid var(--tangi-app-line);
+  /* A small number after a segment's label ("Mine 4"). */
+  .tg-segmented__count {
+    min-width: 18px;
+    padding: 0 5px;
     border-radius: var(--tangi-radius-pill);
-    background-color: var(--tangi-app-box);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a08670' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 9s-4.42 6-6 6-6-6-6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    color: var(--tangi-ink);
-    font: inherit;
-    cursor: pointer;
-    outline: none;
+    background-color: color-mix(in srgb, var(--tangi-ink) 12%, transparent);
+    color: var(--tangi-ink-dull);
+    font-size: var(--tangi-text-xs);
+    line-height: 18px;
+    text-align: center;
   }
-  .tg-select:focus {
-    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
-  }
-  .tg-select:focus-visible {
-    outline: 2px solid var(--tangi-accent);
-    outline-offset: 2px;
-  }
-  .tg-select--inline {
-    width: auto;
-    height: 34px;
-  }
+
   /* Controls are round; a box you write several lines in keeps a soft corner. */
   textarea.tg-input {
     padding-top: 12px;
@@ -2603,7 +2332,7 @@
     font-size: var(--tangi-text-xs);
     color: var(--tangi-red-ink);
   }
-  .tg-field[data-invalid="true"] :is(.tg-input, .tg-select) {
+  .tg-field[data-invalid="true"] .tg-input {
     border-color: var(--tangi-status-error);
   }
 
@@ -2874,61 +2603,6 @@
   }
   .tg-row--add:hover {
     color: var(--tangi-ink-dull);
-  }
-
-  /* Board: columns of cards. */
-  .tg-board {
-    display: grid;
-    grid-auto-columns: minmax(240px, 1fr);
-    grid-auto-flow: column;
-    gap: 16px;
-    overflow-x: auto;
-  }
-  .tg-board__column {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px;
-    border: 1px solid var(--tangi-app-line);
-    border-radius: var(--tangi-radius-card);
-    background-color: color-mix(in srgb, var(--tangi-app-box) 60%, transparent);
-  }
-  .tg-board__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .tg-board__card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 14px;
-    border: 1px solid var(--tangi-app-line);
-    border-radius: var(--tangi-radius-lg);
-    background-color: var(--tangi-app-box);
-    color: var(--tangi-ink);
-    cursor: grab;
-    transition: border-color var(--tangi-motion-base) ease, transform var(--tangi-motion-base) var(--tangi-motion-ease);
-  }
-  .tg-board__card:hover {
-    border-color: var(--tangi-app-divider);
-    background-image: linear-gradient(var(--tangi-app-card-hover), var(--tangi-app-card-hover));
-  }
-  .tg-board__card[data-dragging="true"] {
-    cursor: grabbing;
-    transform: rotate(-1.5deg);
-    box-shadow: var(--tangi-shadow-float);
-  }
-  .tg-board__empty {
-    padding: 20px 8px;
-    border: 1.5px dashed var(--tangi-app-line);
-    border-radius: var(--tangi-radius-lg);
-    color: var(--tangi-ink-faint);
-    font-size: var(--tangi-text-sm);
-    text-align: center;
   }
 
   /* Tooltip ("Cosy"): cream with a thin outline and no shadow, a touch smaller than a button, and no pointer tail.
@@ -3214,11 +2888,6 @@
 @keyframes tg-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes tg-breathe {
-  50% {
-    opacity: 0.55;
   }
 }
 @keyframes tg-toast-in {

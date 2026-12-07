@@ -23,10 +23,6 @@ export const Switch = forwardRef(function Switch({ className, ...rest }, ref) {
 export function Chip({ icon: I, tone, variant = "neutral", className, style, children, ...rest }) {
     return (_jsxs("span", { className: cx("tg-chip", variant !== "neutral" && `tg-chip--${variant}`, className), "data-tone": tone, style: { ...toneVars(tone), ...style }, ...rest, children: [I && _jsx(I, { size: 12 }), children] }));
 }
-/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
-export function Count({ className, ...rest }) {
-    return _jsx("span", { className: cx("tg-count", className), ...rest });
-}
 /** A language's flag, then words, on one line: a voice's second line (decided Dec 5). In a menu: the flag, how it sounds,
  *  an accent's city ("🇨🇳 Young and natural · Beijing"). In a list of voices: the flag, the voice type and the city
  *  ("🇨🇳 Male · Beijing"). Pass the 18 px Tangi Flag with its pale outline as `flag`; with no flag, write the language's
@@ -42,18 +38,11 @@ export function Dot({ tone, color, busy, className, style }) {
 /** A few views of the same content (By project / By day / Board). */
 /** `showLabel` puts the label beside the control on one line ("Corners  0 4 8 16"), for a row of settings. */
 export function Segmented({ options, value, onChange, label, showLabel = false, className }) {
-    const group = (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", !showLabel && className), children: options.map(({ value: v, label: l, icon: I, count, tip }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, title: tip, onClick: () => onChange(v), children: [I && _jsx(I, {}), l, count != null && _jsx("span", { className: "tg-tabs__count", children: count })] }, v))) }));
+    const group = (_jsx("div", { role: "group", "aria-label": label, className: cx("tg-segmented", !showLabel && className), children: options.map(({ value: v, label: l, icon: I, count, tip }) => (_jsxs("button", { type: "button", className: "tg-segmented__option", "aria-pressed": v === value, title: tip, onClick: () => onChange(v), children: [I && _jsx(I, {}), l, count != null && _jsx("span", { className: "tg-segmented__count", children: count })] }, v))) }));
     if (!showLabel)
         return group;
     return (_jsxs("div", { className: cx("tg-labelled", className), children: [_jsx("span", { className: "tg-labelled__label", "aria-hidden": true, children: label }), group] }));
 }
-/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
- *  inside forms where the system menu helps (countries, time zones). */
-/** The browser's own dropdown, which opens the computer's menu over the field. For a choice in a form use
- *  `Picker variant="field"` inside `Field`; keep `Select inline` only where it already is. */
-export const Select = forwardRef(function Select({ inline, className, ...rest }, ref) {
-    return _jsx("select", { ref: ref, className: cx("tg-select", inline && "tg-select--inline", className), ...rest });
-});
 export const Input = forwardRef(function Input({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, className: cx("tg-input", className), ...rest });
 });
@@ -132,24 +121,14 @@ export function DayPicker({ days, value, onChange, today = new Date(), locale, c
     const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
     return (_jsx("div", { role: "group", "aria-label": "Days", className: cx("tg-days", className), children: days.map(({ date, dots = 0, caption }) => (_jsxs("button", { type: "button", className: "tg-day", "aria-pressed": same(date, value), "aria-current": same(date, today) ? "date" : undefined, onClick: () => onChange?.(date), children: [_jsx("span", { className: "tg-day__weekday", children: weekday.format(date) }), _jsx("span", { className: "tg-day__date", children: date.getDate() }), _jsx("span", { className: "tg-day__dots", "aria-hidden": true, children: Array.from({ length: Math.min(dots, 4) }, (_, i) => (_jsx("span", {}, i))) }), caption && _jsx("span", { className: "tg-day__caption", children: caption })] }, date.toDateString()))) }));
 }
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays. */
 export function List({ className, ...rest }) {
     return _jsx("div", { role: "list", className: cx("tg-list", className), ...rest });
 }
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays.
  *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export function ListRow({ leading, children, meta, done, className, ...rest }) {
     return (_jsxs("div", { role: "listitem", className: cx("tg-row", className), "data-done": done || undefined, ...rest, children: [leading, _jsx("span", { className: "tg-row__label", children: children }), meta && _jsx("span", { className: "tg-row__meta", children: meta })] }));
-}
-export function Board({ className, ...rest }) {
-    return _jsx("div", { className: cx("tg-board", className), ...rest });
-}
-export function BoardColumn({ title, count, children, empty = "Nothing here yet.", className }) {
-    const has = Array.isArray(children) ? children.some(Boolean) : !!children;
-    return (_jsxs("section", { className: cx("tg-board__column", className), children: [_jsxs("header", { className: "tg-board__header", children: [_jsx("span", { children: title }), count !== undefined && _jsx(Count, { children: count })] }), has ? children : _jsx("div", { className: "tg-board__empty", children: empty })] }));
-}
-export function BoardCard({ dragging, className, ...rest }) {
-    return _jsx("div", { className: cx("tg-board__card", className), "data-dragging": dragging || undefined, ...rest });
 }
 /** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
 export function Dialog({ open, onClose, eyebrow, title, children, footer, width = 520, }) {

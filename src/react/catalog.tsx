@@ -238,16 +238,6 @@ export function ScriptText({ children, lang, className, style }: { children: str
   );
 }
 
-/** @deprecated Use `keepNumbersLtr(text)`: it finds every size or number in the text and keeps it left to right by
- *  itself, for text people typed and text the app writes alike. No app uses this one. */
-export function LtrPill({ children, style, className }: { children: ReactNode; style?: CSSProperties; className?: string }) {
-  return (
-    <span dir="ltr" className={className ? `tg-ltr ${className}` : "tg-ltr"} style={style}>
-      {children}
-    </span>
-  );
-}
-
 /**
  * The @font-face rules for Shabnam (regular, medium, bold), Without-Latin files. The package already declares them in
  * base.css (files in assets/fonts, SIL Open Font License); use this only to point at other copies.

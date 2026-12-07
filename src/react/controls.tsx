@@ -10,7 +10,6 @@ import {
   type HTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
 import { cx, Button, type IconLike } from "./components.js";
@@ -86,11 +85,6 @@ export function Chip({
   );
 }
 
-/** @deprecated Use `Chip`: the same grey pill. No app uses this one. */
-export function Count({ className, ...rest }: HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cx("tg-count", className)} {...rest} />;
-}
-
 /** A language's flag, then words, on one line: a voice's second line (decided Dec 5). In a menu: the flag, how it sounds,
  *  an accent's city ("🇨🇳 Young and natural · Beijing"). In a list of voices: the flag, the voice type and the city
  *  ("🇨🇳 Male · Beijing"). Pass the 18 px Tangi Flag with its pale outline as `flag`; with no flag, write the language's
@@ -122,7 +116,7 @@ export function Segmented<T extends string>({ options, value, onChange, label, s
         <button key={v} type="button" className="tg-segmented__option" aria-pressed={v === value} title={tip} onClick={() => onChange(v)}>
           {I && <I />}
           {l}
-          {count != null && <span className="tg-tabs__count">{count}</span>}
+          {count != null && <span className="tg-segmented__count">{count}</span>}
         </button>
       ))}
     </div>
@@ -137,14 +131,6 @@ export function Segmented<T extends string>({ options, value, onChange, label, s
     </div>
   );
 }
-
-/** The browser's own select, styled. Prefer `Picker` for choosing one of many; keep `Select` for long native lists
- *  inside forms where the system menu helps (countries, time zones). */
-/** The browser's own dropdown, which opens the computer's menu over the field. For a choice in a form use
- *  `Picker variant="field"` inside `Field`; keep `Select inline` only where it already is. */
-export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement> & { inline?: boolean }>(function Select({ inline, className, ...rest }, ref) {
-  return <select ref={ref} className={cx("tg-select", inline && "tg-select--inline", className)} {...rest} />;
-});
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
   return <input ref={ref} className={cx("tg-input", className)} {...rest} />;
@@ -326,12 +312,12 @@ export function DayPicker({
   );
 }
 
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it. */
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays. */
 export function List({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div role="list" className={cx("tg-list", className)} {...rest} />;
 }
 
-/** @deprecated Not used by any Tangi app (Dec 5): off the showcase until one needs it.
+/** @deprecated Off the showcase. Tangi Downloader and Tangi Planner still use it, so it stays.
  *  A row in a list: optional leading control, the label, and trailing meta (chips, dates, actions). */
 export function ListRow({ leading, children, meta, done, className, ...rest }: HTMLAttributes<HTMLDivElement> & { leading?: ReactNode; meta?: ReactNode; done?: boolean }) {
   return (
@@ -341,27 +327,6 @@ export function ListRow({ leading, children, meta, done, className, ...rest }: H
       {meta && <span className="tg-row__meta">{meta}</span>}
     </div>
   );
-}
-
-export function Board({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("tg-board", className)} {...rest} />;
-}
-
-export function BoardColumn({ title, count, children, empty = "Nothing here yet.", className }: { title: ReactNode; count?: ReactNode; children?: ReactNode; empty?: ReactNode; className?: string }) {
-  const has = Array.isArray(children) ? children.some(Boolean) : !!children;
-  return (
-    <section className={cx("tg-board__column", className)}>
-      <header className="tg-board__header">
-        <span>{title}</span>
-        {count !== undefined && <Count>{count}</Count>}
-      </header>
-      {has ? children : <div className="tg-board__empty">{empty}</div>}
-    </section>
-  );
-}
-
-export function BoardCard({ dragging, className, ...rest }: HTMLAttributes<HTMLDivElement> & { dragging?: boolean }) {
-  return <div className={cx("tg-board__card", className)} data-dragging={dragging || undefined} {...rest} />;
 }
 
 /** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
