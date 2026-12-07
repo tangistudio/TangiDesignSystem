@@ -124,7 +124,7 @@ export declare function CodeBlock({ code, lineNumbers, copy, wrap, plain, maxLin
     wrap?: boolean;
     /** No syntax colours, for text that isn't code (an agent's instructions, a list of steps). */
     plain?: boolean;
-    /** Past this many lines the block stops, with "Show all" under it. */
+    /** Past this many lines the block stops, with "Show more" under it. */
     maxLines?: number;
     className?: string;
 }): import("react").JSX.Element;

@@ -452,7 +452,7 @@ export function CodeBlock({
   wrap?: boolean;
   /** No syntax colours, for text that isn't code (an agent's instructions, a list of steps). */
   plain?: boolean;
-  /** Past this many lines the block stops, with "Show all" under it. */
+  /** Past this many lines the block stops, with "Show more" under it. */
   maxLines?: number;
   className?: string;
 }) {
@@ -516,7 +516,7 @@ export function CodeBlock({
       {long && (
         <div className="tg-code__more">
           <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            {open ? "Show less" : "Show all"}
+            {open ? "Show less" : "Show more"}
             <CaretDown style={{ transform: open ? "rotate(180deg)" : undefined }} />
           </Button>
         </div>

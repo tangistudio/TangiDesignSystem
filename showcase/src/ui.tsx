@@ -38,7 +38,7 @@ export function Section({ title, intro, actions, children }: { title?: string; i
 }
 
 /** Code people copy: the package's CodeBlock with a copy button, plain words and no line numbers. A long one stops at
- *  21 lines (as tall as Get started's) with "Show all" under it: people copy it, they don't read it (decided Dec 6). */
+ *  21 lines (as tall as Get started's) with "Show more" under it: people copy it, they don't read it (decided Dec 6). */
 export function Code({ children, wrap }: { children: string; wrap?: boolean }) {
   return <CodeBlock code={children} copy plain wrap={wrap} maxLines={21} />;
 }
