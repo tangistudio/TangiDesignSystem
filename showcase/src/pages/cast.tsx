@@ -488,7 +488,8 @@ function Builder({ r, setR }: { r: Recipe; setR: (f: (r: Recipe) => Recipe) => v
   );
 }
 
-/** The tallest friend's height at `unit`, so every card's stage is just that plus the same room above and below. */
+/** The tallest friend's height at `unit`. The drawing keeps room above the body for raised arms, so the stage takes a
+ *  little off it: the tallest friend (Brock, Carrie) gets the same room above as below (decided Dec 6). */
 const tallest = (unit: number) => Math.max(...CAST.map((c) => (100 + c.r.legLength) * unit));
 
 /** Each friend as who they are: their pose and shoes. Click one to change it in the builder. */
@@ -498,8 +499,11 @@ function Characters({ onPick }: { onPick: (r: Recipe) => void }) {
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {CAST.map((c) => (
         <button key={c.name} type="button" onClick={() => onPick(c.r)} className="ds-card ds-card--open text-left">
-          <div className="ds-card__stage flex items-end justify-center py-3" style={{ height: tallest(unit) + 24 }}>
-            <Figure r={c.r} unit={unit} />
+          <div className="ds-card__stage flex items-end justify-center py-3" style={{ height: tallest(unit) - 5 }}>
+            {/* The drawing's empty room for raised arms, trimmed so it doesn't push the friend down. */}
+            <div style={{ marginTop: -29 }}>
+              <Figure r={c.r} unit={unit} />
+            </div>
           </div>
           <div className="ds-card__body text-sm font-medium">{NAME[c.name]}</div>
         </button>
