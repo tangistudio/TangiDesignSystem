@@ -579,7 +579,7 @@ export function Cast() {
   const builder = useRef<HTMLDivElement>(null);
   const pick = (x: Recipe) => (setR(() => x), builder.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   return (
-    <Page title="Cast" intro="Twelve fruit friends, each with their own pose and shoes. Bodies are never stretched. Not in the package yet.">
+    <Page title="Cast">
       <Section title="Characters" intro="Click one to change it below.">
         <Characters onPick={pick} />
       </Section>
