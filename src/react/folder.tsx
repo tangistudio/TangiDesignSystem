@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 import { ART, tokens } from "@tangi/design/tokens";
 import { cx } from "./components.js";
 
-/** Folder colours: Sunset, the warm pastels (ART.folderPalettes.sunset). */
+/** Folder colours in the Tangi theme: six palette steps, all different (ART.folderPalettes.sunset; decided Dec 6). */
 export const FOLDER_COLORS: readonly string[] = ART.folderPalettes.sunset;
 
 /** Each colour theme's neighbours on the colour wheel (stone, the grey theme, pairs with cocoa). */
@@ -21,7 +21,7 @@ const THEME_NEIGHBOURS: Record<string, [string, string]> = {
 /** Folder colours that follow the colour theme (decided Dec 6, from Tangi Voice): the theme's own hue at three depths
  *  with its two neighbours on the colour wheel, all from the palette, ordered so folders side by side differ. Stone
  *  and cocoa get a little peach and honey so they don't look dead. The Tangi theme (or an unknown one) gets
- *  `FOLDER_COLORS`, the Sunset pastels. Pass the result to `folderColor`. */
+ *  `FOLDER_COLORS`, six palette steps. Pass the result to `folderColor`. */
 export function themeFolderColors(theme?: string): readonly string[] {
   const n = theme ? THEME_NEIGHBOURS[theme] : undefined;
   if (!n) return FOLDER_COLORS;

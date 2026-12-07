@@ -1293,12 +1293,12 @@ export const tokens = {
     "sets": {
       "folderPalettes": {
         "sunset": [
-          "#ff9e8a",
-          "#ffb48c",
-          "#ffc285",
-          "#ffd07a",
-          "#ffdd85",
-          "#c9de8c"
+          "#f69c91",
+          "#ff9043",
+          "#fec396",
+          "#dcaf61",
+          "#eac992",
+          "#aedcae"
         ]
       },
       "coverPalettes": {
@@ -2101,12 +2101,12 @@ export const ART = {
   },
   "folderPalettes": {
     "sunset": [
-      "#ff9e8a",
-      "#ffb48c",
-      "#ffc285",
-      "#ffd07a",
-      "#ffdd85",
-      "#c9de8c"
+      "#f69c91",
+      "#ff9043",
+      "#fec396",
+      "#dcaf61",
+      "#eac992",
+      "#aedcae"
     ]
   },
   "coverPalettes": {

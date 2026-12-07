@@ -1514,7 +1514,7 @@ export declare const ART: {
     };
   };
   readonly "folderPalettes": {
-    readonly "sunset": readonly ["#ff9e8a", "#ffb48c", "#ffc285", "#ffd07a", "#ffdd85", "#c9de8c"];
+    readonly "sunset": readonly ["#f69c91", "#ff9043", "#fec396", "#dcaf61", "#eac992", "#aedcae"];
   };
   readonly "coverPalettes": {
     readonly "light": readonly [readonly ["#ff9e8a", "#ffd07a", "#fff1c2"], readonly ["#c3b4f2", "#f7b6d2", "#f3eeff"], readonly ["#9edcc0", "#c9de8c", "#eef8ee"], readonly ["#8ec5f5", "#c3b4f2", "#eaf4fe"], readonly ["#f48fb1", "#ffb98a", "#fff0f4"], readonly ["#a5d07d", "#ffd45c", "#f5faea"], readonly ["#a9b8f7", "#8edde0", "#eef1fe"], readonly ["#ffae57", "#ff8f9a", "#fff3e6"], readonly ["#b8e0f7", "#9edcc0", "#f0f9fd"]];

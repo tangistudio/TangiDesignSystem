@@ -197,11 +197,9 @@ const lum = (hex: string) => {
 /** Illustration colours by where they're used, each with the short name shown inside its box. Colours that only
  *  build the gradients aren't shown flat: the gradients show them (tokens keep them for voiceCover). */
 const ART_USES: [string, [string, string][]][] = [
-  ["Folders", [["art-pastels-coral", "coral"], ["art-pastels-peach", "peach"], ["art-pastels-apricot", "apricot"], ["art-pastels-marigold", "marigold"], ["art-pastels-butter", "butter"], ["art-pastels-pistachio", "pistachio"]]],
 ];
 /** What each row is, on hover of its name. */
 const ART_ABOUT: Record<string, string> = {
-  Folders: "Folder colours in the Tangi theme; colour themes use the palette above",
   "AI voices": "AI voice pictures",
 };
 

@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Tangi folders come from the palette** (decided Dec 6, from Tangi Voice's Design option): in the Tangi theme, `FOLDER_COLORS` (`ART.folderPalettes.sunset`) is now six different palette steps: red-400, orange-400, orange-300, amber-400, amber-300 and green-300, in place of coral, peach, apricot, marigold, butter and pistachio. The pastels stay for the AI voice covers. **Migration:** delete a project's own Tangi folder colours or Design option and use `FOLDER_COLORS` / `themeFolderColors`.
+
 - **Illustration colours show only colours of their own** (decided Dec 6): the Voice setup and Folder art rows are gone from the Palette page, since those colours are now palette steps. The `art-*` names still work. Showcase only.
 
 - **`app-active` is retired** (decided Dec 6): nothing used it, so it's now an old name for `app-selected` (pressed already uses that). The other states stay as they are: `app-hover` 7% for rows, `app-card-hover` 10% for whole cards (7% is too faint on a white card in light), `app-selected` 15%, and a box you type in has no line at rest, `field-hover` 16% when pointed at and `field-focus` 28% while typing. **Migration:** use `app-selected` instead of `app-active`.
