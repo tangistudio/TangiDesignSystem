@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { tokens } from "@tangi/design/tokens";
-import { Button, Keys, PausePill, Table } from "@tangi/design/react";
+import { Button, Keys, Table } from "@tangi/design/react";
 import { Example, Page, Section, TokenCard, usersOf } from "../ui";
 import { UsedInDialog } from "../usedIn";
 import { RightToLeft } from "./catalog";
@@ -25,11 +25,10 @@ const SCALE: { n: string; weight: number; sample: ReactNode; where: string; caps
     sample: (
       <span className="inline-flex items-center gap-3">
         <Keys combo="mod+k" />
-        <PausePill seconds={1} still small />
         <span className="tg-project-folder__more">+2</span>
       </span>
     ),
-    where: "Key caps, a pause on a clip's wave, +2 faces.",
+    where: "Key caps, the +2 on a folder's faces.",
   },
 ];
 
