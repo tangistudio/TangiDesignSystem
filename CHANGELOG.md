@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **The type scale is a real Table** (decided Dec 6), so it has the same 24 px edges and right-hand column as every table; clicking a size still opens where it's used. Its `text-tiny` row shows the real pieces at 11 px (key caps, the small pause pill, the +2 on a folder's faces) instead of "⌘ K" typed as text. Showcase only.
+
 - **Five corners** (decided Dec 6): `sm` 6, `md` 12, `lg` 16, `card` 24 and `pill`. Pause and feeling pills are fully round (were `radius-tag` 10 px, about 1 px short of round), and a picker's two-line bottom button uses `card` (was `radius-xl` 22 px). `radius-tag` is now an old name for `pill` and `radius-xl` for 24 px, so `rounded-tag` and `rounded-xl` keep working. **Migration:** use `rounded-pill` instead of `rounded-tag` and `rounded-card` instead of `rounded-xl` in new code.
 
 - **Tangi peeks from a new place, only when people are idle** (decided Dec 6, from Tangi Voice): on the first run, after 3 s with no pointer, key or scroll, Tangi comes out from behind the app drawing, each time from the next place (the left side leaning out tilted, the top left, the top right, the right side), and goes back as soon as anything moves. On Done a Tangi that's out straightens up and glides in one curve to its place over the welcome title; a hidden one stays hidden and the welcome's Tangi rises softly into place. Replaces the every-7-s peek. `motion-tuck` (450 ms) is its slide. **Migration:** delete a project's own peek code (Voice: `peekPlaces.ts` and its `tangi-exception` CSS).

@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { tokens } from "@tangi/design/tokens";
-import { Button, Table } from "@tangi/design/react";
-import { Example, Page, Section, TokenCard, useWhereUsed } from "../ui";
+import { Button, Keys, PausePill, Table } from "@tangi/design/react";
+import { Example, Page, Section, TokenCard, usersOf } from "../ui";
+import { UsedInDialog } from "../usedIn";
 import { RightToLeft } from "./catalog";
 
 
 /** Every size in the scale, with the weight it's used at and real examples. Styles are just a size and a weight. */
-const SCALE: { n: string; weight: number; sample: string; where: string; caps?: boolean }[] = [
-  { n: "4xl", weight: 700, sample: "Let's clone your voice.", where: "Page titles. One per screen." },
+const SCALE: { n: string; weight: number; sample: ReactNode; where: string; caps?: boolean }[] = [
+  { n: "4xl", weight: 700, sample: "Your voices.", where: "Page titles. One per screen." },
   { n: "3xl", weight: 700, sample: "Pick your theme.", where: "Titles on narrow screens." },
   { n: "2xl", weight: 700, sample: "4.5 GB", where: "Big numbers, small page titles." },
   { n: "xl", weight: 700, sample: "Recent projects", where: "Section headings." },
@@ -17,7 +18,19 @@ const SCALE: { n: string; weight: number; sample: string; where: string; caps?: 
   { n: "md", weight: 500, sample: "Tabs and table rows", where: "Compact controls." },
   { n: "xs", weight: 400, sample: "A little chime when your clip is ready.", where: "Hints, captions, tags." },
   { n: "xs", weight: 600, sample: "Microphone", where: "Section labels, in capitals.", caps: true },
-  { n: "tiny", weight: 600, sample: "⌘ K · EN · +2", where: "Inside key caps, the language code on a voice, the +2 on stacked avatars." },
+  {
+    n: "tiny",
+    weight: 600,
+    // The real pieces, since a key cap is its own little box, not a ⌘ in a line of text.
+    sample: (
+      <span className="inline-flex items-center gap-3">
+        <Keys combo="mod+k" />
+        <PausePill seconds={1} still small />
+        <span className="tg-project-folder__more">+2</span>
+      </span>
+    ),
+    where: "Key caps, a pause on a clip's wave, +2 faces.",
+  },
 ];
 
 /** The fonts the package ships: one card each, the font shown in itself. */
@@ -46,44 +59,52 @@ const LANGUAGES: { name: string; sample: string; font: string; how: string; lang
   { name: "Everything else", sample: "你好 · こんにちは · Привет", font: "sans", how: "The system font covers it. Add a font here when one reads badly.", lang: "und" },
 ];
 
-/** One size in the scale. Like every token, it opens where it's used. */
-function ScaleRow({ r }: { r: (typeof SCALE)[number] }) {
-  const w = useWhereUsed(`text-${r.n}`);
-  return (
-    <>
-      <div className={`grid grid-cols-[150px_1fr_220px] items-baseline gap-4 px-4 py-3${w.places ? " ds-card--open" : ""}`} {...w.openProps}>
-        <code className="text-ink-faint whitespace-nowrap text-xs">
-          text-{r.n} · {Math.round(parseFloat(tokens.text[r.n as keyof typeof tokens.text]) * 16)} / {r.weight}
-        </code>
-        <div
-          className="min-w-0 truncate"
-          style={{
-            fontSize: `var(--tangi-text-${r.n})`,
-            fontWeight: r.weight,
-            letterSpacing: r.caps ? "0.08em" : r.weight === 700 && parseFloat(tokens.text[r.n as keyof typeof tokens.text]) >= 1.5 ? "-0.02em" : undefined,
-            textTransform: r.caps ? "uppercase" : undefined,
-            color: r.caps ? "var(--tangi-ink-faint)" : r.n === "lg" || r.n === "xs" ? "var(--tangi-ink-dull)" : undefined,
-          }}
-        >
-          {r.sample}
-        </div>
-        <div className="text-ink-dull text-xs">{r.where}</div>
-      </div>
-      {w.dialog}
-    </>
-  );
-}
+type ScaleItem = (typeof SCALE)[number];
+/** The scale is a Table like every other one: 24 px at both edges, the last column on the right edge. */
+const scaleColumns = [
+  {
+    key: "token",
+    label: "Token",
+    width: 130,
+    mono: true,
+    render: (r: ScaleItem) => `text-${r.n}`,
+  },
+  {
+    key: "size",
+    label: "Size / weight",
+    width: 110,
+    align: "right" as const,
+    render: (r: ScaleItem) => `${Math.round(parseFloat(tokens.text[r.n as keyof typeof tokens.text]) * 16)} / ${r.weight}`,
+  },
+  {
+    key: "sample",
+    label: "Sample",
+    render: (r: ScaleItem) => (
+      <span
+        style={{
+          fontSize: `var(--tangi-text-${r.n})`,
+          fontWeight: r.weight,
+          letterSpacing: r.caps ? "0.08em" : r.weight === 700 && parseFloat(tokens.text[r.n as keyof typeof tokens.text]) >= 1.5 ? "-0.02em" : undefined,
+          textTransform: r.caps ? "uppercase" : undefined,
+          color: r.caps ? "var(--tangi-ink-faint)" : r.n === "lg" || r.n === "xs" ? "var(--tangi-ink-dull)" : "var(--tangi-ink)",
+        }}
+      >
+        {r.sample}
+      </span>
+    ),
+  },
+  { key: "where", label: "Used for", render: (r: ScaleItem) => r.where },
+];
 
 export function Type() {
   const fonts = tokens.font as Record<string, string>;
+  // Like every token, a size opens where it's used.
+  const [open, setOpen] = useState<string>();
   return (
     <Page title="Type">
       <Section title="Scale" intro="Every size, at the weight it's used.">
-        <div className="border-app-line divide-app-line divide-y overflow-hidden rounded-2xl border">
-          {SCALE.map((r) => (
-            <ScaleRow key={r.n + r.weight} r={r} />
-          ))}
-        </div>
+        <Table label="Type scale" columns={scaleColumns} rows={SCALE} rowKey={(r) => r.n + r.weight} onRowClick={(r) => setOpen(`text-${r.n}`)} />
+        {open && <UsedInDialog name={open} classes={usersOf(open)} open onClose={() => setOpen(undefined)} />}
       </Section>
       <Section title="App fonts" intro="Each computer's own font.">
         <Table label="App fonts on each computer" columns={systemColumns} rows={SYSTEM_FONTS} rowKey={(r) => r.os} />
