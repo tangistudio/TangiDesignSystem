@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip, toast } from "@tangi/design/react";
 import { Download04Icon, Icon } from "@tangi/design/icons";
 import { TangiMoves } from "./mascot";
@@ -58,7 +58,7 @@ function analyse(name: string) {
 }
 
 export type Legs = "none" | "sticks" | "noodle" | "knees" | "tiptoe" | "stubs" | "hop";
-export type Arms = "none" | "relaxed" | "wave" | "cheer" | "hips" | "point";
+export type Arms = "none" | "relaxed" | "wave" | "cheer" | "hips" | "point" | "hold";
 export type Feet = "none" | "sneakers" | "hightops" | "boots" | "hikers" | "wellies" | "maryjanes" | "loafers" | "ballet";
 export type Recipe = { name: string; legs: Legs; legLength: number; arms: Arms; feet: Feet; tilt: number };
 
@@ -250,18 +250,58 @@ function LegsArt({ r, lx, rx, hip, G, c, shoe }: { r: Recipe; lx: number; rx: nu
 }
 
 type Grip = "open" | "mitt" | "fist" | "point";
-type ArmPath = { d: string; hand: [number, number]; from: [number, number]; grip: Grip };
+/** `front`: the hand is drawn over the fruit, because it holds something there. `over` (x, y, width, height): the part of
+ *  the arm inside this box is drawn over the fruit too, for an arm that crosses in front of it. The arm still starts
+ *  behind, at the shoulder, and the box's edge falls outside the fruit, so there's no seam. */
+type ArmPath = { d: string; hand: [number, number]; from: [number, number]; grip: Grip; front?: "hand"; over?: [number, number, number, number] };
+
+/** One arm reaching for something, in the drawing's own 64 × 64 units: start, two bends, then the wrist. */
+type Reach = { p: [number, number, number, number, number, number, number, number]; grip: Grip; over?: [number, number, number, number] };
+/** What each friend holds and how (decided Dec 6). Arms not listed hang relaxed. Hands under a plate, bowl or mushroom
+ *  support it from below; a hand on a glass, ring or basket grips it; a whole arm crosses the body only to reach
+ *  something in front of it (the basket, the sunglasses, Pumpkin's hands on its cheeks by its eyes). Hands on hips rest
+ *  in front too, so the whole hand shows. */
+const HOLD: Record<string, { left?: Reach; right?: Reach }> = {
+  lemon: { left: { p: [6, 38, -3, 40, -6, 51, 2, 53], grip: "fist" } },
+  blueberry: { left: { p: [6.5, 38, -5, 44, -3, 63.5, 6, 63], grip: "mitt" } },
+  peach: { left: { p: [7, 38, -4, 43, -3, 65, 7, 64.5], grip: "mitt" } },
+  tomato: { left: { p: [6, 38, -4, 42, -3, 63, 8, 62], grip: "fist" } },
+  watermelon: {
+    left: { p: [7, 38, -3, 42, -7, 57, 1, 59], grip: "fist" },
+    right: { p: [58, 45, 70, 47, 67, 36, 57, 38], grip: "fist", over: [40, 28, 21.5, 13] },
+  },
+  strawberry: {
+    left: { p: [6.5, 38, -4, 46, 5, 59, 19, 51], grip: "fist", over: [2.5, 49, 30, 20] },
+    right: { p: [57.5, 38, 68, 46, 59, 59, 45, 51], grip: "fist", over: [31.5, 49, 30, 20] },
+  },
+  pumpkin: {
+    left: { p: [7.5, 38, -6, 50, 4, 62, 9, 50], grip: "mitt", over: [1.5, 44, 28, 22] },
+    right: { p: [56.5, 38, 70, 50, 60, 62, 55, 50], grip: "mitt", over: [34.5, 44, 28, 22] },
+  },
+};
+const reach = ({ p, grip, over }: Reach, top: number): ArmPath => ({
+  d: `M${p[0]} ${top + p[1]}C${p[2]} ${top + p[3]} ${p[4]} ${top + p[5]} ${p[6]} ${top + p[7]}`,
+  hand: [p[6], top + p[7]],
+  from: [p[4], top + p[5]],
+  grip,
+  front: "hand",
+  over: over && [over[0], top + over[1], over[2], over[3]],
+});
 
 // Arms are smooth tubes that start behind the body (so the join never shows), one even thickness, round ends.
 // Each path ends at the wrist; `from` is the last control point, so the hand follows the arm. Arms are always behind
 // the body (decided Dec 6), so nothing hangs in the air in front of it.
-function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
+function arms(kind: Arms, y: number, left: number, right: number, name = "", top = 0): ArmPath[] {
   // Shoulders sit just inside the body's own edges, so arms fit narrow (carrot) and wide (pumpkin) friends alike.
   const L = left + 5;
   const R = right - 5;
   const relaxedL: ArmPath = { d: `M${L} ${y}C${L - 7} ${y + 3} ${L - 9} ${y + 11} ${L - 7} ${y + 18}`, hand: [L - 7, y + 18], from: [L - 9, y + 11], grip: "mitt" };
   const relaxedR: ArmPath = { d: `M${R} ${y}C${R + 7} ${y + 3} ${R + 9} ${y + 11} ${R + 7} ${y + 18}`, hand: [R + 7, y + 18], from: [R + 9, y + 11], grip: "mitt" };
   switch (kind) {
+    case "hold": {
+      const h = HOLD[name] ?? {};
+      return [h.left ? reach(h.left, top) : relaxedL, h.right ? reach(h.right, top) : relaxedR];
+    }
     case "relaxed":
       return [relaxedL, relaxedR];
     case "wave":
@@ -273,8 +313,8 @@ function arms(kind: Arms, y: number, left: number, right: number): ArmPath[] {
       ];
     case "hips":
       return [
-        { d: `M${L} ${y - 4}C${L - 13} ${y - 6} ${L - 19} ${y + 6} ${L - 9} ${y + 11}S${L - 3} ${y + 13} ${L - 1} ${y + 12}`, hand: [L - 1, y + 12], from: [L - 3, y + 13], grip: "fist" },
-        { d: `M${R} ${y - 4}C${R + 13} ${y - 6} ${R + 19} ${y + 6} ${R + 9} ${y + 11}S${R + 3} ${y + 13} ${R + 1} ${y + 12}`, hand: [R + 1, y + 12], from: [R + 3, y + 13], grip: "fist" },
+        { d: `M${L} ${y - 4}C${L - 13} ${y - 6} ${L - 19} ${y + 6} ${L - 9} ${y + 11}S${L - 3} ${y + 13} ${L - 1} ${y + 12}`, hand: [L - 1, y + 12], from: [L - 3, y + 13], grip: "mitt", front: "hand" },
+        { d: `M${R} ${y - 4}C${R + 13} ${y - 6} ${R + 19} ${y + 6} ${R + 9} ${y + 11}S${R + 3} ${y + 13} ${R + 1} ${y + 12}`, hand: [R + 1, y + 12], from: [R + 3, y + 13], grip: "mitt", front: "hand" },
       ];
     case "point":
       return [relaxedL, { d: `M${R} ${y}C${R + 8} ${y} ${R + 13} ${y - 2} ${R + 19} ${y - 5}`, hand: [R + 19, y - 5], from: [R + 13, y - 2], grip: "point" }];
@@ -353,15 +393,27 @@ function Hand({ a, c, palm, crease, mid, size }: { a: ArmPath; c: string; palm: 
   return <g transform={`translate(${hx} ${hy}) rotate(${phi}) scale(${flip ? -size : size} ${size})`}>{shapes[a.grip]}</g>;
 }
 
-function ArmsArt({ kind, y, c, palm, crease, left, right, w }: { kind: Arms; y: number; c: string; palm: string; crease: string; left: number; right: number; w: number }) {
+/** Arms in two layers: `back` (behind the fruit) and `front` (the hands and arms that hold something on it). */
+function ArmsArt({ kind, name, top, layer, y, c, palm, crease, left, right, w }: { kind: Arms; name: string; top: number; layer: "back" | "front"; y: number; c: string; palm: string; crease: string; left: number; right: number; w: number }) {
+  const front = layer === "front";
+  const id = `arm${useId().replace(/[^\w-]/g, "")}`;
+  const tube = (a: ArmPath, clip?: string) => <path d={a.d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" clipPath={clip} />;
   return (
     <g>
-      {arms(kind, y, left, right).map((a, i) => (
-          <g key={i}>
-            <path d={a.d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />
-            <Hand a={a} c={c} palm={palm} crease={crease} mid={(left + right) / 2} size={(0.95 * (w + 1)) / 6.5} />
-          </g>
-        ))}
+      {arms(kind, y, left, right, name, top).map((a, i) => (
+        <g key={i}>
+          {!front && tube(a)}
+          {front && a.over && (
+            <>
+              <clipPath id={`${id}${i}`}>
+                <rect x={a.over[0]} y={a.over[1]} width={a.over[2]} height={a.over[3]} />
+              </clipPath>
+              {tube(a, `url(#${id}${i})`)}
+            </>
+          )}
+          {!!a.front === front && <Hand a={a} c={c} palm={palm} crease={crease} mid={(left + right) / 2} size={(0.95 * (w + 1)) / 6.5} />}
+        </g>
+      ))}
     </g>
   );
 }
@@ -383,13 +435,15 @@ function Figure({ r, unit = 1, svgRef }: { r: Recipe; unit?: number; svgRef?: Re
   const img = useMemo(() => url(SVG[r.name] ?? ""), [r.name]);
   const w = 104 * unit;
   const shoulder = top + 38;
+  const armProps = { kind: r.arms, name: r.name, top, y: shoulder, c: limb, palm: mix(limb, CREAM, 0.22), crease, left, right, w: r.legs === "tiptoe" ? LEG_WIDTH.tiptoe : 5.5 };
   return (
     <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`-20 0 104 ${H}`} width={w} height={(w * H) / 104} style={{ overflow: "visible", display: "block" }} aria-label={NAME[r.name]}>
       <ellipse cx="32" cy={G + 1} rx="22" ry="3.2" fill="#3C2414" opacity="0.10" />
       <LegsArt r={{ ...r, legLength: L }} lx={lx} rx={rx} hip={hip} G={G} c={limb} shoe={{ kind: r.feet, f: foot, light, d: dark }} />
       <g transform={`rotate(${r.tilt} 32 ${hip})`}>
-        <ArmsArt kind={r.arms} y={shoulder} c={limb} palm={mix(limb, CREAM, 0.22)} crease={crease} left={left} right={right} w={r.legs === "tiptoe" ? LEG_WIDTH.tiptoe : 5.5} />
+        <ArmsArt layer="back" {...armProps} />
         <image href={img} x="0" y={top} width="64" height="64" />
+        <ArmsArt layer="front" {...armProps} />
       </g>
     </svg>
   );
@@ -411,6 +465,7 @@ const ARMS: [Arms, string][] = [
   ["cheer", "Cheer"],
   ["hips", "Hands on hips"],
   ["point", "Point"],
+  ["hold", "Holding its thing"],
 ];
 const FEET: [Feet, string][] = [
   ["none", "None"],
@@ -483,7 +538,7 @@ function Builder({ r, setR, saved, onSaved }: { r: Recipe; setR: (f: (r: Recipe)
             <Picker label="Shoes" value={r.feet} options={opts(FEET)} onChange={(feet) => set({ feet })} align="end" />
           </SettingsRow>
           <SettingsRow label="Arms">
-            <Picker label="Arms" value={r.arms} options={opts(ARMS)} onChange={(arms) => set({ arms })} align="end" />
+            <Picker label="Arms" value={r.arms} options={opts(ARMS.filter(([a]) => a !== "hold" || HOLD[r.name]))} onChange={(arms) => set({ arms })} align="end" />
           </SettingsRow>
           <SettingsRow label="Tilt">
             <Slider min={-8} max={8} value={r.tilt} onChange={(e) => set({ tilt: +e.target.value })} aria-label="Tilt" style={{ width: 128 }} />
