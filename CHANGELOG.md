@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Illustration colours show only colours of their own** (decided Dec 6): the Voice setup and Folder art rows are gone from the Palette page, since those colours are now palette steps. The `art-*` names still work. Showcase only.
+
 - **`app-active` is retired** (decided Dec 6): nothing used it, so it's now an old name for `app-selected` (pressed already uses that). The other states stay as they are: `app-hover` 7% for rows, `app-card-hover` 10% for whole cards (7% is too faint on a white card in light), `app-selected` 15%, and a box you type in has no line at rest, `field-hover` 16% when pointed at and `field-focus` 28% while typing. **Migration:** use `app-selected` instead of `app-active`.
 
 - **Showcase regrouped** (decided Dec 6): Toolbar & status bar, Tree and Split panes moved to Navigation (its first page is now "App frame"); Logs & filters moved to Messages; Tools keeps the Workbench and Code. Old links still work. The app frame example now draws like Tangi Voice (Tangi as the logo, no app name in Top), and an example's own controls (like the layout switch) sit on the right of its title. Showcase only.

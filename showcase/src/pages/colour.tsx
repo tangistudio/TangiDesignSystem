@@ -197,15 +197,11 @@ const lum = (hex: string) => {
 /** Illustration colours by where they're used, each with the short name shown inside its box. Colours that only
  *  build the gradients aren't shown flat: the gradients show them (tokens keep them for voiceCover). */
 const ART_USES: [string, [string, string][]][] = [
-  ["Voice setup", [["art-tangerine-sparkle", "sparkle"], ["art-tangerine-juice", "juice"], ["art-tangerine-bubbles", "bubbles"], ["art-washes-ink", "ink"]]],
   ["Folders", [["art-pastels-coral", "coral"], ["art-pastels-peach", "peach"], ["art-pastels-apricot", "apricot"], ["art-pastels-marigold", "marigold"], ["art-pastels-butter", "butter"], ["art-pastels-pistachio", "pistachio"]]],
-  ["Folder art", [["art-folders-paper", "paper"], ["art-folders-shadow", "shadow"], ["art-folders-script-line", "lines"], ["art-folders-play", "play"], ["art-folders-bars", "bars"]]],
 ];
 /** What each row is, on hover of its name. */
 const ART_ABOUT: Record<string, string> = {
-  "Voice setup": "Confetti and the dark title when a voice is ready",
   Folders: "Folder colours in the Tangi theme; colour themes use the palette above",
-  "Folder art": "The script and voice file inside a folder",
   "AI voices": "AI voice pictures",
 };
 
@@ -240,7 +236,7 @@ function IllustrationColours() {
     </div>
   );
   return (
-    <Section title="Illustration colours" intro="For drawings only, never UI.">
+    <Section title="Illustration colours" intro="For drawings only, never UI. Only colours of their own are here; the voice setup confetti and the folder drawing use palette steps (decided Dec 6).">
       <div className="space-y-1.5">
         {ART_USES.map(([title, names]) =>
           row(
