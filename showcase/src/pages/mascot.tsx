@@ -38,7 +38,7 @@ function Record() {
         {on && !inBars && <TangiHop from={top} to={bars} height={SIZE} onLanded={() => setInBars(true)} />}
       </div>
       <div className="ds-card__body text-sm font-medium">Recording</div>
-      <p className="text-ink-dull text-xs">Tangi hops into the voice bars and comes back when it stops.</p>
+      <p className="text-ink-dull text-xs">Hops into the voice bars, back when it stops.</p>
     </div>
   );
 }
@@ -56,7 +56,7 @@ export function Mascot() {
               <Tangi height={SIZE} />
             </div>
             <div className="ds-card__body text-sm font-medium">Resting</div>
-            <p className="text-ink-dull text-xs">Breathes, blinks, a small move now and then. Eyes follow the pointer.</p>
+            <p className="text-ink-dull text-xs">Breathes, blinks and follows the pointer.</p>
           </div>
           <Record />
         </div>
