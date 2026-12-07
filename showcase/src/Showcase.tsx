@@ -33,7 +33,7 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { DenseButtons, DenseChoices, DenseFields, DenseMenu, DenseTable } from "./pages/dense";
+import { DenseChoices, DenseFields, DenseMenu, DenseTable } from "./pages/dense";
 import { Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
@@ -169,7 +169,7 @@ const AREAS: Area[] = [
     blurb: "Buttons and big choices.",
     icon: CursorPointer01Icon,
     pages: [
-      { id: "buttons", label: "Buttons", page: both(Buttons, more(DenseButtons)) },
+      { id: "buttons", label: "Buttons", page: Buttons },
       { id: "tiles", label: "Big choices", page: PickTilesPage },
     ],
   },

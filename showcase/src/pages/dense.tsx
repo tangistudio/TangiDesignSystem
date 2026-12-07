@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Button, Gear, Input, SearchField, Segmented, Table } from "@tangi/design/react";
+import { Input, SearchField, Segmented, Table } from "@tangi/design/react";
 import { Example } from "../ui";
 
 /** The same pieces as they look in apps and, tighter, inside a tool (class="tg-dense" on the tool's screen). Each
@@ -16,20 +16,6 @@ function DenseExample({ use, children }: { use: string; children: ReactNode }) {
         ))}
       </div>
     </Example>
-  );
-}
-
-export function DenseButtons() {
-  return (
-    <DenseExample use="Inside a tool like Tangi Tweak, put tg-dense on its screen: buttons get shorter and tighter.">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button>Cancel</Button>
-        <Button variant="primary">Save</Button>
-        <Button size="icon" variant="ghost" aria-label="Settings" title="Settings">
-          <Gear />
-        </Button>
-      </div>
-    </DenseExample>
   );
 }
 
