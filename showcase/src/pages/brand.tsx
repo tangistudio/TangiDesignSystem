@@ -44,6 +44,9 @@ export function Brand() {
       <BrandColour />
       <Section title="Where Tangi lives">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Place title="Tangi" note="Greetings and playful moments." href="#/friends/mascot">
+            <Tangi followPointer={false} />
+          </Place>
           <Place title="Logo and app icons" note="Soft flat tangerine, no face." href="#/icons/app-icons">
             <img src="/illustrations/tangi-studio/icon/tangi-studio-peeled.png" alt="" style={{ height: ART / 0.94 }} />
           </Place>
@@ -52,9 +55,6 @@ export function Brand() {
           </Place>
           <Place title="Rendered" note="Big pictures, made in Blender." href="#/illustrations/illustrations/rendered">
             <img src="/illustrations/tangi-voice/hero-pastel/tangerine-a.webp" alt="" style={{ height: ART }} />
-          </Place>
-          <Place title="Tangi" note="Greetings and playful moments." href="#/friends/mascot">
-            <Tangi followPointer={false} />
           </Place>
         </div>
       </Section>
