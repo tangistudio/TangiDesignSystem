@@ -1386,23 +1386,23 @@ export const tokens = {
   },
   "radius": {
     "sm": "6px",
-    "tag": "10px",
+    "tag": "9999px",
     "md": "12px",
     "lg": "16px",
-    "xl": "22px",
+    "xl": "24px",
     "2xl": "24px",
     "card": "24px",
     "pill": "9999px"
   },
   "radiusMeta": {
     "sm": "Small things about 20 px tall: key caps, status bar items, a tree's ×; tiny drawings.",
-    "tag": "Pills inside text (pause and feeling pills).",
+    "tag": "Old name (Dec 6): pills inside text are fully round now. Use pill.",
     "md": "Tooltips, picture tiles, tree rows and the floatie's rows.",
     "lg": "Rows in menus and lists, toasts, picked rows and day buttons.",
-    "xl": "Tile icon wells and a picker's bottom button when it has two lines (buttons are fully round).",
+    "xl": "Old name (Dec 6; was 22 px): a picker's two-line bottom button is card now. Use card.",
     "2xl": "Old name for card (24 px). Use card.",
-    "card": "Every big surface: cards, dialogs, menus, popovers, tables and text boxes of several lines.",
-    "pill": "Fully round: buttons, fields, nav, chips, segmented controls, search, switches, progress, dots."
+    "card": "Every big surface: cards, dialogs, menus, popovers, tables and text boxes of several lines; a picker's bottom button when it wraps to two lines.",
+    "pill": "Fully round: buttons, fields, nav, chips, pills inside text, segmented controls, search, switches, progress, dots."
   },
   "textMeta": {
     "tiny": "11 px. Keyboard keys and log level tags only.",

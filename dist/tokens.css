@@ -35,10 +35,10 @@
   --tangi-text-6xl: 4rem;
   --tangi-text-7xl: 5rem;
   --tangi-radius-sm: 6px;
-  --tangi-radius-tag: 10px;
+  --tangi-radius-tag: 9999px;
   --tangi-radius-md: 12px;
   --tangi-radius-lg: 16px;
-  --tangi-radius-xl: 22px;
+  --tangi-radius-xl: 24px;
   --tangi-radius-2xl: 24px;
   --tangi-radius-card: 24px;
   --tangi-radius-pill: 9999px;

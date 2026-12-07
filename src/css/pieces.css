@@ -1220,7 +1220,7 @@
     margin: 0 2px;
     padding: 0 8px;
     border: 0;
-    border-radius: var(--tangi-radius-tag);
+    border-radius: var(--tangi-radius-pill);
     background-color: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
     color: color-mix(in srgb, var(--tangi-accent) 72%, black);
     font: inherit;
