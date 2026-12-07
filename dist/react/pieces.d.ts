@@ -51,7 +51,7 @@ export type RailItem<T extends string = string> = {
     activeIcon?: IconLike;
     keys?: string;
 };
-/** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
+/** The menu down the left for four or five main places: 24 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
 export declare function Rail<T extends string>({ items, value, onChange, look, logo, footer, label, className, style, }: {
     items: RailItem<T>[];

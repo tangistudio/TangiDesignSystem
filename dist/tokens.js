@@ -1423,7 +1423,7 @@ export const tokens = {
     "inline": "18px",
     "button": "18px",
     "nav": "20px",
-    "rail": "22px",
+    "rail": "24px",
     "key": "12px",
     "tile": "24px"
   },
@@ -1431,7 +1431,7 @@ export const tokens = {
     "inline": "Default: every icon is 18 px (with text, in lists and menus, info icons). Same as button.",
     "button": "Icons in buttons (icon-only or with a label), links, menus and right-click menus.",
     "nav": "Exception: top tabs and sidebar items. Every icon in one nav is the same size, Settings and utility icons included.",
-    "rail": "Exception: icon rails and docks (nav with icons only).",
+    "rail": "Exception: icon rails and docks (nav with icons only). 24 px, decided Dec 6 (was 22).",
     "key": "Exception: tiny glyphs inside another shape: keycaps, the Picked tick, a checkbox tick, a play/stop badge on an avatar, a glyph in a chip.",
     "tile": "Exception: a big picture that headlines a tile or a large round button (20–24 px)."
   },

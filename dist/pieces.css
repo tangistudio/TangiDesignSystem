@@ -1337,7 +1337,7 @@
   .tg-pause-pill[data-editing] {
     visibility: hidden;
   }
-  /* "Said your way": a small label in the pause pill's colours, at 12 px, beside a sentence. */
+  /* "Said your way": a small label in the pause pill's colours, at 13 px, beside a sentence. */
   .tg-said-pill {
     display: inline-block;
     padding: 1px 6px;

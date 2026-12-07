@@ -181,7 +181,7 @@ function Floatie<T extends string>({ all, current, onGo, logo, settingsId }: { a
         aria-haspopup="menu"
         title="Menu"
       >
-        <span className="tg-app-frame__floatie-logo">{logo ?? <House size={22} />}</span>
+        <span className="tg-app-frame__floatie-logo">{logo ?? <House size={24} />}</span>
       </button>
       <nav role="menu" aria-label="Places" className="tg-app-frame__floatie-menu" data-open={open || undefined} data-slide-root="" onKeyDown={moveFocus}>
         {all.map(({ id, label, icon: I, activeIcon, keys, badge }, i) => {
@@ -279,7 +279,7 @@ export function AppFrame<T extends string>({
   const SettingsIcon = settings && (current === settings.id && settings.activeIcon ? settings.activeIcon : settings.icon);
   const gear = settings && SettingsIcon && (
     <RailButton label={settings.label} current={current === settings.id} data-keys={settings.keys} onClick={() => onGo(settings.id)} className="tg-app-frame__settings">
-      <SettingsIcon size={layout === "side" ? 22 : 20} />
+      <SettingsIcon size={layout === "side" ? 24 : 20} />
     </RailButton>
   );
   const bare = layout === "dock" || layout === "floatie";
@@ -367,7 +367,7 @@ export function AppFrame<T extends string>({
                       >
                         {on && <SlidePill id="dock-pill" dep={current} radius={24} />}
                         <span className="tg-app-frame__icon" data-flip={`icon-${id}`}>
-                          <Shown size={22} />
+                          <Shown size={24} />
                         </span>
                         {on && !apart && (
                           <span className="tg-app-frame__dock-label" aria-hidden>

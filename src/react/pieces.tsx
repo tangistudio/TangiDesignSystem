@@ -204,7 +204,7 @@ export type RailLook = "peach" | "ink" | "grey" | "outline" | "line" | "dot" | "
 /** `keys`: the place's shortcut (e.g. "mod+1"), shown as a keys-only tip by `TitleTips`. */
 export type RailItem<T extends string = string> = { id: T; label: string; icon: IconLike; activeIcon?: IconLike; keys?: string };
 
-/** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
+/** The menu down the left for four or five main places: 24 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
 export function Rail<T extends string>({
   items,
@@ -237,7 +237,7 @@ export function Rail<T extends string>({
           <button key={id} type="button" className="tg-rail__item" aria-current={on ? "page" : undefined} data-keys={keys} onClick={() => onChange(id)}>
             <span className="tg-rail__pill">
               {on && <SlidePill id="rail-pill" dep={value} radius={18} />}
-              <Shown size={22} />
+              <Shown size={24} />
             </span>
             {name}
             {on && (look === "line" || look === "dot") && <SlideMark className="tg-rail__mark" dep={value} />}

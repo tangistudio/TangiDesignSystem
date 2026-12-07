@@ -66,13 +66,13 @@ export function LayoutTile({ kind, name, selected = false, className, type = "bu
 export function LayoutTiles({ label = "Layout", className, ...rest }) {
     return _jsx("div", { role: "radiogroup", "aria-label": label, className: cx("tg-pick-tiles tg-pick-tiles--wide", className), ...rest });
 }
-/** The menu down the left for four or five main places: 22 px icons with their names under them. `logo` sits on top,
+/** The menu down the left for four or five main places: 24 px icons with their names under them. `logo` sits on top,
  *  `footer` (a `RailButton`, usually Settings) at the bottom. */
 export function Rail({ items, value, onChange, look = "peach", logo, footer, label = "Main", className, style, }) {
     return (_jsxs("nav", { "aria-label": label, "data-look": look, "data-slide-root": "", className: cx("tg-rail", className), style: style, children: [logo && _jsx("div", { className: "tg-rail__logo", children: logo }), items.map(({ id, label: name, icon: I, activeIcon, keys }) => {
                 const on = id === value;
                 const Shown = on && activeIcon ? activeIcon : I;
-                return (_jsxs("button", { type: "button", className: "tg-rail__item", "aria-current": on ? "page" : undefined, "data-keys": keys, onClick: () => onChange(id), children: [_jsxs("span", { className: "tg-rail__pill", children: [on && _jsx(SlidePill, { id: "rail-pill", dep: value, radius: 18 }), _jsx(Shown, { size: 22 })] }), name, on && (look === "line" || look === "dot") && _jsx(SlideMark, { className: "tg-rail__mark", dep: value })] }, id));
+                return (_jsxs("button", { type: "button", className: "tg-rail__item", "aria-current": on ? "page" : undefined, "data-keys": keys, onClick: () => onChange(id), children: [_jsxs("span", { className: "tg-rail__pill", children: [on && _jsx(SlidePill, { id: "rail-pill", dep: value, radius: 18 }), _jsx(Shown, { size: 24 })] }), name, on && (look === "line" || look === "dot") && _jsx(SlideMark, { className: "tg-rail__mark", dep: value })] }, id));
             }), footer && (_jsxs(_Fragment, { children: [_jsx("div", { className: "tg-rail__spacer" }), footer] }))] }));
 }
 /** The chosen place's pill: it slides from the old place to the new one whenever `dep` changes. Its colour comes from

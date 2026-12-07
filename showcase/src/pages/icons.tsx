@@ -51,8 +51,7 @@ const SIZES: [number, string, IconData][] = [
   [12, "Tiny glyphs", All.Tick02Icon],
   [18, "Everywhere", All.Mic02Icon],
   [20, "Navigation", All.Home01Icon],
-  [22, "Rails", All.AudioWave01Icon],
-  [24, "Tile pictures", All.Folder01Icon],
+  [24, "Rails, docks and tile pictures", All.AudioWave01Icon],
 ];
 
 export default function Icons() {
@@ -77,7 +76,7 @@ export default function Icons() {
   return (
     <Page title="Icons" intro="Hugeicons Stroke Rounded, with our own filled versions.">
       <Section title="Sizes">
-        <div className="grid gap-3 sm:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-4">
           {SIZES.map(([px, where, data]) => (
             <div key={where} className="ds-card text-center">
               <div className="ds-card__stage flex h-24 items-center justify-center">
@@ -121,8 +120,8 @@ export default function Icons() {
               title={e.name}
             >
               <span className="flex gap-2.5">
-                {variant !== "filled" && <Icon icon={e.data} size={22} />}
-                {variant !== "stroke" && <Icon icon={e.data} size={22} variant="filled" />}
+                {variant !== "filled" && <Icon icon={e.data} size={24} />}
+                {variant !== "stroke" && <Icon icon={e.data} size={24} variant="filled" />}
               </span>
               <span className="text-ink-dull w-full truncate text-center">{e.name.replace(/Icon$/, "")}</span>
             </button>
