@@ -199,12 +199,14 @@ function LegsArt({ r, lx, rx, hip, G, c, shoe }: { r: Recipe; lx: number; rx: nu
     case "none":
       return null;
     case "noodle": {
+      // Both legs wiggle the same way, so both shoes point the way they're going (decided Dec 6).
       const lean = LEAN * deg(8, ankle - hip - L * 0.65);
       return (
         <g>
           {line(`M${lx} ${hip}C${lx - 8} ${hip + L * 0.35} ${lx + 8} ${hip + L * 0.65} ${lx} ${ankle}`)}
           {line(`M${rx} ${hip}C${rx - 8} ${hip + L * 0.35} ${rx + 8} ${hip + L * 0.65} ${rx} ${ankle}`)}
-          {feet(lean, lean)}
+          <Foot x={lx} y={end} side={-1} angle={lean} {...shoe} />
+          <Foot x={rx} y={end} side={-1} angle={lean} {...shoe} />
         </g>
       );
     }
@@ -219,15 +221,19 @@ function LegsArt({ r, lx, rx, hip, G, c, shoe }: { r: Recipe; lx: number; rx: nu
       );
     }
     case "hop": {
-      // One foot kicked up behind: the shin comes back up from the knee and the shoe hangs off its end, toe down.
-      const [kx, ky] = [rx + 5, hip + L * 0.75 + 5];
-      const [ex, ey] = [rx + 16, hip + L * 0.5 + 2];
+      // Knee up, toe down (decided Dec 6): the thigh comes out sideways to a knee just clear of the body, so the bend
+      // shows, and the shin hangs from it with the shoe off the ground, toe dipping.
+      const [kx, ky] = [rx + 17, hip + 11];
+      // Short legs get a shorter shin, so the lifted shoe still clears the ground.
+      const shin = Math.max(4, Math.min(L * 0.3 + 5, ankle - ky - 6));
+      const [ex, ey] = [kx - 1, ky + shin];
+      const [cx, cy] = [kx + 2, ky + shin * 0.45];
       return (
         <g>
           {line(`M${lx} ${hip}V${ankle}`)}
-          {line(`M${rx} ${hip}Q${kx} ${ky} ${ex} ${ey}`)}
+          {line(`M${rx} ${hip}Q${rx + 7} ${ky + 1} ${kx} ${ky}Q${cx} ${cy} ${ex} ${ey}`)}
           <Foot x={lx} y={end} side={-1} {...shoe} />
-          <Foot x={ex} y={ey} side={-1} angle={deg(kx - ex, -(ky - ey))} free {...shoe} />
+          <Foot x={ex} y={ey} side={1} angle={deg(cx - ex, ey - cy) + 18} free {...shoe} />
         </g>
       );
     }
