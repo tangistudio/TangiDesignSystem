@@ -533,20 +533,6 @@ function Characters({ onPick }: { onPick: (r: Recipe) => void }) {
   );
 }
 
-/** Every pair of shoes on one friend, side by side, to compare. */
-function FeetGallery({ name }: { name: string }) {
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {FEET.slice(1).map(([kind, label]) => (
-        <div key={kind} className="bg-app-box rounded-card flex flex-col items-center gap-1 px-2 pt-3 pb-3">
-          <Figure r={{ name, legs: "sticks", legLength: 14, arms: "none", feet: kind, tilt: 0 }} unit={1.9} />
-          <span className="text-ink-dull text-xs">{label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // Back row taller, front row small and stubby, overlapping like a group photo.
 const BACK = ["broccoli", "carrot", "blueberry", "avocado", "tangerine", "pomegranate", "lemon"];
 const FRONT = ["strawberry", "pumpkin", "peach", "watermelon", "tomato"];
@@ -589,10 +575,6 @@ export function Cast() {
           <Builder r={r} setR={(f) => setR(f)} />
         </Section>
       </div>
-
-      <Section title="Shoes" intro="Every pair on Tangi, to compare.">
-        <FeetGallery name="tangerine" />
-      </Section>
 
       <Section title="Together">
         <label className="text-ink-dull mb-3 flex items-center gap-2 text-sm">
