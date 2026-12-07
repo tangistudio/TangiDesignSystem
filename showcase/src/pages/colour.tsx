@@ -226,7 +226,6 @@ function CopyGradient({ name, src }: { name: string; src: string }) {
         className="group relative flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-cover bg-center"
         style={{ backgroundImage: `url("${src}")`, color: "#2a160b" }}
       >
-        <span className={`absolute text-xs font-semibold transition-opacity ${copied ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0"}`}>{name}</span>
         <span className={`transition-opacity ${copied ? "opacity-100" : "opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80"}`}>{copied ? <Check /> : <Copy />}</span>
       </button>
     </Tooltip>
@@ -250,7 +249,7 @@ function ArtRows() {
         "app icons",
         ["tangerine", "leaf", "lavender", "violet", "tile"].map((n) => {
           const k = `art-app-icons-${n}`;
-          return <CopySwatch key={n} name={k} hex={art[k]} label={n} dark={lum(art[k]) < 0.42} edge={lum(art[k]) > 0.85} />;
+          return <CopySwatch key={n} name={k} hex={art[k]} dark={lum(art[k]) < 0.42} edge={lum(art[k]) > 0.85} />;
         }),
       )}
       {row(
