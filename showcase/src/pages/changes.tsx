@@ -134,7 +134,7 @@ const P: Record<string, Peek> = {
   Toast: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
   Toaster: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
   Toolbar: {
-    to: "#/tools/toolbars",
+    to: "#/navigation/toolbars",
     preview: (
       <div className="tg-dense bg-app-box flex w-56 items-center gap-2 rounded-xl px-3 py-2 text-xs">
         <span className="text-ink-dull">saved ✓</span>
@@ -143,13 +143,13 @@ const P: Record<string, Peek> = {
       </div>
     ),
   },
-  StatusBar: { to: "#/tools/toolbars", preview: <div className="tg-statusbar w-52 rounded-lg"><span className="tg-statusbar__item">⚠ 1</span><span className="tg-statusbar__item">TypeScript</span></div> },
-  Tree: { to: "#/tools/tree", preview: tree },
-  Split: { to: "#/tools/splits", preview: <div className="flex h-16 w-48 overflow-hidden rounded-xl"><div className="bg-sidebar w-16" /><div className="bg-accent w-px" /><div className="bg-app-box flex-1" /></div> },
+  StatusBar: { to: "#/navigation/toolbars", preview: <div className="tg-statusbar w-52 rounded-lg"><span className="tg-statusbar__item">⚠ 1</span><span className="tg-statusbar__item">TypeScript</span></div> },
+  Tree: { to: "#/navigation/tree", preview: tree },
+  Split: { to: "#/navigation/splits", preview: <div className="flex h-16 w-48 overflow-hidden rounded-xl"><div className="bg-sidebar w-16" /><div className="bg-accent w-px" /><div className="bg-app-box flex-1" /></div> },
   Table: { to: "#/content/tables", preview: log },
-  LogList: { to: "#/tools/logs", preview: log },
-  LevelTag: { to: "#/tools/logs", preview: <span className="flex gap-1"><LevelTag level="info" /><LevelTag level="warn" /><LevelTag level="error" /></span> },
-  FilterBar: { to: "#/tools/logs", preview: log },
+  LogList: { to: "#/messages/logs", preview: log },
+  LevelTag: { to: "#/messages/logs", preview: <span className="flex gap-1"><LevelTag level="info" /><LevelTag level="warn" /><LevelTag level="error" /></span> },
+  FilterBar: { to: "#/messages/logs", preview: log },
   CodeBlock: { to: "#/tools/code", preview: <div style={{ width: 220 }}><CodeBlock code={'const voice = "Pear";'} /></div> },
   Picker: { to: "#/inputs/pickers", preview: <Picker label="Mic" value="a" onChange={() => {}} options={[{ value: "a", label: "System default" }]} /> },
   OptionCheck: { to: "#/inputs/inputs", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },

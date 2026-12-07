@@ -159,7 +159,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
   },
   {
     href: "#/navigation/navigation",
-    label: "Navigation",
+    label: "App frame",
     area: "Navigation",
     classes: ["app-frame", "page-panel", "rail", "slide-pill"],
     preview: (
@@ -261,9 +261,9 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
-    href: "#/tools/toolbars",
+    href: "#/navigation/toolbars",
     label: "Toolbar & status bar",
-    area: "Tools",
+    area: "Navigation",
     classes: ["toolbar", "statusbar"],
     preview: (
       <div className="bg-app-box flex h-20 w-56 flex-col justify-end overflow-hidden rounded-xl">
@@ -275,9 +275,9 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
-    href: "#/tools/tree",
+    href: "#/navigation/tree",
     label: "Tree",
-    area: "Tools",
+    area: "Navigation",
     classes: ["tree"],
     preview: (
       <div className="w-48">
@@ -286,9 +286,9 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
-    href: "#/tools/splits",
+    href: "#/navigation/splits",
     label: "Split panes",
-    area: "Tools",
+    area: "Navigation",
     classes: ["split", "resizing"],
     preview: (
       <div className="bg-app-box flex h-20 w-56 overflow-hidden rounded-xl">
@@ -300,9 +300,9 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
-    href: "#/tools/logs",
+    href: "#/messages/logs",
     label: "Logs & filters",
-    area: "Tools",
+    area: "Messages",
     classes: ["log", "level", "filter-bar", "mark", "label"],
     preview: (
       <div className="bg-app-box text-ink-dull flex w-56 flex-col gap-1.5 rounded-xl p-3 font-mono text-tiny">

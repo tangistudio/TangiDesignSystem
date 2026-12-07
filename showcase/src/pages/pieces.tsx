@@ -266,10 +266,8 @@ export function AppFramePage() {
         title="Side, top, dock and floatie"
         note="People pick one in Settings → Look. The pill slides to the place you pick; the dock tucks to a small tab while you read."
         use="Every Tangi app's main window."
+        actions={<Segmented label="Layout" options={FRAME_LAYOUTS} value={layout} onChange={setLayout} />}
       >
-        <div className="mb-4">
-          <Segmented label="Layout" showLabel options={FRAME_LAYOUTS} value={layout} onChange={setLayout} />
-        </div>
         <BothThemes stack>
           <div className="border-app-line h-[380px] overflow-hidden rounded-2xl border">
             <AppFrame
@@ -278,8 +276,6 @@ export function AppFramePage() {
               current={place}
               onGo={setPlace}
               settings={FRAME_SETTINGS}
-              logo={<img src="/tangi-small.svg" alt="" />}
-              name="Tangi Voice"
               dockTuck="always"
             >
               <h1 className="tg-page-title">{place === "speak" ? "Good morning!" : name}</h1>

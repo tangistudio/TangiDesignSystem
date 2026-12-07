@@ -101,7 +101,7 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "tools/toolbars": "navigation/toolbars", "tools/tree": "navigation/tree", "tools/splits": "navigation/splits", "tools/logs": "messages/logs", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
 };
 
 const AREAS: Area[] = [
@@ -196,22 +196,28 @@ const AREAS: Area[] = [
     id: "messages",
     section: "Components",
     label: "Messages",
-    blurb: "Toasts, dialogs, tooltips and the walkthrough.",
+    blurb: "Toasts, dialogs, tooltips, the walkthrough and logs.",
     icon: Notification02Icon,
     pages: [
       { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
       { id: "dialogs", label: "Dialogs", page: both(Dialogs, more(DropZoneExample)) },
       { id: "tooltip", label: "Tooltips", page: Tooltips },
       { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
+      { id: "logs", label: "Logs & filters", page: LogsPage },
     ],
   },
   {
     id: "navigation",
     section: "Components",
     label: "Navigation",
-    blurb: "The page header and the app frame: side, top, dock and floatie.",
+    blurb: "The app frame, toolbars, the tree and split panes.",
     icon: Compass01Icon,
-    pages: [{ id: "navigation", label: "Navigation", page: AppFramePage }],
+    pages: [
+      { id: "navigation", label: "App frame", page: AppFramePage },
+      { id: "toolbars", label: "Toolbar & status bar", page: ToolbarsPage },
+      { id: "tree", label: "Tree", page: TreePage },
+      { id: "splits", label: "Split panes", page: SplitsPage },
+    ],
   },
   {
     id: "content",
@@ -241,14 +247,10 @@ const AREAS: Area[] = [
     id: "tools",
     section: "Components",
     label: "Tools",
-    blurb: "Dense pieces for developer tools like Tangi Tweak.",
+    blurb: "A whole developer tool like Tangi Tweak, and code.",
     icon: ComputerTerminal01Icon,
     pages: [
       { id: "workbench", label: "Workbench", page: WorkbenchPage },
-      { id: "toolbars", label: "Toolbar & status bar", page: ToolbarsPage },
-      { id: "tree", label: "Tree", page: TreePage },
-      { id: "splits", label: "Split panes", page: SplitsPage },
-      { id: "logs", label: "Logs & filters", page: LogsPage },
       { id: "code", label: "Code", page: CodePage },
     ],
   },

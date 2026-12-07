@@ -45,14 +45,19 @@ export function Code({ children, wrap }: { children: string; wrap?: boolean }) {
 
 /** A live example, the one card every component page uses: a title, one short line saying what it's for, then the
  *  example. One per row. `use` is that line; `note` is used when there's no `use`. */
-export function Example({ title, note, use, children, pad = true }: { title?: string; note?: ReactNode; use?: string; children: ReactNode; pad?: boolean }) {
+/** `actions`: the example's own controls (a segmented control to switch what it shows), on the right of its title,
+ *  like a Section's (decided Dec 6), so they don't take a row of their own. */
+export function Example({ title, note, use, actions, children, pad = true }: { title?: string; note?: ReactNode; use?: string; actions?: ReactNode; children: ReactNode; pad?: boolean }) {
   const line = use ?? note;
   return (
     <div className="ds-example border-app-line overflow-hidden rounded-3xl border">
-      {(title || line) && (
-        <div className="border-app-line border-b px-5 py-3">
-          {title && <div className="text-sm font-semibold">{title}</div>}
-          {line && <div className="text-ink-dull text-xs">{line}</div>}
+      {(title || line || actions) && (
+        <div className="border-app-line flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
+          <div className="min-w-0">
+            {title && <div className="text-sm font-semibold">{title}</div>}
+            {line && <div className="text-ink-dull text-xs">{line}</div>}
+          </div>
+          {actions}
         </div>
       )}
       <div className={`ds-demo bg-app ${pad ? "p-6" : ""}`}>{children}</div>
