@@ -208,7 +208,7 @@ export function PickTilesPage() {
         <PickTiles label="Flag style">
           {(["Outline", "Pale", "None"] as const).map((o) => (
             <PickTile key={o} name={o} selected={flagStyle === o} onClick={() => setFlagStyle(o)}>
-              {["US", "MX", "IR"].map((c) => (
+              {["IR", "NL", "CA"].map((c) => (
                 <Flag key={c} code={c} width={30} corner={(4 * 48) / 30} outline={o === "Outline" ? "all" : o === "Pale" ? "pale" : "none"} />
               ))}
             </PickTile>
