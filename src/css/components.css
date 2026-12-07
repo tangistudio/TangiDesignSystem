@@ -87,9 +87,9 @@
     cursor: pointer;
     box-shadow: none;
     transition:
-      background-color var(--tangi-motion-fast) ease,
-      border-color var(--tangi-motion-fast) ease,
-      color var(--tangi-motion-fast) ease;
+      background-color var(--tangi-motion-base) ease,
+      border-color var(--tangi-motion-base) ease,
+      color var(--tangi-motion-base) ease;
   }
   .tg-button:disabled,
   .tg-button[aria-disabled="true"] {
@@ -700,7 +700,7 @@
     transition:
       transform var(--tangi-motion-enter) var(--tangi-motion-ease-pop),
       opacity var(--tangi-motion-exit) ease-out,
-      height var(--tangi-motion-slow) var(--tangi-motion-ease);
+      height var(--tangi-motion-slide) var(--tangi-motion-ease);
     pointer-events: auto;
     animation: tg-toast-in var(--tangi-motion-enter) var(--tangi-motion-ease-pop);
   }
@@ -938,7 +938,7 @@
     text-align: left;
     cursor: pointer;
     outline: none;
-    transition: background-color var(--tangi-motion-fast) ease;
+    transition: background-color var(--tangi-motion-base) ease;
   }
   .tg-option-check:hover {
     background-color: var(--tangi-app-hover);
@@ -962,7 +962,7 @@
     border: 1.5px solid var(--tangi-app-divider);
     border-radius: 50%;
     color: var(--tangi-on-pick);
-    transition: background-color var(--tangi-motion-fast) ease, border-color var(--tangi-motion-fast) ease;
+    transition: background-color var(--tangi-motion-base) ease, border-color var(--tangi-motion-base) ease;
   }
   .tg-option-check[aria-checked="true"] .tg-option-check__box {
     border-color: var(--tangi-accent);
@@ -1268,7 +1268,7 @@
     white-space: nowrap;
     cursor: pointer;
     outline: none;
-    transition: color var(--tangi-motion-fast) ease, background-color var(--tangi-motion-fast) ease, box-shadow var(--tangi-motion-fast) ease;
+    transition: color var(--tangi-motion-base) ease, background-color var(--tangi-motion-base) ease, box-shadow var(--tangi-motion-base) ease;
   }
   .tg-tabs__tab:hover {
     color: var(--tangi-ink);
@@ -1356,7 +1356,7 @@
     box-sizing: border-box;
     border: 2px solid var(--tangi-app-divider);
     border-radius: 50%;
-    transition: border-color var(--tangi-motion-fast) ease;
+    transition: border-color var(--tangi-motion-base) ease;
   }
   .tg-radio__dot::after {
     content: "";
@@ -1404,7 +1404,7 @@
     display: block;
     border-radius: var(--tangi-radius-md);
     background-color: color-mix(in srgb, var(--tangi-ink) 7%, transparent);
-    animation: tg-breathe var(--tangi-motion-loop) ease-in-out infinite;
+    animation: tg-breathe var(--tangi-motion-loop-fast) ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .tg-spinner {
@@ -1712,7 +1712,7 @@
     }
     .tg-table td.tg-table__actions > .tg-table__actions-row {
       opacity: 0;
-      transition: opacity var(--tangi-motion-fast) ease;
+      transition: opacity var(--tangi-motion-base) ease;
     }
     .tg-table tbody tr:is(:hover, :has(:focus-visible)) > td.tg-table__actions > .tg-table__actions-row {
       opacity: 1;
@@ -2034,7 +2034,7 @@
     text-align: left;
     cursor: pointer;
     outline: none;
-    transition: border-color var(--tangi-motion-base) ease, background-color var(--tangi-motion-fast) ease;
+    transition: border-color var(--tangi-motion-base) ease, background-color var(--tangi-motion-base) ease;
   }
   .tg-picker--field[data-size="sm"] {
     min-height: 36px;
@@ -2702,7 +2702,7 @@
     height: 100%;
     border-radius: inherit;
     background-color: var(--tg-progress, var(--tangi-accent));
-    transition: width var(--tangi-motion-slow) var(--tangi-motion-ease);
+    transition: width var(--tangi-motion-slide) var(--tangi-motion-ease);
   }
   /* LeafProgress: a leaf rides the bar's tip and sways in a light breeze; two small stars twinkle beside it. */
   .tg-leaf-progress__bar {
@@ -2714,7 +2714,7 @@
     width: 0;
     height: 0;
     pointer-events: none;
-    transition: left var(--tangi-motion-slow) var(--tangi-motion-ease);
+    transition: left var(--tangi-motion-slide) var(--tangi-motion-ease);
   }
   .tg-leaf-progress__leaf {
     position: absolute;
@@ -3109,7 +3109,7 @@
     color: var(--tangi-ink);
     text-align: center;
     box-shadow: var(--tangi-shadow-float);
-    animation: tg-confirm-in var(--tangi-motion-slow) var(--tangi-motion-ease-pop);
+    animation: tg-confirm-in var(--tangi-motion-slide) var(--tangi-motion-ease-pop);
   }
   .tg-confirm[data-closing] {
     animation: tg-fade-out var(--tangi-motion-base) ease forwards;
@@ -3175,7 +3175,7 @@
     margin-right: auto;
   }
   .tg-dialog--animate {
-    animation: tg-dialog-in var(--tangi-motion-slow) var(--tangi-motion-ease);
+    animation: tg-dialog-in var(--tangi-motion-slide) var(--tangi-motion-ease);
   }
 
   @media (prefers-reduced-motion: reduce) {

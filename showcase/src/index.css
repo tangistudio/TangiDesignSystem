@@ -649,11 +649,3 @@ section > div:not([class]) {
 .ds-played__row[data-on] {
   background-color: var(--tangi-app-selected);
 }
-
-/* Motion page: the toast's pop-in without its centring shift, for the side-by-side trial. */
-@keyframes ds-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.9);
-  }
-}

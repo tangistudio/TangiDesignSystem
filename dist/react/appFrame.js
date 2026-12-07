@@ -110,7 +110,7 @@ function useFlip(root, dep, motion) {
                     frames[1].borderRadius = `${r}px / ${r}px`;
                 }
             }
-            el.animate(frames, { duration: motionMs(el, motion, motion === "tuck" ? 450 : 300), easing: getComputedStyle(el).getPropertyValue("--tangi-motion-ease-slide").trim() || "ease-out" });
+            el.animate(frames, { duration: motionMs(el, motion === "tuck" ? "enter" : motion, motion === "tuck" ? 500 : 300), easing: getComputedStyle(el).getPropertyValue("--tangi-motion-ease-slide").trim() || "ease-out" });
         }
         last.current = next;
     }, [dep]); // eslint-disable-line react-hooks/exhaustive-deps

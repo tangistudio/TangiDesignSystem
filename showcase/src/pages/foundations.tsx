@@ -1,6 +1,6 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { tokens } from "@tangi/design/tokens";
-import { Button, Keys, PauseLengthField, Table, Toast } from "@tangi/design/react";
+import { Button, Keys, PauseLengthField, Table } from "@tangi/design/react";
 import { Example, Page, Section, TokenCard, usersOf } from "../ui";
 import { UsedInDialog } from "../usedIn";
 import { RightToLeft } from "./catalog";
@@ -190,67 +190,8 @@ export function Shape() {
   );
 }
 
-/** The 9-token trial (Dec 6): the merged values, set on a wrapper so everything inside moves with them. */
-const SIMPLER = { "--tangi-motion-fast": "150ms", "--tangi-motion-slow": "300ms", "--tangi-motion-enter": "500ms", "--tangi-motion-tuck": "500ms" } as CSSProperties;
-
-/** The same four moves twice, today on the left and the simpler set on the right, run together by one Replay. */
-function MotionTrial() {
-  const [run, setRun] = useState(0);
-  const [down, setDown] = useState(false);
-  const col = (title: string, style?: CSSProperties) => (
-    <div style={style} className="grid gap-5">
-      <div className="text-sm font-semibold">{title}</div>
-      <div>
-        <div className="text-ink-dull mb-2 text-xs">Hover · {style ? "150" : "100"} ms</div>
-        <div className="flex gap-2">
-          <Button variant="primary">Hover me</Button>
-          <Button>Or me</Button>
-        </div>
-      </div>
-      <div>
-        <div className="text-ink-dull mb-2 text-xs">Coming in · {style ? "300" : "350"} ms</div>
-        <div key={run} className="space-y-2">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="bg-app-box rounded-xl px-3 py-2 text-sm" style={{ animation: `tg-enter var(--tangi-motion-slow) var(--tangi-motion-ease) ${i * 70}ms backwards` }}>
-              Item {i + 1}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div>
-        <div className="text-ink-dull mb-2 text-xs">Popping in · {style ? "500" : "520"} ms</div>
-        <div key={run} style={{ animation: "ds-pop-in var(--tangi-motion-enter) var(--tangi-motion-ease-pop)" }} className="inline-block">
-          <Toast kind="success">Saved</Toast>
-        </div>
-      </div>
-      <div>
-        <div className="text-ink-dull mb-2 text-xs">Tucking away · {style ? "500" : "450"} ms</div>
-        <div className="bg-app-box relative h-20 overflow-hidden rounded-xl">
-          <div
-            className="absolute left-1/2 size-12 rounded-full"
-            style={{ top: 16, background: "var(--tangi-accent-bright)", translate: `-50% ${down ? 56 : 0}px`, transition: "translate var(--tangi-motion-tuck) var(--tangi-motion-ease-slide)" }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-  return (
-    <Example
-      title="Today or simpler"
-      use="Hover the buttons, then Replay: both sides run at once."
-      actions={
-        <Button size="sm" onClick={() => (setRun((r) => r + 1), setDown((d) => !d))}>
-          Replay
-        </Button>
-      }
-    >
-      <div className="grid gap-8 md:grid-cols-2">
-        {col("Today · 14 tokens")}
-        {col("Simpler · 9 tokens", SIMPLER)}
-      </div>
-    </Example>
-  );
-}
+/** Durations, then curves, then the loop. */
+const MOTION_ORDER = ["base", "exit", "slide", "enter", "ease", "ease-pop", "ease-in", "ease-slide", "loop-fast"];
 
 export function Motion() {
   const [run, setRun] = useState(0);
@@ -258,28 +199,25 @@ export function Motion() {
   const notes = tokens.motionMeta as Record<string, string>;
   return (
     <Page title="Motion">
-      <Section title="Try the simpler set" intro="14 tokens down to 9: the pairs that are 50 to 70 ms apart become one.">
-        <MotionTrial />
-      </Section>
       <Section title="Tokens">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(tokens.motion).filter(([n]) => n !== "ease-out").map(([n, v]) => (
+          {MOTION_ORDER.map((n) => [n, (tokens.motion as Record<string, string>)[n]] as const).map(([n, v]) => (
             <TokenCard key={n} token={`motion-${n}`} value={v} use={notes[n]} />
           ))}
         </div>
       </Section>
       <Section title="Try it">
         <div className="grid gap-4 md:grid-cols-3">
-          <Example title="Hover · fast / base" note="Colour changes in 100–150 ms.">
+          <Example title="Hover · base" note="Colour changes in 150 ms.">
             <div className="flex gap-2">
               <Button variant="primary">Hover me</Button>
               <Button>Or me</Button>
             </div>
           </Example>
-          <Example title="Enter · slow" note="Fade up 10 px, one after another.">
+          <Example title="Coming in · slide" note="Fade up 10 px, one after another, in 300 ms.">
             <div key={run} className="space-y-2">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="bg-app-box border-app-line rounded-xl border px-3 py-2 text-sm" style={{ animation: `tg-enter var(--tangi-motion-slow) var(--tangi-motion-ease) ${i * 70}ms backwards` }}>
+                <div key={i} className="bg-app-box border-app-line rounded-xl border px-3 py-2 text-sm" style={{ animation: `tg-enter var(--tangi-motion-slide) var(--tangi-motion-ease) ${i * 70}ms backwards` }}>
                   Item {i + 1}
                 </div>
               ))}

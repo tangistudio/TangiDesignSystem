@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **Nine motion tokens** (decided Dec 6, tried side by side): four durations, `base` 150 ms (hovers, colour changes), `exit` 200 ms, `slide` 300 ms (moving, coming in) and `enter` 500 ms (popping in, tucking away); four curves, `ease`, `ease-pop`, `ease-in`, `ease-slide`; one loop, `loop-fast`. `fast`, `slow`, `tuck`, `loop` and `ease-out` are now old names for `base`, `slide`, `enter`, `loop-fast` and `ease`, so nothing breaks. **Migration:** use the new names in new code.
+
 - **App icon colours** (decided Dec 6): the five clay colours every app icon shares are tokens now, `art-app-icons-tangerine` `#FF8812`, `-leaf` `#A4B47A`, `-lavender` `#BBB0EC`, `-violet` `#594A93` and `-tile` `#F3EEE4`, from the Tangi App Icons Figma. The Palette page lists them under App icons, and the Brand page shows lavender as tangerine's companion. Illustration only, nothing to change in apps.
 
 - **Tangi folders come from the palette** (decided Dec 6, from Tangi Voice's Design option): in the Tangi theme, `FOLDER_COLORS` (`ART.folderPalettes.sunset`) is now six different palette steps: red-400, orange-400, orange-300, amber-400, amber-300 and green-300, in place of coral, peach, apricot, marigold, butter and pistachio. The pastels stay for the AI voice covers. **Migration:** delete a project's own Tangi folder colours or Design option and use `FOLDER_COLORS` / `themeFolderColors`.
