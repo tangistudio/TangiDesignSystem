@@ -353,11 +353,7 @@ export declare const tokens: {
     "app-active": {
       "group": string;
       "kind": string;
-      "tint": {
-        "of": string;
-        "light": number;
-        "dark": number;
-      };
+      "alias": string;
       "use": string;
     };
     "field-hover": {

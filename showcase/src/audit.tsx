@@ -43,7 +43,6 @@ export const COMPONENTS: Record<string, Finding> = {
 export const TOKENS: Record<string, Finding> = {
   "accent-faint": { tag: "unused", note: "Nothing uses it: not the package, not any app (checked Dec 6)." },
   "accent-deep": { tag: "unused", note: "Nothing uses it: not the package, not any app (checked Dec 6)." },
-  "app-active": { tag: "unused", note: "Nothing uses it: a pressed button uses app-selected (checked Dec 6)." },
 };
 
 /** Which pieces each showcase page shows, by page id. */

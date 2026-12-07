@@ -164,7 +164,6 @@ const EXAMPLE: Record<string, { show: string; where: string }> = {
   scrim: { show: "", where: "Dims the window behind a confirm dialog." },
   "app-hover": { show: "Rename", where: "Hover on anything you can click." },
   "app-selected": { show: "Speak", where: "The current page, the picked row or option." },
-  "app-active": { show: "Make clip", where: "Not used yet: a pressed button uses app-selected." },
   "app-line": { show: "", where: "The edge of cards and inputs, lines between rows." },
   "app-line-soft": { show: "", where: "Dividers between rows, the edge of unpicked tiles." },
   "app-divider": { show: "", where: "The edge of an empty checkbox or option tick." },

@@ -214,7 +214,7 @@
   --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 7%, transparent);
   --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 10%, transparent);
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 15%, transparent);
-  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-active: var(--tangi-app-selected);
   --tangi-field-hover: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
   --tangi-field-focus: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #e4d9c8;
@@ -332,7 +332,7 @@
   --tangi-app-hover: color-mix(in srgb, var(--tangi-accent) 9%, transparent);
   --tangi-app-card-hover: color-mix(in srgb, var(--tangi-accent) 12%, transparent);
   --tangi-app-selected: color-mix(in srgb, var(--tangi-accent) 18%, transparent);
-  --tangi-app-active: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
+  --tangi-app-active: var(--tangi-app-selected);
   --tangi-field-hover: color-mix(in srgb, var(--tangi-accent) 16%, transparent);
   --tangi-field-focus: color-mix(in srgb, var(--tangi-accent) 28%, transparent);
   --tangi-app-line: #47413e;

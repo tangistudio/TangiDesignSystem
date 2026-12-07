@@ -4,6 +4,8 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 
 ## Unreleased
 
+- **`app-active` is retired** (decided Dec 6): nothing used it, so it's now an old name for `app-selected` (pressed already uses that). The other states stay as they are: `app-hover` 7% for rows, `app-card-hover` 10% for whole cards (7% is too faint on a white card in light), `app-selected` 15%, and a box you type in has no line at rest, `field-hover` 16% when pointed at and `field-focus` 28% while typing. **Migration:** use `app-selected` instead of `app-active`.
+
 - **Showcase regrouped** (decided Dec 6): Toolbar & status bar, Tree and Split panes moved to Navigation (its first page is now "App frame"); Logs & filters moved to Messages; Tools keeps the Workbench and Code. Old links still work. The app frame example now draws like Tangi Voice (Tangi as the logo, no app name in Top), and an example's own controls (like the layout switch) sit on the right of its title. Showcase only.
 
 - **Menu icons are 24 px** (decided Dec 6, from Tangi Voice's Design option): the Side rail's places and Settings gear and the Dock's icons are 24 px (were 22). `icon-rail` is now 24 px, the same as `icon-tile`, so there are four icon sizes: 12, 18, 20 and 24. Top tabs stay 20 px. **Migration:** delete a project's own override of the rail or dock icon size.

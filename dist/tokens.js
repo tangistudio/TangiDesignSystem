@@ -25,7 +25,7 @@ export const tokens = {
       "app-hover": "#e0702f12",
       "app-card-hover": "#e0702f1a",
       "app-selected": "#e0702f26",
-      "app-active": "#e0702f47",
+      "app-active": "#e0702f26",
       "field-hover": "#e0702f29",
       "field-focus": "#e0702f47",
       "app-line": "#e4d9c8",
@@ -134,7 +134,7 @@ export const tokens = {
       "app-hover": "#f59a6817",
       "app-card-hover": "#f59a681f",
       "app-selected": "#f59a682e",
-      "app-active": "#f59a6847",
+      "app-active": "#f59a682e",
       "field-hover": "#f59a6829",
       "field-focus": "#f59a6847",
       "app-line": "#47413e",
@@ -352,14 +352,10 @@ export const tokens = {
       "use": "Selected: the current page, the picked row or option. A see-through wash of the accent, so it follows the theme."
     },
     "app-active": {
-      "group": "States",
-      "kind": "core",
-      "tint": {
-        "of": "accent",
-        "light": 28,
-        "dark": 28
-      },
-      "use": "Pressed: while a button or row is held down. A stronger wash of the accent."
+      "group": "Aliases (kept for compatibility)",
+      "kind": "alias",
+      "alias": "app-selected",
+      "use": "Retired Dec 6: nothing used it. A pressed button or row uses app-selected."
     },
     "field-hover": {
       "group": "States",
@@ -1544,12 +1540,6 @@ export const tokens = {
       {
         "theme": "light",
         "text": "ink",
-        "on": "app-active",
-        "ratio": 11.05
-      },
-      {
-        "theme": "light",
-        "text": "ink",
         "on": "app-hover",
         "ratio": 13.77
       },
@@ -1672,12 +1662,6 @@ export const tokens = {
         "text": "ink",
         "on": "app-selected",
         "ratio": 10.54
-      },
-      {
-        "theme": "dark",
-        "text": "ink",
-        "on": "app-active",
-        "ratio": 8.46
       },
       {
         "theme": "dark",

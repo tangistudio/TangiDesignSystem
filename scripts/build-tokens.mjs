@@ -298,7 +298,6 @@ const flatten = (fg, bg) => {
 const TEXT_PAIRS = [
   ...["ink", "ink-dull", "ink-faint"].flatMap((f) => ["app", "app-box", "sidebar"].map((b) => [f, b])),
   ["ink", "app-selected"],
-  ["ink", "app-active"],
   ["ink", "app-hover"],
   ["on-accent", "accent"],
   ["card-ink", "app-box"],
