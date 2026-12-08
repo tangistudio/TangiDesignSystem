@@ -10,8 +10,9 @@ export function applyTheme(pref, root = document.documentElement) {
     root.dataset.theme = name;
     return name;
 }
-/** Theme state persisted in localStorage; "system" follows the OS live. */
-export function useTheme(initial = "light") {
+/** Theme state persisted in localStorage; "system" follows the OS live. Everyone starts on "system" (decided Dec 7):
+ *  light or dark like their computer, until they pick one, which is remembered. */
+export function useTheme(initial = "system") {
     const [preference, setPreference] = useState(() => {
         if (typeof localStorage === "undefined")
             return initial;
@@ -33,4 +34,4 @@ export function useTheme(initial = "light") {
     return { theme, preference, setPreference, toggle };
 }
 /** Inline this in <head> (before your CSS) to avoid a light flash when the saved theme is dark. */
-export const themeScript = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}")||"light";var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);var c=document.documentElement.classList;c.add(d?"tangi-dark":"tangi-light");if(d)c.add("dark");document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})();`;
+export const themeScript = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}")||"system";var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);var c=document.documentElement.classList;c.add(d?"tangi-dark":"tangi-light");if(d)c.add("dark");document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})();`;

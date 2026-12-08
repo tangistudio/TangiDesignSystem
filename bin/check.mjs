@@ -25,6 +25,7 @@ const RULES = {
   "component-copy": "A component with the same name as one in @tangi/design, defined in this project. Import the package one and delete the copy; if it's missing something, run npx tangi-design propose instead of keeping a local version.",
   "window-size": "The app's first window isn't Tangi's size. Every Tangi desktop app opens at 1080 × 770 (windows[0] in src-tauri/tauri.conf.json) and remembers each person's size with tauri-plugin-window-state.",
   "segmented-stretch": "A Segmented control stretched to fill its space. It's always as wide as its options: delete the width (w-full, width: 100%) and the flex-1 on its options.",
+  "theme-default": "The app starts in light or dark. Everyone starts on System (light or dark like their computer) until they pick one, which is remembered: useTheme() with no argument, and themeScript's fallback \"system\".",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
 
@@ -166,6 +167,7 @@ export function scan(cwd, { tokens, exports = [], ignore = [] } = {}) {
           for (const m of words.matchAll(/[\p{L}\p{N}.!?”"')]\s*—\s*[\p{L}\p{N}“"']|[\p{L}\p{N})”"'],\s+(?:and|or|but)\s+[\p{L}\p{N}“"']/gu)) findings.push({ rule: "wording", ...at, detail: "…" + words.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim() + "…" });
         }
         if (/tg-segmented(?:__option)?\]?:(?:w-full|flex-1|flex)\b|tg-segmented(?:__option)?\b[^{}]*\{[^}]*(?:width\s*:\s*100%|flex\s*:\s*1\b)/.test(line)) findings.push({ rule: "segmented-stretch", ...at, detail: trimmed.slice(0, 70) });
+        if (/useTheme\(\s*["']light["']|useTheme\(\s*["']dark["']|getItem\(\s*["']tangi-theme["']\s*\)\s*\|\|\s*["'](?:light|dark)["']/.test(line)) findings.push({ rule: "theme-default", ...at, detail: trimmed.slice(0, 70) });
         if (/fonts\.googleapis|fonts\.gstatic|use\.typekit|@font-face/.test(line)) findings.push({ rule: "web-font", ...at, detail: trimmed.slice(0, 60) });
         else {
           const ff = line.match(/font-family\s*:\s*([^;]+)/i) ?? line.match(/fontFamily\s*:\s*["'`]([^"'`]+)/);
