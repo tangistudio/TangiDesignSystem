@@ -31,7 +31,7 @@ const NAMES: Record<string, [string, string?]> = {
   "footer-tangerine-15d": ["Footer tangerine"],
 };
 
-type Entry = { id: string; name: string; note?: string; style: Kind; url?: string; art?: React.ReactNode; href?: string };
+type Entry = { id: string; name: string; note?: string; style: Kind; url?: string; darkUrl?: string; art?: React.ReactNode; href?: string };
 const pretty = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/-/g, " ");
 
 const pic = (k: string) => Object.entries(files).find(([p]) => p.endsWith(k))?.[1];
@@ -100,10 +100,11 @@ const HEADS: Record<Kind, [string, string]> = {
 const ENTRIES: Entry[] = [
   ...SOURCES.flatMap(([key, style]) =>
     Object.entries(files)
-      .filter(([p]) => p.includes(key))
+      // A doodle's `-dark` file (cream ink) is the same picture for dark mode, not one of its own.
+      .filter(([p]) => p.includes(key) && !/-dark\.\w+$/.test(p))
       .map(([p, url]): Entry => {
         const [nm, note] = NAMES[name(p)] ?? [pretty(name(p))];
-        return { id: p, name: nm, note, style, url };
+        return { id: p, name: nm, note, style, url, darkUrl: files[p.replace(/(\.\w+)$/, "-dark$1")] };
       }),
   ),
   { id: "app-icons", name: "App icons", style: "soft", href: "#/icons/app-icons", art: <div className="flex items-center gap-3">{APP_ICONS.map((u) => <img key={u} src={u} alt="" className="h-20 w-20 object-contain" />)}</div> },
@@ -113,13 +114,30 @@ const ENTRIES: Entry[] = [
   ...FRIENDS.map((f): Entry => ({ id: f.id, name: f.name, style: "flat", url: f.url })),
 ];
 
+/** True while the page is dark (the showcase's own theme, not the computer's). */
+function useDark() {
+  const read = () => document.documentElement.dataset.theme === "dark";
+  const [dark, setDark] = useState(read);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setDark(read()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    return () => mo.disconnect();
+  }, []);
+  return dark;
+}
+
 /** One card for every picture: the picture on its stage, the name centred under it (like App icons). */
 function EntryCard({ e, onOpen }: { e: Entry; onOpen?: () => void }) {
+  const dark = useDark();
   const inner = (
     <>
       <div className="ds-card__stage ds-checker relative h-36 place-items-center">
         {/* Absolutely placed so the whole picture fits (in the stage's grid a % height has nothing to measure). */}
-        {e.url ? <img src={e.url} alt="" className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain" loading="lazy" /> : e.art}
+        {e.url ? (
+          <img src={dark && e.darkUrl ? e.darkUrl : e.url} alt="" className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain" loading="lazy" />
+        ) : (
+          e.art
+        )}
       </div>
       <div className="ds-card__body truncate text-sm font-medium">{e.name}</div>
       {e.note && <p className="text-ink-dull text-xs">{e.note}</p>}
