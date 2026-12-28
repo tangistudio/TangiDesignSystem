@@ -8,6 +8,7 @@ Every release of the Tangi design system. Projects read this when they run `npx 
 - App icons skill: the brand mark is one round tangerine ball; below it only the peel ribbon hangs free.
 - Doodles skill: sparkles only when they mean something, and every doodle goes in Figma (Tangi Illustrations, 90:2) with its link in the reply.
 - **`ReviewTrayArt`** (new): "Nothing to review". Tangi sits in an open, empty review tray, looks over one shoulder then the other, blinks and sways its leaf. 96 px, inline SVG and CSS, ink with a brand-orange leaf, still drawing with reduced motion. Figma SlIaZUKhlYWOgw83RZSyzQ. **Migration:** use `art={<ReviewTrayArt />}` for an empty review list.
+- Showcase: updated Brand page asset paths and Open Graph URLs to support GitHub Pages subpath hosting (`/TangiDesignSystem/`).
 - Showcase: added animated social preview metadata image (`assets/og-design-system.gif`) and Open Graph / Twitter meta tags in `showcase/index.html`.
 - Showcase: filled out the Home page's Components grid to six balanced tiles (Button, Segmented, Menu, Toast, Settings row and Chip).
 - Showcase: when an app has nothing to review, Apps now shows only the `ReviewTrayArt` empty state without the redundant Review section heading and subtitle.

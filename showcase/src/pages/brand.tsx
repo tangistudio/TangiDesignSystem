@@ -16,13 +16,15 @@ function Place({ title, note, href, children }: { title: string; note: string; h
   );
 }
 
+const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+
 /** The logo from Figma 3075:512: the letters follow the ink colour, so they work in light and dark. */
 function Logo({ height }: { height: number }) {
-  const letters = "url(/logo/tangi-logo-letters.svg) center / contain no-repeat";
+  const letters = `url(${asset("logo/tangi-logo-letters.svg")}) center / contain no-repeat`;
   return (
     <div role="img" aria-label="Tangi" className="relative" style={{ height, aspectRatio: "1291.5 / 645" }}>
       <div className="absolute" style={{ left: 0, top: "17.83%", width: "95.78%", height: "58.45%", background: "var(--tangi-ink)", mask: letters, WebkitMask: letters }} />
-      <img src="/logo/tangi-logo-tangerine.png" alt="" className="absolute" style={{ left: "50.06%", top: 0, width: "49.94%", height: "100%" }} />
+      <img src={asset("logo/tangi-logo-tangerine.png")} alt="" className="absolute" style={{ left: "50.06%", top: 0, width: "49.94%", height: "100%" }} />
     </div>
   );
 }
@@ -48,13 +50,13 @@ export function Brand() {
             <Tangi followPointer={false} />
           </Place>
           <Place title="Logo and app icons" note="Soft flat tangerine, no face." href="#/icons/app-icons">
-            <img src="/illustrations/tangi-studio/icon/tangi-studio-peeled.png" alt="" style={{ height: ART / 0.94 }} />
+            <img src={asset("illustrations/tangi-studio/icon/tangi-studio-peeled.png")} alt="" style={{ height: ART / 0.94 }} />
           </Place>
           <Place title="Doodles" note="Empty states and little touches." href="#/illustrations/illustrations/drawing">
             <ClipJarArt height={ART} />
           </Place>
           <Place title="Rendered" note="Big pictures, made in Blender." href="#/illustrations/illustrations/rendered">
-            <img src="/illustrations/tangi-voice/hero-pastel/tangerine-a.webp" alt="" style={{ height: ART }} />
+            <img src={asset("illustrations/tangi-voice/hero-pastel/tangerine-a.webp")} alt="" style={{ height: ART }} />
           </Place>
         </div>
       </Section>
