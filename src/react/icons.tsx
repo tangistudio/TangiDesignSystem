@@ -6,6 +6,9 @@ import { forwardRef, type SVGProps } from "react";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { Icon as AnyIcon } from "./Icon.js";
 import { pickedFill } from "./fill.js";
+import { enableIconMotion } from "./iconMotion.js";
+
+enableIconMotion();
 import {
   Add01Icon,
   Alert02Icon,
@@ -27,6 +30,7 @@ import {
   ArrowUp02Icon,
   Book02Icon,
   Cancel01Icon,
+  CheckIcon,
   CheckmarkCircle02Icon,
   ClapperboardIcon,
   CommandIcon,
@@ -55,7 +59,6 @@ import {
   SquareLock02Icon,
   StopIcon,
   Sun03Icon,
-  Tick02Icon,
   Undo02Icon,
   Upload01Icon,
   UserGroupIcon,
@@ -70,7 +73,6 @@ import {
   FolderZipIcon,
   LayoutLeftIcon,
   OptionIcon,
-  Settings01Icon,
   VoiceIcon,
   Download03Icon,
 } from "@hugeicons/core-free-icons";
@@ -106,6 +108,7 @@ export function icon(svg: IconSvgElement, name: string) {
         strokeWidth={weight === "bold" || weight === "fill" ? 2.2 : 1.8}
         className={className}
         aria-hidden={rest["aria-label"] ? undefined : true}
+        data-tg-icon=""
         {...rest}
         style={{ flexShrink: 0, ...style }}
       />
@@ -125,7 +128,7 @@ export const ArrowRight = icon(ArrowRight02Icon, "ArrowRight");
 export const ArrowUp = icon(ArrowUp02Icon, "ArrowUp");
 export const BookOpen = icon(Book02Icon, "BookOpen");
 export const CaretDown = icon(ArrowDown01Icon, "CaretDown");
-export const Check = icon(Tick02Icon, "Check");
+export const Check = icon(CheckIcon, "Check");
 export const CheckCircle = icon(CheckmarkCircle02Icon, "CheckCircle");
 export const CircleNotch = icon(Loading03Icon, "CircleNotch");
 export const ClockCounterClockwise = icon(HistoryIcon, "ClockCounterClockwise");
@@ -151,7 +154,7 @@ export const FolderOpen = icon(FolderOpenIcon, "FolderOpen");
 export const FolderZip = icon(FolderZipIcon, "FolderZip");
 export const FolderPlus = icon(FolderAddIcon, "FolderPlus");
 export const Clock = icon(Clock01Icon, "Clock");
-export const Gear = icon(Settings01Icon, "Gear");
+export const Gear = icon(Settings02Icon, "Gear");
 export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
 export const SendUp = icon(ArrowUp02Icon, "SendUp");
 /** The "use" icon: "Use again" (reopen the editor with the same voice and text) and "Use this voice". The square fills

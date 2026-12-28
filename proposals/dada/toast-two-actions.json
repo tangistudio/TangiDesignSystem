@@ -1,0 +1,10 @@
+{
+  "id": "toast-two-actions",
+  "app": "dada",
+  "name": "Toast with two actions",
+  "what": "A problem toast can carry two pills: Copy diagnostics (when Show diagnostics is on) and Try again.",
+  "source": "src/app/toasts.tsx",
+  "similar": "Toast",
+  "notes": "Dec 17, Sepideh. Many problems have no Try again, so diagnostics is often the only pill. Needs an actions array on Toast.",
+  "proposed": "2026-12-18"
+}

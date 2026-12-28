@@ -1,0 +1,12 @@
+{
+  "id": "tweak-setup-side-panel",
+  "app": "tangi-studio",
+  "name": "Tweak setup side panel",
+  "what": "A resumable in-page setup panel with permission phases and a ready moment.",
+  "source": "src/tweak/main.jsx:TweakSetupPanel",
+  "whenToUse": "Keep a website visible while guiding someone through adding a tweak.",
+  "whenNotToUse": "Do not imply that simulated browser settings are real approvals.",
+  "similar": "Dialog",
+  "notes": "Local UX exploration requested by Sepideh. Uses the shared Button, Picker, Card and Switch. The drawer layout is project-specific and submitted for review; browser prompts are explicitly simulated. Screenshots captured at 2x.",
+  "proposed": "2026-12-20"
+}

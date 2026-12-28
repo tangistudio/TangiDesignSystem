@@ -2,7 +2,6 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, cx } from "./components.js";
 import { CaretDown, CaretRight, Check, Copy, X } from "./icons.js";
-import { Chip } from "./controls.js";
 // ---------- Toolbar ----------
 /** A row of compact controls at the top of a panel: small icon buttons (each with a tooltip), a status and the main
  *  action on the right. Arrow keys move between buttons. Put `ToolbarSpacer` before what goes right. */
@@ -138,38 +137,6 @@ export function Table({ columns, rows, rowKey, selected, onRowClick, rowActions,
                             return (_jsx("tr", { "aria-selected": selected === undefined ? undefined : k === selected, "data-clickable": onRowClick ? "" : undefined, tabIndex: onRowClick ? 0 : undefined, onClick: onRowClick && (() => onRowClick(r)), onKeyDown: onRowClick && ((e) => e.key === "Enter" && onRowClick(r)), children: columns.map((c, i) => (_jsxs(Fragment, { children: [_jsx("td", { style: { textAlign: alignOf(c, i), fontVariantNumeric: alignOf(c, i) === "right" ? "tabular-nums" : undefined }, "data-mono": c.mono || undefined, "data-wrap": c.wrap || undefined, children: c.render ? c.render(r) : String(r[c.key] ?? "") }), i === 0 && rowActions && (_jsx("td", { className: "tg-table__actions", onClick: (e) => e.stopPropagation(), children: _jsx("span", { className: "tg-table__actions-row", children: rowActions(r) }) }))] }, c.key))) }, k));
                         })] })] }) }));
 }
-/** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */
-/** A log line's level: a Chip in a palette colour, the same pill as every other tag (decided Dec 6). */
-const LEVEL_TONE = { debug: "stone", info: "blue", warn: "amber", error: "red" };
-export function LevelTag({ level }) {
-    return (_jsx(Chip, { tone: LEVEL_TONE[level], className: "tg-level", "data-level": level, children: level === "warn" ? "Warn" : level[0].toUpperCase() + level.slice(1) }));
-}
-/** Marks every match of `query` in `text` (case-insensitive), for search and filter results. */
-export function Highlight({ text, query }) {
-    if (!query)
-        return _jsx(_Fragment, { children: text });
-    const q = query.toLowerCase();
-    const out = [];
-    let i = 0;
-    const lower = text.toLowerCase();
-    for (let at = lower.indexOf(q); at >= 0; at = lower.indexOf(q, i)) {
-        if (at > i)
-            out.push(text.slice(i, at));
-        out.push(_jsx("mark", { className: "tg-mark", children: text.slice(at, at + q.length) }, at));
-        i = at + q.length;
-    }
-    out.push(text.slice(i));
-    return _jsx(_Fragment, { children: out });
-}
-/** A log: one line per entry with its time, a level tag and the words, matches highlighted. Newest last. */
-export function LogList({ entries, query, label = "Log", className }) {
-    return (_jsx("div", { role: "log", "aria-label": label, className: cx("tg-log", className), children: entries.map((e) => (_jsxs("div", { className: "tg-log__row", "data-level": e.level, children: [_jsx("span", { className: "tg-log__time", children: e.time }), _jsx(LevelTag, { level: e.level }), e.source && _jsx("span", { className: "tg-log__source", children: e.source }), _jsx("span", { className: "tg-log__text", children: _jsx(Highlight, { text: e.text, query: query }) })] }, e.id))) }));
-}
-// ---------- Filter bar ----------
-/** One compact row of filters above a list or log: search, a level picker, Clear. Children get the dense sizes. */
-export function FilterBar({ className, children, label = "Filters", ...rest }) {
-    return (_jsx("div", { role: "search", "aria-label": label, className: cx("tg-filter-bar tg-dense", className), ...rest, children: children }));
-}
 // ---------- Code ----------
 const CODE_RULES = [
     ["comment", /^(\/\/[^\n]*|\/\*[\s\S]*?\*\/|#[^\n]*)/],
@@ -211,6 +178,7 @@ export function CodeBlock({ code, lineNumbers, copy, wrap, plain, maxLines, clas
     const [long, setLong] = useState(false);
     const [open, setOpen] = useState(false);
     const [copied, setCopied] = useState(false);
+    const copyTimer = useRef(undefined);
     useLayoutEffect(() => {
         const el = pre.current;
         if (!el || maxLines === undefined)
@@ -229,7 +197,8 @@ export function CodeBlock({ code, lineNumbers, copy, wrap, plain, maxLines, clas
     const onCopy = () => {
         void navigator.clipboard?.writeText(code);
         setCopied(true);
-        window.setTimeout(() => setCopied(false), 1200);
+        clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(() => setCopied(false), 1200);
     };
     return (_jsxs("div", { className: cx("tg-code-box", className), "data-copy": copy || undefined, "data-long": long || undefined, children: [_jsx("pre", { ref: pre, className: "tg-code", "data-lines": lineNumbers || undefined, "data-wrap": wrap || undefined, style: long && !open ? { maxHeight: `calc(${maxLines}lh + 14px)`, overflow: "hidden" } : undefined, children: _jsx("code", { children: lines.map((l, i) => (_jsxs("span", { className: "tg-code__line", children: [plain
                                 ? l

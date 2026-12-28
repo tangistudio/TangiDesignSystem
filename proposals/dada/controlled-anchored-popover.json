@@ -1,0 +1,12 @@
+{
+  "id": "controlled-anchored-popover",
+  "app": "dada",
+  "name": "Popover with a separate trigger",
+  "what": "A floating card that stays attached to an existing control as the window scrolls or resizes.",
+  "source": "src/app/screens/SentenceWave.tsx:350",
+  "whenToUse": "When an existing control owns hover, click and keyboard behavior and the card needs to escape clipping.",
+  "whenNotToUse": "When the standard click-trigger Popover already fits.",
+  "similar": "Popover",
+  "notes": "The waveform owns the sentence triggers. The card stays attached to the active sentence, opens below if needed and dismisses with Escape before closing the parent panel. Review a controlled open state and external anchor for Popover, not a new visual component.",
+  "proposed": "2026-12-11"
+}

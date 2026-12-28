@@ -220,7 +220,7 @@ function info() {
 }
 
 /** Tell the design system about a piece this project built that the system doesn't have (or draws differently).
- *  Writes proposals/<app>/<id>.json (+ pictures) into the design system repo, where its Review page lists it. */
+ *  Writes proposals/<app>/<id>.json (+ pictures) into the design system repo, under the app's Review section. */
 function propose() {
   const id = args.find((a) => !a.startsWith("--"));
   const opt = (k) => {
@@ -249,7 +249,7 @@ function propose() {
   console.log(
     root.endsWith(".tangi-proposals")
       ? `Saved to ${relative(cwd, dir)}/${id}.json. The design system isn't a local folder here, so tell the user to pass it on.`
-      : `Sent to the design system: proposals/${slug}/${id}.json${pictures.picture ? " with its picture" : " (add --picture so it can be reviewed by eye)"}. It's on the Review page now.`,
+      : `Sent to the design system: proposals/${slug}/${id}.json${pictures.picture ? " with its picture" : " (add --picture so it can be reviewed by eye)"}. It's in the app's Review section on the Apps page now.`,
   );
 }
 

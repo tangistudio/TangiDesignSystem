@@ -1,0 +1,11 @@
+{
+  "id": "tangi-folders-from-palette",
+  "app": "dada",
+  "name": "Tangi folders from the palette",
+  "what": "In the Tangi theme, Projects' folders use six palette steps instead of their own pastels: red-400, orange-400, orange-300, amber-400, amber-300, green-300 (same order as coral, peach, apricot, marigold, butter, pistachio).",
+  "source": "src/app/shell/tangiFolders.ts:10",
+  "whenToUse": "FOLDER_COLORS for the Tangi theme.",
+  "similar": "FolderArt",
+  "notes": "Decided Dec 6 by Sepideh from the Design option: Palette, all different (the nearest set of six different steps by CIEDE2000). Strictly nearest would repeat orange-300 and amber-300 side by side. Card hover in the same round: A (today's app-card-hover) stays, no change.",
+  "proposed": "2026-12-07"
+}

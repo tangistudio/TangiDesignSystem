@@ -1,0 +1,9 @@
+{
+  "id": "monthly-price-receipt",
+  "app": "dada",
+  "name": "Monthly price receipt",
+  "what": "A torn-edge receipt with the app icon and monthly price on a perforated stub.",
+  "source": "src/landing-c/LandingPage.tsx:119",
+  "whenToUse": "Compare monthly plan prices without an itemized breakdown.",
+  "proposed": "2026-12-12"
+}

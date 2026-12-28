@@ -5,3 +5,4 @@
 export * from "@hugeicons/core-free-icons";
 export { Icon } from "./Icon.js";
 export { filledParts, fillStats } from "./fill.js";
+export { playIconMotion, enableIconMotion } from "./iconMotion.js";

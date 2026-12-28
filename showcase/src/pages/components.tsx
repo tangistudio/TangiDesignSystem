@@ -5,6 +5,11 @@ import {
   Slider,
   ButtonGroup,
   Button,
+  ChoiceButton,
+  Dialog,
+  SettingsGroup,
+  SettingsRow,
+  BusyRing,
   Card,
   Checkbox,
   OptionCheck,
@@ -33,10 +38,10 @@ import {
   Moon,
   Picker,
   Avatar,
+  AvatarPlay,
   ProjectFolder,
   folderColor,
   LeafProgress,
-  FlagLine,
   FRIENDS,
   voiceCover,
   ScriptLine,
@@ -64,9 +69,12 @@ import {
 import { Icon, MoreHorizontalIcon, CalendarCheckIn01Icon, DashboardSquare01Icon, LeftToRightListBulletIcon, KanbanIcon } from "@tangi/design/icons";
 import { FeelingPill } from "@tangi/design/react";
 import { Example, Page, Tokens } from "../ui";
-import { PlayedVoices } from "./mascot";
 import { ColourTags } from "./colour";
-import { FLAGS } from "./pieces";
+import { Flag } from "tangi-flags";
+import { LoadingExamples } from "./more";
+import voiceAppIcon from "../../../assets/app-icons/tangi-voice-finder.png";
+import tweakAppIcon from "../../../assets/app-icons/tangi-tweak.png";
+import designAppIcon from "../../../assets/app-icons/tangi-design-system.png";
 
 const Cal = () => <Icon icon={CalendarCheckIn01Icon} size={12} />;
 
@@ -160,6 +168,7 @@ export function Buttons() {
         </div>
       </Example>
       <BusyButtonExample />
+      <ChoiceButtonExample />
       <Example title="Button group" note="A few actions on the same thing.">
         <div className="flex min-h-40 flex-wrap items-center justify-center gap-3">
           <ButtonGroup>
@@ -183,6 +192,39 @@ export function Buttons() {
         </div>
       </Example>
     </Page>
+  );
+}
+
+/** A setting whose choice is made in a dialog, not a picker menu. */
+function ChoiceButtonExample() {
+  const apps = [
+    { name: "Tangi Voice", icon: voiceAppIcon },
+    { name: "Tangi Tweak", icon: tweakAppIcon },
+    { name: "Tangi Design System", icon: designAppIcon },
+  ];
+  const [picked, setPicked] = useState<string[]>(apps.map((app) => app.name));
+  const [draft, setDraft] = useState<string[] | null>(null);
+  const selected = apps.filter((app) => picked.includes(app.name));
+  return (
+    <Example title="Choice button" use="A setting whose choice is made in a dialog, like tiles or several picks. Use Picker for a plain list.">
+      <SettingsGroup title="Connected apps">
+        <SettingsRow label="Apps" hint="Choose which apps to connect.">
+          <ChoiceButton
+            label={selected.length ? `${selected.length} ${selected.length === 1 ? "app" : "apps"}` : undefined}
+            logos={selected.map((app) => <img key={app.name} src={app.icon} alt="" />)}
+            aria-label={selected.length ? `Connected apps: ${selected.length}` : "Set up connected apps"}
+            onClick={() => setDraft(picked)}
+          />
+        </SettingsRow>
+      </SettingsGroup>
+      <Dialog open={draft !== null} onClose={() => setDraft(null)} title="Choose apps" footer={<><Button variant="primary" onClick={() => { setPicked(draft ?? []); setDraft(null); }}>Done</Button></>}>
+        <div className="grid gap-2">
+          {apps.map((app) => (
+            <OptionCheck key={app.name} title={app.name} checked={draft?.includes(app.name) ?? false} onChange={(on) => setDraft((current) => on ? [...(current ?? []), app.name] : (current ?? []).filter((name) => name !== app.name))} />
+          ))}
+        </div>
+      </Dialog>
+    </Example>
   );
 }
 
@@ -414,6 +456,11 @@ function BusyButtonExample() {
             <DownloadSimple />
           </Button>
         </div>
+        <div className="flex items-center gap-3 px-4">
+          <BusyRing />
+          <BusyRing size={36} strokeWidth={1.6} progress={0.45} />
+          <span className="text-ink-dull text-sm">Same thin line at both sizes.</span>
+        </div>
       </div>
     </Example>
   );
@@ -525,6 +572,12 @@ function OptionList() {
 export function Pickers() {
   const [view, setView] = useState<"project" | "day" | "board">("project");
   const [who, setWho] = useState<"all" | "mine">("all");
+  const [filter, setFilter] = useState<"all" | "errors" | "warnings">("warnings");
+  const filterOptions: { value: "all" | "errors" | "warnings"; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "errors", label: "Errors" },
+    { value: "warnings", label: "Warnings" },
+  ];
   return (
     <Page title="Choices">
       <PickerExample />
@@ -532,7 +585,7 @@ export function Pickers() {
       <VoicePickerExample />
       <FirstChoicePickerExample />
       <OptionList />
-      <Example title="Segmented control" use="Two to four short choices. Icons, a label beside it and a count are optional.">
+      <Example title="Segmented control" use="Two to four short choices. Icons, a label beside it and a count are optional. Regular in apps; smaller inside tools like Tangi Tweak.">
         <div className="flex flex-col items-start gap-5">
           <Segmented
             label="View"
@@ -545,6 +598,13 @@ export function Pickers() {
             ]}
           />
           <Segmented showLabel label="Show" value={who} onChange={setWho} options={[{ value: "all", label: "All voices" }, { value: "mine", label: "Mine", count: 4 }]} />
+          <div className="flex flex-wrap items-center gap-5">
+            <span className="text-ink-dull text-sm">Sizes</span>
+            <Segmented label="Regular segmented control size" value={filter} onChange={setFilter} options={filterOptions} />
+            <div className="tg-dense">
+              <Segmented label="Compact segmented control size" value={filter} onChange={setFilter} options={filterOptions} />
+            </div>
+          </div>
         </div>
       </Example>
       <CheckboxSwitchExample />
@@ -600,6 +660,7 @@ export function ProgressPage() {
         </div>
       </Example>
       <LeafExample />
+      <LoadingExamples />
     </Page>
   );
 }
@@ -607,33 +668,45 @@ export function ProgressPage() {
 export function Lists() {
   return (
     <Page title="Lists">
-      <VoiceRowsExample />
-      <ScriptLinesExample />
-      <PlayedVoices />
+      <GroupedCardsExample />
+      <RowsWithActionsExample />
     </Page>
   );
 }
 
-/** Voice rows (decided Dec 5): a voice's name, then how it sounds, the language's flag, the voice type and an accent's
- *  city on one line. A language with no flag shows its name instead. */
-function VoiceRowsExample() {
-  const rows = [
-    { id: "dylan", name: "Dylan", cover: voiceCover("dylan", 5), sound: "Young and natural", flag: FLAGS.zh, words: "Male · Beijing" },
-    { id: "serena", name: "Serena", cover: voiceCover("serena", 4), sound: "Warm and gentle", flag: FLAGS.zh, words: "Female" },
-    { id: "sohee", name: "Sohee", cover: voiceCover("sohee", 8), sound: "Warm and expressive", flag: undefined, words: "Korean · Female" },
+/** Grouped cards, using Tangi Voice as an example. The play button demonstrates its states without audio. */
+function GroupedCardsExample() {
+  const [playing, setPlaying] = useState<string>();
+  const voices = [
+    { id: "amelia", name: "Amelia", sound: "Soft and easy", lang: "en", type: "female", country: "GB", place: "Southern England", cover: 9 },
+    { id: "harriet", name: "Harriet", sound: "Low and steady", lang: "en", type: "female", country: "GB", place: "Southern England", cover: 10 },
+    { id: "niamh", name: "Niamh", sound: "Light and friendly", lang: "en", type: "female", country: "GB", place: "Derry", cover: 11 },
+    { id: "ryan", name: "Ryan", sound: "Dynamic, with real rhythm", lang: "en", type: "male", country: "US", place: "", cover: 0 },
+  ];
+  const groups = [
+    { title: "English · Female", list: voices.filter((v) => v.lang === "en" && v.type === "female") },
+    { title: "English · Male", list: voices.filter((v) => v.lang === "en" && v.type === "male") },
   ];
   return (
-    <Example title="Voice rows" use="A list of voices: under the name, how it sounds, then the language's flag, the voice type and an accent's city.">
-      <div className="grid gap-3 md:grid-cols-2">
-        {rows.map((r) => (
-          <div key={r.id} className="bg-app-box flex min-h-16 items-center gap-3 rounded-3xl p-3">
-            <Avatar src={r.cover} kind="cover" size={40} />
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-base font-semibold">{r.name}</div>
-              <div className="text-ink-dull flex min-w-0 items-center gap-1.5 text-sm">
-                <span className="shrink-0">{r.sound} ·</span>
-                <FlagLine flag={r.flag}>{r.words}</FlagLine>
-              </div>
+    <Example title="Grouped cards" use="Items under headings, with a picture and supporting details. Click a picture to preview play and stop; there is no sound.">
+      <div className="flex flex-col gap-6">
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h4 className="text-ink-dull mb-2 px-1 text-sm font-semibold">{group.title}</h4>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.list.map((voice) => (
+                <div key={voice.id} className="bg-app-box flex min-h-16 items-center gap-3 rounded-3xl py-2.5 pr-3 pl-3">
+                  <AvatarPlay src={voiceCover(voice.id, voice.cover)} kind="cover" size={40} label={voice.name} playing={playing === voice.id} onClick={() => setPlaying((current) => current === voice.id ? undefined : voice.id)} />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-base font-semibold">{voice.name}</div>
+                    <div className="text-ink-dull truncate text-sm">{voice.sound}</div>
+                    <div className="text-ink-faint flex min-w-0 items-center gap-1.5 text-sm">
+                      <Flag code={voice.country} width={18} corner={(4 * 48) / 18} outline="pale" />
+                      <span className="truncate">{voice.type === "female" ? "Female" : "Male"}{voice.place ? ` · ${voice.place}` : ""}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         ))}
@@ -642,8 +715,8 @@ function VoiceRowsExample() {
   );
 }
 
-/** Project lines from Tangi Voice (One menu): drag by the handle on the left, everything else in ⋯. */
-function ScriptLinesExample() {
+/** Rows with per-item actions, using a script as an example. */
+function RowsWithActionsExample() {
   const voices = [
     { value: "ryan", label: "Ryan", avatar: voiceCover("ryan", 0) },
     { value: "aiden", label: "Aiden", avatar: voiceCover("aiden", 1) },
@@ -656,9 +729,9 @@ function ScriptLinesExample() {
   const move = (i: number, by: number) => setLines((l) => { const n = [...l]; [n[i], n[i + by]] = [n[i + by], n[i]]; return n; });
   return (
     <Example
-      title="Script lines"
-      note="A project's lines, one tight row each. The handle shows on hover; everything else is in ⋯."
-      use="Lines someone writes, orders and plays, like a project's script."
+      title="Rows with actions"
+      note="The handle shows on hover; other actions are in ⋯."
+      use="Items someone writes, orders and plays, like lines in a script."
     >
       <ScriptLines>
         {lines.map((l, i) => (
@@ -683,8 +756,6 @@ function ScriptLinesExample() {
   );
 }
 
-const PEAR = new URL("../../../assets/avatars/pear.svg", import.meta.url).href;
-
 function Confirms() {
   const [asking, setAsking] = useState<"voice" | "history" | "fresh" | null>(null);
   const [models, setModels] = useState(false);
@@ -701,7 +772,7 @@ function Confirms() {
         <Button onClick={() => setAsking("history")}>Clear all of history</Button>
         <Button onClick={() => setAsking("fresh")}>Delete all my data</Button>
       </div>
-      <ConfirmDialog open={asking === "voice"} title="Delete Pear?" art={<img src={PEAR} alt="" width={72} height={72} />} onConfirm={() => {}} onClose={close}>
+      <ConfirmDialog open={asking === "voice"} title="Delete Blu?" art={<img src={friend("blu")} alt="" width={72} height={72} />} onConfirm={() => {}} onClose={close}>
         <span>This voice and its recording will be deleted.</span>
         <span>Clips you already made stay in History.</span>
       </ConfirmDialog>
@@ -742,9 +813,7 @@ export function Tooltips() {
   ];
   return (
     <Page title="Tooltips">
-      <Example
-        use="Icon-only buttons, shortcuts and cut-off text."
-      >
+      <Example title="Icon buttons and cut-off text" use="Icon-only buttons, shortcuts and cut-off text.">
         <div className="flex gap-1">
           {tools.map(([label, combo, icon]) => (
             <Tooltip key={label} label={label} combo={combo}>

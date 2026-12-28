@@ -1,0 +1,11 @@
+{
+  "id": "project-line-quality-menu",
+  "app": "dada",
+  "name": "Project line quality menu",
+  "what": "Choose the project default or a quality and model for an individual line.",
+  "source": "src/app/screens/LineModelMenu.tsx:15",
+  "whenToUse": "A line or selected lines can follow the project or pick their own quality and model.",
+  "similar": "QualityMenu",
+  "notes": "The package QualityMenu has no leading inherited choice and cannot be embedded directly in an existing MenuSub. This trial composes package MenuSub and MenuRow with the same project quality options. Please review an inherited-default slot and nested use, including icon alignment and third-level placement.",
+  "proposed": "2026-12-13"
+}

@@ -15,6 +15,7 @@ import {
 import { cx, Button, type IconLike } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
 import { pushEscape } from "./escape.js";
+import { TangiLeaf } from "./mascot/TangiLeaf.js";
 
 /** A palette hue from tokens.json, e.g. "green", "blue", "purple". */
 export type Tone = "red" | "orange" | "amber" | "green" | "teal" | "blue" | "purple" | "pink" | "cocoa" | "stone";
@@ -29,6 +30,8 @@ export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HT
  * A choice inside a dialog or panel (replaces a bare checkbox there): a soft card you click anywhere on, with a tick box
  * in the accent colour, a title and an optional quieter line. Checked, it takes the selected tint.
  * Put numbers like sizes in `hint`, not the title, so the title never wraps.
+ * `children` sit inside the card under the hint, lined up with it (e.g. the voices a choice includes, each removable);
+ * clicking them doesn't toggle the choice.
  */
 export function OptionCheck({
   checked,
@@ -36,6 +39,7 @@ export function OptionCheck({
   title,
   hint,
   className,
+  children,
   ...rest
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "title" | "role"> & {
   checked: boolean;
@@ -43,22 +47,47 @@ export function OptionCheck({
   title: ReactNode;
   hint?: ReactNode;
 }) {
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={checked}
-      className={cx("tg-option-check", className)}
-      onClick={() => onChange(!checked)}
-      {...rest}
-    >
+  const inside = (
+    <>
       <span className="tg-option-check__box" aria-hidden="true">
         {checked && <Check size={12} weight="bold" />}
       </span>
       <span className="tg-option-check__text">
         <span className="tg-option-check__title">{title}</span>
         {hint && <span className="tg-option-check__hint">{hint}</span>}
+        {children != null && (
+          <span className="tg-option-check__more" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            {children}
+          </span>
+        )}
       </span>
+    </>
+  );
+  // A button can't hold the buttons inside `children`, so with them the card is a focusable element instead.
+  if (children != null) {
+    const { type: _type, disabled, ...divRest } = rest;
+    return (
+      <div
+        role="checkbox"
+        aria-checked={checked}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : 0}
+        className={cx("tg-option-check", className)}
+        onClick={() => !disabled && onChange(!checked)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget || (e.key !== " " && e.key !== "Enter")) return;
+          e.preventDefault();
+          if (!disabled) onChange(!checked);
+        }}
+        {...(divRest as HTMLAttributes<HTMLDivElement>)}
+      >
+        {inside}
+      </div>
+    );
+  }
+  return (
+    <button type="button" role="checkbox" aria-checked={checked} className={cx("tg-option-check", className)} onClick={() => onChange(!checked)} {...rest}>
+      {inside}
     </button>
   );
 }
@@ -246,10 +275,7 @@ export function LeafProgress({ value, max = 1, label, status, className }: { val
       <div className="tg-leaf-progress__bar">
         <Progress value={value} max={max} label={label} text={null} size="lg" />
         <span aria-hidden className="tg-leaf-progress__tip" style={{ left: `${pct}%` }}>
-          <svg viewBox="0 0 20 14" width={22} height={15.4} className="tg-leaf-progress__leaf">
-            <path d="M1 12 C3 4 10 0 19 2 C16 10 9 14 1 12 Z" fill="var(--tangi-leaf)" />
-            <path d="M2 11.5 C7 8 12 5 17 3" stroke="var(--tangi-leaf-dark)" strokeWidth="1.1" fill="none" strokeLinecap="round" />
-          </svg>
+          <TangiLeaf className="tg-leaf-progress__leaf" />
           {[
             { size: 10, x: 20, y: -27, delay: "0s" },
             { size: 8, x: 25, y: -15, delay: "1.35s" },
@@ -329,7 +355,8 @@ export function ListRow({ leading, children, meta, done, className, ...rest }: H
   );
 }
 
-/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title.
+ *  Every dialog closes with its ×, Escape and a click outside (decided Dec 16). */
 export function Dialog({
   open,
   onClose,

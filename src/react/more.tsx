@@ -1,5 +1,5 @@
 import { forwardRef, useLayoutEffect, useRef, type ReactNode, type TextareaHTMLAttributes } from "react";
-import { cx } from "./components.js";
+import { BusyRing, cx } from "./components.js";
 
 // ---------- Settings ----------
 
@@ -75,7 +75,7 @@ export const GrowTextarea = forwardRef<HTMLTextAreaElement, Omit<TextareaHTMLAtt
 
 // ---------- Loading ----------
 
-/** A small turning ring for "working on it" inside buttons and rows. Pair it with words ("Saving…"). */
+/** @deprecated Use BusyRing with nearby status words. Kept for compatibility; it fills and never spins. */
 export function Spinner({ size = 18, label, className }: { size?: number; label?: string; className?: string }) {
-  return <span role={label ? "status" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cx("tg-spinner", className)} style={{ width: size, height: size }} />;
+  return <span role={label ? "status" : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={className} style={{ display: "inline-flex" }}><BusyRing size={size} /></span>;
 }

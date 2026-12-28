@@ -17,6 +17,7 @@ import { cx, type IconLike } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
 import { fitMenuWidth } from "./anchor.js";
+import { MenuHeading, MenuRowContent, MenuRowSurface, MenuSurface } from "./menuPrimitives.js";
 
 const GAP = 4;
 const EDGE = 16;
@@ -123,10 +124,11 @@ function Floating({
       document.removeEventListener("scroll", scrolled, true);
     };
   }, []);
+  const Surface = role === "menu" ? MenuSurface : "div";
   return createPortal(
-    <div ref={box} data-tg-floating="" role={role} aria-label={label} className={className} style={{ ...style, ...pos }} onKeyDown={onKeyDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
+    <Surface ref={box} data-tg-floating="" role={role} aria-label={label} className={className} style={{ ...style, ...pos }} onKeyDown={onKeyDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
       {children}
-    </div>,
+    </Surface>,
     document.body,
   );
 }
@@ -374,7 +376,7 @@ export function MenuItem({
 }) {
   const { close } = useContext(MenuContext);
   return (
-    <button
+    <MenuRowSurface
       type="button"
       role="menuitem"
       tabIndex={-1}
@@ -387,17 +389,8 @@ export function MenuItem({
         onSelect?.();
       }}
     >
-      {I ? <I /> : <span className="tg-menu__gap" />}
-      {description ? (
-        <span className="tg-menu__label tg-menu__label--two">
-          {children}
-          <span className="tg-menu__description">{description}</span>
-        </span>
-      ) : (
-        <span className="tg-menu__label">{children}</span>
-      )}
-      {keys && <span className="tg-menu__keys">{keys}</span>}
-    </button>
+      <MenuRowContent kind="action" icon={I} description={description} keys={keys}>{children}</MenuRowContent>
+    </MenuRowSurface>
   );
 }
 
@@ -424,7 +417,7 @@ export function MenuSub({
   const hide = () => (clearTimeout(timer.current), (timer.current = setTimeout(() => setOpen(false), 160)));
   return (
     <>
-      <button
+      <MenuRowSurface
         ref={row}
         type="button"
         role="menuitem"
@@ -442,7 +435,7 @@ export function MenuSub({
         {I ? <I /> : <span className="tg-menu__gap" />}
         <span className="tg-menu__label">{label}</span>
         <CaretRight size={14} className="tg-menu__caret" />
-      </button>
+      </MenuRowSurface>
       {open && (
         <MenuContext.Provider value={parent}>
           <Floating
@@ -484,8 +477,4 @@ export function MenuSub({
 }
 
 export const MenuSeparator = () => <div role="separator" className="tg-menu__separator" />;
-export const MenuLabel = ({ children }: { children: ReactNode }) => (
-  <div role="presentation" className="tg-menu__heading">
-    {children}
-  </div>
-);
+export const MenuLabel = ({ children }: { children: ReactNode }) => <MenuHeading kind="label">{children}</MenuHeading>;

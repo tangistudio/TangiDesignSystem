@@ -3,7 +3,6 @@ import {
   Chip,
   FeelingPill,
   Keys,
-  LevelTag,
   MenuPanel,
   MenuRow,
   PausePill,
@@ -121,8 +120,8 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
         </div>
       </div>
       <p className="text-ink-dull text-xs">
-        They look the same. The difference is for whoever builds with them: Menu opens, closes and handles the arrow keys by itself; MenuPanel is only
-        the look, so every app has to add that itself and the two can drift apart. People using the app don't see a difference.
+        These examples look alike. Menu opens and closes from a trigger; MenuPanel is drawn in place and the app controls when it appears. Both support
+        keyboard navigation. MenuRow also has richer choices, such as a picture, selected mark or a separate button inside a row.
       </p>
     </div>
   ),
@@ -130,7 +129,6 @@ export const REVIEW_VISUALS: Record<string, ReactNode> = {
     <Labelled
       items={[
         ["Tag", <Chip tone="green">Done</Chip>, "22 px, 13 px text, 6 px corners."],
-        ["Log tag", <LevelTag level="error" />, "Now the same as a tag (was 18 px, 11 px bold)."],
         ["Personal use", <PersonalUse />, "An info icon; the words are in its tooltip."],
         [
           "Pills in text",

@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Plugin } from "vite";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -13,7 +13,13 @@ const appsCheck = (): Plugin => ({
   name: "tangi-apps-check",
   configureServer(server) {
     server.middlewares.use("/__apps-check", (_req, res) => {
-      execFile(process.execPath, [r("../scripts/apps-check.mjs"), "--stdout"], { maxBuffer: 64 * 1024 * 1024 }, (err, out) => {
+      // A dev-server overlay may inject a temporary preload into NODE_OPTIONS and later remove it.
+      // Keep live preloads, but don't pass a missing overlay preload to the independent scanner.
+      const env = { ...process.env };
+      if (env.NODE_OPTIONS) env.NODE_OPTIONS = env.NODE_OPTIONS.replace(/(^|\s)--import(?:=|\s+)(file:\/\/[^\s]*\/realms-vite-overlay-[^/\s]+\/preload\.mjs)(?=\s|$)/g, (match, space: string, url: string) => {
+        try { return existsSync(fileURLToPath(url)) ? match : space; } catch { return match; }
+      }).trim();
+      execFile(process.execPath, [r("../scripts/apps-check.mjs"), "--stdout"], { maxBuffer: 64 * 1024 * 1024, env }, (err, out) => {
         res.setHeader("Content-Type", "application/json");
         res.statusCode = err ? 500 : 200;
         res.end(err ? JSON.stringify({ error: String(err.message) }) : out);

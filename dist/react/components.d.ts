@@ -22,7 +22,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
      *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
     onStop?: () => void;
-    /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+    /** While `busy`, actual progress (0 to 1). Without it, the ring fills at an estimated pace. */
     progress?: number;
 };
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
@@ -38,16 +38,22 @@ export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTM
     /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
      *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
     onStop?: () => void;
-    /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+    /** While `busy`, actual progress (0 to 1). Without it, the ring fills at an estimated pace. */
     progress?: number;
 } & import("react").RefAttributes<HTMLButtonElement>>;
-/** The busy ring (decided Dec 5, from Tangi Voice's sentence card): a thin ring the size of the icon it stands in
- *  for, spinning, or filling up with `progress` (0 to 1). With `stop`, a small filled square shows inside it while its
- *  button is pointed at or focused, saying a click stops it. `Button busy` draws it; use it alone in your own button. */
-export declare function BusyRing({ size, progress, stop }: {
+/** A choice made in a dialog: up to four 20 px logos, its label and an arrow, or "Set up" before a choice. */
+export declare const ChoiceButton: import("react").ForwardRefExoticComponent<Omit<ButtonProps, "children" | "size" | "variant"> & {
+    label?: string;
+    logos?: ReactNode;
+} & import("react").RefAttributes<HTMLButtonElement>>;
+/** A filling ring, never a spinner. `progress` is actual progress (0 to 1); without it the ring moves at an estimated
+ *  pace and slows before completion. Its line stays the same CSS-pixel width at every size. With `stop`, a small square
+ *  shows inside it while its button is pointed at or focused. */
+export declare function BusyRing({ size, progress, stop, strokeWidth }: {
     size?: number;
     progress?: number;
     stop?: boolean;
+    strokeWidth?: number;
 }): import("react").JSX.Element;
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export declare function ButtonGroup({ className, ...rest }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;

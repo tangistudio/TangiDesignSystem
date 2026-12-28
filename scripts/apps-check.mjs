@@ -24,7 +24,13 @@ function checkApp(app) {
     if (!out?.trim().startsWith("{")) return { ...app, error: String(e.stderr || e.message).trim().split("\n")[0] };
   }
   const { installed, newest, synced, behind, files, findings } = JSON.parse(out);
-  return { ...app, installed, newest, synced, behind, files, findings };
+  // Record which landing-page folders existed during this scan. An older snapshot without this
+  // evidence must not report a newly added landing page as having no drift.
+  const scannedScopes = [
+    ...(app.name === "Tangi Voice" && existsSync(join(dir, "src/landing")) ? ["voice-landing"] : []),
+    ...(app.name === "Tangi Studio (site)" && existsSync(join(dir, "src/tweak")) ? ["tweak-landing"] : []),
+  ];
+  return { ...app, installed, newest, synced, behind, files, findings, scannedScopes };
 }
 
 const result = { checked: new Date().toISOString(), apps: apps.map(checkApp) };

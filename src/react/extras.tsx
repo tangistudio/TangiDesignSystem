@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type InputHTMLAttributes } from "react";
+import { useRef, useState, type CSSProperties, type InputHTMLAttributes } from "react";
 import { Button, cx } from "./components.js";
 import { Check, Copy } from "./icons.js";
 import { toast } from "./toast.js";
@@ -7,6 +7,7 @@ import { toast } from "./toast.js";
  *  pass `onCopied` to say it your own way (e.g. through your app's notify). */
 export function CopyField({ value, label, onCopied, className }: { value: string; label?: string; onCopied?: () => void; className?: string }) {
   const [done, setDone] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value);
@@ -14,7 +15,8 @@ export function CopyField({ value, label, onCopied, className }: { value: string
       return;
     }
     setDone(true);
-    setTimeout(() => setDone(false), 1500);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setDone(false), 1500);
     if (onCopied) onCopied();
     else toast("Text copied", { kind: "success" });
   };

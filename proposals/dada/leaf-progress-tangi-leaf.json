@@ -1,0 +1,11 @@
+{
+  "id": "leaf-progress-tangi-leaf",
+  "app": "dada",
+  "name": "LeafProgress with Tangi's own leaf",
+  "what": "LeafProgress's leaf becomes Tangi's own leaf (same shape, colour and veins), taken from TANGI_SVG's leaf group instead of its own simpler drawing.",
+  "source": "src/app/onboarding/TrainingProgress.tsx:96",
+  "similar": "LeafProgress",
+  "notes": "Sepideh, Dec 9: 'taking the leaf of Tangi and put it here'. Tangi Voice's finish animations already use it (TrainingProgress Leaf: viewBox '32 -0.4 22.4 14', the <g class=\"leaf\"> from TANGI_SVG); it points up-right about 23 degrees, not 35. Colours are the same tokens already (#a5d07d, #719450). Maybe export a TangiLeaf piece.",
+  "proposed": "2026-12-10",
+  "decision": "Accepted (Dec 13): LeafProgress uses Tangi's own leaf from TANGI_SVG; TangiLeaf is exported for the finish animation."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sticky-setup-bar",
+  "app": "tangitweak",
+  "name": "Sticky setup bar",
+  "what": "A compact two-line bottom heads-up bar pinned over scrolling content for required setup steps.",
+  "source": "src/ui/popup/Popup.tsx:266",
+  "whenToUse": "Show an actionable setup or permission step in a compact popup or panel without pushing the user's list out of view.",
+  "whenNotToUse": "Temporary feedback (use Toast) or optional onboarding tips (use Walkthrough).",
+  "similar": "Toast",
+  "notes": "Uses monochrome orange-ink hierarchy on orange-faint (title in orange-ink at 14 px text-md, description in 80% orange-ink at 13 px text-xs), Warning icon in accent, primary sm Button, app-line-soft top edge, and shadow-bar elevation. Flagged for Design System review to decide whether tinted banners should share a muted hue-ink token/rule across colour families. Captured at 2x in light and dark.",
+  "proposed": "2026-12-21"
+}

@@ -1,12 +1,14 @@
-import { useState } from "react";
-import { BrowserIcon, Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Icon, Mic01Icon, Mic02Icon, type IconData } from "@tangi/design/icons";
-import { Button, Chip, Dot, Table, type Column } from "@tangi/design/react";
+import { Fragment, useState } from "react";
+import { ArrowDown01Icon, BrowserIcon, Calendar03Icon, Download04Icon, Flag02Icon, Home01Icon, Icon, Mic01Icon, Mic02Icon, type IconData } from "@tangi/design/icons";
+import { Button, Chip, Dot } from "@tangi/design/react";
 import checked from "../apps-check.json";
 import { shown } from "../hidden";
-
-type Finding = { rule: string; file: string; line: number; detail: string };
-type AppResult = { name: string; path: string; icon: string; missing?: boolean; notChecked?: boolean; check?: boolean; error?: string; installed?: string | null; newest?: string | null; synced?: string | null; behind?: boolean; files?: number; findings?: Finding[] };
-type Results = { checked: string; apps: AppResult[] };
+import { appsForShowcase, type AppResult, type Finding, type Results } from "../apps-results";
+import { appsWithReviews } from "../review-apps";
+import { ReviewSection, WAITING, reviewsForApp } from "./review";
+import voiceIcon from "../../../assets/app-icons/tangi-voice-finder.png";
+import tweakIcon from "../../../assets/app-icons/tangi-tweak-extension.png";
+import studioIcon from "../../../assets/illustrations/tangi-studio/icon/tangi-studio-peeled.png";
 
 /** check's rules in plain words: a short name, then what it means. Same order as bin/check.mjs. */
 const RULES: Record<string, [string, string]> = {
@@ -35,14 +37,25 @@ const byRule = (findings: Finding[]) => {
 
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-/** Apps with drift, for the header tab. */
-const visible = (r: Results): Results => ({ ...r, apps: r.apps.filter((a) => shown(a.name)) });
-const snapshot = visible(checked as Results);
-export const DRIFTING = (snapshot as Results).apps.filter((a) => a.findings?.length).length;
+/** Starting snapshot shared with the header, so its count follows Check again. */
+export const INITIAL_APP_RESULTS = appsForShowcase(checked as Results, shown);
 
-export function Apps() {
-  const [results, setResults] = useState(snapshot as Results);
-  const [open, setOpen] = useState<string | undefined>(() => results.apps.find((a) => a.findings?.length)?.name);
+function AppName({ app }: { app: AppResult }) {
+  const art = app.name.startsWith("Tangi Voice") ? voiceIcon
+    : app.name.startsWith("Tangi Tweak") ? tweakIcon
+    : app.name.startsWith("Tangi Studio") ? studioIcon : undefined;
+  return <span className="flex min-w-0 items-center gap-2.5">
+    <span className="inline-flex size-6 shrink-0 items-center justify-center" aria-hidden="true">
+      {art ? <img src={art} width={24} height={24} alt="" className="size-6 object-contain" /> : <Icon icon={ICONS[app.icon] ?? Home01Icon} size={18} />}
+    </span>
+    <span>{app.name}</span>
+  </span>;
+}
+
+export function Apps({ results, onResultsChange }: { results: Results; onResultsChange: (results: Results) => void }) {
+  const apps = appsWithReviews(results.apps, WAITING);
+  const [selected, setSelected] = useState(() => apps.find((app) => reviewsForApp(app.name).length)?.name ?? apps[0]?.name);
+  const [open, setOpen] = useState<string>();
   const [checking, setChecking] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -52,111 +65,86 @@ export function Apps() {
     try {
       const res = await fetch("/__apps-check");
       if (!res.ok) throw new Error();
-      setResults(visible(await res.json()));
+      onResultsChange(appsForShowcase(await res.json() as Results, shown));
     } catch {
       setFailed(true);
     }
     setChecking(false);
   };
 
-  const columns: Column<AppResult>[] = [
-    {
-      key: "name",
-      label: "App",
-      render: (a) => (
-        <span className="flex items-center gap-2.5">
-          {ICONS[a.icon] && <Icon icon={ICONS[a.icon]} size={18} />}
-          {a.name}
-        </span>
-      ),
-    },
-    {
-      key: "version",
-      label: "Design system",
-      width: 200,
-      render: (a) =>
-        a.notChecked ? (
-          <span className="text-ink-faint">Not checked yet</span>
-        ) : a.missing ? (
-          <span className="text-ink-faint">Not on this computer</span>
-        ) : a.error ? (
-          <span className="text-ink-faint">Couldn't check</span>
-        ) : !a.installed ? (
-          <Chip tone="amber">Not connected</Chip>
-        ) : a.behind ? (
-          <span className="flex items-center gap-2">
-            v{a.installed} <Chip tone="amber">Needs update</Chip>
-          </span>
-        ) : (
-          `v${a.installed}`
-        ),
-    },
-    {
-      key: "drift",
-      label: "Drift",
-      width: 160,
-      render: (a) =>
-        !a.findings ? null : a.findings.length ? (
-          <span className="flex items-center gap-2">
-            <Dot tone="amber" />
-            {a.findings.length} {a.findings.length === 1 ? "place" : "places"}
-          </span>
-        ) : (
-          <span className="flex items-center gap-2">
-            <Dot tone="green" />
-            None
-          </span>
-        ),
-    },
-  ];
-
-  const app = results.apps.find((a) => a.name === open);
 
   return (
     <div className="mx-auto max-w-5xl px-6 pt-10 pb-20">
-      <h1 className="tg-page-title">Apps</h1>
-      <p className="tg-page-subtitle mt-2">Where each app has drifted from the design system.</p>
-      <div className="text-ink-dull mt-6 flex items-center gap-3 text-sm">
-        <span>Checked {when(results.checked)}</span>
-        {import.meta.env.DEV && (
-          <Button size="sm" variant="secondary" onClick={checkAgain} disabled={checking}>
-            {checking ? "Checking…" : "Check again"}
-          </Button>
-        )}
-        {failed && <span className="text-red-ink">Couldn't check. Try again.</span>}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="tg-page-title">Apps</h1>
+        <div className="text-ink-dull flex flex-wrap items-center gap-3 text-sm">
+          <span>Checked {when(results.checked)}</span>
+          {import.meta.env.DEV && (
+            <Button size="sm" variant="secondary" onClick={checkAgain} disabled={checking}>
+              {checking ? "Checking…" : "Check again"}
+            </Button>
+          )}
+          {failed && <span className="text-red-ink">Couldn't check. Try again.</span>}
+        </div>
       </div>
 
-      <Table className="mt-4" label="Apps and their drift" columns={columns} rows={results.apps} rowKey={(a) => a.name} selected={open ?? ""} onRowClick={(a) => setOpen(a.name)} />
-
-      {app && <AppDrift app={app} />}
+      <div className="tg-table-wrap mt-6">
+        <table className="tg-table ds-apps-table" aria-label="Apps and their drift">
+          <thead><tr><th>App</th><th style={{ width: 180 }}>Design system</th><th style={{ width: 145, textAlign: "right" }}>Drift</th><th style={{ width: 120, textAlign: "right" }}>Review</th></tr></thead>
+          <tbody>
+            {apps.map((app, index) => {
+              const hasDrift = !!app.findings?.length;
+              const expanded = hasDrift && open === app.name;
+              const isSelected = selected === app.name;
+              const reviewCount = reviewsForApp(app.name).length;
+              const id = `app-findings-${index}`;
+              const select = () => { setSelected(app.name); setOpen(undefined); };
+              const toggleDrift = () => { setSelected(app.name); setOpen((current) => current === app.name ? undefined : app.name); };
+              return <Fragment key={app.name}>
+                <tr data-clickable="" data-expanded={expanded || undefined} aria-selected={isSelected} onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) select(); }}>
+                  <td><button type="button" className="ds-apps-row-button" aria-current={isSelected ? "true" : undefined} aria-controls="app-review" aria-label={`Show review for ${app.name}`} onClick={select}><AppName app={app} /></button></td>
+                  <td><AppVersion app={app} /></td>
+                  <td style={{ textAlign: "right" }}><DriftStatus app={app} expanded={expanded} controls={id} onToggle={hasDrift ? toggleDrift : undefined} /></td>
+                  <td style={{ textAlign: "right" }}>{reviewCount ? <Chip variant="accent">{reviewCount} new</Chip> : <span className="text-ink-faint">—</span>}</td>
+                </tr>
+                {expanded && <tr><td colSpan={4} className="ds-apps-detail-cell"><div id={id} className="ds-apps-findings"><AppDrift app={app} /></div></td></tr>}
+              </Fragment>;
+            })}
+          </tbody>
+        </table>
+      </div>
+      {selected && <ReviewSection app={selected} />}
     </div>
   );
 }
 
-function AppDrift({ app }: { app: AppResult }) {
-  if (app.notChecked) return <Detail app={app}>This app hasn't been checked for drift yet.</Detail>;
-  if (app.missing) return <Detail app={app}>This app's folder isn't on this computer.</Detail>;
-  if (app.error) return <Detail app={app}>{app.error}</Detail>;
-  if (!app.findings?.length) return <Detail app={app}>No drift. Everything comes from the design system.</Detail>;
-  return (
-    <Detail app={app}>
-      <div className="space-y-8">
-        {byRule(app.findings).map(([rule, list]) => (
-          <RuleGroup key={rule} rule={rule} list={list} />
-        ))}
-      </div>
-    </Detail>
-  );
+function AppVersion({ app }: { app: AppResult }) {
+  if (app.notConfigured) return <span className="text-ink-faint" title={app.name.endsWith("(landing page)") ? "No separate landing-page source is configured." : "No app scan is configured."}>Not configured</span>;
+  if (app.notChecked) return <span className="text-ink-faint">Not checked yet</span>;
+  if (app.missing) return <span className="text-ink-faint">Not on this computer</span>;
+  if (app.error) return <span className="text-ink-faint">Couldn't check</span>;
+  if (!app.installed) return <Chip tone="amber">Not connected</Chip>;
+  if (app.behind) return <span className="flex items-center gap-2">v{app.installed} <Chip tone="amber">Needs update</Chip></span>;
+  return <>v{app.installed}</>;
 }
 
-function Detail({ app, children }: { app: AppResult; children: React.ReactNode }) {
-  return (
-    <section className="mt-10">
-      <h2 className="tg-section-title">{app.name}</h2>
-      <code className="text-ink-faint mt-1 block text-xs">{app.path}</code>
-      <div className="text-ink-dull mt-5 text-sm">{children}</div>
-    </section>
-  );
+function DriftStatus({ app, expanded, controls, onToggle }: { app: AppResult; expanded: boolean; controls: string; onToggle?: () => void }) {
+  if (!app.findings) return null;
+  if (!app.findings.length) return <span className="inline-flex items-center gap-2"><Dot tone="green" />None</span>;
+  return <button type="button" className="ds-apps-row-button" aria-label={`${expanded ? "Hide" : "Show"} drift for ${app.name}`} aria-expanded={expanded} aria-controls={expanded ? controls : undefined} onClick={(event) => { event.stopPropagation(); onToggle?.(); }}>
+    <Dot tone="amber" />{app.findings.length} {app.findings.length === 1 ? "place" : "places"}
+    <Icon icon={ArrowDown01Icon} size={16} className="ds-apps-chevron" />
+  </button>;
+}
+
+function AppDrift({ app }: { app: AppResult }) {
+  if (!app.findings?.length) return null;
+  return <section aria-label={`Drift in ${app.name}`} className="text-ink-dull text-sm">
+    {app.scopeNote && <p className="mb-3">{app.scopeNote}</p>}
+    <div className="space-y-3">
+      {byRule(app.findings).map(([rule, list]) => <RuleGroup key={rule} rule={rule} list={list} />)}
+    </div>
+  </section>;
 }
 
 const SHOWN = 8;
@@ -166,7 +154,7 @@ function RuleGroup({ rule, list }: { rule: string; list: Finding[] }) {
   const [name, what] = RULES[rule] ?? [rule, ""];
   const shown = all ? list : list.slice(0, SHOWN);
   return (
-    <div>
+    <div className="bg-app-box rounded-card p-5">
       <h3 className="text-ink flex items-center gap-2 text-base font-semibold">
         {name} <Chip>{list.length}</Chip>
       </h3>

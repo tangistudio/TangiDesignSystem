@@ -1,9 +1,10 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { createPortal } from "react-dom";
 import { forwardRef, useEffect, useId, useRef, useState, } from "react";
 import { cx, Button } from "./components.js";
 import { Check, MagnifyingGlass, X } from "./icons.js";
 import { pushEscape } from "./escape.js";
+import { TangiLeaf } from "./mascot/TangiLeaf.js";
 const toneVars = (tone) => tone ? { "--tg-hue": `var(--tangi-${tone}-500)`, "--tg-hue-dark": `var(--tangi-${tone}-300)` } : undefined;
 export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, type: "checkbox", className: cx("tg-checkbox", className), ...rest });
@@ -12,9 +13,23 @@ export const Checkbox = forwardRef(function Checkbox({ className, ...rest }, ref
  * A choice inside a dialog or panel (replaces a bare checkbox there): a soft card you click anywhere on, with a tick box
  * in the accent colour, a title and an optional quieter line. Checked, it takes the selected tint.
  * Put numbers like sizes in `hint`, not the title, so the title never wraps.
+ * `children` sit inside the card under the hint, lined up with it (e.g. the voices a choice includes, each removable);
+ * clicking them doesn't toggle the choice.
  */
-export function OptionCheck({ checked, onChange, title, hint, className, ...rest }) {
-    return (_jsxs("button", { type: "button", role: "checkbox", "aria-checked": checked, className: cx("tg-option-check", className), onClick: () => onChange(!checked), ...rest, children: [_jsx("span", { className: "tg-option-check__box", "aria-hidden": "true", children: checked && _jsx(Check, { size: 12, weight: "bold" }) }), _jsxs("span", { className: "tg-option-check__text", children: [_jsx("span", { className: "tg-option-check__title", children: title }), hint && _jsx("span", { className: "tg-option-check__hint", children: hint })] })] }));
+export function OptionCheck({ checked, onChange, title, hint, className, children, ...rest }) {
+    const inside = (_jsxs(_Fragment, { children: [_jsx("span", { className: "tg-option-check__box", "aria-hidden": "true", children: checked && _jsx(Check, { size: 12, weight: "bold" }) }), _jsxs("span", { className: "tg-option-check__text", children: [_jsx("span", { className: "tg-option-check__title", children: title }), hint && _jsx("span", { className: "tg-option-check__hint", children: hint }), children != null && (_jsx("span", { className: "tg-option-check__more", onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), children: children }))] })] }));
+    // A button can't hold the buttons inside `children`, so with them the card is a focusable element instead.
+    if (children != null) {
+        const { type: _type, disabled, ...divRest } = rest;
+        return (_jsx("div", { role: "checkbox", "aria-checked": checked, "aria-disabled": disabled || undefined, tabIndex: disabled ? -1 : 0, className: cx("tg-option-check", className), onClick: () => !disabled && onChange(!checked), onKeyDown: (e) => {
+                if (e.target !== e.currentTarget || (e.key !== " " && e.key !== "Enter"))
+                    return;
+                e.preventDefault();
+                if (!disabled)
+                    onChange(!checked);
+            }, ...divRest, children: inside }));
+    }
+    return (_jsx("button", { type: "button", role: "checkbox", "aria-checked": checked, className: cx("tg-option-check", className), onClick: () => onChange(!checked), ...rest, children: inside }));
 }
 export const Switch = forwardRef(function Switch({ className, ...rest }, ref) {
     return _jsx("input", { ref: ref, type: "checkbox", role: "switch", className: cx("tg-switch", className), ...rest });
@@ -110,7 +125,7 @@ export function Progress({ value, max = 1, tone, label, text, status, size, glid
  *  Dec 5, from Tangi Voice). Still with reduced motion. */
 export function LeafProgress({ value, max = 1, label, status, className }) {
     const pct = Math.max(0, Math.min(100, (value / max) * 100));
-    return (_jsxs("div", { role: "group", "aria-label": label, className: cx("tg-leaf-progress", className), children: [_jsxs("div", { className: "tg-leaf-progress__bar", children: [_jsx(Progress, { value: value, max: max, label: label, text: null, size: "lg" }), _jsxs("span", { "aria-hidden": true, className: "tg-leaf-progress__tip", style: { left: `${pct}%` }, children: [_jsxs("svg", { viewBox: "0 0 20 14", width: 22, height: 15.4, className: "tg-leaf-progress__leaf", children: [_jsx("path", { d: "M1 12 C3 4 10 0 19 2 C16 10 9 14 1 12 Z", fill: "var(--tangi-leaf)" }), _jsx("path", { d: "M2 11.5 C7 8 12 5 17 3", stroke: "var(--tangi-leaf-dark)", strokeWidth: "1.1", fill: "none", strokeLinecap: "round" })] }), [
+    return (_jsxs("div", { role: "group", "aria-label": label, className: cx("tg-leaf-progress", className), children: [_jsxs("div", { className: "tg-leaf-progress__bar", children: [_jsx(Progress, { value: value, max: max, label: label, text: null, size: "lg" }), _jsxs("span", { "aria-hidden": true, className: "tg-leaf-progress__tip", style: { left: `${pct}%` }, children: [_jsx(TangiLeaf, { className: "tg-leaf-progress__leaf" }), [
                                 { size: 10, x: 20, y: -27, delay: "0s" },
                                 { size: 8, x: 25, y: -15, delay: "1.35s" },
                             ].map((st, i) => (_jsx("svg", { viewBox: "0 0 10 10", width: st.size, height: st.size, className: "tg-leaf-progress__star", style: { left: st.x, top: st.y, animationDelay: st.delay }, children: _jsx("path", { d: "M5 0 C5.6 3.6 6.4 4.4 10 5 C6.4 5.6 5.6 6.4 5 10 C4.4 6.4 3.6 5.6 0 5 C3.6 4.4 4.4 3.6 5 0 Z", fill: "currentColor" }) }, i)))] })] }), _jsxs("div", { className: "tg-leaf-progress__row", children: [_jsx("span", { children: status }), _jsxs("span", { className: "tg-leaf-progress__pct", children: [Math.round(pct), "%"] })] })] }));
@@ -130,7 +145,8 @@ export function List({ className, ...rest }) {
 export function ListRow({ leading, children, meta, done, className, ...rest }) {
     return (_jsxs("div", { role: "listitem", className: cx("tg-row", className), "data-done": done || undefined, ...rest, children: [leading, _jsx("span", { className: "tg-row__label", children: children }), meta && _jsx("span", { className: "tg-row__meta", children: meta })] }));
 }
-/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title.
+ *  Every dialog closes with its ×, Escape and a click outside (decided Dec 16). */
 export function Dialog({ open, onClose, eyebrow, title, children, footer, width = 520, }) {
     const panel = useRef(null);
     const titleId = useId();

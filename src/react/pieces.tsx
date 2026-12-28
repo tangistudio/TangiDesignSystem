@@ -18,12 +18,13 @@ import {
 import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button, type IconLike } from "./components.js";
-import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretDown, CaretRight, Check, Info, Trash, icon } from "./icons.js";
+import { OptionCheck, SearchField } from "./controls.js";
+import { CaretDown, Check, Info, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger, type PickerVariant } from "./picker.js";
 import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
+import { MenuHeading, MenuRowContent, MenuRowSurface, MenuSurface } from "./menuPrimitives.js";
 import { useSlide } from "./slide.js";
 
 const Hourglass = icon(HourglassIcon, "Hourglass");
@@ -558,7 +559,7 @@ export function FeelingPill({ emoji, word, id, emojiOnly, open, still, className
 
 /** The small title on top of a menu ("Add a feeling", "Your voices"). */
 export function MenuTitle({ children }: { children: ReactNode }) {
-  return <div className="tg-menu__title">{children}</div>;
+  return <MenuHeading kind="title">{children}</MenuHeading>;
 }
 
 /** A menu drawn in place (a popover card with menu rows), with an optional title. Up, Down, Home and End move between
@@ -568,7 +569,7 @@ export const MenuPanel = forwardRef<HTMLDivElement, Omit<HTMLAttributes<HTMLDivE
   ref,
 ) {
   return (
-    <div
+    <MenuSurface
       ref={ref}
       role={role}
       aria-label={typeof title === "string" ? title : undefined}
@@ -579,7 +580,7 @@ export const MenuPanel = forwardRef<HTMLDivElement, Omit<HTMLAttributes<HTMLDivE
     >
       {title && <MenuTitle>{title}</MenuTitle>}
       {children}
-    </div>
+    </MenuSurface>
   );
 });
 
@@ -612,60 +613,32 @@ export const MenuRow = forwardRef<
     "data-active": active || undefined,
     className: cx("tg-menu__item", lines && "tg-menu__item--lines", className),
   };
-  const inside = (
-    <>
-      {media != null && (
-        <span aria-hidden className={cx("tg-menu__media", avatar && "tg-menu__media--avatar")}>
-          {media}
-        </span>
-      )}
-      {lines ? (
-        <span className="tg-menu__lines">
-          <span className="tg-menu__name">{children}</span>
-          {meta != null && <span className="tg-menu__meta">{meta}</span>}
-          {about != null && <span className="tg-menu__about">{about}</span>}
-        </span>
-      ) : (
-        <span className="tg-menu__label">{children}</span>
-      )}
-      {(end || action != null || selected || caret) && (
-        <span className="tg-menu__end">
-          {end}
-          {action != null && (
-            <span className="tg-menu__action" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation()}>
-              {action}
-            </span>
-          )}
-          {selected && <Picked />}
-          {caret && <CaretRight />}
-        </span>
-      )}
-    </>
-  );
+  const inside = <MenuRowContent kind="choice" media={media} avatar={avatar} meta={meta} about={about} end={end} action={action} selected={selected} caret={caret}>{children}</MenuRowContent>;
   if (action != null) {
     const { type: _type, ...divRest } = rest;
     return (
-      <div
-        ref={ref as unknown as Ref<HTMLDivElement>}
+      <MenuRowSurface
+        asDiv
+        ref={ref}
         tabIndex={disabled ? -1 : 0}
         {...shared}
-        {...(divRest as HTMLAttributes<HTMLDivElement>)}
-        onClick={disabled ? undefined : (onClick as unknown as HTMLAttributes<HTMLDivElement>["onClick"])}
+        {...divRest}
+        onClick={disabled ? undefined : onClick}
         onKeyDown={(e) => {
-          onKeyDown?.(e as unknown as ReactKeyboardEvent<HTMLButtonElement>);
+          onKeyDown?.(e);
           if (e.defaultPrevented || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
           e.preventDefault();
           e.currentTarget.click();
         }}
       >
         {inside}
-      </div>
+      </MenuRowSurface>
     );
   }
   return (
-    <button ref={ref} type="button" {...shared} onClick={disabled ? undefined : onClick} onKeyDown={onKeyDown} {...rest}>
+    <MenuRowSurface ref={ref} type="button" {...shared} onClick={disabled ? undefined : onClick} onKeyDown={onKeyDown} {...rest}>
       {inside}
-    </button>
+    </MenuRowSurface>
   );
 });
 
@@ -792,7 +765,9 @@ export type QualityOption = {
   /** The title on top of this row's second level ("Models that support feelings"). */
   modelsTitle?: ReactNode;
 };
-export type ModelOption = { id: string; name: string; by?: string; size?: string; about?: ReactNode; personal?: boolean; disabled?: boolean };
+/** `action`: a button of the row's own before the tick (e.g. Download for a model not on this computer yet); clicking it
+ *  doesn't pick the model. */
+export type ModelOption = { id: string; name: string; by?: string; size?: string; about?: ReactNode; personal?: boolean; disabled?: boolean; action?: ReactNode };
 /** A titled part of a second level ("Recommended", "Other models"); a `disabled` group's rows are greyed and can't be
  *  picked. `foldable` starts it folded behind its title with a count, like the Picker's AI voices, unless it holds the
  *  pick (decided Dec 5: Other models folds). Keep its state yourself with `open` + `onOpenChange`. */
@@ -927,6 +902,7 @@ function QualityRow({
                   meta={[m.by, m.size].filter(Boolean).join(" · ") || undefined}
                   about={m.about}
                   end={m.personal && <PersonalUse />}
+                  action={m.action}
                   onClick={() => onPickModel?.(m.id, o.id)}
                 >
                   {m.name}

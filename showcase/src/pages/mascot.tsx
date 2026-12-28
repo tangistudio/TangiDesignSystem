@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { AvatarPlay, FRIENDS, voiceCover, Tangi, TangiHop, VoiceBars, type VoiceLink } from "@tangi/design/react";
-import { Icon, Camera01Icon } from "@tangi/design/icons";
-import { Example, Section } from "../ui";
+import { Tangi, TangiHop, VoiceBars, type VoiceLink } from "@tangi/design/react";
+import { Section } from "../ui";
 
 
 /** Recording, on a loop: Tangi hops into the voice bars, which move with a pretend voice, then comes back. */
@@ -47,9 +46,9 @@ function Record() {
 const SIZE = 84;
 
 /** Tangi's two moves, shown on Tangi & Friends. */
-export function TangiMoves() {
+export function TangiMoves({ title = "Tangi's moves" }: { title?: string }) {
   return (
-    <Section title="Tangi's moves">
+    <Section title={title}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="ds-card text-center">
             <div className="ds-card__stage flex h-56 items-center justify-center">
@@ -63,51 +62,4 @@ export function TangiMoves() {
     </Section>
   );
 }
-
-const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f6eadf"/><circle cx="32" cy="26" r="11" fill="#b49886"/><rect x="14" y="40" width="36" height="24" rx="12" fill="#b49886"/></svg>')}`;
-
-/** "Button and ring" (decided Dec 5): the voice's picture plays it. Shown on Content → Lists. */
-export function PlayedVoices() {
-  const [on, setOn] = useState<string | undefined>("b");
-  const friend = (id: string) => FRIENDS.find((f) => f.id === id)!.url;
-  const rows = [
-    { id: "a", name: "Serena", kind: "cover", src: voiceCover("serena", 4), text: "Welcome back to the show.", when: "2 min ago" },
-    { id: "b", name: "Tangi", kind: "fruit", src: friend("tangi"), text: "Here's a little story about two tangerines.", when: "1 hour ago" },
-    { id: "c", name: "Sepi", kind: "photo", src: PHOTO, text: "Thanks for listening, see you next week.", when: "Yesterday" },
-    { id: "d", name: "Berry", kind: "fruit", src: friend("berry"), text: "Let's get into it.", when: "Monday" },
-  ] as const;
-  return (
-    <Example title="Voices you played" note="Point at a picture for its play button. While it plays, a soft circle sits behind it. Your own voices also get a camera to change the picture." use="A list of clips. The voice's picture plays and stops it.">
-      <div className="ds-played flex flex-col gap-1">
-        {rows.map((r) => {
-          const playing = on === r.id;
-          return (
-            <div key={r.id} className="ds-played__row" data-on={playing || undefined}>
-              <AvatarPlay
-                src={r.src}
-                kind={r.kind}
-                size={44}
-                playing={playing}
-                label={r.name}
-                onClick={() => setOn(playing ? undefined : r.id)}
-                corner={r.kind !== "cover" && (
-                  <button type="button" className="ds-played__camera" aria-label={`Change ${r.name}'s picture`} title="Change picture">
-                    <Icon icon={Camera01Icon} size={12} />
-                  </button>
-                )}
-              />
-              <div className="min-w-0 flex-1">
-                <p className="m-0 truncate text-base">{r.text}</p>
-                <p className="text-ink-faint m-0 mt-0.5 truncate text-sm">
-                  <span className="text-ink-dull font-medium">{r.name}</span> · {r.when}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </Example>
-  );
-}
-
 

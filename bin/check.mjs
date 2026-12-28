@@ -26,6 +26,7 @@ const RULES = {
   "window-size": "The app's first window isn't Tangi's size. Every Tangi desktop app opens at 1080 × 770 (windows[0] in src-tauri/tauri.conf.json) and remembers each person's size with tauri-plugin-window-state.",
   "segmented-stretch": "A Segmented control stretched to fill its space. It's always as wide as its options: delete the width (w-full, width: 100%) and the flex-1 on its options.",
   "theme-default": "The app starts in light or dark. Everyone starts on System (light or dark like their computer) until they pick one, which is remembered: useTheme() with no argument, and themeScript's fallback \"system\".",
+  spinner: "Spinning wait indicator. Use BusyRing or a busy Button: its ring fills instead of spinning, with real progress when known and words saying what's happening.",
   "tangi-copy": "A Tangi value set in this project. Don't copy or override --tangi-* values (or bridge them to local ones); delete it and use the package's value. If it doesn't fit, run npx tangi-design propose.",
 };
 
@@ -166,6 +167,7 @@ export function scan(cwd, { tokens, exports = [], ignore = [] } = {}) {
           const words = line.replace(/\s\/\/\s.*$|\/\*.*?(\*\/|$)/g, "");
           for (const m of words.matchAll(/[\p{L}\p{N}.!?”"')]\s*—\s*[\p{L}\p{N}“"']|[\p{L}\p{N})”"'],\s+(?:and|or|but)\s+[\p{L}\p{N}“"']/gu)) findings.push({ rule: "wording", ...at, detail: "…" + words.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim() + "…" });
         }
+        if (!wasInComment && /<Spinner\b|\banimate-spin\b|\btg-spinner\b|\banimation(?:-name)?\s*:\s*[^;}]*(?:\b|-)spin\b/.test(line)) findings.push({ rule: "spinner", ...at, detail: trimmed.slice(0, 90) });
         if (/tg-segmented(?:__option)?\]?:(?:w-full|flex-1|flex)\b|tg-segmented(?:__option)?\b[^{}]*\{[^}]*(?:width\s*:\s*100%|flex\s*:\s*1\b)/.test(line)) findings.push({ rule: "segmented-stretch", ...at, detail: trimmed.slice(0, 70) });
         if (/useTheme\(\s*["']light["']|useTheme\(\s*["']dark["']|getItem\(\s*["']tangi-theme["']\s*\)\s*\|\|\s*["'](?:light|dark)["']/.test(line)) findings.push({ rule: "theme-default", ...at, detail: trimmed.slice(0, 70) });
         if (/fonts\.googleapis|fonts\.gstatic|use\.typekit|@font-face/.test(line)) findings.push({ rule: "web-font", ...at, detail: trimmed.slice(0, 60) });

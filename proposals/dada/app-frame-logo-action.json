@@ -1,0 +1,11 @@
+{
+  "id": "app-frame-logo-action",
+  "app": "dada",
+  "name": "AppFrame logo action",
+  "what": "AppFrame's logo can run its own action with its own label and shortcut (Tangi Voice: the tangerine makes a new voice).",
+  "source": "src/app/DadaApp.tsx:671",
+  "whenToUse": "When an app's logo should do something other than go to the first place.",
+  "similar": "AppFrame",
+  "notes": "Tangi Voice takes the logo's click before AppFrame and sets its aria-label, title and data-keys from outside. An onLogo + logoLabel + logoKeys prop on AppFrame would replace that.",
+  "proposed": "2026-12-18"
+}

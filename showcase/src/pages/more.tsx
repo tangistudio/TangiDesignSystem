@@ -3,17 +3,16 @@ import {
   Button,
   CodeBlock,
   ContextMenu,
+  ControlPopover,
+  FieldPopover,
+  MenuRow,
+  Slider,
   Copy,
   DropOverlay,
   useFileDrop,
   Dot,
-  FilterBar,
   Folder,
-  Gear,
   GrowTextarea,
-  Info,
-  LevelTag,
-  LogList,
   Menu,
   MenuItem,
   MenuLabel,
@@ -22,45 +21,30 @@ import {
   PencilSimple,
   Play,
   Picker,
-  Plus,
   Popover,
-  SearchField,
   Segmented,
   SettingsGroup,
   SettingsRow,
-  Spinner,
+  BusyRing,
   WaveDots,
   Split,
-  StatusBar,
-  StatusItem,
   Switch,
   Table,
   EmptyState,
   BlankFlagArt,
-  Toolbar,
-  ToolbarSeparator,
-  ToolbarSpacer,
-  ToolbarStatus,
   Trash,
-  Tree,
-  Warning,
-  WarningCircle,
-  X,
-  Check,
-  type Level,
-  type TreeNode,
 } from "@tangi/design/react";
-import { Icon, MoreHorizontalIcon, FileScriptIcon, Settings01Icon, SidebarLeftIcon, LayoutBottomIcon, Download04Icon } from "@tangi/design/icons";
+import { Icon, MoreHorizontalIcon, SidebarLeftIcon, LayoutBottomIcon, Download04Icon } from "@tangi/design/icons";
 import { FRIENDS } from "@tangi/design/react";
 import { Example, Page } from "../ui";
 
 const More = (p: { size?: number }) => <Icon icon={MoreHorizontalIcon} {...p} />;
-const Script = (p: { size?: number }) => <Icon icon={FileScriptIcon} {...p} />;
-const Yaml = (p: { size?: number }) => <Icon icon={Settings01Icon} {...p} />;
 
 // ---------- Menus & popovers ----------
 
 export function Menus() {
+  const [speed, setSpeed] = useState(1);
+  const [pronunciation, setPronunciation] = useState("Tangi");
   return (
     <Page title="Menus & popovers">
       <Example
@@ -134,6 +118,18 @@ export function Menus() {
           </Popover>
         </div>
       </Example>
+      <Example title="A setting or field opens a popover" use="A small control opens from a pill; a field can open a wider list.">
+        <div className="flex flex-wrap items-start gap-4">
+          <ControlPopover label="Speed" value={`${speed.toFixed(2)}×`} trigger={<Button>Speed {speed.toFixed(2)}×</Button>}>
+            <Slider min={0.5} max={1.5} step={0.05} value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Speed" />
+          </ControlPopover>
+          <div className="w-64 max-w-full">
+            <FieldPopover label="Pronunciation" value={pronunciation} title="Pronunciation">
+              {(close) => ["Tangi", "Tangerine"].map((word) => <MenuRow key={word} selected={word === pronunciation} onClick={() => { setPronunciation(word); close(); }}>{word}</MenuRow>)}
+            </FieldPopover>
+          </div>
+        </div>
+      </Example>
     </Page>
   );
 }
@@ -205,23 +201,24 @@ export function GrowTextExample() {
   );
 }
 
-export function Loading() {
+export function LoadingExamples() {
+  const [progress, setProgress] = useState(0.15);
+  useEffect(() => {
+    const timer = setInterval(() => setProgress((p) => p >= 0.9 ? 0.15 : p + 0.05), 500);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <Page title="Loading">
       <div className="grid gap-4 md:grid-cols-2">
-        <Example title="Spinner" use="Short waits, with words. A button whose action is running is busy.">
+        <Example title="Circular progress" use="A filling ring for a short wait, with words. It never spins; without a measured value it fills at an estimated pace.">
           <div className="flex flex-wrap items-center gap-4">
-            <Button busy>Saving…</Button>
+            <Button busy progress={progress}>Saving…</Button>
             <span className="text-ink-dull inline-flex items-center gap-2 text-sm">
-              <Spinner size={14} /> Starting the voice engine…
+              <BusyRing size={14} progress={progress} /> Starting the voice engine…
             </span>
           </div>
         </Example>
-        <Example title="Waiting dots" use="After a waiting word, while something is being made.">
-          <span className="text-ink-dull">
-            Making your voice
-            <WaveDots />
-          </span>
+        <Example title="Waiting dots" use="After a waiting word, like Check again while Tangi Voice checks for free space.">
+          <Button disabled><span aria-label="Checking…">Checking<WaveDots /></span></Button>
         </Example>
         <Example title="Busy dot" use="A live status that's working right now. A plain dot is enough for on or off.">
           <div className="flex flex-wrap items-center gap-6 text-sm">
@@ -237,25 +234,11 @@ export function Loading() {
           </div>
         </Example>
       </div>
-    </Page>
   );
 }
 
 // ---------- Tools ----------
 
-const FILES: TreeNode[] = [
-  {
-    id: "root",
-    label: "Tangi Tweak",
-    children: [
-      { id: "settings", label: "settings.yaml", icon: Yaml, faint: true },
-      { id: "replace", label: "Replace a fetch/XHR response.ts", icon: Script },
-      { id: "cors", label: "CORS unlock.ts", icon: Script },
-      { id: "dom", label: "DOM title changes.ts", icon: Script },
-      { id: "lib", label: "library", children: [{ id: "helpers", label: "helpers.ts", icon: Script }] },
-    ],
-  },
-];
 const CODE = `// Try it: open https://dummyjson.com/users/1
 wt.about("Replace the users API response");
 
@@ -264,78 +247,8 @@ wt.replaceResponse("*://dummyjson.com/users/:id", (ctx) => ({
   name: "Mocked User",
   role: "admin",
 }));`;
-const LOG: { id: string; time: string; level: Level; text: string; source?: string }[] = [
-  { id: "1", time: "1:52:50", level: "info", source: "debugger", text: 'Strategy active for "Replace a fetch/XHR response"' },
-  { id: "2", time: "1:52:51", level: "debug", source: "network", text: "GET https://dummyjson.com/users/1 matched" },
-  { id: "3", time: "1:52:51", level: "warn", source: "network", text: "Response body is larger than 1 MB; showing the first part" },
-  { id: "4", time: "1:52:53", level: "error", source: "compile", text: "CORS unlock.ts: Unexpected token at line 4" },
-];
-const REQUESTS = [
-  { id: "a", method: "GET", status: 200, url: "https://dummyjson.com/users/1", type: "fetch", time: "42 ms" },
-  { id: "b", method: "POST", status: 201, url: "https://api.example.com/v1/clips", type: "xhr", time: "120 ms" },
-  { id: "c", method: "GET", status: 404, url: "https://cdn.example.com/missing.png", type: "img", time: "18 ms" },
-];
-
-export function ToolbarsPage() {
-  const [on, setOn] = useState(true);
-  return (
-    <Page title="Toolbar & status bar">
-      <Example
-        pad={false}
-      >
-        <div className="tg-dense">
-          <Toolbar label="Editor">
-            <label className="text-ink-dull flex items-center gap-2 text-xs">
-              <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Enabled
-            </label>
-            <ToolbarSpacer />
-            <ToolbarStatus>
-              saved <Check size={14} />
-            </ToolbarStatus>
-            <Button size="sm" variant="primary">
-              Save
-            </Button>
-            <ToolbarSeparator />
-            <Button size="icon" variant="ghost" aria-label="Side list" title="Side list">
-              <Icon icon={SidebarLeftIcon} />
-            </Button>
-            <Button size="icon" variant="ghost" aria-label="Bottom panel" title="Bottom panel">
-              <Icon icon={LayoutBottomIcon} />
-            </Button>
-          </Toolbar>
-          <div className="text-ink-faint grid h-24 place-items-center text-sm">…</div>
-          <StatusBar>
-            <StatusItem icon={WarningCircle} tone="error" onClick={() => {}} title="Problems">
-              1
-            </StatusItem>
-            <StatusItem icon={Warning} tone="warning" onClick={() => {}} title="Warnings">
-              2
-            </StatusItem>
-            <StatusItem icon={Info}>4 scripts on</StatusItem>
-            <span className="flex-1" />
-            <StatusItem>TypeScript</StatusItem>
-          </StatusBar>
-        </div>
-      </Example>
-    </Page>
-  );
-}
-
-export function TreePage() {
-  const [sel, setSel] = useState("replace");
-  return (
-    <Page title="Tree">
-      <Example>
-        <div className="bg-sidebar max-w-sm rounded-2xl">
-          <Tree label="Files" nodes={FILES} selected={sel} onSelect={setSel} onClose={() => {}} />
-        </div>
-      </Example>
-    </Page>
-  );
-}
-
 /** Tables of things people own (recordings, flags): the row actions show on the row you point at; an empty table
- *  keeps its headers. Tools' dense tables live on the Workbench page. */
+ *  keeps its headers. */
 export function TablesPage() {
   return (
     <Page title="Tables">
@@ -386,53 +299,9 @@ export function TablesPage() {
   );
 }
 
-export function LogsPage() {
-  const [q, setQ] = useState("users");
-  const [lvl, setLvl] = useState("all");
-  const shown = LOG.filter((e) => lvl === "all" || e.level === lvl);
-  return (
-    <Page title="Logs & filters">
-      <Example
-        title="Log with a filter bar"
-        pad={false}
-      >
-        <div className="border-app-line border-b p-3">
-          <FilterBar>
-            <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
-            <Picker
-              label="Level"
-              variant="outline"
-              value={lvl}
-              onChange={setLvl}
-              options={[
-                { value: "all", label: "All levels" },
-                { value: "info", label: "Info" },
-                { value: "warn", label: "Warn" },
-                { value: "error", label: "Error" },
-              ]}
-            />
-            <span className="flex-1" />
-            <Button size="sm" variant="ghost" onClick={() => setQ("")}>
-              Clear
-            </Button>
-          </FilterBar>
-        </div>
-        <LogList entries={shown} query={q} />
-      </Example>
-      <Example title="Level tags" use="How serious a log line is. They are chips in a palette colour: debug stone, info blue, warn amber, error red.">
-        <div className="flex flex-wrap gap-2">
-          {(["debug", "info", "warn", "error"] as Level[]).map((l) => (
-            <LevelTag key={l} level={l} />
-          ))}
-        </div>
-      </Example>
-    </Page>
-  );
-}
-
 export function CodePage() {
   return (
-    <Page title="Code">
+    <Page title="Code block">
       <Example title="Code to copy" use="Commands and text people paste somewhere else, like Get started. A copy button, no line numbers; a long one folds after 21 lines.">
         <CodeBlock code={"pnpm add github:saboursepideh/tangi-design-system\nnpx tangi-design update"} copy />
       </Example>
@@ -446,108 +315,17 @@ export function CodePage() {
 export function SplitsPage() {
   return (
     <Page title="Split panes">
-      <Example pad={false}>
-        <Workbench height={360} />
-      </Example>
-    </Page>
-  );
-}
-
-/** Everything together, the way a tool like Tangi Tweak would use it. */
-export function Workbench({ height = 560 }: { height?: number }) {
-  const [sel, setSel] = useState("replace");
-  const [tab, setTab] = useState<"log" | "network">("log");
-  const [q, setQ] = useState("");
-  const [on, setOn] = useState(true);
-  return (
-    <div className="tg-dense bg-app-box flex flex-col overflow-hidden rounded-2xl" style={{ height }}>
-      <Split defaultSize={250} min={180} max={420} style={{ flex: 1 }}>
-        <div className="bg-sidebar h-full">
-          <Toolbar label="Explorer">
-            <span className="tg-label">Explorer</span>
-            <ToolbarSpacer />
-            <Button size="icon" variant="ghost" aria-label="New script" title="New script">
-              <Plus />
-            </Button>
-            <Button size="icon" variant="ghost" aria-label="Settings" title="Settings">
-              <Gear />
-            </Button>
-          </Toolbar>
-          <Tree label="Files" nodes={FILES} selected={sel} onSelect={setSel} onClose={() => {}} />
-        </div>
-        <Split direction="column" defaultSize={Math.round(height * 0.5)} min={120} max={height - 120}>
-          <div className="flex h-full flex-col">
-            <Toolbar label="Editor">
-              <label className="text-ink-dull flex items-center gap-2 text-xs">
-                <Switch checked={on} onChange={(e) => setOn(e.target.checked)} /> Enabled
-              </label>
-              <ToolbarSpacer />
-              <ToolbarStatus>
-                saved <Check size={14} />
-              </ToolbarStatus>
-              <Button size="sm" variant="primary">
-                Save
-              </Button>
-            </Toolbar>
-            <CodeBlock code={CODE} lineNumbers className="flex-1 rounded-none" />
-          </div>
-          <div className="flex h-full flex-col">
-            <div className="flex items-center gap-3 px-3 py-2">
-              <Segmented
-                label="Panel"
-                value={tab}
-                onChange={setTab}
-                options={[
-                  { value: "log", label: "Log", count: LOG.length },
-                  { value: "network", label: "Network" },
-                ]}
-              />
-              <FilterBar className="ml-auto">
-                <SearchField placeholder="Find…" value={q} onChange={(e) => setQ(e.target.value)} />
-                <Button size="xs" variant="ghost" aria-label="Clear" title="Clear" onClick={() => setQ("")}>
-                  <X />
-                </Button>
-              </FilterBar>
-            </div>
-            <div className="min-h-0 flex-1 overflow-auto">
-              {tab === "log" ? (
-                <LogList entries={LOG} query={q} />
-              ) : (
-                <Table
-                  label="Requests"
-                  rows={REQUESTS.filter((r) => r.url.includes(q))}
-                  rowKey={(r) => r.id}
-                  columns={[
-                    { key: "method", label: "Method", width: 70 },
-                    { key: "status", label: "Status", width: 70 },
-                    { key: "url", label: "URL", mono: true },
-                    { key: "time", label: "Time", width: 70, align: "right" },
-                  ]}
-                />
-              )}
-            </div>
-          </div>
+      <Example title="Side by side" use="Drag the divider or use the arrow keys to resize the panes." pad={false}>
+        <Split label="Resize side by side panes" defaultSize={200} min={100} max={300} style={{ height: 180 }}>
+          <div className="text-ink-dull grid h-full place-items-center text-sm">First pane</div>
+          <div className="text-ink-dull grid h-full place-items-center text-sm">Second pane</div>
         </Split>
-      </Split>
-      <StatusBar>
-        <StatusItem icon={WarningCircle} tone="error">
-          1
-        </StatusItem>
-        <StatusItem icon={Warning} tone="warning">
-          1
-        </StatusItem>
-        <span className="flex-1" />
-        <StatusItem>TypeScript</StatusItem>
-      </StatusBar>
-    </div>
-  );
-}
-
-export function WorkbenchPage() {
-  return (
-    <Page title="Workbench">
-      <Example title="Workbench" use="All the tool pieces together, the way Tangi Tweak uses them." pad={false}>
-        <Workbench />
+      </Example>
+      <Example title="One above the other" use="Use a vertical split for panes stacked top to bottom." pad={false}>
+        <Split direction="column" label="Resize stacked panes" defaultSize={120} min={60} max={180} style={{ height: 240 }}>
+          <div className="text-ink-dull grid h-full place-items-center text-sm">First pane</div>
+          <div className="text-ink-dull grid h-full place-items-center text-sm">Second pane</div>
+        </Split>
       </Example>
     </Page>
   );

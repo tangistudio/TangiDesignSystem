@@ -1,0 +1,11 @@
+{
+  "id": "voice-menu-rows-like-picker",
+  "app": "dada",
+  "name": "Voice rows in a menu match the voice picker",
+  "what": "A menu listing voices uses the voice picker's row size: 8 px above and below (44 px with a 28 px face), 2 px apart, and ends with the picker's New voice button.",
+  "source": "src/app/screens/ProjectSettings.tsx:617",
+  "whenToUse": "A Menu (not a Picker) that lists voices with faces, like a project line's voice pill.",
+  "whenNotToUse": "Plain text menus, which keep the 40 px row.",
+  "similar": "MenuRow",
+  "proposed": "2026-12-09"
+}

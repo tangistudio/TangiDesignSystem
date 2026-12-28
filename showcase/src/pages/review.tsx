@@ -1,5 +1,7 @@
-import { Chip, useTheme } from "@tangi/design/react";
+import { useEffect, useState } from "react";
+import { Chip, EmptyState, ReviewTrayArt } from "@tangi/design/react";
 import { REVIEW_VISUALS } from "./reviewVisuals";
+import { proposalApp, sameReviewApp } from "../review-apps";
 
 /** A piece an app built that the design system doesn't have yet, sent with `npx tangi-design propose`. */
 type Proposal = {
@@ -25,27 +27,39 @@ const shotFiles = import.meta.glob("../../../proposals/*/shots/*.png", { eager: 
 export const PROPOSALS = Object.entries(files)
   .map(([path, p]) => ({ ...p, dir: path.slice(0, path.lastIndexOf("/") + 1) }))
   .sort((a, b) => (b.proposed ?? "").localeCompare(a.proposed ?? ""));
-/** Waiting for a decision: these show the Review tab. */
-const WAITING = PROPOSALS.filter((p) => !p.decision);
+/** Decisions stay in the proposal files; only pending items appear in Apps. */
+export const WAITING = PROPOSALS.filter((p) => !p.decision);
 export const PENDING = WAITING.length;
+export const reviewsForApp = (app: string) => WAITING.filter((proposal) => sameReviewApp(proposalApp(proposal), app));
 
-export function Review() {
-  const { theme } = useTheme();
-  // Decided pieces leave the list (their decision stays in the json, and in the changelog).
-  const apps = [...new Set(WAITING.map((p) => p.app))];
+export function ReviewSection({ app }: { app: string }) {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  useEffect(() => {
+    const observer = new MutationObserver(() => setDark(document.documentElement.dataset.theme === "dark"));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+  const pending = reviewsForApp(app);
   return (
-    <div className="mx-auto max-w-5xl px-6 pt-10 pb-20">
-      <h1 className="tg-page-title">Review</h1>
-      <p className="tg-page-subtitle mt-2">New pieces the apps made that the design system doesn't have yet.</p>
-      {!WAITING.length && <p className="text-ink-dull mt-10">Nothing to review.</p>}
-      {apps.map((app) => (
-        <section key={app} className="mt-10">
-          <h2 className="tg-section-title">{app}</h2>
+    <section id="app-review" className="mt-10" aria-label={`Review for ${app}`}>
+      {!pending.length ? (
+        <EmptyState inline art={<ReviewTrayArt />} title="Nothing to review">
+          No new pieces from {app} right now.
+        </EmptyState>
+      ) : (
+        <>
+          <h2 className="tg-section-title flex items-center gap-2">Review <Chip>{pending.length}</Chip></h2>
+          <p className="text-ink-dull mt-1 text-sm">New pieces from {app} waiting for a decision.</p>
           <div className="mt-4 space-y-4">
-            {WAITING.filter((p) => p.app === app).map((p) => {
-              const pic = (theme === "dark" && pictures[`${p.dir}${p.id}-dark.png`]) || pictures[`${p.dir}${p.id}.png`];
+            {pending.map((p) => {
+              const light = pictures[`${p.dir}${p.id}.png`];
+              const darkPicture = pictures[`${p.dir}${p.id}-dark.png`];
+              const shots = (shotLists[`${p.dir}${p.id}.shots.json`] ?? []).filter((x) => shotFiles[`${p.dir}shots/${x.file}`]);
+              const fallback = shots[0] && shotFiles[`${p.dir}shots/${shots[0].file}`];
+              const pic = (dark ? darkPicture || light : light || darkPicture) || fallback;
+              const extraShots = !light && !darkPicture && !REVIEW_VISUALS[p.id] && fallback ? shots.slice(1) : shots;
               return (
-                <article key={p.id} className="bg-app-box rounded-card grid gap-5 p-6 md:grid-cols-[1fr_1.2fr]">
+                <article key={`${p.dir}${p.id}`} className="bg-app-box rounded-card grid gap-5 p-6 md:grid-cols-[1fr_1.2fr]">
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-lg font-semibold">{p.name}</h3>
@@ -89,9 +103,9 @@ export function Review() {
                       <span className="text-ink-faint text-sm">No picture sent.</span>
                     )}
                   </div>
-                  {shotLists[`${p.dir}${p.id}.shots.json`] && (
+                  {extraShots.length > 0 && (
                     <div className="grid gap-3 md:col-span-2 md:grid-cols-2">
-                      {shotLists[`${p.dir}${p.id}.shots.json`].map((x) => (
+                      {extraShots.map((x) => (
                         <figure key={x.file} className="ds-card m-0">
                           <div className="ds-card__stage flex items-center justify-center p-3">
                             <img src={shotFiles[`${p.dir}shots/${x.file}`]} alt="" className="max-h-72 max-w-full rounded-lg" onLoad={(e) => (e.currentTarget.style.width = `${e.currentTarget.naturalWidth / 2}px`)} />
@@ -105,8 +119,8 @@ export function Review() {
               );
             })}
           </div>
-        </section>
-      ))}
-    </div>
+        </>
+      )}
+    </section>
   );
 }

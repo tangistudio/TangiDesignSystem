@@ -1,0 +1,12 @@
+{
+  "id": "dialog-choices-card",
+  "app": "dada",
+  "name": "Dialog choices on one card",
+  "what": "Yes/no choices in a dialog as rows on one soft card: words left, a switch right, a thin line between rows.",
+  "source": "src/app/theme/choiceLook.tsx:6",
+  "whenToUse": "Any on/off choice inside a dialog or ConfirmDialog's extra (Share this project, Start fresh, Open a project file).",
+  "whenNotToUse": "A single big choice that needs a picture.",
+  "similar": "OptionCheck",
+  "notes": "Decided Dec 17 by Sepideh over OptionCheck cards, switches, ticks and lined ticks (Design options → Choices in dialogs). Could replace or become a look of OptionCheck.",
+  "proposed": "2026-12-17"
+}

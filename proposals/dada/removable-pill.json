@@ -1,0 +1,12 @@
+{
+  "id": "removable-pill",
+  "app": "dada",
+  "name": "Removable pill",
+  "what": "A pill you click to change (it opens a menu) with a small \u00d7 at its end that removes it, e.g. a line's own voice, model or speed.",
+  "source": "src/app/screens/ProjectSettings.tsx:101",
+  "whenToUse": "Something set on one item that can be changed or taken back to the default.",
+  "whenNotToUse": "Tags that can't be removed (use Chip).",
+  "similar": "Chip",
+  "notes": "From Projects with settings (Dec 7, Sepideh: 'these little pills should have a close button'). The \u00d7 is 12 px ink-faint, ink on hover, with a tooltip; the pill takes app-hover on hover and app-selected while its menu is open. Updated Dec 7: the \u00d7 has its own round hover (20 px, app-active) a step deeper than the pill's app-hover, so it reads as its own button.",
+  "proposed": "2026-12-07"
+}

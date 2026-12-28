@@ -1,0 +1,9 @@
+{
+  "id": "voice-figma-honey-hero",
+  "app": "dada",
+  "name": "Voice lavender and honey hero",
+  "what": "A lavender plaster hero with cream title, borderless glass menu and honey laptop screen.",
+  "source": "src/landing-e/LandingHero.tsx:564",
+  "notes": "Design option exploration, undecided. Honey preset from Figma z20HutSQa4YqCkdrktVC8v node 80:496. Uses existing paper token as nearest cream title colour and exported illustration gradients; current default is preserved.",
+  "proposed": "2026-12-14"
+}

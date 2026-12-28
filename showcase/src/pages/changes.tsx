@@ -5,42 +5,15 @@ import {
   Chip,
   CodeBlock,
   CopyField,
-  LevelTag,
   OptionCheck,
   Picker,
   Slider,
-  Spinner,
   Switch,
   Toast,
   WaveDots,
 } from "@tangi/design/react";
-import { tokens } from "@tangi/design/tokens";
 import changelog from "../../../CHANGELOG.md?raw";
-
-type Version = { name: string; date?: string; changes: { title: string; text: string; migration: boolean }[] };
-
-/** Reads CHANGELOG.md: one entry per "## version · date", one change per top-level "- " bullet. */
-function parse(md: string): Version[] {
-  const out: Version[] = [];
-  let cur: Version | null = null;
-  for (const line of md.split("\n")) {
-    const h = /^## (.+?)(?: · (.+))?$/.exec(line);
-    if (h) {
-      cur = { name: h[1].trim(), date: h[2]?.trim(), changes: [] };
-      out.push(cur);
-      continue;
-    }
-    const b = /^- (.+)$/.exec(line);
-    if (cur && b) {
-      const raw = b[1];
-      const m = /^\*\*(.+?)\*\*:?\s*(.*)$/.exec(raw);
-      const title = m ? m[1].replace(/[.:]$/, "") : raw.split(/(?<=\.)\s/)[0];
-      const rest = m ? m[2] : raw.slice(title.length).trim();
-      cur.changes.push({ title, text: rest.split(/(?<=[.!?])\s/)[0] ?? "", migration: /^migration/i.test(title) });
-    }
-  }
-  return out.filter((v) => v.changes.length);
-}
+import { parseChangelogSummaries } from "../changelog-summaries";
 
 // ---------- Live previews, by component name ----------
 
@@ -61,33 +34,12 @@ const settingsRow = (
     <Switch defaultChecked readOnly />
   </div>
 );
-const log = (
-  <div className="bg-app-box w-52 overflow-hidden rounded-xl font-mono text-tiny">
-    <div className="text-ink-dull flex items-center gap-2 px-3 py-1.5">
-      <LevelTag level="info" /> strategy active
-    </div>
-    <div className="text-ink-dull flex items-center gap-2 px-3 py-1.5">
-      <LevelTag level="error" /> unexpected token
-    </div>
-  </div>
-);
-const tree = (
-  <div className="bg-sidebar w-44 rounded-xl p-2 text-xs">
-    <div className="text-ink font-semibold">⌄ Tangi Tweak</div>
-    <div className="bg-app-selected mt-1 rounded-md px-3 py-0.5">replace.ts</div>
-    <div className="px-3 py-0.5">cors.ts</div>
-  </div>
-);
-
 type Peek = { to: string; preview: ReactNode };
-const P: Record<string, Peek> = {
-  CopyField: { to: "#/messages/notices", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
-  Slider: { to: "#/messages/notices", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
-  WaveDots: { to: "#/progress/loading", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
+const P = {
+  CopyField: { to: "#/inputs/inputs", preview: <div style={{ width: 200 }}><CopyField value="~/Tangi Voice" /></div> },
+  Slider: { to: "#/inputs/pickers", preview: <div style={{ width: 180 }}><Slider value={40} readOnly /></div> },
+  WaveDots: { to: "#/progress/progress", preview: <span className="text-ink-dull">Making your voice<WaveDots /></span> },
   Menu: { to: "#/menus/menus", preview: menu },
-  ContextMenu: { to: "#/menus/menus", preview: menu },
-  MenuItem: { to: "#/menus/menus", preview: menu },
-  MenuSub: { to: "#/menus/menus", preview: menu },
   Popover: {
     to: "#/menus/menus",
     preview: (
@@ -97,91 +49,44 @@ const P: Record<string, Peek> = {
       </div>
     ),
   },
-  SettingsGroup: { to: "#/content/lists", preview: settingsRow },
   SettingsRow: { to: "#/content/lists", preview: settingsRow },
-  GrowTextarea: { to: "#/inputs/pickers", preview: <div className="tg-input" style={{ width: 200, height: 56 }}>Hi! It's me.</div> },
-  Spinner: { to: "#/progress/loading", preview: <span className="flex items-center gap-2 text-sm"><Spinner /> Saving…</span> },
-  ToastGallery: { to: "#/messages/toasts", preview: <Toast kind="success">Saved</Toast> },
   Toast: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
-  Toaster: { to: "#/messages/toasts", preview: <Toast kind="success">Freed 4.5 GB</Toast> },
-  Toolbar: {
-    to: "#/navigation/toolbars",
-    preview: (
-      <div className="tg-dense bg-app-box flex w-56 items-center gap-2 rounded-xl px-3 py-2 text-xs">
-        <span className="text-ink-dull">saved ✓</span>
-        <span className="flex-1" />
-        <Button size="sm" variant="primary">Save</Button>
-      </div>
-    ),
-  },
-  StatusBar: { to: "#/navigation/toolbars", preview: <div className="tg-statusbar w-52 rounded-lg"><span className="tg-statusbar__item">⚠ 1</span><span className="tg-statusbar__item">TypeScript</span></div> },
-  Tree: { to: "#/navigation/tree", preview: tree },
-  Split: { to: "#/navigation/splits", preview: <div className="flex h-16 w-48 overflow-hidden rounded-xl"><div className="bg-sidebar w-16" /><div className="bg-accent w-px" /><div className="bg-app-box flex-1" /></div> },
-  Table: { to: "#/content/tables", preview: log },
-  LogList: { to: "#/messages/logs", preview: log },
-  LevelTag: { to: "#/messages/logs", preview: <span className="flex gap-1"><LevelTag level="info" /><LevelTag level="warn" /><LevelTag level="error" /></span> },
-  FilterBar: { to: "#/messages/logs", preview: log },
   CodeBlock: { to: "#/tools/code", preview: <div style={{ width: 220 }}><CodeBlock code={'const voice = "Pear";'} /></div> },
   Picker: { to: "#/inputs/pickers", preview: <Picker label="Mic" value="a" onChange={() => {}} options={[{ value: "a", label: "System default" }]} /> },
-  OptionCheck: { to: "#/inputs/inputs", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },
+  OptionCheck: { to: "#/inputs/pickers", preview: <div style={{ width: 200 }}><OptionCheck checked onChange={() => {}} title="Remove models" /></div> },
   ButtonGroup: { to: "#/buttons/buttons", preview: <ButtonGroup><Button variant="outline">Day</Button><Button variant="outline">Week</Button></ButtonGroup> },
   primary: { to: "#/buttons/buttons", preview: <Button variant="primary">Make clip</Button> },
   danger: { to: "#/buttons/buttons", preview: <Button variant="danger">Delete</Button> },
-  "danger-solid": { to: "#/buttons/buttons", preview: <Button variant="danger-solid">Delete</Button> },
   outline: { to: "#/buttons/buttons", preview: <Button variant="outline">Outline</Button> },
   link: { to: "#/buttons/buttons", preview: <Button variant="link">Link</Button> },
   "heads-up": { to: "#/messages/toasts", preview: <Toast kind="heads-up">Your mic is quiet.</Toast> },
-};
+} satisfies Record<string, Peek>;
 
-const COLORS = (tokens as unknown as { color: { light: Record<string, string> } }).color.light;
-
-/** A component name you can hover for a live preview and click to open. */
-function Peekable({ name, peek }: { name: string; peek: Peek }) {
-  return (
-    <a href={peek.to} className="ds-peek no-underline">
-      <code className="ds-code ds-code--link">{name}</code>
-      <span className="ds-peek__card" aria-hidden="true" inert>
-        {peek.preview}
-      </span>
-    </a>
-  );
+/** Unknown or removed preview names should never prevent the changelog itself from rendering. */
+function getPeek(name: string): Peek | undefined {
+  return Object.hasOwn(P, name) ? P[name as keyof typeof P] : undefined;
 }
 
-const Swatch = ({ color }: { color: string }) => <span className="ds-swatch" style={{ background: color }} />;
-
-/** Inline `code`, **bold** and #hex from the changelog, made visual: component names peek, colours show a swatch. */
+/** Inline `code` inside plain summary bullets. */
 function Inline({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(`[^`]+`|\*\*[^*]+\*\*|#[0-9A-Fa-f]{6}\b)/).map((p, i) => {
-        if (p.startsWith("`")) {
-          const name = p.slice(1, -1);
-          if (P[name]) return <Peekable key={i} name={name} peek={P[name]} />;
-          const color = COLORS[name];
-          return (
-            <code key={i} className="ds-code">
-              {color && <Swatch color={`var(--tangi-${name})`} />}
-              {name}
-            </code>
-          );
-        }
-        if (p.startsWith("**")) return <strong key={i}>{p.slice(2, -2)}</strong>;
-        if (/^#[0-9A-Fa-f]{6}$/.test(p))
-          return (
-            <span key={i} className="whitespace-nowrap">
-              <Swatch color={p} />
-              {p}
-            </span>
-          );
-        return <Fragment key={i}>{p}</Fragment>;
-      })}
+      {text.split(/(`[^`]+`)/).map((part, i) =>
+        part.startsWith("`") ? (
+          <code key={i} className="ds-code">
+            {part.slice(1, -1)}
+          </code>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
     </>
   );
 }
 
-/** Components each version added: shown as big live tiles at the top of the version. */
-const ADDED: Record<string, string[]> = {
-  Unreleased: ["Menu", "SettingsRow", "Spinner", "Popover", "Tree", "Toolbar", "LogList", "CodeBlock", "primary"],
+/** Key components each version published, shown as live preview tiles. */
+const ADDED: Record<string, (keyof typeof P)[]> = {
+  "0.19.0": ["Menu", "SettingsRow", "Popover", "CodeBlock", "primary"],
   "0.18.0": ["CopyField", "Slider", "WaveDots", "heads-up", "danger"],
   "0.15.0": ["ButtonGroup", "outline", "link"],
   "0.14.0": ["Toast"],
@@ -192,7 +97,6 @@ const LABEL: Record<string, string> = {
   SettingsRow: "Settings row",
   CopyField: "Copy field",
   WaveDots: "Waiting dots",
-  LogList: "Log",
   CodeBlock: "Code",
   ButtonGroup: "Button group",
   OptionCheck: "Option check",
@@ -204,42 +108,37 @@ const LABEL: Record<string, string> = {
 };
 
 export function Changes() {
-  const versions = parse(changelog);
+  const versions = parseChangelogSummaries(changelog);
   return (
     <article className="mx-auto max-w-4xl px-8 py-12">
       <h1 className="tg-page-title">Changelog</h1>
-      <p className="tg-page-subtitle mt-2">Every version: what it added, what changed. Hover a name to see it.</p>
       <div className="mt-10 space-y-6">
         {versions.map((v) => (
           <section key={v.name} className="bg-app-box rounded-card p-6">
-            <header className="flex items-baseline gap-3">
-              <h2 className="text-xl font-bold">{v.name === "Unreleased" ? "Coming next" : `v${v.name}`}</h2>
-              {v.name === "Unreleased" ? <Chip variant="accent">Not released yet</Chip> : v.date && <span className="text-ink-faint text-sm">{v.date}</span>}
+            <header className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-xl font-bold">{v.name === "Unreleased" ? "Next release" : `v${v.name}`}</h2>
+              {v.name === "Unreleased" ? <Chip variant="accent">Not published to apps yet</Chip> : v.date && <span className="text-ink-faint text-sm">{v.date}</span>}
             </header>
             {ADDED[v.name] && (
               <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                {ADDED[v.name].map((n) => (
-                  <a key={n} href={P[n].to} className="ds-added no-underline" title={`Open ${LABEL[n] ?? n}`}>
-                    <div className="ds-added__stage" aria-hidden="true" inert>
-                      <div className="ds-added__scale">{P[n].preview}</div>
-                    </div>
-                    <div className="ds-added__name">{LABEL[n] ?? n}</div>
-                  </a>
-                ))}
+                {ADDED[v.name].map((n) => {
+                  const peek = getPeek(n);
+                  if (!peek) return null;
+                  return (
+                    <a key={n} href={peek.to} className="ds-added no-underline" title={`Open ${LABEL[n] ?? n}`}>
+                      <div className="ds-added__stage" aria-hidden="true" inert>
+                        <div className="ds-added__scale">{peek.preview}</div>
+                      </div>
+                      <div className="ds-added__name">{LABEL[n] ?? n}</div>
+                    </a>
+                  );
+                })}
               </div>
             )}
             <ul className="ds-changes">
-              {v.changes.map((c, i) => (
-                <li key={i} data-migration={c.migration || undefined}>
-                  <span className="ds-changes__title">
-                    <Inline text={c.title} />
-                  </span>
-                  {c.text && (
-                    <span className="text-ink-dull">
-                      {" "}
-                      <Inline text={c.text} />
-                    </span>
-                  )}
+              {v.points.map((point, i) => (
+                <li key={i} className="text-ink-dull">
+                  <Inline text={point} />
                 </li>
               ))}
             </ul>

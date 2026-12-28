@@ -96,11 +96,5 @@
     "vaul": "^1.1.2",
     "vite": "^7.0.0",
     "tangi-flags": "link:../Tangi Flags"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "@tailwindcss/oxide"
-    ]
   }
 }

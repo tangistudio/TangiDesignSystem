@@ -1,0 +1,295 @@
+"""Tangi Tweak hero box: the approved open source box (round 4), mirrored so the
+heart face sits on the right, stickers re-read the right way, heart turned a
+little to the left, and the tangerine swapped for lilac and satin gold tools.
+blender -b round-4/tangi-open-source-box-v4.blend --python build.py -- OUT.blend [heart_deg]
+"""
+import ast, math, sys, os, site
+sys.path.append(os.path.expanduser("~/.local/lib/python3.13/site-packages"))
+from pathlib import Path
+import bpy, bmesh
+from mathutils import Vector, Matrix, Quaternion
+from shapely.geometry import Polygon, Point, LineString, box as sbox
+from shapely import affinity
+from shapely.ops import unary_union
+
+HERE = Path(__file__).resolve().parent
+RECIPE = HERE.parent / "soft-a/sunny.py"
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+OUT = ARGS[0]
+HEART = float(ARGS[1]) if len(ARGS) > 1 else 10.0
+tree = ast.parse(RECIPE.read_text())
+tree.body = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom, ast.ClassDef, ast.FunctionDef))]
+R = {"__file__": str(RECIPE)}
+exec(compile(tree, str(RECIPE), "exec"), R)
+Material, rgb = R["Material"], R["rgb"]
+Z = Vector((0, 0, 1))
+
+# ---------- 1. clear the tangerine ----------
+for o in list(bpy.data.objects):
+    n = o.name
+    if n.startswith(("Tangerine A", "Short olive stem", "Tiny calyx", "Thin curved petiole", "Rounded sage leaf")):
+        bpy.data.objects.remove(o, do_unlink=True)
+
+# ---------- 2. mirror the box (stickers keep reading correctly) ----------
+M = Matrix.Scale(-1, 4, (1, 0, 0))
+for o in bpy.data.objects:
+    if o.type != "MESH":
+        continue
+    W = o.matrix_world
+    o.data.transform(W.inverted() @ M @ W)   # mirror across world X, in the object's own space
+    o.data.flip_normals()
+    o.data.update()
+    if o.name.startswith("Supplied vinyl"):
+        for uv in o.data.uv_layers:
+            for d in uv.data:
+                d.uv.x = 1 - d.uv.x
+
+# ---------- 3. turn the heart a little to the left, in its own face ----------
+h = bpy.data.objects["Supplied vinyl | oss-heart"]
+me = h.data
+c = sum((v.co for v in me.vertices), Vector()) / len(me.vertices)
+import numpy as np
+P = np.array([v.co[:] for v in me.vertices]); P -= P.mean(0)
+n = Vector(np.linalg.svd(P, full_matrices=False)[2][-1].tolist())
+n.z = 0
+n.normalize()
+if n.dot(c - Vector((0, 0, c.z))) < 0:
+    n = -n                       # outward, towards the camera side
+rot = Matrix.Translation(c) @ Matrix.Rotation(math.radians(HEART), 4, n) @ Matrix.Translation(-c)
+me.transform(rot)
+me.update()
+print("HEART centre", tuple(round(x, 3) for x in c), "normal", tuple(round(x, 3) for x in n))
+
+# ---------- materials ----------
+def gold(name, rough, metallic, palette, brush):
+    m = Material(name, rough, .26)
+    m.prop("Metallic", metallic); m.prop("Anisotropic", .24)
+    m.prop("Coat Weight", .07); m.prop("Coat Roughness", .56)
+    s = m.nodes.new("ShaderNodeVectorMath"); s.operation = "MULTIPLY"
+    m.val(s.inputs[0], m.xyz); s.inputs[1].default_value = brush
+    hair = m.noise(1, 2.15, .55, s.outputs["Vector"]); fine = m.noise(285, 2, .61)
+    var = m.weighted([(hair, .31), (m.noise(15, 2.6), .42), (fine, .27)])
+    m.prop("Base Color", m.ramp(var, [(.12, palette[0]), (.50, palette[1]), (.88, palette[2])]))
+    m.prop("Roughness", m.op("ADD", rough - .032, m.op("MULTIPLY", hair, .064)))
+    m.relief([(hair, .29, .0012), (fine, .17, .00042)])
+    return m.mat
+
+GOLD = gold("Satin antique gold with fine brush | tools", .43, .6, ("c49145", "e0b263", "f1c983"), (15, 15, 350))
+TRIM = gold("Antique gold machined hardware | tools", .47, .6, ("b07f3e", "cfa055", "e6b973"), (95, 95, 320))
+
+def clay(name, palette, rough=.66):
+    m = Material(name, rough, .28)
+    m.prop("Coat Weight", .05); m.prop("Coat Roughness", .6)
+    var = m.weighted([(m.noise(6, 2.4), .55), (m.noise(48, 2, .6), .3), (m.noise(260, 2, .6), .15)])
+    m.prop("Base Color", m.ramp(var, [(.2, palette[0]), (.5, palette[1]), (.8, palette[2])]))
+    m.relief([(m.noise(260, 2, .6), .05, .0006)])
+    return m.mat
+
+LILAC = clay("Matte lilac clay | soft satin", ("9a80c2", "a78ecf", "b6a0d9"))
+YELLOW = Material("Matte butter-yellow tape | printed ticks", .58, .3)
+y = YELLOW
+wave = y.nodes.new("ShaderNodeTexWave"); wave.wave_type = "BANDS"; wave.bands_direction = "X"
+wave.wave_profile = "SAW"; wave.inputs["Scale"].default_value = 1.0
+uvn = y.nodes.new("ShaderNodeTexCoord")
+mapping = y.nodes.new("ShaderNodeMapping"); mapping.inputs["Scale"].default_value = (90, 1, 1)
+y.links.new(uvn.outputs["UV"], mapping.inputs["Vector"])
+sep = y.nodes.new("ShaderNodeSeparateXYZ"); y.links.new(mapping.outputs[0], sep.inputs[0])
+frac = y.op("FRACT", sep.outputs["X"], 0)
+tick = y.op("LESS_THAN", frac, .16)
+long_ = y.op("LESS_THAN", y.op("FRACT", y.op("MULTIPLY", sep.outputs["X"], .2), 0), .03)
+uvsep = y.nodes.new("ShaderNodeSeparateXYZ"); y.links.new(uvn.outputs["UV"], uvsep.inputs[0])
+inrow = y.op("LESS_THAN", uvsep.outputs["Y"], y.op("ADD", .4, y.op("MULTIPLY", long_, .25)))
+ink = y.op("MULTIPLY", tick, inrow)
+mix = y.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+y.val(mix.inputs[0], ink); mix.inputs[6].default_value = (*rgb("f7c62f"), 1); mix.inputs[7].default_value = (*rgb("2b211a"), 1)
+y.prop("Base Color", mix.outputs[2])
+YELLOW = y.mat
+
+# ---------- geometry helpers ----------
+def link(obj):
+    bpy.context.collection.objects.link(obj); return obj
+
+def mesh(name, verts, faces, mat):
+    d = bpy.data.meshes.new(name); d.from_pydata(verts, [], faces); d.update()
+    o = link(bpy.data.objects.new(name, d)); d.materials.append(mat)
+    for p in d.polygons: p.use_smooth = True
+    return o
+
+def lathe(name, profile, mat, sides=96, wobble=None):
+    """profile: (r, h) along +Z. wobble(theta) multiplies the radius (flutes)."""
+    vs, fs = [], []
+    for r, hh in profile:
+        for t in range(sides):
+            a = t * math.tau / sides
+            k = wobble(a) if (wobble and r > .01) else 1
+            vs.append((r * k * math.cos(a), r * k * math.sin(a), hh))
+    for i in range(len(profile) - 1):
+        k = i * sides
+        fs += [(k + j, k + (j + 1) % sides, k + (j + 1) % sides + sides, k + j + sides) for j in range(sides)]
+    fs += [tuple(reversed(range(sides))), tuple((len(profile) - 1) * sides + j for j in range(sides))]
+    return mesh(name, vs, fs, mat)
+
+def rounded(r0, r1, n=10, end="both"):
+    """helper: dome ends for a lathe profile between h0..h1 with radius r."""
+    pass
+
+def capsule(r, h0, h1, dome, n=12):
+    lo = [(max(.0004, r * math.sin(math.pi / 2 * i / n)), h0 + dome * (1 - math.cos(math.pi / 2 * i / n))) for i in range(n + 1)]
+    hi = [(rr, h1 - (zz - h0)) for rr, zz in reversed(lo)]
+    return lo + hi
+
+def place(obj, loc, direction, spin=0.0):
+    obj.rotation_mode = "QUATERNION"
+    q = Z.rotation_difference(Vector(direction).normalized())
+    obj.rotation_quaternion = q @ Quaternion(Z, spin)
+    obj.location = loc
+    return obj
+
+def parent(objs, name):
+    e = link(bpy.data.objects.new(name, None))
+    for o in objs: o.parent = e
+    return e
+
+def extrude2d(name, poly, depth, bevel, mat):
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"
+    cu.extrude = depth / 2 - bevel; cu.bevel_depth = bevel; cu.bevel_resolution = 5
+    rings = [poly.exterior] + list(poly.interiors)
+    for ring in rings:
+        pts = list(ring.coords)[:-1]
+        sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+        for p, (x, yy) in zip(sp.points, pts): p.co = (x, yy, 0, 1)
+        sp.use_cyclic_u = True
+    o = link(bpy.data.objects.new(name, cu)); cu.materials.append(mat)
+    bpy.context.view_layer.objects.active = o
+    for s in bpy.context.selected_objects: s.select_set(False)
+    o.select_set(True); bpy.ops.object.convert(target="MESH"); o.select_set(False)
+    for p in o.data.polygons: p.use_smooth = True
+    w = o.modifiers.new("Weighted soft normals", "WEIGHTED_NORMAL"); w.keep_sharp = False
+    return o
+
+# ---------- the tools ----------
+def screwdriver():
+    flutes = lambda a: 1 - .075 * max(0, math.cos(6 * a)) ** 5
+    handle = lathe("Screwdriver | lilac clay fluted handle", capsule(.11, 0, .56, .07), LILAC, 144, flutes)
+    collar = lathe("Screwdriver | gold collar", capsule(.06, .53, .62, .025), TRIM)
+    shaft = lathe("Screwdriver | satin gold shaft", [(.03, .6), (.03, 1.12), (.0004, 1.12)], GOLD, 64)
+    tip = mesh("Screwdriver | flat tip", [(-.03, -.012, 1.1), (.03, -.012, 1.1), (.03, .012, 1.1), (-.03, .012, 1.1),
+                                          (-.038, -.006, 1.25), (.038, -.006, 1.25), (.038, .006, 1.25), (-.038, .006, 1.25)],
+               [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], GOLD)
+    for p_ in tip.data.polygons: p_.use_smooth = False
+    b = tip.modifiers.new("Soft", "BEVEL"); b.width = .004; b.segments = 3
+    return parent([handle, collar, shaft, tip], "Screwdriver")
+
+def wrench():
+    """A real adjustable wrench, like the approved picture: hooked fixed jaw, sliding jaw on a seam,
+    knurled worm in a window, raised handle rim round a recessed panel, oval hang hole."""
+    def stad(a, b, r): return LineString([a, b]).buffer(r, 48)
+    def soft(g, r): return g.buffer(r, 32).buffer(-2 * r, 32).buffer(r, 32)
+    def big(g): return g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area)
+    L, TILT = 1.0, -6
+    disc = affinity.scale(Point(0, -.02).buffer(.33, 128), 1.08, 1.18)
+    head = soft(disc.intersection(Polygon([(-1, .70), (1, .102), (1, -1), (-1, -1)])), .03)
+    head = head.difference(unary_union([sbox(-.105, 0, .105, 2), Point(0, 0).buffer(.105, 64)]))
+    win = sbox(-.115, -.345, .075, -.205).buffer(.024, 24)
+    jawcut = Polygon([(.105, -.11), (2, -.11), (2, 2), (.105, 2)])
+    jaw = head.intersection(jawcut)
+    fixed = head.difference(jawcut.buffer(.007, join_style=2))
+    hx = lambda g: affinity.translate(affinity.rotate(g, TILT, origin=(0, 0)), 0, L + .3)
+    handle = Polygon([(-.085, 0), (.085, 0), (.105, L - .1), (.2, L + .1), (-.22, L + .1), (-.105, L - .1)]).buffer(.04, 48)
+    body = soft(unary_union([handle, hx(fixed)]), .05)
+    body = body.difference(hx(jawcut).buffer(.007, join_style=2)).difference(hx(win))
+    hole = stad((0, .1), (0, .18), .042)
+    body = big(soft(body.difference(hole), .01))
+    jaw = big(soft(hx(jaw).buffer(-.03, 32).buffer(.03, 32), .012))
+    rimout = Polygon([(-.085, 0), (.085, 0), (.105, L - .1), (-.105, L - .1)]).buffer(.04, 48)
+    panel = Polygon([(-.05, .31), (.05, .31), (.064, L - .2), (-.064, L - .2)]).buffer(.02, 24)
+    rim = big(soft(rimout.difference(panel).difference(hole.buffer(.026, 32)).intersection(body).buffer(-.004), .006))
+    body_o = extrude2d("Adjustable wrench | satin gold body", body, .1, .03, GOLD)
+    rim_o = extrude2d("Adjustable wrench | raised handle rim", rim, .128, .02, GOLD)
+    jaw_o = extrude2d("Adjustable wrench | sliding jaw", jaw, .094, .028, GOLD)
+    c = hx(win).centroid
+    worm = lathe("Adjustable wrench | knurled worm core", capsule(.05, -.1, .1, .02), TRIM, 64)
+    for i in range(4):
+        r = lathe(f"Adjustable wrench | worm ridge {i+1}", capsule(.084, -.017, .017, .013), TRIM, 64)
+        r.parent = worm; r.location = (0, 0, -.069 + i * .046)
+    a = math.radians(TILT)
+    worm.rotation_mode = "QUATERNION"
+    worm.rotation_quaternion = Z.rotation_difference(Vector((math.cos(a), math.sin(a), 0)))
+    worm.location = (c.x, c.y, 0)
+    return parent([body_o, rim_o, jaw_o, worm], "Adjustable wrench")
+
+def tape_measure():
+    s = .4
+    case = sbox(-s / 2, -s / 2, s / 2, s / 2).buffer(-.13).buffer(.13, 64)
+    case = unary_union([case, sbox(-s / 2, -s / 2, -s / 2 + .16, -s / 2 + .12).buffer(.03, join_style=1)])
+    body = extrude2d("Tape measure | satin gold case", case, .22, .055, GOLD)
+    disk = lathe("Tape measure | inset dial", capsule(.13, 0, .014, .006), TRIM, 128)
+    disk.location = (.015, .01, .1)
+    ring = lathe("Tape measure | dial ring", [(.13, 0), (.15, 0), (.152, .02), (.14, .03), (.128, .02)], GOLD, 128)
+    ring.location = (.015, .01, .1)
+    btn = extrude2d("Tape measure | lock button", sbox(-.06, -.03, .06, .03).buffer(.025, 32), .07, .022, TRIM)
+    btn.rotation_euler = (math.pi / 2, 0, 0); btn.location = (.02, s / 2 + .01, 0)
+    W, segs, length = .13, 40, .6
+    d = Vector((-math.cos(math.radians(14)), -math.sin(math.radians(14)), 0))
+    nrm = Vector((-d.y, d.x, 0))
+    start = Vector((-s / 2 + .03, -s / 2 + .06, 0))
+    vs, fs = [], []
+    for i in range(segs + 1):
+        t = i / segs
+        p0 = start + d * (t * length)
+        for side in (-1, 1):
+            q = p0 + nrm * (side * W / 2)
+            q.z = .02 * (1 - side * side) + .008 * side * side - .004
+            vs.append(tuple(q))
+    for i in range(segs):
+        a_ = 2 * i; fs.append((a_, a_ + 2, a_ + 3, a_ + 1))
+    blade = mesh("Tape measure | butter-yellow blade", vs, fs, YELLOW)
+    uv = blade.data.uv_layers.new(name="UVMap")
+    for p_ in blade.data.polygons:
+        for li in p_.loop_indices:
+            vi = blade.data.loops[li].vertex_index
+            uv.data[li].uv = ((vi // 2) / segs * length * 1.6, 1 - vi % 2)
+    sol = blade.modifiers.new("Steel thickness", "SOLIDIFY"); sol.thickness = .008
+    end = start + d * length
+    hook = extrude2d("Tape measure | brass hook", sbox(-.018, -W / 2 - .01, .018, W / 2 + .01).buffer(.008), .06, .01, TRIM)
+    hook.location = tuple(end); hook.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+    return parent([body, disk, ring, btn, blade, hook], "Tape measure")
+
+def roller():
+    cover = lathe("Paint roller | lilac clay roller", capsule(.17, -.36, .36, .07), LILAC, 128)
+    cover.rotation_euler = (0, math.pi / 2, 0)
+    end = lathe("Paint roller | gold end cap", capsule(.06, -.4, -.34, .02), TRIM)
+    end.rotation_euler = (0, math.pi / 2, 0)
+    cu = bpy.data.curves.new("Paint roller | gold wire frame", "CURVE"); cu.dimensions = "3D"
+    cu.bevel_depth = .028; cu.bevel_resolution = 6
+    pts = [(-.37, 0, 0), (-.52, 0, 0), (-.52, 0, -.2), (-.46, 0, -.26), (.0, 0, -.42), (.06, 0, -.5), (.06, 0, -.7)]
+    sp = cu.splines.new("NURBS"); sp.points.add(len(pts) - 1)
+    for p_, co in zip(sp.points, pts):
+        p_.co = (*co, 1)
+    sp.order_u = 3; sp.use_endpoint_u = True; sp.resolution_u = 24
+    wire = link(bpy.data.objects.new("Paint roller | gold wire frame", cu)); cu.materials.append(GOLD)
+    ferrule = lathe("Paint roller | gold ferrule", capsule(.055, 0, .08, .012), TRIM)
+    place(ferrule, (.06, 0, -.68), (0, 0, -1))
+    grip = lathe("Paint roller | lilac clay grip", capsule(.085, 0, .6, .06), LILAC, 96,
+                 lambda a: 1 - .05 * max(0, math.cos(5 * a)) ** 6)
+    place(grip, (.06, 0, -.74), (0, 0, -1))
+    return parent([cover, end, wire, ferrule, grip], "Paint roller")
+
+# ---------- arrange inside the box (layout tuned to the approved 2D picture) ----------
+def pose(e, loc, rx=0, ry=0, rz=0, k=1.0):
+    e.location = loc; e.rotation_euler = tuple(math.radians(a) for a in (rx, ry, rz)); e.scale = (k, k, k); return e
+
+S = screwdriver(); W = wrench(); T = tape_measure(); P = roller()
+import json
+LAY = json.loads(Path(HERE / "layout.json").read_text()) if (HERE / "layout.json").exists() else {}
+def L(name, default):
+    v = LAY.get(name, default); return v["loc"], v["rot"] + [v.get("k", 1.0)]
+for e, nm, d in ((S, "screwdriver", {"loc": [.12, .35, .75], "rot": [-4, 4, 0]}),
+                 (W, "wrench", {"loc": [.45, .25, .78], "rot": [-8, -24, 0]}),
+                 (T, "tape", {"loc": [-.25, -.75, 1.78], "rot": [70, 0, 15]}),
+                 (P, "roller", {"loc": [-.7, .15, 2.4], "rot": [0, 18, 10]})):
+    loc, r = L(nm, d); pose(e, loc, *r)
+
+bpy.context.view_layer.update()
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("SAVED", OUT)

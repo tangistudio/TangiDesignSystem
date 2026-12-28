@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { forwardRef, useLayoutEffect, useRef } from "react";
-import { cx } from "./components.js";
+import { BusyRing, cx } from "./components.js";
 // ---------- Settings ----------
 /** A titled group of settings rows, on one soft card. */
 export function SettingsGroup({ title, description, children, className }) {
@@ -36,7 +36,7 @@ export const GrowTextarea = forwardRef(function GrowTextarea({ minRows = 2, maxR
         }, rows: minRows, value: value, className: cx("tg-input tg-grow", className), style: style, ...rest }));
 });
 // ---------- Loading ----------
-/** A small turning ring for "working on it" inside buttons and rows. Pair it with words ("Saving…"). */
+/** @deprecated Use BusyRing with nearby status words. Kept for compatibility; it fills and never spins. */
 export function Spinner({ size = 18, label, className }) {
-    return _jsx("span", { role: label ? "status" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, className: cx("tg-spinner", className), style: { width: size, height: size } });
+    return _jsx("span", { role: label ? "status" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, className: className, style: { display: "inline-flex" }, children: _jsx(BusyRing, { size: size }) });
 }

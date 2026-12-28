@@ -1,0 +1,10 @@
+{
+  "id": "project-line-voice-matched-right",
+  "app": "dada",
+  "name": "Project line voice, right",
+  "what": "A 30 px voice choice and clear action beside a line's Play button.",
+  "source": "src/app/screens/ProjectSettings.tsx:110",
+  "similar": "ButtonGroup",
+  "notes": "Design option exploration: Same height + Right. Menu and Tooltip wrappers prevent ButtonGroup's adjoining treatment; using package buttons as the nearest pieces. Please review a reusable same-height removable voice picker and grouping support.",
+  "proposed": "2026-12-13"
+}

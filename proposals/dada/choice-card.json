@@ -1,0 +1,11 @@
+{
+  "id": "choice-card",
+  "app": "dada",
+  "name": "Choice card",
+  "what": "One of a few big choices: a tinted icon well, a title and one line, with a reason under it when it can't be picked.",
+  "source": "src/app/train/MakeVoice.tsx:30",
+  "whenToUse": "Picking how to start something, two to four ways (Quick or Trained voice, Record or Upload).",
+  "whenNotToUse": "Settings looks (PickTile) or short choices that fit a StartPill.",
+  "similar": "StartPill",
+  "proposed": "2026-12-18"
+}

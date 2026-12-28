@@ -1,0 +1,13 @@
+{
+  "id": "choice-button",
+  "app": "dada",
+  "name": "Choice button",
+  "what": "A button that shows its choice (logos and a name, or a count) with an arrow, and opens a dialog to change it.",
+  "source": "src/app/screens/OtherApps.tsx:79",
+  "whenToUse": "A settings row whose choice is made in a dialog, for example tiles or several picks. Shows Set up until something is chosen.",
+  "whenNotToUse": "A short list of plain options; use Picker for that. An action that changes nothing; use Button.",
+  "similar": "Picker",
+  "notes": "Secondary Button, size lg: logos (20 px, up to 4), the label, then CaretRight. With nothing chosen it says Set up.",
+  "proposed": "2026-12-12",
+  "decision": "Accepted (Dec 13): ChoiceButton shows up to four 20 px logos, the choice and a right arrow; without a choice it says Set up. It opens a dialog."
+}

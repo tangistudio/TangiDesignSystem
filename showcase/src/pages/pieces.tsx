@@ -25,6 +25,7 @@ import {
   MenuRow,
   MenuRowAction,
   MenuTitle,
+  SearchField,
   PauseLengthField,
   SaidPill,
   Trash,
@@ -43,6 +44,7 @@ import {
   PausePill,
   Picker,
   ScriptBox,
+  SiteEnd,
   SpeakWave,
   StartPill,
   StartPills,
@@ -71,6 +73,7 @@ import {
 } from "@tangi/design/react";
 import { Icon, FavouriteIcon, TextFontIcon, TranslateIcon, SmileIcon, HourglassIcon, FileEditIcon, BubbleChatIcon, VolumeLowIcon, Door01Icon, Route01Icon, Timer02Icon } from "@tangi/design/icons";
 import { BothThemes, Example, Page, Section } from "../ui";
+import footerTangerine from "../../../assets/illustrations/tangi-studio/footer/footer-tangerine-15d.webp";
 
 const Translate = (p: { size?: number }) => <Icon icon={TranslateIcon} {...p} />;
 const Smile = (p: { size?: number }) => <Icon icon={SmileIcon} {...p} />;
@@ -141,22 +144,12 @@ export function PillsPage() {
           <EditablePause />
         </BothThemes>
       </Example>
-      <Example
-        title="Said your way"
-        note="A small label in the pause pill's colours, at 13 px like badges, beside a sentence you changed."
-        use="Marking a sentence that's read your way."
-      >
-        <BothThemes>
-          <p className="m-0 text-base" data-said>
-            Welcome back to the show. <SaidPill>Said your way</SaidPill>
-          </p>
-        </BothThemes>
-      </Example>
-      <Example title="All pills together" note="Pause and feeling pills sit inside text. Chips sit outside it.">
+      <Example title="All pills together" note="Pause, feeling and ‘Said your way’ pills sit inside text. Chips sit outside it.">
         <BothThemes>
           <div className="flex flex-wrap items-center gap-3">
             <PausePill seconds={1} />
             <FeelingPill emoji="😂" word="laugh" />
+            <SaidPill>Said your way</SaidPill>
             <Chip>Draft</Chip>
             <Chip variant="accent">Today</Chip>
             <Chip tone="green">Done</Chip>
@@ -253,6 +246,41 @@ const FRAME_LAYOUTS: { value: LayoutKind; label: string }[] = [
 const FRAME_PLACES = PLACES.map((p, i) => ({ ...p, keys: `mod+${i + 1}`, badge: p.id === "clips" ? 12 : undefined }));
 const FRAME_SETTINGS = { id: "settings", label: "Settings", icon: Gear, keys: "mod+," };
 
+/** Renders SiteEnd at its real 1280 px desktop website proportion, scaled to fit the showcase card cleanly. */
+function LandingFooterPreview() {
+  const host = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.7);
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(1, el.clientWidth / 1280));
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  const stageHeight = 343;
+  return (
+    <div ref={host} className="ds-site-footer-preview pt-6">
+      <div style={{ height: Math.round(stageHeight * scale), position: "relative" }}>
+        <div style={{ width: 1280, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+          <SiteEnd
+            art={footerTangerine}
+            stageClassName="ds-site-footer-stage"
+            place="even"
+            line="columns"
+            links={[
+              { id: "footer-github", name: "GitHub", line: "See all our apps and source code.", onClick: () => {} },
+              { id: "footer-supporters", name: "Tangi supporters", line: "Want to be part of what we make next?", onClick: () => {} },
+              { id: "footer-newsletter", name: "Newsletter", line: "Only when something ships.", onClick: () => {} },
+            ]}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Navigation (decided Dec 6): the page header, then the app frame in its four layouts. Nothing else. */
 export function AppFramePage() {
   const [layout, setLayout] = useState<LayoutKind>("side");
@@ -285,6 +313,9 @@ export function AppFramePage() {
             </AppFrame>
           </div>
         </BothThemes>
+      </Example>
+      <Example title="Landing page footer" use="The footer we use across all our landing pages." pad={false}>
+        <LandingFooterPreview />
       </Example>
     </Page>
   );
@@ -540,7 +571,7 @@ export function RichMenusPage() {
   const [model, setModel] = useState("turbo");
   const [lang, setLang] = useState("fa");
   const [openRow, setOpenRow] = useState("feelings");
-  const [flyoutAlign, setFlyoutAlign] = useState<FlyoutAlign>("row");
+  const flyoutAlign: FlyoutAlign = "top";
   return (
     <Page title="Inside a menu">
       <PicturesInRows />
@@ -553,19 +584,6 @@ export function RichMenusPage() {
         title="Two lines, three lines and a second level"
         use="A second line says what it's for, a third adds a detail. Pointing at a row opens a second menu beside it."
         note="The picked row shows the tick, the others a ›. A row that can't be picked says why in place of its second line."
-        actions={
-          // Trying out where the second level lines up (Dec 7): its first row with the open row, or its top with the row's top.
-          <Segmented
-            label="Line up"
-            showLabel
-            value={flyoutAlign}
-            onChange={setFlyoutAlign}
-            options={[
-              { value: "row", label: "First rows" },
-              { value: "top", label: "Tops" },
-            ]}
-          />
-        }
       >
         <FitsMenus>
           <QualityMenu

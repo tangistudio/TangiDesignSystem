@@ -1,11 +1,11 @@
-import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
+import { Children, forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ComponentType, type HTMLAttributes, type ReactNode } from "react";
 
 /** Anything that renders an icon at a size: the named icons, or `(p) => <Icon icon={SomeIcon} {...p} />`. */
 export type IconLike = ComponentType<{ size?: number }>;
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
-import { KeyCommand, KeyEnter, KeyOption, Play, Stop } from "./icons.js";
+import { CaretRight, KeyCommand, KeyEnter, KeyOption, Play, Stop } from "./icons.js";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -32,7 +32,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** While `busy`, the action can really be stopped (a download, making a sentence again): the button stays clickable,
    *  a small stop square shows inside the ring on hover and focus, and clicking calls this. Decided Dec 5. */
   onStop?: () => void;
-  /** While `busy`, how far along it is (0 to 1): the ring fills up instead of spinning. */
+  /** While `busy`, actual progress (0 to 1). Without it, the ring fills at an estimated pace. */
   progress?: number;
 };
 
@@ -42,7 +42,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. `busy` while its action runs. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "lg", busy, onStop, progress, disabled, onClick, children, className, type = "button", ...rest }, ref) {
   const stoppable = busy && !!onStop;
-  const spin = busy && <BusyRing size={size.endsWith("xs") ? 14 : 18} progress={progress} stop={stoppable} />;
+  const ring = busy && <BusyRing size={size.endsWith("xs") ? 14 : 18} progress={progress} stop={stoppable} />;
   return (
     <button
       ref={ref}
@@ -54,9 +54,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className)}
       {...rest}
     >
-      {busy && size.startsWith("icon") ? spin : (
+      {busy && size.startsWith("icon") ? ring : (
         <>
-          {spin}
+          {ring}
           {children}
         </>
       )}
@@ -64,18 +64,47 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   );
 });
 
-/** The busy ring (decided Dec 5, from Tangi Voice's sentence card): a thin ring the size of the icon it stands in
- *  for, spinning, or filling up with `progress` (0 to 1). With `stop`, a small filled square shows inside it while its
- *  button is pointed at or focused, saying a click stops it. `Button busy` draws it; use it alone in your own button. */
-export function BusyRing({ size = 18, progress, stop }: { size?: number; progress?: number; stop?: boolean }) {
+/** A choice made in a dialog: up to four 20 px logos, its label and an arrow, or "Set up" before a choice. */
+export const ChoiceButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, "children" | "size" | "variant"> & { label?: string; logos?: ReactNode }>(function ChoiceButton({ label, logos, className, ...rest }, ref) {
+  const pictures = Children.toArray(logos).slice(0, 4);
+  return (
+    <Button {...rest} ref={ref} size="lg" variant="secondary" aria-haspopup={rest["aria-haspopup"] ?? "dialog"} className={cx("tg-choice-button", className)}>
+      {label ? (
+        <>
+          {pictures.length > 0 && <span className="tg-choice-button__logos" aria-hidden>{pictures}</span>}
+          <span className="tg-choice-button__label">{label}</span>
+          <CaretRight className="tg-choice-button__caret" />
+        </>
+      ) : "Set up"}
+    </Button>
+  );
+});
+
+/** A filling ring, never a spinner. `progress` is actual progress (0 to 1); without it the ring moves at an estimated
+ *  pace and slows before completion. Its line stays the same CSS-pixel width at every size. With `stop`, a small square
+ *  shows inside it while its button is pointed at or focused. */
+export function BusyRing({ size = 18, progress, stop, strokeWidth = 1.6 }: { size?: number; progress?: number; stop?: boolean; strokeWidth?: number }) {
+  const [estimated, setEstimated] = useState(0);
+  const estimating = progress == null;
+  useEffect(() => {
+    if (!estimating) return;
+    const start = Date.now();
+    setEstimated(0);
+    const timer = setInterval(() => {
+      const t = (Date.now() - start) / 4000;
+      setEstimated(t < 1 ? 0.9 * t : 0.9 + 0.05 * (1 - Math.exp(-(t - 1))));
+    }, 250);
+    return () => clearInterval(timer);
+  }, [estimating]);
   const r = 7.25;
   const c = 2 * Math.PI * r;
-  const done = progress == null ? 0.28 : Math.max(0, Math.min(1, progress));
+  const done = Math.max(0, Math.min(1, progress ?? estimated));
+  const scaledStroke = strokeWidth * 18 / Math.max(1, size);
   return (
-    <span aria-hidden className="tg-busy-ring" data-spin={progress == null || undefined} style={{ width: size, height: size }}>
+    <span aria-hidden className="tg-busy-ring" style={{ width: size, height: size }}>
       <svg viewBox="0 0 18 18">
-        <circle cx="9" cy="9" r={r} className="tg-busy-ring__track" />
-        <circle cx="9" cy="9" r={r} className="tg-busy-ring__arc" strokeDasharray={c} strokeDashoffset={c * (1 - done)} />
+        <circle cx="9" cy="9" r={r} className="tg-busy-ring__track" style={{ strokeWidth: scaledStroke }} />
+        <circle cx="9" cy="9" r={r} className="tg-busy-ring__arc" style={{ strokeWidth: scaledStroke }} strokeDasharray={c} strokeDashoffset={c * (1 - done)} />
       </svg>
       {stop && <span className="tg-busy-ring__stop" />}
     </span>

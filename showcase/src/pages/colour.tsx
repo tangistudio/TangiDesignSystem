@@ -81,7 +81,7 @@ export function BrandColour() {
       />
       <div className="mt-3">
         <Two
-          left={<ColourCard label="Companion" name="Lavender" use="Beside tangerine in app icons: the holder, tray or board." value={ICON["art-app-icons-lavender"]} ink={ICON["art-app-icons-violet"]} />}
+          left={<ColourCard label="Companion" name="Lavender" use="Beside tangerine in app icons: the holder, tray or board." value={ICON["art-app-icons-lavender"]} ink={tokens.color.light["on-accent-bright"]} />}
           right={
             <InUse>
               {["tangi-voice-dock", "tangi-tweak", "tangi-design-system"].filter((f) => ICON_FILES[f]).map((f) => (

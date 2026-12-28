@@ -1,0 +1,11 @@
+{
+  "id": "top-menu-icons-24",
+  "app": "dada",
+  "name": "Top menu icons at 24 px",
+  "what": "The Top layout's tab icons and its Settings gear are 24 px, like the Side rail and the Dock (were 20 px). The tabs keep their height.",
+  "source": "src/index.css:558",
+  "whenToUse": "AppFrame's Top layout (Shown size and the top Settings gear).",
+  "similar": "AppFrame",
+  "notes": "Decided Dec 6 by Sepideh from the Design option Top menu icons, after the menu icons went to 24 px in Side and Dock (b54d824). Today it's size={20} for the top tabs and the top gear in appFrame.tsx.",
+  "proposed": "2026-12-07"
+}

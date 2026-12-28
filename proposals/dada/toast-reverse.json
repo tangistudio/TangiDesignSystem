@@ -1,0 +1,10 @@
+{
+  "id": "toast-reverse",
+  "app": "dada",
+  "name": "Reverse toast",
+  "what": "Toasts drawn in the other theme on its page background: dark in light mode, cream in dark mode; buttons, icons and × follow that theme.",
+  "source": "src/app/toasts.tsx",
+  "similar": "Toast",
+  "notes": "Decided Dec 17 by Sepideh, after Figma's toast: it stands out, and its buttons sit on a page colour so they read as buttons. Wraps the toast in tangi-dark/tangi-light and uses bg-app.",
+  "proposed": "2026-12-18"
+}

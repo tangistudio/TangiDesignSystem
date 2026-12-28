@@ -1,0 +1,12 @@
+{
+  "id": "playing-row",
+  "app": "dada",
+  "name": "Playing row",
+  "what": "A row or card that is playing shows the field-focus outline (1 px, --tangi-field-focus) on its field box; its Play button turns into Pause.",
+  "source": "src/app/screens/ProjectLines.tsx",
+  "whenToUse": "A project line, clip or any playable row while its audio plays.",
+  "whenNotToUse": "Selection (app-selected fill) or hover (row-hover fill).",
+  "similar": "ListRow",
+  "notes": "Decided Dec 17 by Sepideh: a thin line. Uses the existing field-focus token (the same outline a text box shows while typing), so nothing new is drawn; the system just has no named playing state for rows yet.",
+  "proposed": "2026-12-18"
+}

@@ -1,6 +1,448 @@
 @import "tailwindcss";
 @import "../../dist/tailwind.css";
 
+/* Landing-page footer showcase: match the real 1200 px website stage inside a scaled preview frame. */
+.ds-site-footer-preview {
+  overflow: hidden;
+}
+.ds-site-footer-stage {
+  width: 1200px;
+  margin-inline: auto;
+}
+
+/* Dense-table demos keep the regular table's outer side padding and rounded line. */
+.tg-dense .tg-table-wrap.ds-dense-table {
+  overflow: hidden;
+  border: 1px solid var(--tangi-app-line);
+  border-radius: var(--tangi-radius-card);
+}
+.tg-dense .tg-table-wrap.ds-dense-table .tg-table th { background-color: transparent; }
+
+/* Showcase-only: both versions play the same gesture so changing the hover state doesn't restart it. */
+.ds-icon-trial-glyph {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+  place-items: center;
+}
+/* Static SVGs and animated wrappers occupy identical slots, without an inline text baseline. */
+.ds-icon-slot { display: inline-grid; width: 24px; height: 24px; line-height: 0; place-items: center; }
+.ds-icon-slot > span { grid-area: 1 / 1; display: inline-flex; }
+.ds-icon-trial-glyph > svg {
+  grid-area: 1 / 1;
+  overflow: visible;
+}
+.ds-icon-trial-solid { opacity: 0; }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-trial-outline { opacity: 0; }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-trial-solid { opacity: 1; }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-trial-copy-front { fill: currentColor; }
+/* Stroke previews crossfade to their filled companion without restarting either timeline. Both stays side by side. */
+.ds-icon-hover-preview { display: inline-grid; }
+.ds-icon-hover-preview > span { grid-area: 1 / 1; display: inline-flex; }
+.ds-icon-hover-fill { opacity: 0; }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-hover-preview > .ds-icon-hover-line { opacity: 0; }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-hover-preview > .ds-icon-hover-fill { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-icon-hover-preview > span { transition: opacity var(--tangi-motion-base) var(--tangi-motion-ease); }
+}
+/* Each companion keeps its own rendering; only its outer preview layer changes on hover. */
+.ds-icon-trial-glyph[data-icon-display="stroke"] .ds-icon-trial-outline,
+.ds-icon-trial-glyph[data-icon-display="filled"] .ds-icon-trial-solid { opacity: 1 !important; }
+.ds-icon-trial-glyph[data-icon-display="stroke"] .ds-icon-trial-copy-front { fill: none !important; }
+.ds-icon-trial-glyph[data-icon-display="filled"] .ds-icon-trial-copy-front { fill: currentColor; }
+.ds-icon-trial-glyph[data-icon-display="stroke"] .tg-icon-fill { opacity: 0 !important; }
+.ds-icon-trial-glyph[data-icon-display="stroke"] .tg-icon-knock { opacity: 1 !important; }
+.ds-icon-trial-glyph[data-icon-display="filled"] .tg-icon-fill { opacity: 1 !important; }
+.ds-icon-trial-glyph[data-icon-display="filled"] .tg-icon-knock { opacity: 0 !important; }
+.ds-icon-trial-folder-waves,
+.ds-icon-trial-sand,
+.ds-icon-trial-mail-flap { opacity: 0; }
+.ds-icon-trial-folder-waves,
+.ds-icon-trial-mail-flap {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The cutout in the filled envelope can't extend above the body; this layer draws only the outside of the open flap. */
+.ds-icon-trial-mail-flap { clip-path: inset(-4px -4px 18px); }
+.ds-icon-trial-button:is(:hover, :focus-visible) .ds-icon-trial-mail-flap { opacity: 1; }
+.ds-icon-trial-sand { fill: var(--tangi-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-icon-trial-glyph :is(.ds-icon-trial-outline, .ds-icon-trial-solid) {
+    transition: opacity var(--tangi-motion-base) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="window-draw"] .ds-window-divider {
+    stroke-dasharray: 1.05;
+    animation: ds-text-trace var(--tangi-motion-enter) var(--tangi-motion-ease) both;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="eye-off"] :is(.ds-eye-off-upper, .ds-eye-off-clip) {
+    animation: ds-eye-off-open calc(var(--tangi-motion-enter) * 1.6) ease-in-out;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="eye-off"] .ds-eye-off-clip {
+    animation-name: ds-eye-off-reveal;
+  }
+  /* The shaft and head use the same timeline in the outline and its hover mask. */
+  .ds-icon-trial-glyph[data-playing][data-motion="upload-smooth"] :is(.ds-upload-shaft, .ds-upload-head) {
+    stroke-dasharray: 1;
+    animation: ds-upload-draw var(--tangi-motion-enter) var(--tangi-motion-ease) both;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="upload-smooth"] .ds-upload-head {
+    animation-name: ds-upload-head;
+  }
+  /* Book details draw continuously: the second stroke starts only after the first reaches its end. */
+  .ds-icon-trial-glyph[data-playing]:is([data-motion="book-arrow"], [data-motion="book-lines"]) :is(.ds-book-first, .ds-book-second) {
+    stroke-dasharray: 1.05;
+    animation: ds-book-first var(--tangi-motion-enter) linear both;
+  }
+  .ds-icon-trial-glyph[data-playing]:is([data-motion="book-arrow"], [data-motion="book-lines"]) .ds-book-second {
+    animation-name: ds-book-second;
+  }
+  /* Text writes one continuous stroke at a time, with no gaps or simultaneous disconnected marks. */
+  .ds-icon-trial-glyph[data-playing]:is([data-motion="text-creation"], [data-motion="text-font"]) .ds-text-stroke {
+    stroke-dasharray: 1.05;
+    animation: ds-text-trace var(--draw-duration) linear both;
+    animation-delay: var(--draw-delay, 0ms);
+  }
+  .ds-icon-trial-glyph[data-motion="text-creation"] { --text-duration: calc(var(--tangi-motion-enter) * 1.2); }
+  .ds-icon-trial-glyph[data-motion="text-creation"] .ds-text-1 { --draw-duration: calc(var(--text-duration) * 0.45); }
+  .ds-icon-trial-glyph[data-motion="text-creation"] .ds-text-2 { --draw-duration: calc(var(--text-duration) * 0.37); --draw-delay: calc(var(--text-duration) * 0.45); }
+  .ds-icon-trial-glyph[data-motion="text-creation"] .ds-text-3 { --draw-duration: calc(var(--text-duration) * 0.18); --draw-delay: calc(var(--text-duration) * 0.82); }
+  .ds-icon-trial-glyph[data-motion="text-font"] { --text-duration: calc(var(--tangi-motion-enter) * 1.6); }
+  .ds-icon-trial-glyph[data-motion="text-font"] .ds-text-1 { --draw-duration: calc(var(--text-duration) * 0.3); }
+  .ds-icon-trial-glyph[data-motion="text-font"] .ds-text-2 { --draw-duration: calc(var(--text-duration) * 0.1); --draw-delay: calc(var(--text-duration) * 0.3); }
+  .ds-icon-trial-glyph[data-motion="text-font"] .ds-text-3 { --draw-duration: calc(var(--text-duration) * 0.22); --draw-delay: calc(var(--text-duration) * 0.4); }
+  .ds-icon-trial-glyph[data-motion="text-font"] .ds-text-4 { --draw-duration: calc(var(--text-duration) * 0.28); --draw-delay: calc(var(--text-duration) * 0.62); }
+  .ds-icon-trial-glyph[data-motion="text-font"] .ds-text-5 { --draw-duration: calc(var(--text-duration) * 0.1); --draw-delay: calc(var(--text-duration) * 0.9); }
+  /* The outline uses the original SVG paths; the solid version puts some of them in its fill mask. */
+  .ds-icon-trial-glyph[data-playing][data-motion="shutter"] :is(.ds-icon-trial-outline, mask) > path:nth-of-type(2) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ds-icon-shutter var(--tangi-motion-slide) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="lid"] :is(.ds-icon-trial-outline > path:nth-of-type(2), .ds-icon-trial-solid > path) {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+    animation: ds-icon-lid var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing] .ds-icon-trial-sheet {
+    transform-box: fill-box;
+    transform-origin: left top;
+    animation: ds-icon-sheet var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="arrow"] :is(.ds-icon-trial-outline, mask) > path:nth-of-type(2) {
+    animation: ds-icon-arrow var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="play"] :is(.ds-icon-trial-outline, mask) > path {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: ds-icon-play var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="file-add"] :is(.ds-icon-trial-line, .ds-icon-trial-solid) > path:nth-of-type(2) {
+    --icon-stroke-length: 8;
+    stroke-dasharray: var(--icon-stroke-length);
+    animation: ds-icon-draw var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="bell"] > svg {
+    transform-origin: 50% 12%;
+    animation: ds-icon-bell var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="bell"] :is(.ds-icon-trial-outline > path:nth-of-type(3), mask > path:nth-of-type(2)) {
+    animation: ds-icon-clapper var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="mic"] :is(.ds-icon-trial-outline > path:nth-of-type(2), mask > path:first-of-type) {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: ds-icon-mic var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="brake"] :is(.ds-icon-trial-outline, mask) > path {
+    --icon-brake-inset: 2px;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ds-icon-brake var(--tangi-motion-slide) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="brake"] :is(.ds-icon-trial-outline, mask) > path:nth-of-type(2) {
+    --icon-brake-inset: -2px;
+  }
+  .ds-icon-trial-glyph[data-motion="sidebar"] { --icon-divider-x: -4px; --icon-divider-y: 0px; }
+  .ds-icon-trial-glyph[data-motion="bottom-panel"] { --icon-divider-x: 0px; --icon-divider-y: 4px; }
+  .ds-icon-trial-glyph[data-playing]:is([data-motion="sidebar"], [data-motion="bottom-panel"]) :is(.ds-icon-trial-outline, mask) > path:nth-of-type(2) {
+    animation: ds-icon-divider var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="gear"] :is(.ds-icon-trial-outline > path:nth-of-type(2), mask > path:first-of-type) {
+    transform-origin: 12px 12px;
+    animation: ds-icon-gear var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="lens"] .ds-icon-trial-line > path:nth-of-type(2) {
+    transform-box: fill-box;
+    transform-origin: 84% 84%;
+    animation: ds-icon-lens var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="stop"] :is(.ds-icon-trial-outline, mask) > path {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: ds-icon-stop var(--tangi-motion-slide) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="refresh"] :is(.ds-icon-trial-line, .ds-icon-trial-solid) > path {
+    --icon-stroke-length: 64;
+    stroke-dasharray: var(--icon-stroke-length);
+    animation: ds-icon-draw var(--tangi-motion-enter) var(--tangi-motion-ease) both;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="refresh"] :is(.ds-icon-trial-line, .ds-icon-trial-solid) > path:nth-of-type(2) {
+    --icon-stroke-length: 18;
+    animation-delay: var(--tangi-motion-base);
+  }
+
+  .ds-icon-trial-glyph[data-playing][data-motion="blink"] .ds-eye-lid {
+    transform-origin: 12px 12px;
+    animation: ds-icon-blink calc(var(--tangi-motion-enter) * 1.4) ease-in-out;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="shackle"] > svg > path:first-of-type {
+    animation: ds-icon-shackle var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="flap"] :is(.ds-icon-trial-outline > path:nth-of-type(2), mask > path:first-of-type) {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: ds-icon-flap var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="sound"] :is(.ds-icon-trial-outline > path:not(:first-of-type), .ds-icon-trial-solid > path) {
+    animation: ds-icon-sound var(--tangi-motion-slide) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="sound"] :is(.ds-icon-trial-outline > path:nth-of-type(3), .ds-icon-trial-solid > path:nth-of-type(2)) {
+    animation-delay: calc(var(--tangi-motion-base) / 2);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="meter"] path {
+    transform-origin: 12px 12px;
+    animation: ds-icon-meter var(--tangi-motion-slide) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="meter"] path:nth-of-type(2n) {
+    animation-delay: calc(var(--tangi-motion-base) / 3);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="meter"] path:nth-of-type(3n) {
+    animation-delay: calc(var(--tangi-motion-base) / 2);
+  }
+
+  .ds-icon-trial-glyph[data-playing][data-motion="dial"] > svg {
+    animation: ds-icon-dial var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="open"] > svg {
+    transform-origin: 50% 85%;
+    animation: ds-icon-open var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="database"] > svg > path:is(:nth-of-type(1), :nth-of-type(3)),
+  .ds-icon-trial-glyph[data-playing][data-motion="drive"] :is(.ds-icon-trial-outline, mask) > path:nth-of-type(3) {
+    animation: ds-icon-activity var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="database"] > svg > path:nth-of-type(3) {
+    animation-delay: calc(var(--tangi-motion-base) / 2);
+  }
+  .ds-icon-trial-glyph[data-playing] .ds-icon-trial-folder-waves { opacity: 1; }
+  .ds-icon-trial-glyph[data-playing] .ds-icon-trial-folder-waves path {
+    stroke-dasharray: 1;
+    animation: ds-icon-folder-wave var(--tangi-motion-enter) var(--tangi-motion-ease) both;
+  }
+  .ds-icon-trial-glyph[data-playing] .ds-icon-trial-folder-waves path + path {
+    animation-delay: calc(var(--tangi-motion-base) / 2);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="hourglass"] > svg {
+    --icon-hourglass-time: calc(var(--tangi-motion-enter) + var(--tangi-motion-slide));
+    animation: ds-icon-hourglass var(--icon-hourglass-time) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="hourglass"] > .ds-icon-trial-sand {
+    animation-name: ds-icon-hourglass, ds-icon-sand-visible;
+  }
+  .ds-icon-trial-glyph[data-playing] .ds-icon-trial-sand path:first-of-type {
+    transform-origin: 12px 4.7px;
+    animation: ds-icon-sand-fill var(--icon-hourglass-time) linear;
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="language"] :is(.ds-icon-trial-outline > path:nth-of-type(2), .ds-icon-trial-solid mask > path:first-of-type) {
+    --icon-bubble-turn: 17deg;
+    transform-origin: 12px 12px;
+    animation: ds-icon-speech-orbit var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="language"] :is(.ds-icon-trial-outline > path:nth-of-type(3), .ds-icon-trial-solid mask > path:nth-of-type(2)) {
+    --icon-bubble-turn: -17deg;
+    transform-origin: 12px 12px;
+    animation: ds-icon-speech-orbit var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="wand"] :is(.ds-icon-trial-outline, mask) > path:first-of-type {
+    transform-origin: 4px 21px;
+    animation: ds-icon-wand var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="wand"] :is(.ds-icon-trial-outline, mask) > path:not(:first-of-type) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ds-icon-wand-spark var(--tangi-motion-enter) var(--tangi-motion-ease);
+  }
+  .ds-icon-trial-glyph[data-playing][data-motion="wand"] :is(.ds-icon-trial-outline, mask) > path:nth-of-type(2) {
+    animation-delay: calc(var(--tangi-motion-base) / 2);
+  }
+}
+
+@keyframes ds-eye-off-open {
+  from, to { d: path("M2 8C2 8 6 14 12 14C18 14 22 8 22 8"); }
+  38%, 58% { d: path("M2 8C2 8 6 2 12 2C18 2 22 8 22 8"); }
+}
+@keyframes ds-eye-off-reveal {
+  from, to { d: path("M2 8C2 8 6 14 12 14C18 14 22 8 22 8C22 8 18 14 12 14C6 14 2 8 2 8Z"); }
+  38%, 58% { d: path("M2 8C2 8 6 2 12 2C18 2 22 8 22 8C22 8 18 14 12 14C6 14 2 8 2 8Z"); }
+}
+
+@keyframes ds-upload-draw {
+  from { stroke-dashoffset: 1; }
+  58%, to { stroke-dashoffset: 0; }
+}
+@keyframes ds-upload-head {
+  from, 36% { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ds-book-first {
+  from { stroke-dashoffset: 1.05; }
+  55%, to { stroke-dashoffset: 0; }
+}
+@keyframes ds-book-second {
+  from, 55% { stroke-dashoffset: 1.05; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ds-text-trace {
+  from { stroke-dashoffset: 1.05; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ds-icon-shutter {
+  35% { transform: scaleY(0.18); }
+  72% { transform: scaleY(1.12); }
+}
+@keyframes ds-icon-lid {
+  35% { transform: translateY(-0.7px) rotate(-21deg); }
+  52% { transform: translateY(-1px) rotate(-18deg); }
+  76% { transform: translateY(0.5px) rotate(2deg); }
+}
+@keyframes ds-icon-sheet {
+  38%, 52% { transform: translate(2px, -2px) rotate(-12deg); }
+  82% { transform: translate(-0.5px, 0.5px) rotate(2deg); }
+}
+@keyframes ds-icon-arrow {
+  20% { transform: translateY(-1.8px); }
+  52%, 64% { transform: translateY(2.7px); }
+}
+@keyframes ds-icon-play {
+  18% { transform: scaleX(0.8); }
+  48% { transform: scaleX(1.27) scaleY(0.9); }
+  76% { transform: scaleX(0.96) scaleY(1.03); }
+}
+@keyframes ds-icon-draw {
+  from { stroke-dashoffset: var(--icon-stroke-length); }
+  72%, to { stroke-dashoffset: 0; }
+}
+@keyframes ds-icon-bell {
+  22% { transform: rotate(-18deg); }
+  48% { transform: rotate(13deg); }
+  73% { transform: rotate(-6deg); }
+}
+@keyframes ds-icon-clapper {
+  28% { transform: translateX(1.5px); }
+  56% { transform: translateX(-1.3px); }
+  80% { transform: translateX(0.5px); }
+}
+@keyframes ds-icon-mic {
+  22% { transform: rotate(-12deg) scaleY(0.86); }
+  52% { transform: rotate(5deg) scaleY(1.1); }
+  78% { transform: rotate(-2deg); }
+}
+@keyframes ds-icon-brake {
+  38%, 52% { transform: translateX(var(--icon-brake-inset)) scaleY(0.83); }
+  80% { transform: scaleY(1.04); }
+}
+@keyframes ds-icon-divider {
+  38%, 58% { transform: translate(var(--icon-divider-x), var(--icon-divider-y)); }
+  83% { transform: translate(calc(var(--icon-divider-x) * -0.15), calc(var(--icon-divider-y) * -0.15)); }
+}
+@keyframes ds-icon-gear {
+  20% { transform: rotate(-9deg); }
+  69% { transform: rotate(66deg); }
+  85%, to { transform: rotate(60deg); }
+}
+@keyframes ds-icon-lens {
+  36%, 57% { transform: scale(1.23); }
+  82% { transform: scale(0.97); }
+}
+@keyframes ds-icon-stop {
+  35%, 52% { transform: scale(1.1, 0.77); }
+  79% { transform: scale(0.96, 1.05); }
+}
+@keyframes ds-icon-blink {
+  from, to { transform: scaleY(1); }
+  36%, 46% { transform: scaleY(0.04); }
+  80% { transform: scaleY(1); }
+}
+@keyframes ds-icon-shackle {
+  35%, 55% { transform: translateY(-2px); }
+  78% { transform: translateY(0.4px); }
+}
+@keyframes ds-icon-flap {
+  38%, 58% { transform: scaleY(0.55) skewX(-5deg); }
+  82% { transform: scaleY(1.06); }
+}
+@keyframes ds-icon-sound {
+  35% { opacity: 0.65; transform: translateX(-1px); }
+  64% { transform: translateX(1.6px); }
+}
+@keyframes ds-icon-meter {
+  34% { transform: scaleY(0.55); }
+  62% { transform: scaleY(1.16); }
+}
+@keyframes ds-icon-dial {
+  24% { transform: rotate(-6deg); }
+  60% { transform: rotate(19deg); }
+  83% { transform: rotate(-3deg); }
+}
+@keyframes ds-icon-open {
+  32% { transform: scaleY(0.7) skewX(-6deg); }
+  64% { transform: scaleY(1.05); }
+}
+@keyframes ds-icon-activity {
+  30% { opacity: 0.22; }
+  55% { opacity: 1; }
+  75% { opacity: 0.5; }
+}
+@keyframes ds-icon-folder-wave {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  24% { opacity: 1; }
+  52%, to { stroke-dashoffset: 0; }
+  to { opacity: 0; transform: translateX(0.9px); }
+}
+@keyframes ds-icon-hourglass {
+  35%, 66% { transform: rotate(180deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes ds-icon-sand-visible {
+  31%, 77% { opacity: 0; }
+  43%, 67% { opacity: 1; }
+}
+@keyframes ds-icon-sand-fill {
+  from, 34% { transform: scaleY(0); }
+  64%, to { transform: scaleY(1); }
+}
+@keyframes ds-icon-speech-orbit {
+  37% { transform: rotate(var(--icon-bubble-turn)); }
+  68% { transform: rotate(calc(var(--icon-bubble-turn) * -0.4)); }
+}
+@keyframes ds-icon-wand {
+  33% { transform: rotate(-12deg); }
+  67% { transform: rotate(4deg); }
+}
+@keyframes ds-icon-wand-spark {
+  24% { opacity: 0.15; transform: scale(0.5); }
+  52% { opacity: 1; transform: scale(1.16); }
+  76% { opacity: 0.24; }
+}
+
 /* Showcase shell. Flat: no shadows, no gradients. Follows light/dark through the tokens. */
 .ds-header--flat {
   border-bottom-color: transparent !important;
@@ -391,6 +833,27 @@
   color: var(--tangi-ink-dull);
 }
 
+/* Apps: details open directly below their row, without a divider. */
+.ds-apps-row-button {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ds-apps-row-button:focus-visible { outline: 2px solid var(--tangi-accent); outline-offset: 4px; border-radius: var(--tangi-radius-sm); }
+.ds-apps-chevron { flex-shrink: 0; color: var(--tangi-ink-faint); transition: transform var(--tangi-motion-base) var(--tangi-motion-ease); }
+.ds-apps-row-button[aria-expanded="true"] .ds-apps-chevron { transform: rotate(180deg); }
+.ds-apps-table tr[data-expanded] > td { border-bottom: 0; }
+.ds-apps-table td.ds-apps-detail-cell { max-width: none; padding: 0 12px 16px; white-space: normal; }
+.ds-apps-findings .ds-drift-list li { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { .ds-apps-chevron { transition: none; } }
+
 /* Apps: one place an app drifted, file:line then what was found. */
 .ds-drift-list {
   margin: 0;
@@ -614,38 +1077,4 @@ section > div:not([class]) {
 }
 .ds-page-body > :not(section):has(.ds-example) {
   margin-top: 0 !important;
-}
-
-
-/* "Voices you played" on Lists: the row turns selected while its voice plays. */
-.ds-played__row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 16px;
-  border-radius: var(--tangi-radius-lg);
-  transition: background-color var(--tangi-motion-base) ease;
-}
-.ds-played__row:hover {
-  background-color: var(--tangi-app-hover);
-}
-.ds-played__camera {
-  display: flex;
-  width: 20px;
-  height: 20px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background-color: var(--tangi-app-box);
-  box-shadow: 0 0 0 1px var(--tangi-app-line-soft);
-  color: var(--tangi-ink-dull);
-  cursor: pointer;
-}
-.ds-played__camera:hover {
-  color: var(--tangi-ink);
-}
-.ds-played__row[data-on] {
-  background-color: var(--tangi-app-selected);
 }

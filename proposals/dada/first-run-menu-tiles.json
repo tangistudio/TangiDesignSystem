@@ -1,0 +1,12 @@
+{
+  "id": "first-run-menu-tiles",
+  "app": "dada",
+  "name": "First run menu tiles without names",
+  "what": "On the first run's menu step the layout tiles show no names under them; pointing at one shows its name as a tip, like the colours. Each tile is the colour pills' height (56 px) and 12 px apart, so the app drawing stays in the same place on all three steps.",
+  "source": "src/index.css:615",
+  "whenToUse": "FirstRun's Pick your menu. step.",
+  "whenNotToUse": "Settings → Look, where the names help people compare.",
+  "similar": "LayoutTiles",
+  "notes": "Sepideh's pick, Dec 6, from the Design option 'Menu tiles'. The tile's preview is 84 x 48 with the tile's 4 px padding (56 px tall, as a StartPill), the row a centred flex with a 12 px gap (StartPills' gap). Names come from the tile's own words as title + aria-label (TitleTips shows them). Today the drawing drops 23 px on the menu step; with this it doesn't move. Next she's comparing making all three steps' choices alike (Design option 'Step choices': like the colours, or like the menu).",
+  "proposed": "2026-12-06"
+}

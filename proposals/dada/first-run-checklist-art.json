@@ -1,0 +1,9 @@
+{
+  "id": "first-run-checklist-art",
+  "app": "dada",
+  "name": "Monthly plans and voice setup",
+  "what": "A paper receipt beside a speech-model installer and its terminal.",
+  "source": "src/landing-c/CloningSetupArt.tsx:2",
+  "whenToUse": "Show the price and setup alternatives without depicting a named app.",
+  "proposed": "2026-12-12"
+}

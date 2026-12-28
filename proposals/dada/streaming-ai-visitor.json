@@ -1,0 +1,11 @@
+{
+  "id": "streaming-ai-visitor",
+  "app": "dada",
+  "name": "AI suggestion visitor",
+  "what": "Show an AI app icon inside a busy ring beside a newly received suggestion.",
+  "source": "src/app/screens/natural.tsx:232",
+  "whenToUse": "Streaming AI results shown beside the item they affect.",
+  "similar": "BusyRing",
+  "notes": "Exploration: compose the package BusyRing around the selected AI app logo and move it only to real received suggestions. Please review this combination and motion for reuse.",
+  "proposed": "2026-12-13"
+}

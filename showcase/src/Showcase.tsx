@@ -33,25 +33,25 @@ import * as C9 from "../../src/react/more";
 import * as C10 from "../../src/react/tools";
 import { Motion, Shape, Type } from "./pages/foundations";
 import { Interface, Palette } from "./pages/colour";
-import { DenseChoices, DenseFields, DenseMenu, DenseTable } from "./pages/dense";
+import { DenseFields, DenseMenu, DenseTable } from "./pages/dense";
 import { Buttons, Cards, Chips, CopyFieldExample, Dialogs, Inputs, Lists, Pickers, ProgressPage, Tooltips } from "./pages/components";
 import { Page as DocPage } from "./ui";
 import { Brand as BrandPage } from "./pages/brand";
 import { AppIcons } from "./pages/appIcons";
 import { Cast } from "./pages/cast";
 import { Words } from "./pages/words";
+import { MotionAndSound } from "./pages/sounds";
 import { Toasts } from "./pages/toasts";
-import { CodePage, DropZoneExample, GrowTextExample, Loading, Menus, SettingsRowsExample, SplitsPage, TablesPage, LogsPage, ToolbarsPage, TreePage, WorkbenchPage } from "./pages/more";
+import { CodePage, DropZoneExample, GrowTextExample, Menus, SettingsRowsExample, SplitsPage, TablesPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
 import { Changes } from "./pages/changes";
-import { AT, AuditBadge, TAG_LABEL, goTo, pageFindings, pageTags, useAudit, type Tag } from "./audit";
 import { Illustrations } from "./pages/illustrations";
 import { applyShowcaseTheme } from "./ui";
 
 applyShowcaseTheme();
 
-import { PENDING, Review } from "./pages/review";
-import { Apps, DRIFTING } from "./pages/apps";
+import { PENDING } from "./pages/review";
+import { Apps, INITIAL_APP_RESULTS } from "./pages/apps";
 import APPS from "../../scripts/apps.json";
 import { shown } from "./hidden";
 
@@ -98,8 +98,9 @@ const more = (...parts: ComponentType[]): ComponentType => () => (
 );
 /** Old addresses that now live on a merged page. */
 const MOVED: Record<string, string> = {
+  "sounds/sounds": "motion-sound/motion-sound", sounds: "motion-sound/motion-sound",
   "picture-tiles": "buttons/tiles", script: "inputs/inputs", tabs: "inputs/pickers", "rich-menus": "menus/menus", "inputs/settings": "content/lists", settings: "content/lists",
-  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "friends/mascot": "illustrations/cast", mascot: "illustrations/cast", friends: "illustrations/cast", "tools/toolbars": "navigation/toolbars", "tools/tree": "navigation/tree", "tools/splits": "navigation/splits", "tools/logs": "messages/logs", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
+  "toasts-apps": "messages/toasts", "colour/brand": "brand/brand", rail: "navigation/navigation", pills: "content/chips", little: "messages/toasts", notices: "messages/toasts", "messages/notices": "messages/toasts", "tools/tables": "content/tables", "friends/mascot": "illustrations/cast", mascot: "illustrations/cast", friends: "illustrations/cast", "tools/splits": "navigation/splits", "tools/workbench": "navigation/splits", workbench: "navigation/splits", "progress/loading": "progress/progress", loading: "progress/progress", "tools/dense": "buttons/buttons", dense: "buttons/buttons", "content/board": "content/cards", board: "content/cards",
 };
 
 const AREAS: Area[] = [
@@ -136,6 +137,7 @@ const AREAS: Area[] = [
     ],
   },
   { id: "words", section: "Docs", label: "Voice & words", blurb: "How Tangi talks and the words we use.", icon: Message01Icon, pages: [{ id: "words", label: "Voice & words", page: Words }] },
+  { id: "motion-sound", section: "Docs", label: "Motion & sound", blurb: "How Tangi moves and sounds across our apps.", icon: Notification02Icon, pages: [{ id: "motion-sound", label: "Motion & sound", page: MotionAndSound }] },
   { id: "brand", section: "Visuals", label: "Brand", blurb: "How the pieces fit together.", art: "/tangi-mark.svg", pages: [{ id: "brand", label: "Brand", page: BrandPage }] },
   {
     id: "illustrations",
@@ -178,7 +180,7 @@ const AREAS: Area[] = [
     icon: InputTextIcon,
     pages: [
       { id: "inputs", label: "Text fields", page: both(Inputs, more(GrowTextExample, ScriptBoxExample, CopyFieldExample, DenseFields)) },
-      { id: "pickers", label: "Choices", page: both(Pickers, more(DenseChoices)) },
+      { id: "pickers", label: "Choices", page: both(Pickers) },
     ],
   },
   {
@@ -193,26 +195,23 @@ const AREAS: Area[] = [
     id: "messages",
     section: "Components",
     label: "Messages",
-    blurb: "Toasts, dialogs, tooltips, the walkthrough and logs.",
+    blurb: "Toasts, dialogs, tooltips and the walkthrough.",
     icon: Notification02Icon,
     pages: [
       { id: "toasts", label: "Toasts", page: both(Toasts, ToastsAcrossApps) },
       { id: "dialogs", label: "Dialogs", page: both(Dialogs, more(DropZoneExample)) },
       { id: "tooltip", label: "Tooltips", page: Tooltips },
       { id: "walkthrough", label: "Walkthrough", page: WalkthroughPage },
-      { id: "logs", label: "Logs & filters", page: LogsPage },
     ],
   },
   {
     id: "navigation",
     section: "Components",
     label: "Navigation",
-    blurb: "The app frame, toolbars, the tree and split panes.",
+    blurb: "The app frame and split panes.",
     icon: Compass01Icon,
     pages: [
       { id: "navigation", label: "App frame", page: AppFramePage },
-      { id: "toolbars", label: "Toolbar & status bar", page: ToolbarsPage },
-      { id: "tree", label: "Tree", page: TreePage },
       { id: "splits", label: "Split panes", page: SplitsPage },
     ],
   },
@@ -237,24 +236,21 @@ const AREAS: Area[] = [
     icon: Loading03Icon,
     pages: [
       { id: "progress", label: "Progress", page: ProgressPage },
-      { id: "loading", label: "Loading", page: Loading },
     ],
   },
   {
     id: "tools",
     section: "Components",
-    label: "Tools",
-    blurb: "A whole developer tool like Tangi Tweak, and code.",
+    label: "Code block",
+    blurb: "Code to read and copy.",
     icon: ComputerTerminal01Icon,
     pages: [
-      { id: "workbench", label: "Workbench", page: WorkbenchPage },
-      { id: "code", label: "Code", page: CodePage },
+      { id: "code", label: "Code block", page: CodePage },
     ],
   },
 
 ];
 const SECTIONS: Section[] = ["Docs", "Visuals", "Components"];
-const SECTION_ICON: Record<Section, IconData> = { Docs: BookOpen01Icon, Visuals: PaintBoardIcon, Components: CursorPointer01Icon };
 const href = (a: Area, p?: Leaf) => `#/${a.id}/${(p ?? a.pages[0]).id}`;
 const firstOf = (s: Section) => AREAS.find((a) => a.section === s)!;
 
@@ -335,6 +331,7 @@ const KEYWORDS: Record<string, string> = {
   interface: "tokens surfaces ink",
   palette: "palette ramp hue",
   icons: "icon hugeicons filled",
+  illustrations: "illustration pictures doodle doodles drawing rendered soft flat screenshots",
   cast: "tangi mascot friends characters tangerine pair",
 };
 
@@ -386,9 +383,10 @@ function Search({ onClose }: { onClose: () => void }) {
   );
 }
 
-type View = "changelog" | "review" | "apps" | null;
-const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/review/.test(location.hash) ? "review" : /^#\/apps$/.test(location.hash) ? "apps" : null);
-const VIEW_TITLE = { changelog: "Changelog", review: "Review", apps: "Apps" };
+type View = "changelog" | "apps" | null;
+// Old Review links continue to open the merged Apps view.
+const readView = (): View => (/^#\/change/.test(location.hash) ? "changelog" : /^#\/apps$/.test(location.hash) || /^#\/review(?:[/?]|$)/.test(location.hash) ? "apps" : null);
+const VIEW_TITLE = { changelog: "Changelog", apps: "Apps" };
 
 /** One source of truth: the same cards as Principles (pages/docs.tsx TRUTH). */
 function SourceOfTruth() {
@@ -423,20 +421,14 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         v{tokens.version}
       </a>
       <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Sections">
-        {SECTIONS.map((s) => (
-          <a key={s} href={href(firstOf(s))} className="ds-tab" aria-current={route?.area.section === s ? "page" : undefined}>
-            <Icon icon={SECTION_ICON[s]} size={18} />
-            {s}
-          </a>
-        ))}
-        <a href="#/apps" className="ds-tab" aria-current={view === "apps" ? "page" : undefined} title="Where each app drifted from the design system">
-          Apps {DRIFTING > 0 && <Chip>{DRIFTING}</Chip>}
+        <a href={href(firstOf("Docs"))} className="ds-tab" aria-current={route && !view ? "page" : undefined}>
+          <Icon icon={BookOpen01Icon} size={18} />
+          Docs
         </a>
-        {PENDING > 0 && (
-          <a href="#/review" className="ds-tab" aria-current={view === "review" ? "page" : undefined} title="New pieces from the apps, waiting for you">
-            Review <Chip>{PENDING}</Chip>
-          </a>
-        )}
+        <a href="#/apps" className="ds-tab" aria-current={view === "apps" ? "page" : undefined} title="App drift and pieces waiting for review">
+          <Icon icon={DashboardSquare01Icon} size={18} />
+          Apps {PENDING > 0 && <Chip variant="accent" title={`${PENDING} items to review`}>{PENDING} new</Chip>}
+        </a>
       </nav>
       <span className="flex-1" />
       <button type="button" className="ds-search-button" onClick={onSearch}>
@@ -444,77 +436,16 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
         <span>Search docs…</span>
         <kbd>⌘K</kbd>
       </button>
-      <AuditButton />
       <ThemeButton />
     </header>
   );
 }
 
 // Components use the font of the computer the showcase is open on (system-ui), like the apps (decided Dec 6). The old
-// "Fonts" trial is gone; clear its saved choice so nobody is left on a stand-in font.
+// "Fonts" trial and showcase Audit toggle are gone; clear their saved state.
 localStorage.removeItem("ds-app-font");
+localStorage.removeItem("tangi-showcase:audit");
 delete document.documentElement.dataset.appFont;
-
-/** Trial: the home title's weight, stepping Medium 500 (the landing pages') → Semibold 600 → Bold 700. */
-function AuditButton() {
-  const [on, toggle] = useAudit();
-  return (
-    <button type="button" className="ds-audit-toggle" aria-pressed={on} onClick={toggle} title="Show what Tangi Voice doesn't use, duplicates and leftovers">
-      <span className="ds-audit-toggle__dot" />
-      Audit
-    </button>
-  );
-}
-
-function NavTags({ ids }: { ids: string[] }) {
-  const [on] = useAudit();
-  const tags = [...new Set(ids.flatMap(pageTags))] as Tag[];
-  if (!on || !tags.length) return null;
-  return (
-    <span className="ml-auto flex gap-1">
-      {tags.map((t) => (
-        <span key={t} className={`ds-audit-dot ds-audit--${t}`} title={TAG_LABEL[t]} />
-      ))}
-    </span>
-  );
-}
-
-function AuditStrip({ id }: { id: string }) {
-  const [on] = useAudit();
-  const list = pageFindings(id);
-  if (!on || !list.length) return null;
-  return (
-    <div className="mx-auto max-w-5xl px-10 pt-8">
-      <div className="ds-audit-strip">
-      {list.map(([name, f]) => (
-        <div key={name} className="flex items-baseline gap-2">
-          <AuditBadge tag={f.tag} />
-          {AT[name] ? (
-            <button type="button" className="ds-audit-name" title="Show it" onClick={() => goTo(AT[name])}>
-              {name}
-            </button>
-          ) : (
-            <span className="font-medium">{name}</span>
-          )}
-          <span className="text-ink-dull">{f.note}</span>
-          {f.see && (
-            <a
-              href={f.see[1]}
-              className="text-accent whitespace-nowrap"
-              onClick={(e) => {
-                e.preventDefault();
-                goTo(AT[f.see![0]], f.see![1]);
-              }}
-            >
-              See {f.see[0]} →
-            </a>
-          )}
-        </div>
-      ))}
-      </div>
-    </div>
-  );
-}
 
 function Sidebar({ route }: { route: NonNullable<Route> }) {
   const [open, setOpen] = useState<Record<string, boolean>>({ [route.area.id]: true });
@@ -530,7 +461,6 @@ function Sidebar({ route }: { route: NonNullable<Route> }) {
                 <a key={a.id} href={href(a)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id ? "page" : undefined}>
                   <span className="ds-chev" />
                   {a.label}
-                  <NavTags ids={a.pages.map((p) => p.id)} />
                 </a>
               ) : (
                 <div key={a.id}>
@@ -542,14 +472,12 @@ function Sidebar({ route }: { route: NonNullable<Route> }) {
                   >
                     <Icon icon={open[a.id] ? ArrowDown01Icon : ArrowRight01Icon} size={16} className="ds-chev" />
                     {a.label}
-                    {!open[a.id] && <NavTags ids={a.pages.map((p) => p.id)} />}
                   </button>
                   {open[a.id] && (
                     <div className="border-sidebar-line ml-5 border-l pl-2">
                       {a.pages.map((p) => (
                         <a key={p.id} href={href(a, p)} className="tg-nav-item py-1.5 text-sm" aria-current={a.id === route.area.id && p.id === route.page.id ? "page" : undefined}>
                           {p.label}
-                          <NavTags ids={[p.id]} />
                         </a>
                       ))}
                     </div>
@@ -640,6 +568,24 @@ function Home() {
               <Button>Go back</Button>
             </div>
           </Tile>
+          <Tile to="#/inputs/pickers" name="Segmented" kind="Inputs">
+            <Segmented
+              label="Look"
+              value="light"
+              onChange={() => {}}
+              options={[
+                { value: "system", label: "System" },
+                { value: "light", label: "Light" },
+                { value: "dark", label: "Dark" },
+              ]}
+            />
+          </Tile>
+          <Tile to="#/menus/menus" name="Menu" kind="Menus">
+            <div className="tg-popover tg-menu w-44" style={{ position: "static", boxShadow: "none", border: "1px solid var(--tangi-app-line-soft)" }}>
+              <div className="tg-menu__item"><span className="tg-menu__label">Rename</span></div>
+              <div className="tg-menu__item" style={{ backgroundColor: "var(--tangi-app-hover)" }}><span className="tg-menu__label">Duplicate</span></div>
+            </div>
+          </Tile>
           <Tile to="#/messages/toasts" name="Toast" kind="Messages">
             <Toast kind="success">Freed 4.5 GB</Toast>
           </Tile>
@@ -659,20 +605,6 @@ function Home() {
               <Chip>Tue</Chip>
             </div>
           </Tile>
-          <Tile to="#/tools/workbench" name="Workbench" kind="Tools">
-            <div className="text-ink-dull bg-app-box w-64 overflow-hidden rounded-xl font-mono text-tiny">
-              <div className="border-app-line flex gap-3 border-b px-3 py-1.5 font-sans">
-                <span className="text-ink">Log</span>
-                <span>Network</span>
-              </div>
-              <div className="px-3 py-1.5">
-                <span className="text-blue-ink">Info</span> strategy active
-              </div>
-              <div className="px-3 py-1.5">
-                <span className="text-red-ink">Error</span> unexpected token
-              </div>
-            </div>
-          </Tile>
         </div>
       </section>
 
@@ -687,6 +619,7 @@ export function Showcase() {
   const [route, setRoute] = useState(readRoute);
   const [searching, setSearching] = useState(false);
   const [view, setView] = useState(readView);
+  const [appResults, setAppResults] = useState(INITIAL_APP_RESULTS);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     const on = () => (setRoute(readRoute()), setView(readView()));
@@ -710,14 +643,11 @@ export function Showcase() {
         <main ref={main} className={`min-w-0 flex-1 overflow-y-auto ${route && !view ? "tg-page-panel mr-3 mb-3" : ""}`}>
           {view === "changelog" ? (
             <Changes />
-          ) : view === "review" ? (
-            <Review />
           ) : view === "apps" ? (
-            <Apps />
+            <Apps results={appResults} onResultsChange={setAppResults} />
           ) : route && Page ? (
             <div key={route.page.id} className="ds-page">
               <Suspense fallback={<div className="text-ink-faint p-10">Loading…</div>}>
-                <AuditStrip id={route.page.id} />
                 <Page />
               </Suspense>
             </div>

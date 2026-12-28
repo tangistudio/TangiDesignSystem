@@ -1,9 +1,9 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { forwardRef, useEffect, useState } from "react";
+import { Children, forwardRef, useEffect, useState } from "react";
 import { Tangi } from "./mascot/Tangi.js";
 import { FRIENDS } from "./friends.js";
 import { OS } from "./platform.js";
-import { KeyCommand, KeyEnter, KeyOption, Play, Stop } from "./icons.js";
+import { CaretRight, KeyCommand, KeyEnter, KeyOption, Play, Stop } from "./icons.js";
 export const cx = (...c) => c.filter(Boolean).join(" ");
 /** Flat pill button. One `primary` per screen for the next step (Stop recording too); `secondary` for everything else;
  *  `outline` for a quieter bordered one; `ghost` in toolbars; `link` for an action that reads like a link; `danger` to
@@ -11,17 +11,36 @@ export const cx = (...c) => c.filter(Boolean).join(" ");
  *  xs 24; square icon buttons icon-xs 24, icon-sm 28, icon 32, icon-lg 38. `busy` while its action runs. */
 export const Button = forwardRef(function Button({ variant = "secondary", size = "lg", busy, onStop, progress, disabled, onClick, children, className, type = "button", ...rest }, ref) {
     const stoppable = busy && !!onStop;
-    const spin = busy && _jsx(BusyRing, { size: size.endsWith("xs") ? 14 : 18, progress: progress, stop: stoppable });
-    return (_jsx("button", { ref: ref, type: type, disabled: disabled || (busy && !stoppable), "aria-busy": busy || undefined, "data-stop": stoppable || undefined, onClick: stoppable ? () => onStop() : onClick, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest, children: busy && size.startsWith("icon") ? spin : (_jsxs(_Fragment, { children: [spin, children] })) }));
+    const ring = busy && _jsx(BusyRing, { size: size.endsWith("xs") ? 14 : 18, progress: progress, stop: stoppable });
+    return (_jsx("button", { ref: ref, type: type, disabled: disabled || (busy && !stoppable), "aria-busy": busy || undefined, "data-stop": stoppable || undefined, onClick: stoppable ? () => onStop() : onClick, className: cx("tg-button", `tg-button--${variant}`, size !== "lg" && `tg-button--${size}`, className), ...rest, children: busy && size.startsWith("icon") ? ring : (_jsxs(_Fragment, { children: [ring, children] })) }));
 });
-/** The busy ring (decided Dec 5, from Tangi Voice's sentence card): a thin ring the size of the icon it stands in
- *  for, spinning, or filling up with `progress` (0 to 1). With `stop`, a small filled square shows inside it while its
- *  button is pointed at or focused, saying a click stops it. `Button busy` draws it; use it alone in your own button. */
-export function BusyRing({ size = 18, progress, stop }) {
+/** A choice made in a dialog: up to four 20 px logos, its label and an arrow, or "Set up" before a choice. */
+export const ChoiceButton = forwardRef(function ChoiceButton({ label, logos, className, ...rest }, ref) {
+    const pictures = Children.toArray(logos).slice(0, 4);
+    return (_jsx(Button, { ...rest, ref: ref, size: "lg", variant: "secondary", "aria-haspopup": rest["aria-haspopup"] ?? "dialog", className: cx("tg-choice-button", className), children: label ? (_jsxs(_Fragment, { children: [pictures.length > 0 && _jsx("span", { className: "tg-choice-button__logos", "aria-hidden": true, children: pictures }), _jsx("span", { className: "tg-choice-button__label", children: label }), _jsx(CaretRight, { className: "tg-choice-button__caret" })] })) : "Set up" }));
+});
+/** A filling ring, never a spinner. `progress` is actual progress (0 to 1); without it the ring moves at an estimated
+ *  pace and slows before completion. Its line stays the same CSS-pixel width at every size. With `stop`, a small square
+ *  shows inside it while its button is pointed at or focused. */
+export function BusyRing({ size = 18, progress, stop, strokeWidth = 1.6 }) {
+    const [estimated, setEstimated] = useState(0);
+    const estimating = progress == null;
+    useEffect(() => {
+        if (!estimating)
+            return;
+        const start = Date.now();
+        setEstimated(0);
+        const timer = setInterval(() => {
+            const t = (Date.now() - start) / 4000;
+            setEstimated(t < 1 ? 0.9 * t : 0.9 + 0.05 * (1 - Math.exp(-(t - 1))));
+        }, 250);
+        return () => clearInterval(timer);
+    }, [estimating]);
     const r = 7.25;
     const c = 2 * Math.PI * r;
-    const done = progress == null ? 0.28 : Math.max(0, Math.min(1, progress));
-    return (_jsxs("span", { "aria-hidden": true, className: "tg-busy-ring", "data-spin": progress == null || undefined, style: { width: size, height: size }, children: [_jsxs("svg", { viewBox: "0 0 18 18", children: [_jsx("circle", { cx: "9", cy: "9", r: r, className: "tg-busy-ring__track" }), _jsx("circle", { cx: "9", cy: "9", r: r, className: "tg-busy-ring__arc", strokeDasharray: c, strokeDashoffset: c * (1 - done) })] }), stop && _jsx("span", { className: "tg-busy-ring__stop" })] }));
+    const done = Math.max(0, Math.min(1, progress ?? estimated));
+    const scaledStroke = strokeWidth * 18 / Math.max(1, size);
+    return (_jsxs("span", { "aria-hidden": true, className: "tg-busy-ring", style: { width: size, height: size }, children: [_jsxs("svg", { viewBox: "0 0 18 18", children: [_jsx("circle", { cx: "9", cy: "9", r: r, className: "tg-busy-ring__track", style: { strokeWidth: scaledStroke } }), _jsx("circle", { cx: "9", cy: "9", r: r, className: "tg-busy-ring__arc", style: { strokeWidth: scaledStroke }, strokeDasharray: c, strokeDashoffset: c * (1 - done) })] }), stop && _jsx("span", { className: "tg-busy-ring__stop" })] }));
 }
 /** Buttons joined in a row (Archive | Report | Snooze): only the ends are rounded. */
 export function ButtonGroup({ className, ...rest }) {

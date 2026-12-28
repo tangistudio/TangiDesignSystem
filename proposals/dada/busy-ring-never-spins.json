@@ -1,0 +1,13 @@
+{
+  "id": "busy-ring-never-spins",
+  "app": "dada",
+  "name": "Busy ring that never spins",
+  "what": "With no real progress the busy ring fills at a steady pace (then slows near the end) instead of spinning; Button busy, AvatarPlay busy and Spinner would all use it.",
+  "source": "src/app/paced.ts:6",
+  "whenToUse": "Anything that's working: making a line, saving, deleting, finding a folder. Add stop when it can be stopped.",
+  "whenNotToUse": "Never a spinning ring.",
+  "similar": "BusyRing",
+  "notes": "Sepideh, Dec 9: no spinners anywhere, always the Say it your way ring. Tangi Voice passes paced progress itself today; AvatarPlay can't take progress yet, so its busy still spins (Your clips, Voices). Also: update the ring at most a few times a second; a new value every frame restarts its easing and it barely moves.",
+  "proposed": "2026-12-10",
+  "decision": "Accepted (Dec 13): BusyRing fills with actual progress or a slowing estimate, never spins, and keeps a fixed 1.6 px line at every size. Button busy, AvatarPlay busy and the legacy Spinner use the same ring."
+}

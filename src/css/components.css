@@ -1,5 +1,10 @@
 /* Tangi component classes (prefix tg-). Plain CSS, so they work with or without Tailwind; the React components use them. */
 @layer components {
+  .tg-peel-dark { display: none; }
+  :is(.tangi-dark, [data-theme="dark"]) .tg-peel-card { stroke: var(--tangi-ink); }
+  :is(.tangi-dark, [data-theme="dark"]) .tg-peel-light { display: none; }
+  :is(.tangi-dark, [data-theme="dark"]) .tg-peel-dark { display: inline; }
+
   /* ---------- App frame (Tangi Voice "Clear · soft") ---------- */
   /* The nav sits straight on the page colour, with no darker sidebar. The page is an inset panel in the same colour,
      told apart by a 1 px app-line edge (Side and Top). */
@@ -91,6 +96,31 @@
       border-color var(--tangi-motion-base) ease,
       color var(--tangi-motion-base) ease;
   }
+  /* A choice opens a dialog: small pictures, the current choice and its arrow. */
+  .tg-choice-button {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .tg-choice-button__logos {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+  }
+  .tg-choice-button__logos > * {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  .tg-choice-button__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tg-choice-button__caret {
+    flex-shrink: 0;
+  }
   .tg-button:disabled,
   .tg-button[aria-disabled="true"] {
     cursor: not-allowed;
@@ -108,8 +138,7 @@
   .tg-button[aria-busy="true"][data-stop] {
     cursor: pointer;
   }
-  /* The busy ring: a thin ring the size of the icon it replaces, spinning or filling up; the stop square fades in
-     inside it on hover and focus when the action can be stopped. */
+  /* The busy ring fills without spinning; the stop square fades in on hover and focus when the action can be stopped. */
   .tg-busy-ring {
     position: relative;
     display: inline-grid;
@@ -120,9 +149,6 @@
     width: 100%;
     height: 100%;
     transform: rotate(-90deg);
-  }
-  .tg-busy-ring[data-spin] svg {
-    animation: tg-busy-spin var(--tangi-motion-loop-fast) linear infinite;
   }
   .tg-busy-ring circle {
     fill: none;
@@ -147,19 +173,6 @@
   }
   :is(button, [role="button"]):is(:hover, :focus-visible) .tg-busy-ring__stop {
     opacity: 1;
-  }
-  @keyframes tg-busy-spin {
-    from {
-      transform: rotate(-90deg);
-    }
-    to {
-      transform: rotate(270deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tg-busy-ring[data-spin] svg {
-      animation-duration: 2s;
-    }
   }
   .tg-button--sm {
     min-height: 30px;
@@ -405,16 +418,17 @@
   .tg-search > input::placeholder {
     color: var(--tangi-ink-faint);
   }
+  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-menu, .tg-confirm__card, .tg-messages, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box, .tg-search > input) {
+    border-color: var(--tangi-app-line-soft);
+  }
   .tg-input:hover,
   .tg-search > input:hover {
-    border-color: color-mix(in srgb, var(--tangi-accent) 16%, var(--tangi-app-box));
+    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
   }
   .tg-input:focus,
   .tg-search > input:focus {
-    border-color: color-mix(in srgb, var(--tangi-accent) 28%, var(--tangi-app-box));
-  }
-  :where(.tg-panel, .tg-card, .tg-dialog, .tg-popover, .tg-menu, .tg-confirm__card, .tg-messages, .bg-app-box, .tg-on-box) :is(.tg-input, .tg-picker--field, .tg-script-box, .tg-search > input) {
-    border-color: var(--tangi-app-line-soft);
+    border-color: var(--tangi-accent);
+    box-shadow: inset 0 0 0 1px var(--tangi-accent);
   }
 
   /* ---------- Navigation ---------- */
@@ -495,19 +509,21 @@
     border-color: var(--tangi-field-hover);
   }
   .tg-fit__field:focus {
-    border-color: var(--tangi-field-focus);
+    border-color: var(--tangi-accent);
+    box-shadow: inset 0 0 0 1px var(--tangi-accent);
   }
   /* Field box: a card you write in (a script box, a project line). Its fill never changes; the outline does. */
   .tg-field-box {
     border: 1px solid transparent;
     background-color: var(--tangi-app-box);
-    transition: border-color var(--tangi-motion-base) var(--tangi-motion-ease);
+    transition: border-color var(--tangi-motion-base) var(--tangi-motion-ease), box-shadow var(--tangi-motion-base) var(--tangi-motion-ease);
   }
   .tg-field-box:hover {
     border-color: var(--tangi-field-hover);
   }
   .tg-field-box:focus-within {
-    border-color: var(--tangi-field-focus);
+    border-color: var(--tangi-accent);
+    box-shadow: inset 0 0 0 1px var(--tangi-accent);
   }
 
   /* ---------- Little things ---------- */
@@ -907,7 +923,13 @@
     height: 12px;
   }
   .tg-option-check__text {
+    flex: 1;
     min-width: 0;
+  }
+  .tg-option-check__more {
+    display: block;
+    margin-top: 12px;
+    cursor: default;
   }
   .tg-option-check__title {
     display: block;
@@ -1073,8 +1095,9 @@
     margin: 4px -6px;
     background-color: var(--tangi-app-line-soft);
   }
-  /* A small title on top of a menu or picker ("Your voices"). */
-  .tg-menu__title {
+  /* MenuTitle and MenuLabel are the same small heading; both names remain for existing apps. */
+  .tg-menu__title,
+  .tg-menu__heading {
     padding: 6px 12px 4px;
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
@@ -1103,14 +1126,6 @@
     height: 100%;
     object-fit: cover;
   }
-  /* MenuLabel: the same small title as a picker's, so every menu titles its rows one way. */
-  .tg-menu__heading {
-    padding: 6px 12px 4px;
-    color: var(--tangi-ink-faint);
-    font-size: var(--tangi-text-xs);
-    font-weight: 600;
-  }
-
   /* Settings: titled groups of rows on one card; label and hint on the left, the control on the right. */
   .tg-settings + .tg-settings {
     margin-top: 40px;
@@ -1186,20 +1201,14 @@
     overflow-y: hidden;
   }
 
-  /* Spinner. */
+  /* Legacy CSS-only spinner: still visible for old callers, but never rotates. Use BusyRing for a filling ring. */
   .tg-spinner {
     display: inline-block;
     flex-shrink: 0;
     box-sizing: border-box;
-    border: 2px solid color-mix(in srgb, currentColor 20%, transparent);
+    border: 1.6px solid color-mix(in srgb, currentColor 20%, transparent);
     border-top-color: currentColor;
     border-radius: 50%;
-    animation: tg-spin var(--tangi-motion-loop-fast) linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tg-spinner {
-      animation-duration: 2s;
-    }
   }
 
   /* Toolbar: a compact row of controls on top of a panel. */
@@ -1402,7 +1411,7 @@
      Inside a tool pane (tg-dense) the pane is the edge, so the line goes away and the header sticks. */
   .tg-table-wrap {
     overflow: auto;
-    border: 1px solid var(--tangi-app-line);
+    border: 1px solid var(--tangi-app-line-soft);
     border-radius: var(--tangi-radius-card);
   }
   .tg-table {
@@ -1413,7 +1422,7 @@
   .tg-table th {
     height: 40px;
     padding: 10px 16px;
-    border-bottom: 1px solid var(--tangi-app-line);
+    border-bottom: 1px solid var(--tangi-app-line-soft);
     color: var(--tangi-ink-faint);
     font-size: var(--tangi-text-xs);
     font-weight: 600;
@@ -1451,11 +1460,19 @@
     z-index: 1;
     background-color: var(--tangi-app-box);
   }
-  .tg-dense .tg-table :is(th, td) {
-    padding: 4px 12px;
-  }
   .tg-dense .tg-table th {
     height: 32px;
+    padding: 5px 16px;
+  }
+  .tg-dense .tg-table td {
+    height: auto;
+    padding: 4px 16px;
+  }
+  .tg-dense .tg-table :is(th, td):first-child {
+    padding-left: 24px;
+  }
+  .tg-dense .tg-table :is(th, td):last-child {
+    padding-right: 24px;
   }
   .tg-table td[data-wrap] {
     white-space: normal;
@@ -1528,62 +1545,6 @@
     white-space: normal;
     max-width: none;
     overflow: visible;
-  }
-
-  /* Log level tags and search highlights. */
-  /* A log level is a Chip with a palette tone (LevelTag). In a log it's a little wider, so the lines' words line up. */
-  .tg-level {
-    flex-shrink: 0;
-    min-width: 40px;
-    justify-content: center;
-  }
-  .tg-mark {
-    padding: 0 1px;
-    border-radius: var(--tangi-radius-sm);
-    background-color: color-mix(in srgb, var(--tangi-amber) 45%, transparent);
-    color: inherit;
-  }
-
-  /* Log: one line per entry. */
-  .tg-log {
-    font-family: var(--tangi-font-mono);
-    font-size: var(--tangi-text-xs);
-    line-height: 1.55;
-  }
-  .tg-log__row {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 4px 12px;
-    border-bottom: 1px solid var(--tangi-app-line-soft);
-  }
-  .tg-log__row[data-level="warn"] {
-    background-color: color-mix(in srgb, var(--tangi-amber) 6%, transparent);
-  }
-  .tg-log__row[data-level="error"] {
-    background-color: color-mix(in srgb, var(--tangi-red) 7%, transparent);
-  }
-  .tg-log__time,
-  .tg-log__source {
-    flex-shrink: 0;
-    color: var(--tangi-ink-faint);
-  }
-  .tg-log__text {
-    min-width: 0;
-    flex: 1;
-    overflow-wrap: anywhere;
-    color: var(--tangi-ink);
-  }
-  .tg-log .tg-level {
-    font-family: var(--tangi-font-sans);
-  }
-
-  /* Filter bar: one compact row of filters. */
-  .tg-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
   }
 
   /* Code: a snippet in the code-* colours. */
@@ -1862,9 +1823,10 @@
   .tg-picker__group + .tg-picker__group {
     margin-top: 4px;
   }
-  /* Groups with no title (a first choice that changes by itself, such as Newest voice or Same as Speak, then the rest) are
-     parted by a full-width soft line, like MenuSeparator (decided Dec 5). Titled groups are parted by their titles. */
-  .tg-picker__group[data-untitled] + .tg-picker__group[data-untitled] {
+  /* A group with no title (a first choice that changes by itself, such as Newest voice, Same as Speak or System default)
+     always gets a full-width soft line under it, like MenuSeparator, whether the next group has a title or not (decided
+     Dec 5; "Your voices" after Newest voice too since Dec 11). Titled groups after titled ones are parted by their titles. */
+  .tg-picker__group[data-untitled] + .tg-picker__group {
     margin: 4px -8px 0;
     padding: 4px 8px 0;
     border-top: 1px solid var(--tangi-app-line-soft);
@@ -1998,10 +1960,10 @@
     background-color: color-mix(in srgb, var(--tangi-ink) 13%, var(--tangi-app-light-box));
   }
   .tg-picker__action:hover {
-    background-color: var(--tg-control-hover, color-mix(in srgb, var(--tangi-ink) 14%, var(--tangi-app)));
+    background-color: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
   }
   :where(.tangi-dark, [data-theme="dark"]) .tg-picker__action:hover {
-    background-color: color-mix(in srgb, var(--tangi-ink) 20%, var(--tangi-app-light-box));
+    background-color: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
   }
   .tg-picker__action:focus-visible {
     outline: 2px solid var(--tangi-accent);
@@ -2394,7 +2356,7 @@
     cursor: pointer;
   }
   .tg-search__clear:hover {
-    background-color: var(--tg-control, color-mix(in srgb, var(--tangi-ink) 9%, var(--tangi-app)));
+    background-color: color-mix(in srgb, var(--tangi-ink) 10%, var(--tangi-app-box));
     color: var(--tangi-ink);
   }
 
@@ -2884,11 +2846,6 @@
   }
   30% {
     transform: translateY(-3px);
-  }
-}
-@keyframes tg-spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes tg-toast-in {

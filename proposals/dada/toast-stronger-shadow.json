@@ -1,0 +1,11 @@
+{
+  "id": "toast-stronger-shadow",
+  "app": "dada",
+  "name": "Toast with a stronger shadow",
+  "what": "Toasts get a deeper shadow-toast so they stand out over text; today they blend into a page of lines.",
+  "source": "src/app/toasts.tsx:140",
+  "whenToUse": "Every toast, especially over busy text like a project's lines.",
+  "similar": "Toast",
+  "notes": "Sepideh, Dec 15: 'it's really difficult to see it' over a project's lines in light mode. Suggest a larger, slightly darker shadow-toast (for example a second, wider soft layer). No app override made.",
+  "proposed": "2026-12-15"
+}

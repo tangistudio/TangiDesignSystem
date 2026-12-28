@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, cx } from "./components.js";
 import { Check, Copy } from "./icons.js";
 import { toast } from "./toast.js";
@@ -7,6 +7,7 @@ import { toast } from "./toast.js";
  *  pass `onCopied` to say it your own way (e.g. through your app's notify). */
 export function CopyField({ value, label, onCopied, className }) {
     const [done, setDone] = useState(false);
+    const timer = useRef(undefined);
     const copy = async () => {
         try {
             await navigator.clipboard.writeText(value);
@@ -15,7 +16,8 @@ export function CopyField({ value, label, onCopied, className }) {
             return;
         }
         setDone(true);
-        setTimeout(() => setDone(false), 1500);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setDone(false), 1500);
         if (onCopied)
             onCopied();
         else

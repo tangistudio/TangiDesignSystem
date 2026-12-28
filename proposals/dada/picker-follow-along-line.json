@@ -1,0 +1,12 @@
+{
+  "id": "picker-follow-along-line",
+  "app": "dada",
+  "name": "A line under the follow-along choice",
+  "what": "In a Picker, a first choice that changes by itself (Newest voice, Same as Speak, System default) always gets a full-width line under it, also when a titled group (Your voices) comes next. Today the line only shows between two untitled groups. Fix: .tg-picker__group[data-untitled] + .tg-picker__group gets the same border-top, margin and padding as the untitled + untitled rule in components.css.",
+  "source": "src/app/screens/OtherApps.tsx:269",
+  "whenToUse": "Any Picker whose first choice follows something else (newest, same as, system default), put in its own untitled group.",
+  "whenNotToUse": "Plain lists where every choice is fixed.",
+  "similar": "Picker",
+  "proposed": "2026-12-12",
+  "decision": "Accepted Dec 11: added to Picker (components.css) and GUIDELINES."
+}

@@ -1,6 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { createElement, forwardRef, useId } from "react";
 import { filledParts } from "./fill.js";
+import { enableIconMotion } from "./iconMotion.js";
+enableIconMotion();
 const draw = (node, i, over = {}) => {
     const [tag, attrs] = node;
     const { key: _key, ...rest } = attrs;
@@ -24,6 +26,7 @@ export const Icon = forwardRef(function Icon({ icon, size: sizeProp, variant = "
         viewBox: "0 0 24 24",
         fill: "none",
         "aria-hidden": rest["aria-label"] ? undefined : true,
+        "data-tg-icon": "",
         className,
         ...rest,
         style: { flexShrink: 0, ...style },

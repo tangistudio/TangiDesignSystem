@@ -1,0 +1,11 @@
+{
+  "id": "removable-voice-pill",
+  "app": "dada",
+  "name": "Removable voice pill",
+  "what": "A 30 px pill with a voice's face and name and an × inside to remove it, with a + button to add one back.",
+  "source": "src/app/ProjectShare.tsx:80",
+  "whenToUse": "Picking a few voices or items to include, where each can be left out.",
+  "similar": "Chip",
+  "notes": "Save a project copy: 'Include the voices' ticks all; removing one unticks it.",
+  "proposed": "2026-12-14"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "toolbar-busy-ring",
+  "app": "tangitweak",
+  "name": "Toolbar icon busy ring",
+  "what": "A small 11 px rounded-cap accent ring overlaid on a browser toolbar or tray icon while saving or compiling.",
+  "source": "src/background/busyIcon.ts:182",
+  "whenToUse": "Show brief background saving or compiling activity directly on a 16–32 px browser toolbar or tray icon.",
+  "whenNotToUse": "Inside buttons or pages, which already use BusyRing with filling progress.",
+  "similar": "BusyRing",
+  "notes": "Uses rounded stroke caps (stroke-linecap: round / canvas lineCap: round) in accent over a soft app-box circle and app-line-soft track. Note that GUIDELINES currently specifies filling BusyRing instead of spinners — submitted for review on whether small toolbar/tray icons should share a tiny rounded-cap spinning or filling busy ring.",
+  "proposed": "2026-12-22"
+}

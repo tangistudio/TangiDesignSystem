@@ -7,8 +7,10 @@ export declare const Checkbox: import("react").ForwardRefExoticComponent<Omit<In
  * A choice inside a dialog or panel (replaces a bare checkbox there): a soft card you click anywhere on, with a tick box
  * in the accent colour, a title and an optional quieter line. Checked, it takes the selected tint.
  * Put numbers like sizes in `hint`, not the title, so the title never wraps.
+ * `children` sit inside the card under the hint, lined up with it (e.g. the voices a choice includes, each removable);
+ * clicking them doesn't toggle the choice.
  */
-export declare function OptionCheck({ checked, onChange, title, hint, className, ...rest }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "title" | "role"> & {
+export declare function OptionCheck({ checked, onChange, title, hint, className, children, ...rest }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "title" | "role"> & {
     checked: boolean;
     onChange: (checked: boolean) => void;
     title: ReactNode;
@@ -122,7 +124,8 @@ export declare function ListRow({ leading, children, meta, done, className, ...r
     meta?: ReactNode;
     done?: boolean;
 }): import("react").JSX.Element;
-/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title. */
+/** Modal dialog: backdrop, Escape and backdrop-click to close, focus moves in and returns. `eyebrow` is the small label above the title.
+ *  Every dialog closes with its ×, Escape and a click outside (decided Dec 16). */
 export declare function Dialog({ open, onClose, eyebrow, title, children, footer, width, }: {
     open: boolean;
     onClose: () => void;

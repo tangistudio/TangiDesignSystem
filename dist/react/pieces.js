@@ -4,12 +4,13 @@ import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, useState, } fr
 import { createPortal } from "react-dom";
 import { HourglassIcon } from "@hugeicons/core-free-icons";
 import { cx, Button } from "./components.js";
-import { OptionCheck, Picked, SearchField } from "./controls.js";
-import { CaretDown, CaretRight, Check, Info, Trash, icon } from "./icons.js";
+import { OptionCheck, SearchField } from "./controls.js";
+import { CaretDown, Check, Info, Trash, icon } from "./icons.js";
 import { Tooltip } from "./tooltip.js";
 import { PickerTrigger } from "./picker.js";
 import { EDGE, GAP, fitMenuWidth, moveBetweenRows, useAnchoredMenu, withTip } from "./anchor.js";
 import { scriptProps } from "./catalog.js";
+import { MenuHeading, MenuRowContent, MenuRowSurface, MenuSurface } from "./menuPrimitives.js";
 import { useSlide } from "./slide.js";
 const Hourglass = icon(HourglassIcon, "Hourglass");
 /** One colour theme as a tiny window: a top bar, a card with two lines, the soft dot beside the strong button.
@@ -257,12 +258,12 @@ export function FeelingPill({ emoji, word, id, emojiOnly, open, still, className
 // ---------- Menus with a title and leading media ----------
 /** The small title on top of a menu ("Add a feeling", "Your voices"). */
 export function MenuTitle({ children }) {
-    return _jsx("div", { className: "tg-menu__title", children: children });
+    return _jsx(MenuHeading, { kind: "title", children: children });
 }
 /** A menu drawn in place (a popover card with menu rows), with an optional title. Up, Down, Home and End move between
  *  its rows; Enter or Space picks one. For a menu that opens from a trigger, put the same rows in `Menu` or `Popover`. */
 export const MenuPanel = forwardRef(function MenuPanel({ title, width = 224, role = "menu", className, style, children, onKeyDown, ...rest }, ref) {
-    return (_jsxs("div", { ref: ref, role: role, "aria-label": typeof title === "string" ? title : undefined, className: cx("tg-popover tg-menu", className), style: { width, ...style }, onKeyDown: (e) => (onKeyDown?.(e), moveBetweenRows(e, e.currentTarget)), ...rest, children: [title && _jsx(MenuTitle, { children: title }), children] }));
+    return (_jsxs(MenuSurface, { ref: ref, role: role, "aria-label": typeof title === "string" ? title : undefined, className: cx("tg-popover tg-menu", className), style: { width, ...style }, onKeyDown: (e) => (onKeyDown?.(e), moveBetweenRows(e, e.currentTarget)), ...rest, children: [title && _jsx(MenuTitle, { children: title }), children] }));
 });
 /** One row in a `MenuPanel`: leading `media` (an 18 px icon or emoji, or a 28 px avatar with `avatar`), the name, then
  *  optional `meta` and `about` lines. `selected` is the pick (row tint plus Picked); `active` is the keyboard
@@ -279,10 +280,10 @@ export const MenuRow = forwardRef(function MenuRow({ media, avatar, meta, about,
         "data-active": active || undefined,
         className: cx("tg-menu__item", lines && "tg-menu__item--lines", className),
     };
-    const inside = (_jsxs(_Fragment, { children: [media != null && (_jsx("span", { "aria-hidden": true, className: cx("tg-menu__media", avatar && "tg-menu__media--avatar"), children: media })), lines ? (_jsxs("span", { className: "tg-menu__lines", children: [_jsx("span", { className: "tg-menu__name", children: children }), meta != null && _jsx("span", { className: "tg-menu__meta", children: meta }), about != null && _jsx("span", { className: "tg-menu__about", children: about })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), (end || action != null || selected || caret) && (_jsxs("span", { className: "tg-menu__end", children: [end, action != null && (_jsx("span", { className: "tg-menu__action", onClick: (e) => e.stopPropagation(), onKeyDown: (e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation(), children: action })), selected && _jsx(Picked, {}), caret && _jsx(CaretRight, {})] }))] }));
+    const inside = _jsx(MenuRowContent, { kind: "choice", media: media, avatar: avatar, meta: meta, about: about, end: end, action: action, selected: selected, caret: caret, children: children });
     if (action != null) {
         const { type: _type, ...divRest } = rest;
-        return (_jsx("div", { ref: ref, tabIndex: disabled ? -1 : 0, ...shared, ...divRest, onClick: disabled ? undefined : onClick, onKeyDown: (e) => {
+        return (_jsx(MenuRowSurface, { asDiv: true, ref: ref, tabIndex: disabled ? -1 : 0, ...shared, ...divRest, onClick: disabled ? undefined : onClick, onKeyDown: (e) => {
                 onKeyDown?.(e);
                 if (e.defaultPrevented || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " "))
                     return;
@@ -290,7 +291,7 @@ export const MenuRow = forwardRef(function MenuRow({ media, avatar, meta, about,
                 e.currentTarget.click();
             }, children: inside }));
     }
-    return (_jsx("button", { ref: ref, type: "button", ...shared, onClick: disabled ? undefined : onClick, onKeyDown: onKeyDown, ...rest, children: inside }));
+    return (_jsx(MenuRowSurface, { ref: ref, type: "button", ...shared, onClick: disabled ? undefined : onClick, onKeyDown: onKeyDown, ...rest, children: inside }));
 });
 /** A small round icon button inside a `MenuRow` (its `action`): delete, edit. `label` names it and shows on hover. */
 export const MenuRowAction = forwardRef(function MenuRowAction({ label, className, children, ...rest }, ref) {
@@ -379,7 +380,7 @@ function QualityRow({ o, value, model, isOpen, hasLevel, groups, title, flyoutWi
         setUnfolded((u) => new Set(next ? [...u, i] : [...u].filter((x) => x !== i)));
     };
     return (_jsxs("div", { className: "tg-quality__row", onPointerEnter: onEnter, children: [_jsx(MenuRow, { ref: row, role: "option", selected: picked, active: isOpen && !picked, "aria-disabled": o.disabled || undefined, "aria-expanded": hasLevel ? isOpen : undefined, className: o.disabled ? "tg-quality__off" : undefined, about: _jsxs(_Fragment, { children: [o.disabled && o.disabledReason != null ? o.disabledReason : o.hint, o.cost != null && !o.disabled && _jsx("span", { className: "tg-menu__cost", children: o.cost })] }), caret: hasLevel, onClick: onClick, children: o.title }), isOpen && hasLevel && groups && groups.some((g) => g.options.length) && (_jsxs(Flyout, { row: row, label: typeof title === "string" ? title : `${o.title} models`, width: flyoutWidth, align: flyoutAlign, again: [...unfolded].join(), children: [title && _jsx(MenuTitle, { children: title }), groups.map((g, gi) => (_jsxs("div", { className: "tg-quality__group", children: [g.title &&
-                                (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": groupOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !groupOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": groupOpen(gi, g) || undefined })] })) : (_jsx(MenuTitle, { children: g.title }))), groupOpen(gi, g) && g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
+                                (g.foldable ? (_jsxs("button", { type: "button", className: "tg-menu__title tg-picker__fold", "aria-expanded": groupOpen(gi, g), onClick: () => fold(gi, g), children: [_jsxs("span", { children: [g.title, " ", !groupOpen(gi, g) && _jsxs("span", { className: "tg-picker__count", children: ["\u00B7 ", g.options.length] })] }), _jsx(CaretDown, { className: "tg-picker__caret", "data-open": groupOpen(gi, g) || undefined })] })) : (_jsx(MenuTitle, { children: g.title }))), groupOpen(gi, g) && g.options.map((m) => (_jsx(MenuRow, { role: "option", selected: picked && m.id === model, disabled: m.disabled || g.disabled || o.disabled, meta: [m.by, m.size].filter(Boolean).join(" · ") || undefined, about: m.about, end: m.personal && _jsx(PersonalUse, {}), action: m.action, onClick: () => onPickModel?.(m.id, o.id), children: m.name }, m.id)))] }, gi)))] }))] }));
 }
 /** Pick an option and, one level in, how it's made: pointing at a row (or clicking it) opens its models beside it, at
  *  once for the first row, after 150 ms when moving to another and closing 300 ms after the pointer leaves. Rows

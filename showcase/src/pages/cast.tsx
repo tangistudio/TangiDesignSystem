@@ -1,7 +1,6 @@
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { Button, Card, Check, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip, toast } from "@tangi/design/react";
+import { Button, Card, Check, Chip, Copy, Picker, SettingsGroup, SettingsRow, Slider, Tooltip, toast } from "@tangi/design/react";
 import { Download04Icon, Icon } from "@tangi/design/icons";
-import { TangiMoves } from "./mascot";
 import castJson from "./cast.json";
 import { Page, Section } from "../ui";
 
@@ -623,12 +622,10 @@ export function Cast() {
   const builder = useRef<HTMLDivElement>(null);
   const pick = (x: Recipe) => (setR(() => x), builder.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   return (
-    <Page title="Tangi & Friends">
+    <Page title="Tangi & Friends" badge={<Chip>Experimentation</Chip>}>
       <Section title="Characters" intro="Click one to change it below.">
         <Characters saved={saved} onPick={pick} />
       </Section>
-
-      <TangiMoves />
 
       <div ref={builder}>
         <Section title="Builder">

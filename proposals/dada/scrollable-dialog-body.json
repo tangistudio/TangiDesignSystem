@@ -1,0 +1,11 @@
+{
+  "id": "scrollable-dialog-body",
+  "app": "dada",
+  "name": "Scrollable dialog body",
+  "what": "Keep a long dialog inside the window while its header and actions stay visible.",
+  "source": "src/app/screens/OtherApps.tsx:351",
+  "whenToUse": "Long settings or setup dialogs, especially in short windows.",
+  "similar": "Dialog",
+  "notes": "Other apps shares first-use AI setup and Settings. The package Dialog has no height limit or scrollable body. Its content currently uses a viewport-limited body made from spacing utilities, without overriding package styles. Please support arbitrary header and footer heights in the shared Dialog instead of each app calculating the space.",
+  "proposed": "2026-12-12"
+}

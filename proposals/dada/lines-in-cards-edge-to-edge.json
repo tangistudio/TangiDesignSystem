@@ -1,0 +1,12 @@
+{
+  "id": "lines-in-cards-edge-to-edge",
+  "app": "dada",
+  "name": "Lines inside a card run edge to edge",
+  "what": "A divider inside a card (a field box, a panel, a line's tools) runs the card's full width, like every line inside a menu; the content keeps its padding.",
+  "source": "src/app/screens/LineTools.tsx:120",
+  "whenToUse": "Any divider inside a card or field box.",
+  "whenNotToUse": "Never inset a divider by the card's padding.",
+  "similar": "MenuSeparator",
+  "notes": "Sepideh, Dec 10: 'the line should be full width. We should have that defined in the design system. Lines are always full width.' GUIDELINES says it for menus only (line 137, 'every line inside a menu runs edge to edge'); this extends it to cards.",
+  "proposed": "2026-12-10"
+}

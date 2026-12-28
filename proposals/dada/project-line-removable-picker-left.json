@@ -1,0 +1,10 @@
+{
+  "id": "project-line-removable-picker-left",
+  "app": "dada",
+  "name": "Removable project picker, left",
+  "what": "A 30 px picker with an internal remove action, before a line's words.",
+  "source": "src/app/screens/ProjectSettings.tsx:109",
+  "similar": "Picker",
+  "notes": "Design option exploration: Same height + Left. Voice, model and speed use the same height as Play, with an independent remove action inside each pill. The package lacks a removable picker with an embedded separate action; please review alongside the earlier removable-pill proposal.",
+  "proposed": "2026-12-13"
+}

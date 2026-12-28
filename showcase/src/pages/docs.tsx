@@ -29,7 +29,7 @@ export const TRUTH: { word: string; lines: [string]; picture: ReactNode }[] = [
   {
     word: "Ask, don't copy",
     lines: ["Need something new? Send it here."],
-    picture: <Command run={'npx tangi-design propose "Name"'} then={<><Dot tone="green" /> Shows up on Review</>} />,
+    picture: <Command run={'npx tangi-design propose "Name"'} then={<><Dot tone="green" /> Shows up in Apps → Review</>} />,
   },
 ];
 

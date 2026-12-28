@@ -1,5 +1,4 @@
-import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
-import { AuditBadge, TOKENS, useAudit } from "./audit";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { UsedInDialog, usedIn } from "./usedIn";
 import { tokens } from "@tangi/design/tokens";
 import { Check, CodeBlock, Copy, Tooltip } from "@tangi/design/react";
@@ -9,10 +8,15 @@ import piecesCss from "../../src/css/pieces.css?raw";
 const componentsCss = componentsOnly + "\n" + piecesCss;
 
 /** No `title`: a part of a merged page that needs no heading of its own (its search says what it is). */
-export function Page({ title, intro, children }: { title?: string; intro?: ReactNode; children: ReactNode }) {
+export function Page({ title, badge, intro, children }: { title?: string; badge?: ReactNode; intro?: ReactNode; children: ReactNode }) {
   return (
     <article className="mx-auto max-w-5xl px-10 py-10">
-      {title && <h1 className="tg-page-title">{title}</h1>}
+      {title && (
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="tg-page-title">{title}</h1>
+          {badge}
+        </div>
+      )}
       {intro && <p className="tg-page-subtitle mt-2 max-w-3xl">{intro}</p>}
       <div className={`ds-page-body ${title || intro ? "mt-10" : ""}`}>{children}</div>
     </article>
@@ -142,11 +146,13 @@ export function TokenCard({ token, name, value, use, stage, stageClass = "p-4" }
 
 function useCopied() {
   const [copied, setCopied] = useState<string>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   // `key` says which button copied, so two buttons with the same value don't both show the tick.
   const copy = (text: string, key = text) => {
     void navigator.clipboard?.writeText(text);
     setCopied(key);
-    window.setTimeout(() => setCopied((c) => (c === key ? undefined : c)), 1200);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied((c) => (c === key ? undefined : c)), 1200);
   };
   return [copied, copy] as const;
 }
@@ -195,12 +201,6 @@ function Sample({ name, kind }: { name: string; kind?: string }) {
   return <span className="border-app-line block h-8 w-full rounded-lg border" style={{ background: c }} />;
 }
 
-function SwatchAudit({ name }: { name: string }) {
-  const [on] = useAudit();
-  const f = TOKENS[name];
-  return on && f ? <AuditBadge tag={f.tag} title={f.note} /> : null;
-}
-
 export function Swatch({ name, kind }: { name: ColorName | string; kind?: string }) {
   const m = meta(name);
   const light = hex(name, "light");
@@ -244,10 +244,7 @@ export function Swatch({ name, kind }: { name: ColorName | string; kind?: string
           })}
         </div>
         <div className="ds-card__body text-sm">
-          <div className="flex items-center gap-2 font-medium">
-            {name}
-            <SwatchAudit name={name} />
-          </div>
+          <div className="flex items-center gap-2 font-medium">{name}</div>
           {(EXAMPLE[name]?.where ?? m?.use) && <div className="text-ink-dull mt-1 text-xs">{EXAMPLE[name]?.where ?? m?.use}</div>}
         </div>
       </div>

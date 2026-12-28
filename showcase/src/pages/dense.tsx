@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Input, SearchField, Segmented, Table } from "@tangi/design/react";
+import { Input, SearchField, Table } from "@tangi/design/react";
 import { Example } from "../ui";
 
 /** Sizes, like the Buttons page: the regular one and, right next to it, the smaller one a tool gets (class="tg-dense"
@@ -26,15 +26,6 @@ export function DenseFields() {
   );
 }
 
-export function DenseChoices() {
-  const [v, setV] = useState("all");
-  return (
-    <DenseExample use="A segmented control: regular in apps, smaller inside tools like Tangi Tweak.">
-      <Segmented label="Show" value={v} onChange={setV} options={[{ value: "all", label: "All" }, { value: "errors", label: "Errors" }, { value: "warnings", label: "Warnings" }]} />
-    </DenseExample>
-  );
-}
-
 export function DenseMenu() {
   return (
     <DenseExample use="Menu rows: regular in apps, smaller inside tools like Tangi Tweak.">
@@ -52,9 +43,10 @@ export function DenseMenu() {
 
 export function DenseTable() {
   return (
-    <DenseExample use="Regular in apps. Inside a tool pane it's smaller, with no frame and a sticky header.">
+    <DenseExample use="Regular in apps; compact in a tool pane, with a rounded edge and no header fill.">
       <div className="w-72">
       <Table
+        className="ds-dense-table"
         label="Requests"
         rowKey={(r) => r.path}
         columns={[

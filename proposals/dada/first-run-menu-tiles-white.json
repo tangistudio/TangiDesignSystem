@@ -1,0 +1,11 @@
+{
+  "id": "first-run-menu-tiles-white",
+  "app": "dada",
+  "name": "First-run menu tiles, white",
+  "what": "Pick your menu tiles as white pill-like buttons (grey on hover, filled when picked) with the drawing zoomed a third, 56 px tall like the theme pills.",
+  "source": "src/index.css:587",
+  "whenToUse": "First run's Pick your menu step, next to the theme and colour pills.",
+  "similar": "LayoutTiles",
+  "notes": "Decided Dec 16 by Sepideh (Design options → Menu tile look → White). Tangi Voice styles it locally until the package has it.",
+  "proposed": "2026-12-17"
+}

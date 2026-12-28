@@ -1,5 +1,8 @@
 import { createElement, forwardRef, useId, type SVGProps } from "react";
 import { filledParts, type IconData, type IconNode } from "./fill.js";
+import { enableIconMotion } from "./iconMotion.js";
+
+enableIconMotion();
 
 /** "hover": a line icon that turns solid when its button, link, menu item or tile is hovered, focused or highlighted.
  *  Only icons with a hand-picked fill (fill-overrides.ts) do this; others stay a line. */
@@ -38,6 +41,7 @@ export const Icon = forwardRef<SVGSVGElement, AnyIconProps>(function Icon({ icon
     viewBox: "0 0 24 24",
     fill: "none",
     "aria-hidden": rest["aria-label"] ? undefined : true,
+    "data-tg-icon": "",
     className,
     ...rest,
     style: { flexShrink: 0, ...style },

@@ -6,5 +6,6 @@
   "source": "src/landing/TryTangi.tsx:217",
   "whenToUse": "Any words on the landing page that copy an app screen.",
   "similar": "Voice & words",
-  "proposed": "2026-12-06"
+  "proposed": "2026-12-06",
+  "decision": "Withdrawn (Dec 13): the current Voice app no longer uses this line; it remains in the landing-page preview, whose release link is not set. Don't treat the old screenshot as a current app issue."
 }

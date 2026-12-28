@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Button, cx, type IconLike } from "./components.js";
 import { CaretDown, CaretRight, Check, Copy, X } from "./icons.js";
-import { Chip, type Tone } from "./controls.js";
 
 // ---------- Toolbar ----------
 
@@ -249,7 +248,7 @@ export function StatusItem({ icon: I, tone, children, onClick, title }: { icon?:
   );
 }
 
-// ---------- Table, log levels, highlight ----------
+// ---------- Table ----------
 
 /** `wrap` lets a column's text run onto more lines instead of ending in "…" (notes, sentences). */
 /** `align` (decided Dec 6): words left; numbers right; one same-size picture per cell (a flag, an icon) centred. The
@@ -336,67 +335,6 @@ export function Table<R>({
   );
 }
 
-export type Level = "debug" | "info" | "warn" | "error";
-/** A tiny level tag for logs: Debug (grey), Info (blue), Warn (amber), Error (red). */
-/** A log line's level: a Chip in a palette colour, the same pill as every other tag (decided Dec 6). */
-const LEVEL_TONE: Record<Level, Tone> = { debug: "stone", info: "blue", warn: "amber", error: "red" };
-export function LevelTag({ level }: { level: Level }) {
-  return (
-    <Chip tone={LEVEL_TONE[level]} className="tg-level" data-level={level}>
-      {level === "warn" ? "Warn" : level[0].toUpperCase() + level.slice(1)}
-    </Chip>
-  );
-}
-
-/** Marks every match of `query` in `text` (case-insensitive), for search and filter results. */
-export function Highlight({ text, query }: { text: string; query?: string }) {
-  if (!query) return <>{text}</>;
-  const q = query.toLowerCase();
-  const out: ReactNode[] = [];
-  let i = 0;
-  const lower = text.toLowerCase();
-  for (let at = lower.indexOf(q); at >= 0; at = lower.indexOf(q, i)) {
-    if (at > i) out.push(text.slice(i, at));
-    out.push(
-      <mark key={at} className="tg-mark">
-        {text.slice(at, at + q.length)}
-      </mark>,
-    );
-    i = at + q.length;
-  }
-  out.push(text.slice(i));
-  return <>{out}</>;
-}
-
-/** A log: one line per entry with its time, a level tag and the words, matches highlighted. Newest last. */
-export function LogList({ entries, query, label = "Log", className }: { entries: { id: string; time: string; level: Level; text: string; source?: string }[]; query?: string; label?: string; className?: string }) {
-  return (
-    <div role="log" aria-label={label} className={cx("tg-log", className)}>
-      {entries.map((e) => (
-        <div key={e.id} className="tg-log__row" data-level={e.level}>
-          <span className="tg-log__time">{e.time}</span>
-          <LevelTag level={e.level} />
-          {e.source && <span className="tg-log__source">{e.source}</span>}
-          <span className="tg-log__text">
-            <Highlight text={e.text} query={query} />
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ---------- Filter bar ----------
-
-/** One compact row of filters above a list or log: search, a level picker, Clear. Children get the dense sizes. */
-export function FilterBar({ className, children, label = "Filters", ...rest }: HTMLAttributes<HTMLDivElement> & { label?: string }) {
-  return (
-    <div role="search" aria-label={label} className={cx("tg-filter-bar tg-dense", className)} {...rest}>
-      {children}
-    </div>
-  );
-}
-
 // ---------- Code ----------
 
 const CODE_RULES: [string, RegExp][] = [
@@ -461,6 +399,7 @@ export function CodeBlock({
   const [long, setLong] = useState(false);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useLayoutEffect(() => {
     const el = pre.current;
     if (!el || maxLines === undefined) return setLong(false);
@@ -478,7 +417,8 @@ export function CodeBlock({
   const onCopy = () => {
     void navigator.clipboard?.writeText(code);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1200);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 1200);
   };
   return (
     <div className={cx("tg-code-box", className)} data-copy={copy || undefined} data-long={long || undefined}>

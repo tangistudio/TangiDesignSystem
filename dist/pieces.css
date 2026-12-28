@@ -1261,6 +1261,10 @@
     cursor: text;
     outline: 2px solid color-mix(in srgb, var(--tangi-accent) 45%, transparent);
     outline-offset: 0;
+    /* It floats over the text and can be wider than the pill it replaces (typing 1.5 over "1 s"): an opaque base
+       under the tint, so the words beside it don't show through. */
+    background-image: linear-gradient(color-mix(in srgb, var(--tangi-accent) 26%, transparent), color-mix(in srgb, var(--tangi-accent) 26%, transparent));
+    background-color: var(--tangi-app-box);
   }
   /* The field is exactly as wide as what's typed: a hidden copy of it (data-value) sets the width. */
   .tg-pause-pill__size {
@@ -1661,6 +1665,7 @@
   /* One tight card: voice, text, ⋯ and Play. The handle sits outside on the left and shows on hover or focus. */
   .tg-script-lines {
     display: grid;
+    width: 100%;
     gap: 8px;
     margin: 0;
     padding: 0 0 0 40px;
@@ -2335,4 +2340,41 @@
   .tg-sketch[data-leaving] .tg-sketch__window {
     transform: none;
   }
+}
+
+/* SiteEnd: the end of a Tangi website (Tangi Studio, Tangi Voice). Three big links over the footer tangerine (Option 15D,
+   a 1440 x 742 frame). The stage is as wide as the links and starts at their line (frame y 399), so 12 frame px =
+   1cqw; the picture runs 120% wide, its empty top reaching up behind the links. The dividers run all the way down,
+   behind the fruit; the words sit in front of it. Give the stage the page's width wrapper (stageClassName) and set
+   --tg-site-end-gutter to the page's side space on phones. */
+.tg-site-end { --tg-site-end-gutter: 16px; overflow: hidden; }
+.tg-site-end__stage { position: relative; container-type: inline-size; aspect-ratio: 1200 / 343; }
+.tg-site-end__links { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tg-site-end__links::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); border-top: 1px solid var(--tangi-app-line-soft); }
+.tg-site-end[data-line="columns"] .tg-site-end__links::before { left: 0; right: 0; }
+.tg-site-end__link { display: flex; flex-direction: column; align-items: flex-start; padding: 36px 24px 44px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.tg-site-end__link + .tg-site-end__link { padding-left: 24px; border-left: 1px solid var(--tangi-app-line-soft); }
+.tg-site-end[data-place="centred"] .tg-site-end__link { align-items: center; padding-inline: 24px; }
+.tg-site-end[data-place="even"] .tg-site-end__link { padding-left: var(--tg-site-end-pad, 24px); }
+.tg-site-end__link[aria-disabled] { cursor: default; }
+.tg-site-end__words { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; }
+/* The names keep to one line: 4xl, a little smaller when a column is too narrow for "Tangi supporters". */
+.tg-site-end__words b { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: min(var(--tangi-text-4xl), calc((100cqw / 3 - 56px) / 8.8)); /* tangi-exception: fitted size, capped by the scale */ font-weight: 500; letter-spacing: -.04em; }
+/* The arrow shows only when pointing at a link: it slides up from the bottom left as it fades in. */
+.tg-site-end__words b svg { color: var(--tangi-ink); opacity: 0; translate: -4px 4px; transition: opacity 200ms ease, translate 200ms ease; }
+.tg-site-end__link:is(:hover, :focus-visible) b svg { opacity: 1; translate: 0 0; }
+.tg-site-end__words > span { font-size: var(--tangi-text-sm); color: var(--tangi-ink-dull); }
+.tg-site-end__art { position: absolute; z-index: 1; top: calc(-399 / 12 * 1cqw); left: -10cqw; width: 120cqw; max-width: none; height: auto; pointer-events: none; }
+/* Phones: the links stack, then the fruit below them (its empty top pulled up), cut by the page's end. */
+@media (max-width: 640px) {
+  .tg-site-end__stage { aspect-ratio: auto; container-type: normal; }
+  .tg-site-end__links { position: static; grid-template-columns: 1fr; border-top: 1px solid var(--tangi-app-line-soft); }
+  .tg-site-end__links::before { display: none; }
+  .tg-site-end__link, .tg-site-end__link + .tg-site-end__link,
+  .tg-site-end[data-place] .tg-site-end__link { align-items: flex-start; padding: 22px 0 24px; border-left: 0; }
+  .tg-site-end__link + .tg-site-end__link { border-top: 1px solid var(--tangi-app-line-soft); }
+  .tg-site-end[data-line="sides"] .tg-site-end__links { margin-inline: calc(var(--tg-site-end-gutter) * -1); }
+  .tg-site-end[data-line="sides"] .tg-site-end__link { padding-inline: var(--tg-site-end-gutter); }
+  .tg-site-end__words b { font-size: var(--tangi-text-2xl); }
+  .tg-site-end__art { position: static; display: block; width: 120%; margin: calc(32px - 120% * 477 / 1440) 0 0 -10%; }
 }

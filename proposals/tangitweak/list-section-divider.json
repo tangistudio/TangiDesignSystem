@@ -1,0 +1,12 @@
+{
+  "id": "list-section-divider",
+  "app": "tangitweak",
+  "name": "List section divider",
+  "what": "An edge-to-edge soft divider with a small section heading for grouping rows in a standalone list.",
+  "source": "src/ui/popup/Popup.tsx:241",
+  "whenToUse": "Group a scrollable list of rows by state (for example Active in this tab, On for other sites, and Turned off) so the most relevant items stay at the top.",
+  "whenNotToUse": "Inside menus or pickers, which already use MenuLabel and MenuSeparator.",
+  "similar": "MenuLabel / MenuSeparator",
+  "notes": "Uses the design system's edge-to-edge 1 px app-line-soft divider and 13 px ink-faint 600 heading style from MenuLabel, aligned with the row content. Captured at 2x in light and dark.",
+  "proposed": "2026-12-21"
+}

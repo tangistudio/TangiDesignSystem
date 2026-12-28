@@ -5,6 +5,7 @@ import { cx } from "./components.js";
 import { CaretRight } from "./icons.js";
 import { pushEscape } from "./escape.js";
 import { fitMenuWidth } from "./anchor.js";
+import { MenuHeading, MenuRowContent, MenuRowSurface, MenuSurface } from "./menuPrimitives.js";
 const GAP = 4;
 const EDGE = 16;
 /** Places a floating box next to an anchor: on `side`, lined up at `align`, flipped when it wouldn't fit and kept
@@ -75,7 +76,8 @@ function Floating({ anchor, side, align, onClose, className, style, children, ro
             document.removeEventListener("scroll", scrolled, true);
         };
     }, []);
-    return createPortal(_jsx("div", { ref: box, "data-tg-floating": "", role: role, "aria-label": label, className: className, style: { ...style, ...pos }, onKeyDown: onKeyDown, onPointerEnter: onPointerEnter, onPointerLeave: onPointerLeave, children: children }), document.body);
+    const Surface = role === "menu" ? MenuSurface : "div";
+    return createPortal(_jsx(Surface, { ref: box, "data-tg-floating": "", role: role, "aria-label": label, className: className, style: { ...style, ...pos }, onKeyDown: onKeyDown, onPointerEnter: onPointerEnter, onPointerLeave: onPointerLeave, children: children }), document.body);
 }
 const rectOf = (el) => {
     if (!el)
@@ -189,12 +191,12 @@ export function useNativeMenuGuard({ enabled = true, keepWithAlt = false } = {})
 /** One action in a Menu. `danger` for destructive ones (red words), `keys` for a shortcut hint on the right. */
 export function MenuItem({ icon: I, children, onSelect, danger, disabled, keys, description, }) {
     const { close } = useContext(MenuContext);
-    return (_jsxs("button", { type: "button", role: "menuitem", tabIndex: -1, "aria-disabled": disabled || undefined, className: "tg-menu__item", "data-danger": danger || undefined, onClick: () => {
+    return (_jsx(MenuRowSurface, { type: "button", role: "menuitem", tabIndex: -1, "aria-disabled": disabled || undefined, className: "tg-menu__item", "data-danger": danger || undefined, onClick: () => {
             if (disabled)
                 return;
             close(true);
             onSelect?.();
-        }, children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), description ? (_jsxs("span", { className: "tg-menu__label tg-menu__label--two", children: [children, _jsx("span", { className: "tg-menu__description", children: description })] })) : (_jsx("span", { className: "tg-menu__label", children: children })), keys && _jsx("span", { className: "tg-menu__keys", children: keys })] }));
+        }, children: _jsx(MenuRowContent, { kind: "action", icon: I, description: description, keys: keys, children: children }) }));
 }
 /** A row that opens a second menu 4 px beside its menu, lined up with the row: on hover, → or Enter. ← or Esc goes back. */
 export function MenuSub({ icon: I, label, children, width, }) {
@@ -205,7 +207,7 @@ export function MenuSub({ icon: I, label, children, width, }) {
     const parent = useContext(MenuContext);
     const show = () => (clearTimeout(timer.current), setOpen(true));
     const hide = () => (clearTimeout(timer.current), (timer.current = setTimeout(() => setOpen(false), 160)));
-    return (_jsxs(_Fragment, { children: [_jsxs("button", { ref: row, type: "button", role: "menuitem", tabIndex: -1, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": open ? id : undefined, className: "tg-menu__item", "data-open": open || undefined, onPointerEnter: show, onPointerLeave: hide, onClick: show, onKeyDown: (e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show()), children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: label }), _jsx(CaretRight, { size: 14, className: "tg-menu__caret" })] }), open && (_jsx(MenuContext.Provider, { value: parent, children: _jsx(Floating, { anchor: () => {
+    return (_jsxs(_Fragment, { children: [_jsxs(MenuRowSurface, { ref: row, type: "button", role: "menuitem", tabIndex: -1, "aria-haspopup": "menu", "aria-expanded": open, "aria-controls": open ? id : undefined, className: "tg-menu__item", "data-open": open || undefined, onPointerEnter: show, onPointerLeave: hide, onClick: show, onKeyDown: (e) => (e.key === "ArrowRight" || e.key === "Enter") && (e.preventDefault(), e.stopPropagation(), show()), children: [I ? _jsx(I, {}) : _jsx("span", { className: "tg-menu__gap" }), _jsx("span", { className: "tg-menu__label", children: label }), _jsx(CaretRight, { size: 14, className: "tg-menu__caret" })] }), open && (_jsx(MenuContext.Provider, { value: parent, children: _jsx(Floating, { anchor: () => {
                         const r = rectOf(row.current);
                         const menu = row.current?.closest(".tg-menu")?.getBoundingClientRect();
                         // Lined up with its row: the second menu's first row (not its title) sits level with the row that opened
@@ -222,4 +224,4 @@ export function MenuSub({ icon: I, label, children, width, }) {
                     }, ignore: () => row.current, side: "right", align: "start", onClose: (refocus) => (setOpen(false), refocus && row.current?.focus()), role: "menu", className: "tg-popover tg-menu", style: { width }, fit: width == null, onKeyDown: (e) => moveFocus(e, () => (setOpen(false), row.current?.focus())), onPointerEnter: show, onPointerLeave: hide, autoFocus: () => requestAnimationFrame(() => rows(document.getElementById(id))[0]?.focus()), children: _jsx("div", { id: id, role: "none", style: { display: "contents" }, children: children }) }) }))] }));
 }
 export const MenuSeparator = () => _jsx("div", { role: "separator", className: "tg-menu__separator" });
-export const MenuLabel = ({ children }) => (_jsx("div", { role: "presentation", className: "tg-menu__heading", children: children }));
+export const MenuLabel = ({ children }) => _jsx(MenuHeading, { kind: "label", children: children });

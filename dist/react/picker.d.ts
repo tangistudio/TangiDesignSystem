@@ -27,7 +27,7 @@ export type PickerVariant = "secondary" | "outline" | "field";
 /** A Picker's trigger on its own, for pickers that draw their own menu (LanguagePicker, QualityPicker): the pill (or the
  *  full-width `field`) with an optional quieter `prefix` ("Quality"), the value and a caret that turns over while open.
  *  `caret={false}` drops the caret, for a chip that opens a popover rather than a list ("Speed 1.00×"). */
-export declare const PickerTrigger: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "prefix"> & {
+export declare const PickerTrigger: import("react").ForwardRefExoticComponent<Omit<ButtonHTMLAttributes<HTMLButtonElement>, "prefix" | "value"> & {
     variant?: PickerVariant;
     size?: "lg" | "sm";
     prefix?: ReactNode;

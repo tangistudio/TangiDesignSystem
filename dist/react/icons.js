@@ -7,7 +7,9 @@ import { forwardRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon as AnyIcon } from "./Icon.js";
 import { pickedFill } from "./fill.js";
-import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Tick02Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, Settings01Icon, VoiceIcon, Download03Icon, } from "@hugeicons/core-free-icons";
+import { enableIconMotion } from "./iconMotion.js";
+enableIconMotion();
+import { Add01Icon, Alert02Icon, AlertCircleIcon, CircleArrowDown01Icon, ArrowRight01Icon, CancelCircleIcon, EyeIcon, InformationCircleIcon, MinusSignIcon, Search01Icon, ViewOffSlashIcon, AppleIcon, ArrowDown01Icon, ArrowDown02Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, Book02Icon, Cancel01Icon, CheckIcon, CheckmarkCircle02Icon, ClapperboardIcon, CommandIcon, Copy01Icon, Delete02Icon, Download04Icon, EarIcon, Film01Icon, FileMusicIcon, GithubIcon, HistoryIcon, Home01Icon, Image01Icon, Loading03Icon, LaptopIcon, Mic02Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, Presentation01Icon, Refresh01Icon, Settings02Icon, ShuffleIcon, SparklesIcon, SquareLock02Icon, StopIcon, Sun03Icon, Undo02Icon, Upload01Icon, UserGroupIcon, AiVoiceIcon, AudioWave01Icon, Clock01Icon, CornerDownLeftIcon, FileExportIcon, Folder01Icon, FolderAddIcon, FolderOpenIcon, FolderZipIcon, LayoutLeftIcon, OptionIcon, VoiceIcon, Download03Icon, } from "@hugeicons/core-free-icons";
 /** Default icon size, in px, next to text. Inside buttons and menu rows a default-size icon is 18 px, in nav items 20 px
  *  (CSS, tokens `icon-*`); pass `size` to fix it. Use 20 for icons that headline a tile. */
 export const ICON_SIZE = 18;
@@ -21,7 +23,7 @@ export function icon(svg, name) {
         const className = sizeProp === undefined ? (cls ? `tg-icon-auto ${cls}` : "tg-icon-auto") : cls;
         if (variant === "filled" || (picked && weight !== "bold"))
             return _jsx(AnyIcon, { ref: ref, icon: svg, variant: variant === "filled" ? "filled" : "hover", size: sizeProp, className: cls, style: style, ...rest });
-        return (_jsx(HugeiconsIcon, { ref: ref, icon: svg, size: size, strokeWidth: weight === "bold" || weight === "fill" ? 2.2 : 1.8, className: className, "aria-hidden": rest["aria-label"] ? undefined : true, ...rest, style: { flexShrink: 0, ...style } }));
+        return (_jsx(HugeiconsIcon, { ref: ref, icon: svg, size: size, strokeWidth: weight === "bold" || weight === "fill" ? 2.2 : 1.8, className: className, "aria-hidden": rest["aria-label"] ? undefined : true, "data-tg-icon": "", ...rest, style: { flexShrink: 0, ...style } }));
     });
     C.displayName = name;
     return C;
@@ -36,7 +38,7 @@ export const ArrowRight = icon(ArrowRight02Icon, "ArrowRight");
 export const ArrowUp = icon(ArrowUp02Icon, "ArrowUp");
 export const BookOpen = icon(Book02Icon, "BookOpen");
 export const CaretDown = icon(ArrowDown01Icon, "CaretDown");
-export const Check = icon(Tick02Icon, "Check");
+export const Check = icon(CheckIcon, "Check");
 export const CheckCircle = icon(CheckmarkCircle02Icon, "CheckCircle");
 export const CircleNotch = icon(Loading03Icon, "CircleNotch");
 export const ClockCounterClockwise = icon(HistoryIcon, "ClockCounterClockwise");
@@ -62,7 +64,7 @@ export const FolderOpen = icon(FolderOpenIcon, "FolderOpen");
 export const FolderZip = icon(FolderZipIcon, "FolderZip");
 export const FolderPlus = icon(FolderAddIcon, "FolderPlus");
 export const Clock = icon(Clock01Icon, "Clock");
-export const Gear = icon(Settings01Icon, "Gear");
+export const Gear = icon(Settings02Icon, "Gear");
 export const LayoutIcon = icon(LayoutLeftIcon, "LayoutIcon");
 export const SendUp = icon(ArrowUp02Icon, "SendUp");
 /** The "use" icon: "Use again" (reopen the editor with the same voice and text) and "Use this voice". The square fills

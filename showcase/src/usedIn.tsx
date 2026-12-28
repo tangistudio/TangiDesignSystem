@@ -1,29 +1,26 @@
 import type { ReactNode } from "react";
 import {
   Avatar,
-  BusyRing,
   Button,
   Card,
   Chip,
   CodeBlock,
   Dialog,
+  DayPicker,
   FlagLine,
   Gear,
   House,
   Keys,
-  Laptop,
-  LevelTag,
   Microphone,
   PausePill,
   Progress,
   Rail,
   SearchField,
   Segmented,
+  SiteEnd,
+  Slider,
   Sparkle,
-  Spinner,
   Split,
-  StatusBar,
-  StatusItem,
   Switch,
   Table,
   Tangi,
@@ -31,13 +28,13 @@ import {
   ThemeTiles,
   TipDoodle,
   Toast,
-  Tree,
   UsersThree,
-  WaveDots,
   voiceCover,
 } from "@tangi/design/react";
 import componentsCss from "../../src/css/components.css?raw";
 import piecesCss from "../../src/css/pieces.css?raw";
+import footerTangerine from "../../assets/illustrations/tangi-studio/footer/footer-tangerine-15d.webp";
+import { hasUnshownStyles, styleClasses, unshownComponents } from "./where-used";
 
 const noop = () => {};
 
@@ -74,7 +71,7 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     href: "#/buttons/buttons",
     label: "Buttons",
     area: "Buttons",
-    classes: ["button", "button-group", "dense"],
+    classes: ["button", "button-group", "choice-button", "dense"],
     preview: (
       <div className="flex gap-2">
         <Button>Go back</Button>
@@ -114,6 +111,13 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
+    href: "#/inputs/pickers",
+    label: "Days",
+    area: "Inputs",
+    classes: ["day", "days"],
+    preview: <DayPicker days={[21, 22, 23].map((day) => ({ date: new Date(2026, 11, day) }))} today={new Date(2026, 11, 21)} value={new Date(2026, 11, 21)} />,
+  },
+  {
     href: "#/menus/menus",
     label: "Menus & popovers",
     area: "Menus",
@@ -130,6 +134,20 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
         </div>
       </div>
     ),
+  },
+  {
+    href: "#/menus/menus",
+    label: "Control popover",
+    area: "Menus",
+    classes: ["control-popover"],
+    preview: <div className="tg-popover tg-control-popover w-52" style={{ position: "static" }}><div className="tg-control-popover__head"><span>Speed</span><span>1.00×</span></div><div className="tg-control-popover__body"><Slider value={50} aria-label="Speed" readOnly /></div></div>,
+  },
+  {
+    href: "#/menus/menus",
+    label: "Field popover",
+    area: "Menus",
+    classes: ["field-popover"],
+    preview: <div className="tg-popover tg-field-popover w-52" style={{ position: "static" }}><div className="tg-menu__title">Pronunciation</div><div className="tg-menu__item">Tangi</div></div>,
   },
   { href: "#/messages/toasts", label: "Toasts", area: "Messages", classes: ["toast", "toaster", "messages", "toast-gallery"], preview: <Toast kind="success">Saved</Toast> },
   {
@@ -174,6 +192,24 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
         style={{ flexDirection: "row", width: "auto" }}
       />
     ),
+  },
+  {
+    href: "#/navigation/navigation",
+    label: "Showcase navigation",
+    area: "Navigation",
+    classes: ["frame", "label", "nav-item"],
+    preview: <div className="tg-frame w-52 rounded-xl p-3"><div className="tg-label">Docs</div><div className="tg-nav-item mt-1">Voice & words</div></div>,
+  },
+  {
+    href: "#/navigation/navigation",
+    label: "Landing page footer",
+    area: "Navigation",
+    classes: ["site-end"],
+    preview: <SiteEnd className="w-60" art={footerTangerine} line="columns" links={[
+      { id: "preview-github", name: "GitHub", line: "Apps and code.", disabled: true },
+      { id: "preview-supporters", name: "Supporters", line: "Be part of it.", disabled: true },
+      { id: "preview-newsletter", name: "Newsletter", line: "When it ships.", disabled: true },
+    ]} />,
   },
   {
     href: "#/content/cards",
@@ -240,48 +276,10 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     href: "#/progress/progress",
     label: "Progress",
     area: "Progress",
-    classes: ["progress", "progress-stack", "leaf-progress"],
+    classes: ["progress", "progress-stack", "leaf-progress", "wave-dots", "busy-ring", "dot"],
     preview: (
       <div className="w-56">
         <Progress value={0.6} label="Downloading" />
-      </div>
-    ),
-  },
-  {
-    href: "#/progress/loading",
-    label: "Loading",
-    area: "Progress",
-    classes: ["spinner", "wave-dots", "busy-ring", "dot"],
-    preview: (
-      <div className="text-ink-dull flex items-center gap-5">
-        <Spinner />
-        <BusyRing />
-        <WaveDots />
-      </div>
-    ),
-  },
-  {
-    href: "#/navigation/toolbars",
-    label: "Toolbar & status bar",
-    area: "Navigation",
-    classes: ["toolbar", "statusbar"],
-    preview: (
-      <div className="bg-app-box flex h-20 w-56 flex-col justify-end overflow-hidden rounded-xl">
-        <StatusBar>
-          <StatusItem tone="success">Ready</StatusItem>
-          <StatusItem icon={Laptop}>Mac</StatusItem>
-        </StatusBar>
-      </div>
-    ),
-  },
-  {
-    href: "#/navigation/tree",
-    label: "Tree",
-    area: "Navigation",
-    classes: ["tree"],
-    preview: (
-      <div className="w-48">
-        <Tree label="Files" selected="b" expanded={["a"]} nodes={[{ id: "a", label: "Notes", children: [{ id: "b", label: "Intro.md" }, { id: "c", label: "Ideas.md" }] }]} />
       </div>
     ),
   },
@@ -300,44 +298,33 @@ export const USED_IN: { href: string; label: string; area: string; classes: stri
     ),
   },
   {
-    href: "#/messages/logs",
-    label: "Logs & filters",
-    area: "Messages",
-    classes: ["log", "level", "filter-bar", "mark", "label"],
-    preview: (
-      <div className="bg-app-box text-ink-dull flex w-56 flex-col gap-1.5 rounded-xl p-3 font-mono text-tiny">
-        <div className="flex items-center gap-2">
-          <LevelTag level="info" /> strategy active
-        </div>
-        <div className="flex items-center gap-2">
-          <LevelTag level="error" /> unexpected token
-        </div>
-      </div>
-    ),
-  },
-  {
     href: "#/tools/code",
-    label: "Code",
-    area: "Tools",
-    classes: ["code", "tk-comment", "tk-function", "tk-keyword", "tk-number", "tk-property", "tk-punct", "tk-string"],
+    label: "Code block",
+    area: "Code block",
+    classes: ["code", "code-box", "tk-comment", "tk-function", "tk-keyword", "tk-number", "tk-property", "tk-punct", "tk-string"],
     preview: <CodeBlock className="w-56" code={`const tangi = "hello";`} />,
   },
 
-  { href: "#/illustrations/cast", label: "Tangi & Friends", area: "Illustrations", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
+  { href: "#/motion-sound/motion-sound", label: "Motion & sound", area: "Docs", classes: ["tangi", "bars-in"], preview: <Tangi height={64} followPointer={false} /> },
 ];
 
-/** Deprecated pieces still shipped so old code keeps working. The showcase doesn't show them, so they don't count. */
-export const LEFTOVER = ["waveform", "panel", "row", "list", "bubble"];
+/** Deprecated pieces still shipped so old code keeps working. */
+export const LEFTOVER = ["waveform", "panel", "row", "list", "bubble", "spinner"];
+/** Kept in the package, but intentionally not shown in the showcase. */
+const OMITTED = ["toolbar", "statusbar", "tree", "peel-card", "peel-dark", "peel-light"];
+/** CSS helpers and internal variants are not standalone components. Keep them out of the missing-component audit,
+ *  but don't claim they have an example: Where used can still say when related styles aren't shown. */
+const HELPERS = ["accent-ink", "card-hover", "display", "field-box", "hand", "labelled-row", "menu-pair", "note", "on-page", "slide-mark"];
 
 /** Every tg-* class the stylesheets draw. */
-export const CSS_CLASSES = (() => {
-  const all = new Set<string>();
-  for (const m of (componentsCss + "\n" + piecesCss).matchAll(/([^{}]+)\{[^{}]*\}/g)) for (const x of m[1].matchAll(/\.tg-([a-z0-9-]+?)(?:__|--|[^a-z0-9-]|$)/g)) all.add(x[1]);
-  return [...all].sort();
-})();
+export const CSS_CLASSES = styleClasses(componentsCss + "\n" + piecesCss);
+const SHOWN_CLASSES = USED_IN.flatMap((page) => page.classes);
 
-/** Live classes no page shows, so "Where it's used" can't point anywhere for them. The audit lists them. */
-export const UNSHOWN = CSS_CLASSES.filter((c) => !LEFTOVER.includes(c) && !USED_IN.some((p) => p.classes.includes(c)));
+/** Unmapped component classes, excluding explicitly documented helpers and intentionally unshown pieces. */
+export const UNSHOWN = unshownComponents(CSS_CLASSES, SHOWN_CLASSES, [...LEFTOVER, ...OMITTED, ...HELPERS]);
+
+/** Tell the truth when a token also touches a package style without a showcase example. */
+export const hasUnshownUsage = (classes: string[]) => hasUnshownStyles(classes, CSS_CLASSES, SHOWN_CLASSES);
 
 /** The pages whose components use any of these tg-* classes. */
 export function usedIn(classes: string[]) {
@@ -354,9 +341,10 @@ export function UsedInDialog({ name, classes, open, onClose }: { name: string; c
           Where {name} is used <Chip>{pages.length}</Chip>
         </span>
       } width={960}>
+      <p className="text-ink-dull mb-4 text-sm">Examples in the showcase, not a scan of every app.{hasUnshownUsage(classes) && " Some related package styles aren't shown here."}</p>
       <div className="grid max-h-[60vh] gap-3 overflow-auto sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((p) => (
-          <a key={p.href} href={p.href} onClick={onClose} className="ds-tile no-underline">
+          <a key={`${p.href}:${p.label}`} href={p.href} onClick={onClose} className="ds-tile no-underline">
             <div className="ds-tile__stage ds-tile__stage--small" aria-hidden="true" inert>
               {p.preview}
             </div>

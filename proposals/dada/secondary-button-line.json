@@ -1,0 +1,10 @@
+{
+  "id": "secondary-button-line",
+  "app": "dada",
+  "name": "Stronger secondary button outline",
+  "what": "Secondary and outline buttons use app-line (full) instead of app-line-soft (60%), so they read as buttons on the page, cards and toasts.",
+  "source": "src/app/toasts.tsx",
+  "similar": "Button",
+  "notes": "Dec 17, Sepideh: buttons in toasts and 'Clear all' on the page are so faint they don't look like buttons, mostly in dark mode (#47413e at 60% on #1e1b1a).",
+  "proposed": "2026-12-18"
+}

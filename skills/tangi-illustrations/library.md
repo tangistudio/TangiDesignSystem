@@ -3,6 +3,7 @@
 Everything made so far. Check here before making anything new. Paths: **Master** is under `~/Desktop/Tangi illustrations/Pastel elements 4K/`, **Package** under `assets/illustrations/` (only pictures a product uses live there; explorations stay in Figma), **Recipe** under `skills/tangi-illustrations/blender/`, **Scene** (the `.blend`) under `~/Desktop/Tangi illustrations/Blender sources/`.
 
 Figma files:
+- **Illustrations** = 🍊 Tangi Illustrations, `https://www.figma.com/design/SlIaZUKhlYWOgw83RZSyzQ/Tangi-Illustrations?node-id=<id>`: the current home for illustration work (pages 3D Illustrations `0-1`, Flat Illustrations, Doodles, Archive). The Studio node ids below are from before the move (Dec 2026).
 - **Studio** = Tangi Studio Landing Page, `https://www.figma.com/design/aH4WOgbnRCGrvxHYPaMCds/Tangi-Studio-Landing-Page?node-id=<id>`. Illustrations page `2743-1332` (old explorations moved out of the design system: frame `3078-793`), style reference `2776-809`, App Icons page `2108-2320`.
 - **Ideas** = Ideas ✨, `https://www.figma.com/design/I95Ts0EzCnx3xOz7654BhP/Ideas?node-id=<id>`, page Tangi Voice Landing Page `36-11`. Hero with every piece: `478-2764` (font study `478-2544`, pairings `478-3142`); a placement aid: shape behind the laptop `478-1977`.
 
@@ -25,6 +26,7 @@ Figma files:
 | Speech bubble, lilac felt | Liked, for the wall | `Room/bubble.png` + shadow | | Studio `2843-793` | `room/render_bubble.py` |
 | Waveform, clay | Liked, for the wall | `Room/waveform.png` + shadow | | Studio `2846-793` | `room/render_waveform.py` |
 | Tangi Studio footer tangerine (Option 15D) | Approved, in Tangi Studio's footer. Symmetric wide crop, leaf below Our GitHub, Tangerine A's stem base. Replaced the old flat `tangi-studio/flat/tangerine-rising.svg` | `Footer tangerine/Option 15D/` (6400 × 3298 RGBA16) | `tangi-studio/footer/footer-tangerine-15d.webp` | Studio `3037-793` (final, editable); rounds `2997-1170`, `2990-793` | `footer-tangerine/` (preview rounds), `prompts/footer-tangerine.md`; scene `footer-tangerine/footer-tangerine-option-15D.blend` |
+| Bin, lilac pedal bin (Tangi Voice landing page) | Quick test (Dec 8), image model in the Blender look, open (back hinge, then side hinge in round 2) and closed lids aligned; for trying the bubbles-into-the-bin motion. Blender version once the idea works | `~/Desktop/Tangi illustrations/Bin (test, Dec 8)/` | | Illustrations `64-2` | |
 | Peeled tangerine | Dropped (Nov 29): not made in Blender; the image version is the Tangi Studio icon | `Peeled tangerine/` (reference only) | | | `peeled/` (unfinished) |
 
 ## App icons and logos (made with the app icon skill, listed here for reference)

@@ -12,10 +12,6 @@ export const TAG_LABEL: Record<Tag, string> = { unused: "Not in Voice", dupe: "D
 /** Components, by export name. Checked Dec 5 against what Tangi Voice, Tangi Flags and Tangi Studio import from the
  *  package and use (Tweak doesn't use the package yet). */
 export const COMPONENTS: Record<string, Finding> = {
-  // Duplicates
-  MenuPanel: { tag: "dupe", note: "A menu drawn in place. Menu does the same from a trigger; Voice still uses it for the pause menu (PauseText.tsx).", see: ["Menu", "#/menus/menus"] },
-  MenuRow: { tag: "dupe", note: "Same as MenuItem. Voice still uses it (PauseText.tsx, ProjectSettings.tsx).", see: ["MenuItem", "#/menus/menus"] },
-  MenuTitle: { tag: "dupe", note: "Same as MenuLabel.", see: ["MenuLabel", "#/menus/menus"] },
   // Leftovers
   SpeechBubble: { tag: "stale", note: "Deprecated: only a Voice Design option trial (MemoryRow) uses it. It lives in Figma." },
   // Not in Tangi Voice
@@ -24,12 +20,7 @@ export const COMPONENTS: Record<string, Finding> = {
   CopyField: { tag: "unused", note: "Not used by any app yet." },
   DayPicker: { tag: "unused", note: "Not used by any app yet." },
   GrowTextarea: { tag: "unused", note: "Voice uses FitTextarea for names instead; no app grows a text box with this yet." },
-  Toolbar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  Tree: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   Split: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  StatusBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  LogList: { tag: "unused", note: "For Tangi Tweak, not used yet." },
-  FilterBar: { tag: "unused", note: "For Tangi Tweak, not used yet." },
   CodeBlock: { tag: "unused", note: "For Tangi Tweak, not used yet." },
 };
 
@@ -43,50 +34,27 @@ export const TOKENS: Record<string, Finding> = {
 export const PAGE_ITEMS: Record<string, string[]> = {
   tiles: ["PickTile"],
   inputs: ["GrowTextarea", "CopyField"],
-  menus: ["MenuPanel", "MenuRow", "MenuTitle"],
   tables: ["Table"],
-  logs: ["LogList", "FilterBar"],
-  workbench: ["Toolbar", "Tree", "Split", "StatusBar", "Table", "LogList", "FilterBar", "CodeBlock"],
-  toolbars: ["Toolbar", "StatusBar"],
-  tree: ["Tree"],
   splits: ["Split"],
   code: ["CodeBlock"],
 };
 
 /** Things that disagree with each other or with GUIDELINES, by page id (checked Dec 5). */
 export const PAGE_ISSUES: Record<string, [string, Finding][]> = {
-  // Worked out from the stylesheets, so it stays true: a live class no page shows can't be found from "Where it's used".
-  ...(UNSHOWN.length ? { interface: [["Pieces no page shows", { tag: "off", note: `No example shows them, so "Where it's used" can't point to them: ${UNSHOWN.map((c) => `tg-${c}`).join(", ")}.` }] as [string, Finding]] } : {}),
+  // Keep the audit useful if a future component is added without a showcase example.
+  ...(UNSHOWN.length ? { interface: [["Examples to add", { tag: "off", note: `${UNSHOWN.length} component ${UNSHOWN.length === 1 ? "style has" : "styles have"} no showcase example yet. This only affects the “Where it's used” previews, not the apps.` }] as [string, Finding]] } : {}),
   menus: [
-    ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
     ["Menu box", { tag: "off", note: "Menus from a button (Menu, right-click) have 6 px inside; pickers have 8 px. So a menu's words start 46 px from its edge, a picker's 48 px. (Corners now match: 24 px.)" }],
-    ["Row height with a face", { tag: "off", note: "A voice picker's rows are 44 px tall (a 28 px face plus 8 px above and below); every other menu row is 40 px." }],
-    ["Small buttons in a row", { tag: "off", note: "Buttons inside a row hover in three different greys: a row's own button (ink 10%), a picker's bottom button (control grey) and the search's × (control grey 9%). Every other hover is app-hover." }],
   ],
   pickers: [
     ["Picked in a segmented control", { tag: "off", note: "The picked option is white (app-box); everywhere else the picked thing is app-selected (rows, nav, start pills)." }],
   ],
-  tables: [["Frame line", { tag: "off", note: "The table's frame and header line are the full app-line; every other control line is app-line-soft and cards have no line." }]],
-  tree: [
-    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
-    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
-  ],
+  tables: [],
   chips: [
     ["Second title", { tag: "off", note: "This page has a second big page title partway down (two pages joined). Other pages use one title." }],
   ],
   tooltip: [
     ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
-  ],
-  toolbars: [
-    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
-    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
-  ],
-  splits: [
-    ["Example without a title", { tag: "off", note: "An example here has no title, so it reads differently from every other example card." }],
-    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
-  ],
-  logs: [
-    ["Example without a use line", { tag: "off", note: "An example here has no line saying when to use it; every other example has one." }],
   ],
 };
 
@@ -105,21 +73,16 @@ export const AT: Record<string, string> = {
   MenuTitle: "Something at the end of a row",
   "Menu box": ".tg-menu",
   "Row height with a face": "Pictures at the start of a row",
-  "Small buttons in a row": "Something at the end of a row",
+
   "Picked in a segmented control": ".tg-segmented",
-  "Frame line": ".tg-table",
+
   Chip: ".tg-chip",
   Card: ".tg-card",
   Table: ".tg-table",
   PickTile: "Picture tiles",
   CopyField: ".tg-copy-field",
   GrowTextarea: ".tg-grow",
-  Toolbar: ".tg-toolbar",
-  Tree: ".tg-tree",
   Split: ".tg-split",
-  StatusBar: ".tg-statusbar",
-  LogList: ".tg-log",
-  FilterBar: ".tg-filter-bar",
   CodeBlock: ".tg-code",
 };
 

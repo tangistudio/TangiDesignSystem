@@ -85,32 +85,6 @@ export declare function Table<R>({ columns, rows, rowKey, selected, onRowClick, 
     label: string;
     className?: string;
 }): import("react").JSX.Element;
-export type Level = "debug" | "info" | "warn" | "error";
-export declare function LevelTag({ level }: {
-    level: Level;
-}): import("react").JSX.Element;
-/** Marks every match of `query` in `text` (case-insensitive), for search and filter results. */
-export declare function Highlight({ text, query }: {
-    text: string;
-    query?: string;
-}): import("react").JSX.Element;
-/** A log: one line per entry with its time, a level tag and the words, matches highlighted. Newest last. */
-export declare function LogList({ entries, query, label, className }: {
-    entries: {
-        id: string;
-        time: string;
-        level: Level;
-        text: string;
-        source?: string;
-    }[];
-    query?: string;
-    label?: string;
-    className?: string;
-}): import("react").JSX.Element;
-/** One compact row of filters above a list or log: search, a level picker, Clear. Children get the dense sizes. */
-export declare function FilterBar({ className, children, label, ...rest }: HTMLAttributes<HTMLDivElement> & {
-    label?: string;
-}): import("react").JSX.Element;
 /** Splits code into coloured pieces (a light TypeScript/JSON/YAML pass, good enough for snippets). */
 export declare function tokenize(code: string): [string, string][];
 /** A read-only code snippet in the Tangi code colours (`code-*` tokens), with optional line numbers. */

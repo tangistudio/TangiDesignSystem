@@ -286,6 +286,8 @@ export type QualityOption = {
     /** The title on top of this row's second level ("Models that support feelings"). */
     modelsTitle?: ReactNode;
 };
+/** `action`: a button of the row's own before the tick (e.g. Download for a model not on this computer yet); clicking it
+ *  doesn't pick the model. */
 export type ModelOption = {
     id: string;
     name: string;
@@ -294,6 +296,7 @@ export type ModelOption = {
     about?: ReactNode;
     personal?: boolean;
     disabled?: boolean;
+    action?: ReactNode;
 };
 /** A titled part of a second level ("Recommended", "Other models"); a `disabled` group's rows are greyed and can't be
  *  picked. `foldable` starts it folded behind its title with a count, like the Picker's AI voices, unless it holds the

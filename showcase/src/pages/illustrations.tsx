@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, FRIENDS, SearchField, Segmented, Tangi, Tooltip, TwoTangerinesMicArt } from "@tangi/design/react";
+import { ArrowLeft, ArrowRight, AsleepArt, BlankFlagArt, ReviewTrayArt, Button, ClipJarArt, Dialog, DownloadSimple, FolderScriptArt, FRIENDS, SearchField, Segmented, Tangi, Tooltip, TwoTangerinesMicArt, WandPageArt } from "@tangi/design/react";
 import { ExampleCard } from "./docs";
 import { Page, Section } from "../ui";
 
@@ -21,9 +21,12 @@ const SOURCES: [key: string, kind: Kind][] = [
   ["tangi-studio/icon/", "soft"],
   ["tangi-voice/doodles/", "drawing"],
   ["illustrations/flat/", "flat"],
-  ["tangi-voice/how/", "screens"],
 ];
 /** Names that read better than the file name, and a short note where one helps. */
+const RETIRED_DOODLES = new Set([
+  "broadcast-bot", "crt-bot", "deadpan-bot", "dome-bot", "headphones-bot",
+  "pod-bot", "smart-speaker", "synth-voice-bot", "tin-wind-up-bot", "voice-waveform",
+]);
 const NAMES: Record<string, [string, string?]> = {
   "tangerine": ["Small tangerine", "Any tangerine that isn't Tangi."],
   "paper-bag": ["Support bag"],
@@ -101,7 +104,7 @@ const ENTRIES: Entry[] = [
   ...SOURCES.flatMap(([key, style]) =>
     Object.entries(files)
       // A doodle's `-dark` file (cream ink) is the same picture for dark mode, not one of its own.
-      .filter(([p]) => p.includes(key) && !/-dark\.\w+$/.test(p))
+      .filter(([p]) => p.includes(key) && !/-dark\.\w+$/.test(p) && !(style === "drawing" && RETIRED_DOODLES.has(name(p))))
       .map(([p, url]): Entry => {
         const [nm, note] = NAMES[name(p)] ?? [pretty(name(p))];
         return { id: p, name: nm, note, style, url, darkUrl: files[p.replace(/(\.\w+)$/, "-dark$1")] };
@@ -111,6 +114,10 @@ const ENTRIES: Entry[] = [
   { id: "clip-jar", name: "Clip jar", style: "drawing", art: <ClipJarArt height={112} /> },
   { id: "two-tangerines-mic", name: "Two tangerines and a mic", style: "drawing", art: <TwoTangerinesMicArt height={96} /> },
   { id: "folder-script", name: "Folder and script", style: "drawing", art: <FolderScriptArt height={112} /> },
+  { id: "wand-on-a-page", name: "Wand on a page", style: "drawing", art: <WandPageArt /> },
+  { id: "just-asleep", name: "Just asleep", style: "drawing", art: <AsleepArt /> },
+  { id: "blank-flag", name: "Blank flag", style: "drawing", art: <BlankFlagArt /> },
+  { id: "nothing-to-review", name: "Nothing to review", style: "drawing", art: <ReviewTrayArt /> },
   ...FRIENDS.map((f): Entry => ({ id: f.id, name: f.name, style: "flat", url: f.url })),
 ];
 
@@ -165,7 +172,8 @@ export function Illustrations() {
     return asked && KINDS.includes(asked) ? asked : "all";
   });
   const [q, setQ] = useState("");
-  const shown = ENTRIES.filter((e) => (filter === "all" || e.style === filter) && e.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const query = q.trim().toLowerCase();
+  const shown = ENTRIES.filter((e) => (filter === "all" || e.style === filter) && [e.name, e.note, e.style, ...HEADS[e.style]].some((text) => text?.toLowerCase().includes(query)));
   const viewable: Item[] = KINDS.flatMap((k) => shown.filter((e) => e.style === k && e.url)).map((e) => [e.id, e.url!]);
   return (
     <Page title="Illustrations">
@@ -189,22 +197,26 @@ export function Illustrations() {
       <div className="flex flex-col gap-10">
         {KINDS.map((k) => {
           const list = shown.filter((e) => e.style === k);
+          const showEmptyCategory = k === "screens" && !query && (filter === "all" || filter === "screens");
+          if (!list.length && !showEmptyCategory) return null;
           return (
-            list.length > 0 && (
-              <div key={k}>
-                <h3 className="tg-section-title">{HEADS[k][0]}</h3>
-                <p className="text-ink-dull mt-1 mb-4 text-sm">{HEADS[k][1]}</p>
+            <div key={k}>
+              <h3 className="tg-section-title">{HEADS[k][0]}</h3>
+              <p className="text-ink-dull mt-1 mb-4 text-sm">{HEADS[k][1]}</p>
+              {list.length > 0 ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {list.map((e) => (
                     <EntryCard key={e.id} e={e} onOpen={e.url ? () => setView({ items: viewable, at: viewable.findIndex(([p]) => p === e.id) }) : undefined} />
                   ))}
                 </div>
-              </div>
-            )
+              ) : (
+                <p className="text-ink-faint text-sm">No final screenshots yet.</p>
+              )}
+            </div>
           );
         })}
       </div>
-      {!shown.length && <p className="text-ink-dull py-10 text-center text-sm">No pictures called “{q}”.</p>}
+      {!shown.length && query && <p className="text-ink-dull py-10 text-center text-sm">No pictures found for “{q}”.</p>}
       {view && <Viewer items={view.items} at={view.at} onMove={(at) => setView({ ...view, at })} onClose={() => setView(undefined)} />}
     </Page>
   );

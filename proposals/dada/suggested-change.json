@@ -1,0 +1,10 @@
+{
+  "id": "suggested-change",
+  "app": "dada",
+  "name": "Suggested change",
+  "what": "A suggested new version of some text, with what's added picked out in green and what's gone struck through, plus Keep and Skip; a bar above counts them with Keep all and Skip all.",
+  "source": "src/app/screens/natural.tsx:112",
+  "whenToUse": "When an AI or another person suggests changes the user approves one by one.",
+  "whenNotToUse": "For changes the user made themselves; those just happen, with Undo.",
+  "proposed": "2026-12-12"
+}

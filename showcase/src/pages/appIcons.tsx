@@ -15,9 +15,11 @@ const FILES = Object.fromEntries(
 );
 
 /** One card per app. Apps with more than one version list them all; the card's switch steps through them. */
-const APPS: { name: string; versions: { file: string; label?: string }[] }[] = [
+const APPS: { name: string; versions: { file: string; label?: string; size?: number }[] }[] = [
   { name: "Tangi Voice", versions: [{ file: "tangi-voice-finder", label: "Finder and loading" }, { file: "tangi-voice-dock", label: "Dock" }] },
-  { name: "Tangi Tweak", versions: [{ file: "tangi-tweak" }] },
+  // The app PNG includes a 100 px inset on its 1024 px canvas; the extension is full-bleed.
+  // 90 px keeps the extension's window the same visible size as the app's 112 px preview.
+  { name: "Tangi Tweak", versions: [{ file: "tangi-tweak", label: "App" }, { file: "tangi-tweak-extension", label: "Extension", size: 90 }] },
   { name: "Tangi Design System", versions: [{ file: "tangi-design-system" }] },
   { name: "Tangi Downloader", versions: [{ file: "tangi-downloader" }] },
   { name: "Tangi Planner", versions: [{ file: "tangi-planner" }] },
@@ -30,7 +32,7 @@ function AppIconCard({ name, versions }: (typeof APPS)[number]) {
   return (
     <figure className="ds-card m-0 text-center">
       <div className="ds-card__stage relative flex h-40 items-center justify-center">
-        <img src={FILES[v.file]} alt={`${name}${v.label ? `, ${v.label}` : ""}`} width={112} height={112} />
+        <img src={FILES[v.file]} alt={`${name}${v.label ? `, ${v.label}` : ""}`} width={v.size ?? 112} height={v.size ?? 112} />
         {versions.length > 1 && (
           <Tooltip label={`Show ${next.label}`} className="absolute top-2 right-2">
             <Button variant="ghost" size="icon-sm" aria-label={`Show ${next.label}`} onClick={() => setI((i + 1) % versions.length)}>

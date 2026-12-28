@@ -1,0 +1,11 @@
+{
+  "id": "tour-callout",
+  "app": "dada",
+  "name": "Tour callout",
+  "what": "An ink speech bubble with a tail that points at one part of an app screen, with an accent ring round that part.",
+  "source": "src/landing/MeetTour.tsx:152",
+  "whenToUse": "Walking people through an app screen one part at a time (landing page tours, first-run tips).",
+  "whenNotToUse": "Plain hints on a single control: use Tooltip.",
+  "similar": "Tooltip",
+  "proposed": "2026-12-08"
+}

@@ -21,7 +21,7 @@ export declare const GrowTextarea: import("react").ForwardRefExoticComponent<Omi
     minRows?: number;
     maxRows?: number;
 } & import("react").RefAttributes<HTMLTextAreaElement>>;
-/** A small turning ring for "working on it" inside buttons and rows. Pair it with words ("Saving…"). */
+/** @deprecated Use BusyRing with nearby status words. Kept for compatibility; it fills and never spins. */
 export declare function Spinner({ size, label, className }: {
     size?: number;
     label?: string;

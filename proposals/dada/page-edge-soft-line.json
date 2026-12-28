@@ -1,0 +1,11 @@
+{
+  "id": "page-edge-soft-line",
+  "app": "dada",
+  "name": "Page edge: the soft line",
+  "what": "The 1 px line around the page in Side and Top, and around the first run's drawing of it, is app-line-soft instead of app-line.",
+  "source": "src/index.css:542",
+  "whenToUse": "The page edge in AppFrame (.tg-page-panel) and .tg-sketch__page.",
+  "similar": "AppFrame",
+  "notes": "Decided Dec 6 by Sepideh from the Design option Page edge (she wanted it fainter, like the outline buttons). Same line as outline buttons, pickers and Settings' dividers, so no new colour.",
+  "proposed": "2026-12-07"
+}

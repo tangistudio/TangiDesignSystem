@@ -1,0 +1,11 @@
+{
+  "id": "misheard-word-underline",
+  "app": "dada",
+  "name": "May be said wrong underline",
+  "what": "One smooth red curve under a word in editable text that came out as another word; click it for Remake clip or It's fine.",
+  "source": "src/index.css",
+  "whenToUse": "Under a word the speech checker heard as something else, in a project line.",
+  "similar": "ContextMenu",
+  "notes": "Updated Dec 17: Sepideh picked 'Smile', a single even curve under the whole word (status-error), over the browser's wavy underline, whole waves, dots, dashes and other swoosh shapes. Drawn as a masked layer under the word; the word is found with the CSS Custom Highlight API so the editable text isn't changed.",
+  "proposed": "2026-12-17"
+}
