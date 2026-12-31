@@ -1,10 +1,11 @@
-# Tangi design system
+# Tangi Design and Product System
 
-The single source of truth for how every Tangi app looks, moves and talks: colour, type, shape, icons, components, the tangerine mascot, and the words we use. It was extracted from Tangi Voice (the "Opening plain notes" screen is the reference look).
+The single source of truth for how every Tangi product is shaped, built, styled, animated and spoken: core product principles, agent swarm roles, reusable skills, colour, type, shape, icons, components, the tangerine mascot and the words we use. It was extracted from Tangi Voice (the "Opening plain notes" screen is the reference look).
 
 ```
 tokens/tokens.json      ← the source of truth: every colour, font, size, radius, shadow, motion value
-GUIDELINES.md           ← how to use them (people and AI agents read this)
+GUIDELINES.md           ← how to use the design system (people and AI agents read this)
+skills/                 ← reusable agent skills, including tangi-product-meta (product principles & swarm roles)
 src/css/                ← base + component styles (tg-* classes)
 src/react/              ← React components, icons (+ the full Hugeicons set with filled variants), theme hook, the tangerine mascot
 assets/                 ← logo, small tangerine, fruit & vegetable avatars

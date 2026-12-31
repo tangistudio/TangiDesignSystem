@@ -1,9 +1,9 @@
-<!-- tangi-design:start · managed by `npx tangi-design sync`, edit templates/AGENTS.project.md in the Tangi Design System instead -->
-## Tangi design system
+<!-- tangi-design:start · managed by `npx tangi-design sync`, edit templates/AGENTS.project.md in the Tangi Design and Product System instead -->
+## Tangi Design and Product System
 
-This project uses the shared **Tangi design system** (`@tangi/design` v{{version}}, {{source}}): the single source of truth for colour, type, shape, icons, components, the tangerine mascot and how Tangi writes. This project only consumes it.
+This project uses the shared **Tangi Design and Product System** (`@tangi/design` v{{version}}, {{source}}): the single source of truth for product principles, agent swarm skills, colour, type, shape, icons, components, the tangerine mascot and how Tangi writes. This project only consumes it.
 
-**Before any UI or copy work, read `node_modules/@tangi/design/GUIDELINES.md`.**
+**Before any product, UI or copy work, read `node_modules/@tangi/design/GUIDELINES.md` and `node_modules/@tangi/design/skills/tangi-product-meta/SKILL.md`.**
 
 Rules:
 - **Less text everywhere.** A page header is a title and one line under it (no small label above it). Never repeat what's on screen: no counts next to a search, no lines explaining controls, no "click to…" hints, no button for what a click already does. Button labels are the action only (no ".zip"). The default option comes first.

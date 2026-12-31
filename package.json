@@ -1,7 +1,7 @@
 {
   "name": "@tangi/design",
   "version": "1.0.0",
-  "description": "Tangi design system: the shared tokens, styles, components, icons, mascot and guidelines for every Tangi project.",
+  "description": "Tangi Design and Product System: shared product principles, agent swarm skills, tokens, styles, components, icons, mascot and guidelines for every Tangi project.",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",

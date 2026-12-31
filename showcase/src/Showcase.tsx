@@ -44,6 +44,7 @@ import { MotionAndSound } from "./pages/sounds";
 import { Toasts } from "./pages/toasts";
 import { CodePage, DropZoneExample, GrowTextExample, Menus, SettingsRowsExample, SplitsPage, TablesPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
+import { ProductAndSkills } from "./pages/product";
 import { Changes } from "./pages/changes";
 import { Illustrations } from "./pages/illustrations";
 import { applyShowcaseTheme } from "./ui";
@@ -111,6 +112,14 @@ const AREAS: Area[] = [
     blurb: "How to add Tangi to a project and the principles.",
     icon: BookOpen01Icon,
     pages: [{ id: "get-started", label: "Get started", page: GetStarted }],
+  },
+  {
+    id: "product",
+    section: "Docs",
+    label: "Product & skills",
+    blurb: "Shared product principles, agent swarm roles and skills.",
+    icon: Compass01Icon,
+    pages: [{ id: "product-skills", label: "Product & skills", page: ProductAndSkills }],
   },
   {
     id: "colour",
@@ -415,7 +424,7 @@ function Header({ route, view, onSearch }: { route: Route; view: View; onSearch:
     <header className={`ds-header ${route ? "ds-header--flat" : ""}`}>
       <a href="#/" className="flex shrink-0 items-center gap-2.5 no-underline">
         <img src={dsIcon} alt="" className="size-8" />
-        <span className="ds-brand text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design System</span>
+        <span className="ds-brand text-ink text-lg font-bold tracking-tight whitespace-nowrap">Tangi Design &amp; Product</span>
       </a>
       <a href="#/changelog" className="ds-version shrink-0" aria-current={view === "changelog" ? "page" : undefined} title="What changed in this version">
         v{tokens.version}
@@ -521,7 +530,7 @@ function Home() {
       <section className="ds-hero">
         <img className="ds-hero__icon" src={dsIcon} alt="" aria-hidden="true" />
         <h1 className="ds-hero__title">
-          Tangi Design System
+          Tangi Design and Product System
         </h1>
         <div className="ds-stats">
           {stats.map(([n, l]) => (
@@ -629,7 +638,7 @@ export function Showcase() {
     return () => (window.removeEventListener("hashchange", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
-    document.title = route ? `${route.page.label} · Tangi Design System` : view ? `${VIEW_TITLE[view]} · Tangi Design System` : "Tangi Design System";
+    document.title = route ? `${route.page.label} · Tangi Design and Product System` : view ? `${VIEW_TITLE[view]} · Tangi Design and Product System` : "Tangi Design and Product System";
     main.current?.scrollTo(0, 0);
   }, [route, view]);
   const Page = route?.page.page;
