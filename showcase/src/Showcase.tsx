@@ -44,7 +44,7 @@ import { MotionAndSound } from "./pages/sounds";
 import { Toasts } from "./pages/toasts";
 import { CodePage, DropZoneExample, GrowTextExample, Menus, SettingsRowsExample, SplitsPage, TablesPage } from "./pages/more";
 import { ExampleCard, GetStarted, PRINCIPLES, PRINCIPLES_LINE, TRUTH, TRUTH_LINE } from "./pages/docs";
-import { ProductAndSkills } from "./pages/product";
+import { ProductAndSkills, TangiTweakSpec } from "./pages/product";
 import { Changes } from "./pages/changes";
 import { Illustrations } from "./pages/illustrations";
 import { applyShowcaseTheme } from "./ui";
@@ -69,7 +69,7 @@ const Icons = lazy(() => import("./pages/icons"));
 type Leaf = { id: string; label: string; page: ComponentType };
 /** A category in the menu (and a box on the home page). Opening one shows its pages. */
 type Area = { id: string; label: string; blurb: string; icon?: IconData; art?: string; section: Section; pages: Leaf[] };
-type Section = "Docs" | "Components" | "Visuals";
+type Section = "Product" | "Docs" | "Components" | "Visuals";
 
 /** Several pages shown one after another, as one page. */
 const both = (...parts: ComponentType[]): ComponentType => () => (
@@ -106,20 +106,30 @@ const MOVED: Record<string, string> = {
 
 const AREAS: Area[] = [
   {
+    id: "product",
+    section: "Product",
+    label: "Meta-spec & roles",
+    blurb: "Shared product principles, agent swarm roles and skills.",
+    icon: Compass01Icon,
+    pages: [{ id: "meta-spec", label: "Meta-spec & roles", page: ProductAndSkills }],
+  },
+  {
+    id: "specs",
+    section: "Product",
+    label: "Product specs",
+    blurb: "Living specs for every Tangi product.",
+    icon: BookOpen01Icon,
+    pages: [
+      { id: "tangi-tweak", label: "Tangi Tweak", page: TangiTweakSpec },
+    ],
+  },
+  {
     id: "start",
     section: "Docs",
     label: "Get started",
     blurb: "How to add Tangi to a project and the principles.",
     icon: BookOpen01Icon,
     pages: [{ id: "get-started", label: "Get started", page: GetStarted }],
-  },
-  {
-    id: "product",
-    section: "Docs",
-    label: "Product & skills",
-    blurb: "Shared product principles, agent swarm roles and skills.",
-    icon: Compass01Icon,
-    pages: [{ id: "product-skills", label: "Product & skills", page: ProductAndSkills }],
   },
   {
     id: "colour",
@@ -259,7 +269,7 @@ const AREAS: Area[] = [
   },
 
 ];
-const SECTIONS: Section[] = ["Docs", "Visuals", "Components"];
+const SECTIONS: Section[] = ["Product", "Docs", "Visuals", "Components"];
 const href = (a: Area, p?: Leaf) => `#/${a.id}/${(p ?? a.pages[0]).id}`;
 const firstOf = (s: Section) => AREAS.find((a) => a.section === s)!;
 

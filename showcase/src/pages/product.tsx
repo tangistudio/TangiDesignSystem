@@ -93,7 +93,7 @@ const SKILLS: { name: string; path: string; summary: string }[] = [
 export function ProductAndSkills() {
   return (
     <Page
-      title="Product & skills"
+      title="Meta-spec & roles"
       intro="The shared product principles, agent swarm roles and reusable skills behind every Tangi product."
     >
       <Section title="Core product principles" intro="The meta-spec shared across Tangi Voice, Tangi Tweak and every future product.">
@@ -136,6 +136,138 @@ export function ProductAndSkills() {
               <p className="text-ink-dull text-xs leading-relaxed">{s.summary}</p>
             </div>
           ))}
+        </div>
+      </Section>
+    </Page>
+  );
+}
+
+const TWEAK_AUDIENCES: { title: string; body: string }[] = [
+  {
+    title: "Everyday people",
+    body: "Install a helpful tweak someone shared (like a clearer Costco order history or simpler banking page) in one click — zero code, zero agent setup.",
+  },
+  {
+    title: "Designers, PMs & product owners",
+    body: "Skip stale mockups and fragile prototype shells. Design any redesign or new feature right on top of the live product with your AI agent and share executable prototypes with your team.",
+  },
+  {
+    title: "Tinkerers & developers",
+    body: "Full TypeScript Code view, hot reload, built-in self-diagnostics (Problems, Log, Network) and local helper stay tucked behind Code whenever deeper fine-tuning is needed.",
+  },
+];
+
+const TWEAK_SURFACES: { surface: string; status: "Built" | "Next"; summary: string }[] = [
+  {
+    surface: "Alive Empty Popup",
+    status: "Built",
+    summary: "Minimal header (Settings + Add), rising non-overlapping tweak bubbles with gentle pop/sparkle sounds and one primary Make a tweak button.",
+  },
+  {
+    surface: "Tweaks-first Manager",
+    status: "Built",
+    summary: "Left sidebar lists your Tweaks (not Explorer). Switching to Code expands only the active tweak inline and unlocks Line Tabs + Code-aligned bottom panel.",
+  },
+  {
+    surface: "Curated Home Demos",
+    status: "Built",
+    summary: "3×2 showcase of 6 verified real-world demos with pixel-locked Before → After previews, draggable Teaching Pill and Explore all tweaks footer.",
+  },
+  {
+    surface: "On-page Frosted Setup Sheet",
+    status: "Built",
+    summary: "Blurs the live site behind a single flat sheet showing a living domain-matched preview, Resend-style agent prompt, native Allow connection and quiet Open in Editor link.",
+  },
+  {
+    surface: "Live Sculpting Canvas",
+    status: "Built",
+    summary: "Studio Canvas ink-trace entry, 15 s idle hint, clamped ✦ spark-pins, articulated 2-blade Tangi scissors, unified working pills, Done/Undo and Sound effects toggle.",
+  },
+  {
+    surface: "Local CLI Agent Bridge",
+    status: "Built",
+    summary: "Auto-detects GitHub Copilot (with multi-account token isolation), Claude Code, OpenCode and Codex over Native Messaging with live activity & Stop cancellation.",
+  },
+  {
+    surface: "In-page Agent Clarifying Questions",
+    status: "Next",
+    summary: "Agent injects follow-up questions and satisfaction checks right on the live website so users never have to switch back to a terminal.",
+  },
+  {
+    surface: "Private Team & Enterprise Sharing",
+    status: "Next",
+    summary: "Share tweaks safely via private GitHub Enterprise repos and internal dogfood rings with opt-out telemetry and optional company-owned event tracking.",
+  },
+];
+
+export function TangiTweakSpec() {
+  return (
+    <Page
+      title="Tangi Tweak"
+      intro="Turns any live website into an executable creative canvas — kept privately and locally in your browser. Canonical file: specs/tangi-tweak.md."
+    >
+      <Section title="Who it's for" intro="Built on the Tangi Product Meta-Skill and Tangi Design and Product System.">
+        <div className="grid gap-3 md:grid-cols-3">
+          {TWEAK_AUDIENCES.map((a) => (
+            <div key={a.title} className="bg-app-box rounded-card flex flex-col gap-1.5 p-5">
+              <h3 className="text-ink text-sm font-semibold">{a.title}</h3>
+              <p className="text-ink-dull text-xs leading-relaxed">{a.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Core loop" intro="Discover & Try → Make on the live page → Share publicly or privately.">
+        <div className="bg-app-box rounded-card divide-app-line-soft divide-y">
+          <div className="px-5 py-4">
+            <div className="text-ink text-sm font-semibold">1. Discover & Try</div>
+            <p className="text-ink-dull mt-1 text-xs leading-relaxed">
+              Experience real-world tweaks live on real websites with instant Before / After comparison and zero setup.
+            </p>
+          </div>
+          <div className="px-5 py-4">
+            <div className="text-ink text-sm font-semibold">2. Make</div>
+            <p className="text-ink-dull mt-1 text-xs leading-relaxed">
+              Circle anything on a live website, describe or speak what you want changed and watch Tangi Tweak sculpt the page with your local AI agent — without leaving the tab.
+            </p>
+          </div>
+          <div className="px-5 py-4">
+            <div className="text-ink text-sm font-semibold">3. Share (Public & Private Teams)</div>
+            <p className="text-ink-dull mt-1 text-xs leading-relaxed">
+              Publish to the community gallery for 1-click installs, or share privately inside company teams (private GitHub Enterprise repos, dogfood rings, zero forced telemetry).
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Surfaces & status" intro="What is built today versus what comes next.">
+        <div className="bg-app-box rounded-card divide-app-line-soft divide-y">
+          {TWEAK_SURFACES.map((s) => (
+            <div key={s.surface} className="flex flex-col gap-1 px-5 py-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-ink text-sm font-semibold">{s.surface}</span>
+                <Chip tone={s.status === "Built" ? "green" : "orange"}>{s.status}</Chip>
+              </div>
+              <p className="text-ink-dull text-xs leading-relaxed">{s.summary}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Positioning & license" intro="Dec 2026 landscape snapshot (full notes in specs/tangi-tweak.md).">
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="bg-app-box rounded-card flex flex-col gap-1.5 p-5">
+            <h3 className="text-ink text-sm font-semibold">Edge over hosted userscript tools (e.g. Tweeks)</h3>
+            <p className="text-ink-dull text-xs leading-relaxed">
+              100% open source and local-first (no third-party server sees confidential pages), full network/API + React overlay + full-site replacement engine, instant hot reload, multi-account local CLI agents and private enterprise sharing.
+            </p>
+          </div>
+          <div className="bg-app-box rounded-card flex flex-col gap-1.5 p-5">
+            <h3 className="text-ink text-sm font-semibold">Recommended license: MIT</h3>
+            <p className="text-ink-dull text-xs leading-relaxed">
+              Simple, generous and friction-free for both individuals and enterprise teams (same as anomalyco/opencode). Apache 2.0 is the strong alternative if we want an explicit patent grant.
+            </p>
+          </div>
         </div>
       </Section>
     </Page>
